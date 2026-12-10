@@ -10,7 +10,7 @@ $log = Join-Path $root "cache/queue_task.log"
 function Write-Log($msg) { "$(Get-Date -Format 'yyyy-MM-dd HH:mm') $msg" | Add-Content -Encoding utf8 $log }
 
 Write-Log "start"
-git pull --rebase --quiet 2>&1 | ForEach-Object { Write-Log "git: $_" }
+git pull --rebase --autostash --quiet 2>&1 | ForEach-Object { Write-Log "git: $_" }
 $env:PYTHONPATH = "src"
 $env:PYTHONIOENCODING = "utf-8"
 python -m hakam prepare --count 15 2>&1 | ForEach-Object { Write-Log "$_" }
@@ -19,7 +19,7 @@ $changes = git status --porcelain queue state players.yaml assets/crests
 if ($changes) {
     git commit --quiet -m "queue: episodes prepared on the PC" 2>&1 | Out-Null
     for ($i = 0; $i -lt 3; $i++) {
-        git pull --rebase --quiet 2>&1 | Out-Null
+        git pull --rebase --autostash --quiet 2>&1 | Out-Null
         git push --quiet 2>&1 | ForEach-Object { Write-Log "push: $_" }
         if ($LASTEXITCODE -eq 0) { Write-Log "pushed"; break }
         Start-Sleep -Seconds 20
