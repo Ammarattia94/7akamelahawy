@@ -1,0 +1,103 @@
+{
+ "id": "tm80444",
+ "tm_id": 80444,
+ "name_en": "Philippe Coutinho",
+ "club_en": "Santos FC",
+ "club_id": 221,
+ "joined": "2026-09-14",
+ "position_en": "Attacking Midfield",
+ "position_ar": "وسط هجومي",
+ "nation_en": "Brazil",
+ "flag": "flag.png",
+ "market_value": "€2.00M",
+ "market_value_ar": "٢ مليون يورو",
+ "peak_value_eur": 90000000.0,
+ "difficulty": "easy",
+ "career": [
+  {
+   "club_id": 978,
+   "club": "Vasco da Gama",
+   "year": 2008,
+   "loan": true,
+   "crest": "assets/crests/978.png"
+  },
+  {
+   "club_id": 46,
+   "club": "Inter",
+   "year": 2008,
+   "loan": false,
+   "crest": "assets/crests/46.png"
+  },
+  {
+   "club_id": 714,
+   "club": "Espanyol",
+   "year": 2012,
+   "loan": true,
+   "crest": "assets/crests/714.png"
+  },
+  {
+   "club_id": 31,
+   "club": "Liverpool",
+   "year": 2013,
+   "loan": false,
+   "crest": "assets/crests/31.png"
+  },
+  {
+   "club_id": 131,
+   "club": "Barcelona",
+   "year": 2018,
+   "loan": false,
+   "crest": "assets/crests/131.png"
+  },
+  {
+   "club_id": 27,
+   "club": "FC Bayern",
+   "year": 2019,
+   "loan": true,
+   "crest": "assets/crests/27.png"
+  },
+  {
+   "club_id": 405,
+   "club": "Aston Villa",
+   "year": 2022,
+   "loan": false,
+   "crest": "assets/crests/405.png"
+  },
+  {
+   "club_id": 26091,
+   "club": "Al-Duhail SC",
+   "year": 2023,
+   "loan": true,
+   "crest": "assets/crests/26091.png"
+  },
+  {
+   "club_id": 978,
+   "club": "Vasco da Gama",
+   "year": 2024,
+   "loan": false,
+   "crest": "assets/crests/978.png"
+  },
+  {
+   "club_id": 221,
+   "club": "Santos",
+   "year": 2026,
+   "loan": false,
+   "crest": "assets/crests/221.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2025-05-02T18:39:35+00:00",
+ "photo_verified": false,
+ "last_move": {
+  "date": "14/09/2026",
+  "fee": "-",
+  "from": "Without Club",
+  "to": "Santos"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/80444",
+ "prepared_at": "2026-12-10T17:54:03+00:00",
+ "name_ar": "فيليبي كوتينيو",
+ "club_ar": "سانتوس",
+ "caption": "اللي مش هيعرفوه يبطلوا يقولوا بيفهموا كورة 😅\nلاعب عدّى على شعارات من أكبر أندية الدنيا في كذا ليج مختلف...\nاتفرج على المسيرة كويس وحط إجابتك في الكومنتس دلوقتي قبل الكشف 👇",
+ "used_ai": true
+}
