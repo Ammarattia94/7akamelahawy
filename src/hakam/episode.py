@@ -104,6 +104,11 @@ def prepare(tm_id: int, out_dir: Path, cfg: dict, tm: Transfermarkt | None = Non
         if prof.photo_uploaded and prof.joined:
             joined = datetime(prof.joined.year, prof.joined.month, prof.joined.day, tzinfo=timezone.utc)
             verified = prof.photo_uploaded >= joined
+    rule = cfg.get("photo") or {}
+    if not photo and rule.get("require_photo", True):
+        raise EpisodeError(f"{prof.name}: no photo on Transfermarkt")
+    if photo and not verified and not rule.get("allow_older_photo", True):
+        raise EpisodeError(f"{prof.name}: his photo is older than his current club")
     flag = "flag.png" if prof.nation_flag_id and tm.flag(prof.nation_flag_id, out_dir / "flag.png") else None
 
     values = [euros(prof.market_value)] + [euros(t.get("marketValue", "")) for t in transfers]

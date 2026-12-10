@@ -77,7 +77,17 @@ def wanted_difficulty(state: dict, cfg: dict) -> str:
 
 
 # ---- choosing an episode -------------------------------------------------------------------------
-def queued(state: dict) -> list[Path]:
+def photo_ok(ep: dict, folder: Path, cfg: dict) -> bool:
+    """The reveal must show the player: a real photo file, and (unless older photos are allowed) one from his current club."""
+    rule = cfg.get("photo") or {}
+    if not rule.get("require_photo", True):
+        return True
+    has = bool(ep.get("photo")) and (folder / "photo.jpg").exists() and (folder / "photo.jpg").stat().st_size > 2000
+    return has and (bool(ep.get("photo_verified")) or rule.get("allow_older_photo", True))
+
+
+def queued(state: dict, cfg: dict | None = None) -> list[Path]:
+    cfg = cfg if cfg is not None else load_config()
     done = st.posted_ids(state)
     eps = []
     for d in sorted(QUEUE_DIR.glob("tm*")) if QUEUE_DIR.exists() else []:
@@ -85,8 +95,12 @@ def queued(state: dict) -> list[Path]:
             ep = json.loads((d / "episode.json").read_text(encoding="utf-8"))
         except (OSError, ValueError):
             continue
-        if int(ep["tm_id"]) not in done and ep.get("caption") and ep.get("name_ar"):   # complete episodes only
-            eps.append((ep.get("prepared_at", ""), d))
+        if int(ep["tm_id"]) in done or not (ep.get("caption") and ep.get("name_ar")):   # complete episodes only
+            continue
+        if not photo_ok(ep, d, cfg):
+            log.warning("skip queue/%s (%s): no usable player photo, taking the next one", d.name, ep.get("name_en", ""))
+            continue
+        eps.append((ep.get("prepared_at", ""), d))
     return [d for _, d in sorted(eps)]
 
 
@@ -229,7 +243,7 @@ def cmd_publish(args) -> int:
     level = {"easy": "سهل", "medium": "متوسط", "hard": "صعب"}.get(m["difficulty"], "")
     head = f"✅ Reel posted: {m['name_en']} ({m['name_ar']}) · {level} · {m['clubs']} clubs"
     if not m.get("photo_verified"):
-        head += "\n⚠️ photo not verified for current club → reveal used the club crest"
+        head += "\nℹ️ his photo is older than his current club (he may be in an old shirt)"
     notify.send_video(video, f"{head}\n{link}") if video.exists() else notify.send_text(f"{head}\n{link}")
     return 0
 

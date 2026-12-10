@@ -4,6 +4,11 @@ brand:
   name: "حكم القهاوي"
   handle: "@7akamelahawy"         # the Instagram username (the dashboard links to it)
 
+photo:
+  require_photo: true            # a player with no photo is skipped and the next one is used straight away
+  allow_older_photo: true        # true: show his photo even if it is from before his current club (maybe an old shirt)
+                                 # false: skip those players too (most players get skipped; the queue empties fast)
+
 schedule:
   timezone: "Africa/Cairo"
   interval_hours: 5              # a reel every 5 hours...

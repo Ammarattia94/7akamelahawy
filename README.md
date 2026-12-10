@@ -30,7 +30,7 @@ state/           what was posted, skipped players, Arabic name cache (committed 
 
 ## Rules the bot keeps
 - **Everything on screen comes from Transfermarkt.** Claude only writes the Arabic spelling and the caption.
-- **Photo rule (as in AKHBAR):** the photo is the player's own Transfermarkt portrait. It is shown sharp at the reveal only if it was uploaded after he joined his current club. Otherwise the reveal shows the club crest.
+- **Photo rule (as in AKHBAR):** the photo is the player's own Transfermarkt portrait. The reveal always shows it. A player with no photo is skipped and the next one is used straight away. `photo.allow_older_photo: false` in `config.yaml` also skips players whose photo is older than their current club.
 - **Quality gates:** no retired or club-less players, 2 to 12 clubs, and the path must end at his current club. A player who fails is skipped for 30 days.
 - **Difficulty for an Egyptian audience:** based on peak market value, but Egyptian players are always سهل and other Arab players one level easier.
 

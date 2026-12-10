@@ -212,9 +212,9 @@ class Card:
 
     @functools.lru_cache(maxsize=None)
     def photo_reveal(self) -> Image.Image:
-        """Sharp photo only when it is verified as the player at his current club;
-        otherwise the current club's crest (never a guess)."""
-        if self.ep.get("photo") and self.ep.get("photo_verified"):
+        """The player's own photo, sharp. Players without one are skipped before a reel is built
+        (config.yaml -> photo); the crest is only a last resort for a reel built by hand."""
+        if self.ep.get("photo"):
             return self._frame(cover_crop(Image.open(self.ep["photo"]).convert("RGB"), self.PW, self.PH))
         panel = Image.new("RGB", (self.PW, self.PH), CREAM)
         lg = self.logo(self.career[-1]["crest"], int(min(self.PW, self.PH) * 0.62))
