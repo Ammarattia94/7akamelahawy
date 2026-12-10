@@ -1,0 +1,96 @@
+{
+ "id": "tm134294",
+ "tm_id": 134294,
+ "name_en": "Danny Ings",
+ "club_en": "Wycombe Wanderers",
+ "club_id": 2805,
+ "joined": "2026-09-25",
+ "position_en": "Centre-Forward",
+ "position_ar": "مهاجم صريح",
+ "nation_en": "England",
+ "flag": "flag.png",
+ "market_value": "€500.0K",
+ "market_value_ar": "٥٠٠ ألف يورو",
+ "peak_value_eur": 22000000.0,
+ "difficulty": "medium",
+ "career": [
+  {
+   "club_id": 989,
+   "club": "Bournemouth",
+   "year": 2010,
+   "loan": false,
+   "crest": "assets/crests/989.png"
+  },
+  {
+   "club_id": 3824,
+   "club": "Dorchester",
+   "year": 2010,
+   "loan": true,
+   "crest": "assets/crests/3824.png"
+  },
+  {
+   "club_id": 1132,
+   "club": "Burnley",
+   "year": 2011,
+   "loan": false,
+   "crest": "assets/crests/1132.png"
+  },
+  {
+   "club_id": 31,
+   "club": "Liverpool",
+   "year": 2015,
+   "loan": false,
+   "crest": "assets/crests/31.png"
+  },
+  {
+   "club_id": 180,
+   "club": "Southampton",
+   "year": 2018,
+   "loan": false,
+   "crest": "assets/crests/180.png"
+  },
+  {
+   "club_id": 405,
+   "club": "Aston Villa",
+   "year": 2021,
+   "loan": false,
+   "crest": "assets/crests/405.png"
+  },
+  {
+   "club_id": 379,
+   "club": "West Ham",
+   "year": 2023,
+   "loan": false,
+   "crest": "assets/crests/379.png"
+  },
+  {
+   "club_id": 350,
+   "club": "Sheff Utd",
+   "year": 2025,
+   "loan": false,
+   "crest": "assets/crests/350.png"
+  },
+  {
+   "club_id": 2805,
+   "club": "Wycombe",
+   "year": 2026,
+   "loan": false,
+   "crest": "assets/crests/2805.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2023-01-20T12:43:17+00:00",
+ "photo_verified": false,
+ "last_move": {
+  "date": "25/09/2026",
+  "fee": "-",
+  "from": "Without Club",
+  "to": "Wycombe"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/134294",
+ "prepared_at": "2026-12-10T09:14:33+00:00",
+ "name_ar": "داني إينجز",
+ "club_ar": "ويكومب",
+ "caption": "مسيرة عجبة... لاعب إنجليزي مشى في أندية كبيرة أوي 👀\nبس قليلين هيفضلوا فاكرينه!\nشوف الشعارات كويس وقولنا مين اللاعب في التعليقات قبل ما تشوف الكشف",
+ "used_ai": true
+}

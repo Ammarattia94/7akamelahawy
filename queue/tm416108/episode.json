@@ -1,0 +1,68 @@
+{
+ "id": "tm416108",
+ "tm_id": 416108,
+ "name_en": "Youcef Atal",
+ "club_en": "Al-Sadd SC",
+ "club_id": 656,
+ "joined": "2024-09-09",
+ "position_en": "Right-Back",
+ "position_ar": "ظهير أيمن",
+ "nation_en": "Algeria",
+ "flag": "flag.png",
+ "market_value": "€1.50M",
+ "market_value_ar": "١٫٥ مليون يورو",
+ "peak_value_eur": 6000000.0,
+ "difficulty": "medium",
+ "career": [
+  {
+   "club_id": 30929,
+   "club": "Paradou AC",
+   "year": 2015,
+   "loan": false,
+   "crest": "assets/crests/30929.png"
+  },
+  {
+   "club_id": 601,
+   "club": "Kortrijk",
+   "year": 2017,
+   "loan": false,
+   "crest": "assets/crests/601.png"
+  },
+  {
+   "club_id": 417,
+   "club": "Nice",
+   "year": 2018,
+   "loan": false,
+   "crest": "assets/crests/417.png"
+  },
+  {
+   "club_id": 3840,
+   "club": "Adana Demirspor",
+   "year": 2024,
+   "loan": false,
+   "crest": "assets/crests/3840.png"
+  },
+  {
+   "club_id": 656,
+   "club": "Al-Sadd",
+   "year": 2024,
+   "loan": false,
+   "crest": "assets/crests/656.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2024-10-03T09:23:31+00:00",
+ "photo_verified": true,
+ "last_move": {
+  "date": "09/09/2024",
+  "fee": "free transfer",
+  "from": "Adana Demirspor",
+  "to": "Al-Sadd"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/416108",
+ "prepared_at": "2026-12-10T09:15:52+00:00",
+ "name_ar": "يوسف عطال",
+ "club_ar": "السد",
+ "caption": "مسيرة عبرت أوروبا وما وقفتش هناك 👀\nمش صعب قوي بس هتحتاج تفكر شوية..\nاتفرجوا كويس واكتبوا إجابتكم في الكومنتس قبل الكشف!",
+ "used_ai": true
+}

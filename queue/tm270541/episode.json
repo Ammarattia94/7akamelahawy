@@ -1,0 +1,89 @@
+{
+ "id": "tm270541",
+ "tm_id": 270541,
+ "name_en": "Serhou Guirassy",
+ "club_en": "Borussia Dortmund",
+ "club_id": 16,
+ "joined": "2024-07-18",
+ "position_en": "Centre-Forward",
+ "position_ar": "مهاجم صريح",
+ "nation_en": "Guinea",
+ "flag": "flag.png",
+ "market_value": "€32.00M",
+ "market_value_ar": "٣٢ مليون يورو",
+ "peak_value_eur": 40000000.0,
+ "difficulty": "medium",
+ "career": [
+  {
+   "club_id": 1080,
+   "club": "Stade Lavallois",
+   "year": 2013,
+   "loan": false,
+   "crest": "assets/crests/1080.png"
+  },
+  {
+   "club_id": 1082,
+   "club": "Lille",
+   "year": 2015,
+   "loan": false,
+   "crest": "assets/crests/1082.png"
+  },
+  {
+   "club_id": 290,
+   "club": "AJ Auxerre",
+   "year": 2016,
+   "loan": true,
+   "crest": "assets/crests/290.png"
+  },
+  {
+   "club_id": 3,
+   "club": "1.FC Köln",
+   "year": 2016,
+   "loan": false,
+   "crest": "assets/crests/3.png"
+  },
+  {
+   "club_id": 1416,
+   "club": "Amiens SC",
+   "year": 2019,
+   "loan": false,
+   "crest": "assets/crests/1416.png"
+  },
+  {
+   "club_id": 273,
+   "club": "Rennes",
+   "year": 2020,
+   "loan": false,
+   "crest": "assets/crests/273.png"
+  },
+  {
+   "club_id": 79,
+   "club": "Stuttgart",
+   "year": 2022,
+   "loan": false,
+   "crest": "assets/crests/79.png"
+  },
+  {
+   "club_id": 16,
+   "club": "Dortmund",
+   "year": 2024,
+   "loan": false,
+   "crest": "assets/crests/16.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2026-09-28T10:48:18+00:00",
+ "photo_verified": true,
+ "last_move": {
+  "date": "18/07/2024",
+  "fee": "€18.00M",
+  "from": "Stuttgart",
+  "to": "Dortmund"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/270541",
+ "prepared_at": "2026-12-10T09:12:24+00:00",
+ "name_ar": "سيرهو جيراسي",
+ "club_ar": "دورتموند",
+ "caption": "مش هيعرفوه غير اللي بيتابعوا الكورة بجد 🤔\nمسيرة طويلة بين فرنسا وألمانيا... ٨ محطات!\nشوف الشعارات كويس وقولنا مين اللاعب في الكومنتس 👇\nقبل ما يجي الكشف في الآخر",
+ "used_ai": true
+}

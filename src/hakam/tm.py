@@ -75,7 +75,7 @@ class Transfermarkt:
             raise TransfermarktError(f"GET {url}: {exc}") from exc
         finally:
             self._last = time.monotonic()
-        if resp.status_code in (403, 429):
+        if resp.status_code in (202, 403, 429):     # 202 = bot check page (cloud servers)
             raise TransfermarktError(f"Transfermarkt refused the request ({resp.status_code}) for {url}")
         if resp.status_code != 200:
             raise TransfermarktError(f"GET {url} -> {resp.status_code}")

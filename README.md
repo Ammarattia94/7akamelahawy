@@ -1,15 +1,19 @@
 # حكم القهاوي bot
 
-Posts one «من اللاعب؟» reel to Instagram every day, fully automatically and for free.
+Posts a «من اللاعب؟» reel to Instagram every 5 hours (about 11:00, 16:00 and 21:00 Cairo time), fully automatically and for free.
 
-Every day it:
-1. picks a player from `players.yaml`, rotating سهل / متوسط / صعب, never repeating one;
+**Two halves**, because Transfermarkt answers home connections but blocks GitHub's servers:
+- **This PC** (Windows scheduled task `hakam-bot queue`, every 6 hours and at logon) fetches players from Transfermarkt, writes the text, and pushes ready episodes to `queue/`. It keeps 15 ready, about 5 days of reels.
+- **GitHub Actions** renders the next queued episode and posts it every 5 hours. If the queue runs out, you get one Telegram message every 12 hours instead of failures.
+
+For each reel:
+1. a player is picked from `players.yaml`, rotating سهل / متوسط / صعب and never repeating one. When fewer than 30 are left, the pool refills itself from Transfermarkt squads (Egyptian, Saudi and the big European leagues);
 2. pulls his whole career from **Transfermarkt**: clubs, join years, loans, crests, photo, position, flag and market value;
 3. has Claude (on your subscription) write his Arabic name and an Egyptian-dialect caption that never gives the answer away;
 4. renders an ~18 s 1080×1920 reel in the حكم القهاوي look: clubs pop in, a 10 s counter with tiers, a hint halfway, then the reveal;
 5. posts it as a Reel through the official Instagram API and sends it to your Telegram.
 
-It runs on GitHub Actions, with the video served from GitHub Pages, the same setup as AKHBAR.
+Rendering and posting run on GitHub Actions, with the video served from GitHub Pages, as in AKHBAR. Repo: Ammarattia94/7akamelahawy.
 
 ```
 src/hakam/

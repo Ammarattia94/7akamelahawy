@@ -85,7 +85,7 @@ def queued(state: dict) -> list[Path]:
             ep = json.loads((d / "episode.json").read_text(encoding="utf-8"))
         except (OSError, ValueError):
             continue
-        if int(ep["tm_id"]) not in done:
+        if int(ep["tm_id"]) not in done and ep.get("caption") and ep.get("name_ar"):   # complete episodes only
             eps.append((ep.get("prepared_at", ""), d))
     return [d for _, d in sorted(eps)]
 
@@ -113,8 +113,9 @@ def make_episode(state: dict, cfg: dict, now: datetime, tm: Transfermarkt, playe
     backup = None
     for p in candidates(state, cfg, now)[:max_tries]:
         tm_id = int(p["tm"])
-        try:
-            ep = prepare(tm_id, dest / f"tm{tm_id}", cfg, tm, difficulty=p.get("difficulty"), write_text=False)
+        try:   # try-outs go to a scratch folder; only the chosen player lands in dest
+            ep = prepare(tm_id, OUT_DIR / "candidates" / f"tm{tm_id}", cfg, tm, difficulty=p.get("difficulty"),
+                         write_text=False)
         except EpisodeError as exc:
             log.warning("skip %s: %s", p.get("name", tm_id), exc)
             st.record_failure(state, tm_id, p.get("name", ""), str(exc)); changed = True
@@ -137,6 +138,17 @@ def cmd_check(args) -> int:
     due = args.force or is_due(state, cfg, datetime.now(timezone.utc))
     gh_output(run=due)
     return 0
+
+
+def warn_queue_empty(state: dict, now: datetime, reason: str) -> None:
+    """One Telegram message per 12 hours, not one per 20-minute run."""
+    from . import notify
+    last = state.get("warned_empty_at")
+    if last and (now - datetime.fromisoformat(last)).total_seconds() < 12 * 3600:
+        return
+    notify.send_text("⏸️ حكم القهاوي: no reels ready in queue/ and Transfermarkt refuses the cloud.\n"
+                     "Turn on the PC once: its scheduled task prepares the next reels.\n" + reason[:200])
+    state["warned_empty_at"] = now.isoformat(timespec="seconds")
 
 
 def render_to_site(ep: dict, cfg: dict) -> dict:
@@ -170,11 +182,14 @@ def cmd_build(args) -> int:
                 log.info("added %d players to the pool", added)
             ep, changed = make_episode(state, cfg, now, tm, args.player, OUT_DIR / "episodes")
         except (EpisodeError, TransfermarktError) as exc:
-            log.error("no episode: %s", exc)
+            log.warning("no episode: %s", exc)
+            if isinstance(exc, TransfermarktError):
+                warn_queue_empty(state, now, str(exc))
+                changed = True
             if changed:
                 st.save(state)
             gh_output(skip=True, state_changed=changed)
-            return 1
+            return 0 if isinstance(exc, TransfermarktError) else 1
     built = render_to_site(ep, cfg)
     manifest = {
         "id": ep["id"], "tm_id": ep["tm_id"], "name_en": ep["name_en"], "name_ar": ep["name_ar"],
@@ -247,6 +262,9 @@ def cmd_prepare(args) -> int:
     now = datetime.now(timezone.utc)
     tm = Transfermarkt()
     QUEUE_DIR.mkdir(exist_ok=True)
+    added = refill(state, cfg, now, tm)
+    if added:
+        print(f"pool: added {added} players")
     have = len(queued(state))
     made = 0
     while have + made < args.count:

@@ -1,0 +1,75 @@
+{
+ "id": "tm284732",
+ "tm_id": 284732,
+ "name_en": "Ramy Bensebaini",
+ "club_en": "Borussia Dortmund",
+ "club_id": 16,
+ "joined": "2023-07-01",
+ "position_en": "Centre-Back",
+ "position_ar": "قلب دفاع",
+ "nation_en": "Algeria",
+ "flag": "flag.png",
+ "market_value": "€7.00M",
+ "market_value_ar": "٧ مليون يورو",
+ "peak_value_eur": 20000000.0,
+ "difficulty": "easy",
+ "career": [
+  {
+   "club_id": 30929,
+   "club": "Paradou AC",
+   "year": 2013,
+   "loan": false,
+   "crest": "assets/crests/30929.png"
+  },
+  {
+   "club_id": 204,
+   "club": "Lierse SK",
+   "year": 2014,
+   "loan": true,
+   "crest": "assets/crests/204.png"
+  },
+  {
+   "club_id": 969,
+   "club": "Montpellier",
+   "year": 2015,
+   "loan": true,
+   "crest": "assets/crests/969.png"
+  },
+  {
+   "club_id": 273,
+   "club": "Rennes",
+   "year": 2016,
+   "loan": false,
+   "crest": "assets/crests/273.png"
+  },
+  {
+   "club_id": 18,
+   "club": "Mönchengladbach",
+   "year": 2019,
+   "loan": false,
+   "crest": "assets/crests/18.png"
+  },
+  {
+   "club_id": 16,
+   "club": "Dortmund",
+   "year": 2023,
+   "loan": false,
+   "crest": "assets/crests/16.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2026-09-28T11:13:32+00:00",
+ "photo_verified": true,
+ "last_move": {
+  "date": "01/07/2023",
+  "fee": "free transfer",
+  "from": "Mönchengladbach",
+  "to": "Dortmund"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/284732",
+ "prepared_at": "2026-12-10T09:09:23+00:00",
+ "name_ar": "رامي بن سباعيني",
+ "club_ar": "دورتموند",
+ "caption": "المفروض ده سهل على أي حد بيتابع الكورة 👀\nشوف مسيرة اللاعب ده كويس واكتب اسمه في الكومنتس\nقبل ما تشوف الكشف في آخر الفيديو!",
+ "used_ai": true
+}

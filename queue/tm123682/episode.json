@@ -1,0 +1,82 @@
+{
+ "id": "tm123682",
+ "tm_id": 123682,
+ "name_en": "Callum Wilson",
+ "club_en": "Brentford FC",
+ "club_id": 1148,
+ "joined": "2026-07-09",
+ "position_en": "Centre-Forward",
+ "position_ar": "مهاجم صريح",
+ "nation_en": "England",
+ "flag": "flag.png",
+ "market_value": "€4.00M",
+ "market_value_ar": "٤ مليون يورو",
+ "peak_value_eur": 20000000.0,
+ "difficulty": "medium",
+ "career": [
+  {
+   "club_id": 990,
+   "club": "Coventry",
+   "year": 2010,
+   "loan": false,
+   "crest": "assets/crests/990.png"
+  },
+  {
+   "club_id": 3825,
+   "club": "Kettering",
+   "year": 2011,
+   "loan": true,
+   "crest": "assets/crests/3825.png"
+  },
+  {
+   "club_id": 3539,
+   "club": "Tamworth",
+   "year": 2011,
+   "loan": true,
+   "crest": "assets/crests/3539.png"
+  },
+  {
+   "club_id": 989,
+   "club": "Bournemouth",
+   "year": 2014,
+   "loan": false,
+   "crest": "assets/crests/989.png"
+  },
+  {
+   "club_id": 762,
+   "club": "Newcastle",
+   "year": 2020,
+   "loan": false,
+   "crest": "assets/crests/762.png"
+  },
+  {
+   "club_id": 379,
+   "club": "West Ham",
+   "year": 2025,
+   "loan": false,
+   "crest": "assets/crests/379.png"
+  },
+  {
+   "club_id": 1148,
+   "club": "Brentford",
+   "year": 2026,
+   "loan": false,
+   "crest": "assets/crests/1148.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2022-11-10T14:20:39+00:00",
+ "photo_verified": false,
+ "last_move": {
+  "date": "09/07/2026",
+  "fee": "free transfer",
+  "from": "West Ham",
+  "to": "Brentford"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/123682",
+ "prepared_at": "2026-12-10T09:15:29+00:00",
+ "name_ar": "كالوم ويلسون",
+ "club_ar": "برينتفورد",
+ "caption": "مش هيفضلوا كتير اللي هيعرفوا مين ده 🤔\nلاعب إنجليزي عريق، مسيرته كلها في إنجلترا، وعنده تاريخ مع أكتر من نادي\nشايف الشعارات؟ اكتب إجابتك في الكومنتات دلوقتي قبل ما تشوف الكشف 👇",
+ "used_ai": true
+}

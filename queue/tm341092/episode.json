@@ -1,0 +1,54 @@
+{
+ "id": "tm341092",
+ "tm_id": 341092,
+ "name_en": "Federico Chiesa",
+ "club_en": "Liverpool FC",
+ "club_id": 31,
+ "joined": "2024-08-29",
+ "position_en": "Right Winger",
+ "position_ar": "جناح أيمن",
+ "nation_en": "Italy",
+ "flag": "flag.png",
+ "market_value": "€10.00M",
+ "market_value_ar": "١٠ مليون يورو",
+ "peak_value_eur": 65000000.0,
+ "difficulty": "easy",
+ "career": [
+  {
+   "club_id": 430,
+   "club": "Fiorentina",
+   "year": 2016,
+   "loan": false,
+   "crest": "assets/crests/430.png"
+  },
+  {
+   "club_id": 506,
+   "club": "Juventus",
+   "year": 2020,
+   "loan": false,
+   "crest": "assets/crests/506.png"
+  },
+  {
+   "club_id": 31,
+   "club": "Liverpool",
+   "year": 2024,
+   "loan": false,
+   "crest": "assets/crests/31.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2022-09-19T08:42:55+00:00",
+ "photo_verified": false,
+ "last_move": {
+  "date": "29/08/2024",
+  "fee": "€12.00M",
+  "from": "Juventus",
+  "to": "Liverpool"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/341092",
+ "prepared_at": "2026-12-10T09:18:27+00:00",
+ "name_ar": "فيديريكو كييزا",
+ "club_ar": "ليفربول",
+ "caption": "المفروض كلكم تعرفوا اللاعب ده! 👀\nعمل مشواره كله في إيطاليا.. لحد ما قرر يغامر ويروح لأكبر دوري في العالم\nشايف الشعارات دي؟ قولنا مين هو في التعليقات قبل ما تشوف الكشف 🔽",
+ "used_ai": true
+}
