@@ -1,0 +1,329 @@
+"""حكم القهاوي bot.
+
+  python -m hakam check                 is a reel due now? (writes run=true/false for GitHub Actions)
+  python -m hakam build [--player ID]   pick a player, make the reel + caption -> out/manifest.json, site/
+  python -m hakam publish --manifest out/manifest.json --base-url URL
+  python -m hakam preview ID [ID ...]   render reels locally into out/preview/ (no state, no posting)
+  python -m hakam prepare --count N     fetch episodes ahead into queue/ (if Transfermarkt blocks the cloud)
+  python -m hakam pool-add "Name" ...   find players on Transfermarkt and add them to players.yaml
+  python -m hakam pool-refill           add players from league squads now (also automatic when low)
+  python -m hakam check-token           confirm the Instagram token works
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import logging
+import os
+import random
+import shutil
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import yaml
+
+from . import state as st
+from .config import OUT_DIR, POOL_PATH, QUEUE_DIR, SITE_DIR, load_config, load_pool
+from .episode import EpisodeError, load as load_episode, prepare
+from .pool import refill
+from .tm import Transfermarkt, TransfermarktError
+from .writer import finish_caption
+
+log = logging.getLogger("hakam")
+
+
+def gh_output(**kv) -> None:
+    path = os.environ.get("GITHUB_OUTPUT")
+    lines = [f"{k}={str(v).lower() if isinstance(v, bool) else v}" for k, v in kv.items()]
+    if path:
+        with open(path, "a", encoding="utf-8") as f:
+            f.write("\n".join(lines) + "\n")
+    for line in lines:
+        print(line)
+
+
+# ---- scheduling ----------------------------------------------------------------------------------
+def _minutes(hhmm: str) -> int:
+    h, m = map(int, hhmm.split(":"))
+    return h * 60 + m
+
+
+def in_active_hours(cfg: dict, now: datetime) -> bool:
+    """Posting window in local time; it may cross midnight (e.g. 11:00 -> 00:30)."""
+    sch = cfg["schedule"]
+    local = now.astimezone(ZoneInfo(sch["timezone"]))
+    t = local.hour * 60 + local.minute
+    a, b = _minutes(sch.get("active_from", "11:00")), _minutes(sch.get("active_until", "00:30"))
+    return a <= t < b if a < b else (t >= a or t < b)
+
+
+def is_due(state: dict, cfg: dict, now: datetime) -> bool:
+    """Due inside the active hours once `interval_hours` have passed since the last reel
+    (10 minutes early is fine: the 20-minute schedule is never exact)."""
+    if not in_active_hours(cfg, now):
+        return False
+    if not state["posts"]:
+        return True
+    last = max(datetime.fromisoformat(p["at"]) for p in state["posts"])
+    gap = float(cfg["schedule"].get("interval_hours", 5)) * 3600 - 600
+    return (now - last).total_seconds() >= gap
+
+
+def wanted_difficulty(state: dict, cfg: dict) -> str:
+    rot = cfg["schedule"].get("rotation") or ["easy", "medium", "hard"]
+    return rot[len(state["posts"]) % len(rot)]
+
+
+# ---- choosing an episode -------------------------------------------------------------------------
+def queued(state: dict) -> list[Path]:
+    done = st.posted_ids(state)
+    eps = []
+    for d in sorted(QUEUE_DIR.glob("tm*")) if QUEUE_DIR.exists() else []:
+        try:
+            ep = json.loads((d / "episode.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if int(ep["tm_id"]) not in done:
+            eps.append((ep.get("prepared_at", ""), d))
+    return [d for _, d in sorted(eps)]
+
+
+def candidates(state: dict, cfg: dict, now: datetime) -> list[dict]:
+    skip = st.posted_ids(state) | st.blocked_ids(state, now)
+    pool = [p for p in load_pool() if int(p["tm"]) not in skip]
+    random.Random(now.strftime("%Y%m%d")).shuffle(pool)
+    want = wanted_difficulty(state, cfg)
+    known = state.get("known", {})
+
+    def rank(p):  # wanted difficulty first, unknown next, other difficulties last
+        d = p.get("difficulty") or known.get(str(p["tm"]))
+        return 0 if d == want else (1 if d is None else 2)
+    return sorted(pool, key=rank)
+
+
+def make_episode(state: dict, cfg: dict, now: datetime, tm: Transfermarkt, player: int | None,
+                 dest: Path, max_tries: int = 5) -> tuple[dict, bool]:
+    """Returns (episode, state_changed). Tries pool players until one passes the quality gates."""
+    changed = False
+    if player:
+        return prepare(player, dest / f"tm{player}", cfg, tm), changed
+    want = wanted_difficulty(state, cfg)
+    backup = None
+    for p in candidates(state, cfg, now)[:max_tries]:
+        tm_id = int(p["tm"])
+        try:
+            ep = prepare(tm_id, dest / f"tm{tm_id}", cfg, tm, difficulty=p.get("difficulty"), write_text=False)
+        except EpisodeError as exc:
+            log.warning("skip %s: %s", p.get("name", tm_id), exc)
+            st.record_failure(state, tm_id, p.get("name", ""), str(exc)); changed = True
+            continue
+        state.setdefault("known", {})[str(tm_id)] = ep["difficulty"]; changed = True
+        if ep["difficulty"] == want:
+            backup = (tm_id, p)
+            break
+        backup = backup or (tm_id, p)
+    if not backup:
+        raise EpisodeError("no pool player passed the checks; add players with pool-add")
+    tm_id, p = backup
+    ep = prepare(tm_id, dest / f"tm{tm_id}", cfg, tm, difficulty=p.get("difficulty"))   # cached; adds text
+    return ep, changed
+
+
+# ---- commands ------------------------------------------------------------------------------------
+def cmd_check(args) -> int:
+    cfg, state = load_config(), st.load()
+    due = args.force or is_due(state, cfg, datetime.now(timezone.utc))
+    gh_output(run=due)
+    return 0
+
+
+def render_to_site(ep: dict, cfg: dict) -> dict:
+    from .render.video import Reel
+    reels = SITE_DIR / "reels"
+    if SITE_DIR.exists():
+        shutil.rmtree(SITE_DIR)
+    reels.mkdir(parents=True)
+    reel = Reel(ep)
+    video = reel.render(reels / f"{ep['id']}.mp4", progress=lambda i, n: log.info("frame %d/%d", i, n))
+    cover = reels / f"{ep['id']}.jpg"
+    reel.card.cover().save(cover, quality=92)
+    (SITE_DIR / "index.html").write_text("<!doctype html><title>hakam</title>", encoding="utf-8")
+    return {"video": video.relative_to(SITE_DIR).as_posix(), "cover": cover.relative_to(SITE_DIR).as_posix(),
+            "duration": round(reel.tl.dur, 1)}
+
+
+def cmd_build(args) -> int:
+    cfg, state = load_config(), st.load()
+    now = datetime.now(timezone.utc)
+    OUT_DIR.mkdir(exist_ok=True)
+    changed, source = False, "live"
+    queue = [] if args.player else queued(state)
+    if queue:
+        ep, source = load_episode(queue[0]), f"queue/{queue[0].name}"
+    else:
+        try:
+            tm = Transfermarkt()
+            added = 0 if args.player else refill(state, cfg, now, tm)
+            if added:
+                log.info("added %d players to the pool", added)
+            ep, changed = make_episode(state, cfg, now, tm, args.player, OUT_DIR / "episodes")
+        except (EpisodeError, TransfermarktError) as exc:
+            log.error("no episode: %s", exc)
+            if changed:
+                st.save(state)
+            gh_output(skip=True, state_changed=changed)
+            return 1
+    built = render_to_site(ep, cfg)
+    manifest = {
+        "id": ep["id"], "tm_id": ep["tm_id"], "name_en": ep["name_en"], "name_ar": ep["name_ar"],
+        "club_en": ep["club_en"], "difficulty": ep["difficulty"], "photo_verified": ep["photo_verified"],
+        "clubs": len(ep["career"]), "source": source, "used_ai": ep.get("used_ai", False),
+        "caption": finish_caption(ep["caption"], cfg.get("hashtags", [])), **built,
+    }
+    (OUT_DIR / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
+    if changed:
+        st.save(state)
+    log.info("built %s (%s, %d clubs, %ss) from %s", ep["name_en"], ep["difficulty"], len(ep["career"]),
+             built["duration"], source)
+    gh_output(skip=False, state_changed=changed)
+    return 0
+
+
+def cmd_publish(args) -> int:
+    from . import notify
+    from .publish.instagram import Instagram
+    cfg, state = load_config(), st.load()
+    m = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
+    if int(m["tm_id"]) in st.posted_ids(state):
+        log.warning("%s was already posted; not posting again", m["name_en"])
+        return 0
+    base = args.base_url.rstrip("/")
+    ig = Instagram(os.environ["IG_USER_ID"], os.environ["IG_ACCESS_TOKEN"], os.environ.get("IG_API_VERSION", ""))
+    media_id = ig.post_reel(f"{base}/{m['video']}", m["caption"], cover_url=f"{base}/{m['cover']}",
+                            share_to_feed=cfg.get("instagram", {}).get("share_to_feed", True))
+    link = ig.permalink(media_id)
+    state["posts"].append({"tm_id": m["tm_id"], "id": m["id"], "name": m["name_en"], "difficulty": m["difficulty"],
+                           "media_id": media_id, "permalink": link,
+                           "at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+    st.save(state)
+    if m.get("source", "").startswith("queue/"):
+        shutil.rmtree(Path(__file__).resolve().parents[2] / m["source"], ignore_errors=True)
+    video = Path(args.site) / m["video"]
+    level = {"easy": "سهل", "medium": "متوسط", "hard": "صعب"}.get(m["difficulty"], "")
+    head = f"✅ Reel posted: {m['name_en']} ({m['name_ar']}) · {level} · {m['clubs']} clubs"
+    if not m.get("photo_verified"):
+        head += "\n⚠️ photo not verified for current club → reveal used the club crest"
+    notify.send_video(video, f"{head}\n{link}") if video.exists() else notify.send_text(f"{head}\n{link}")
+    return 0
+
+
+def cmd_preview(args) -> int:
+    from .render.video import Reel
+    cfg = load_config()
+    tm = Transfermarkt()
+    out = OUT_DIR / "preview"
+    for pid in args.players:
+        try:
+            ep = prepare(int(pid), out / f"tm{pid}", cfg, tm, write_text=not args.no_text)
+        except (EpisodeError, TransfermarktError) as exc:
+            print(f"✗ {pid}: {exc}")
+            continue
+        ep.setdefault("name_ar", ep["name_en"]); ep.setdefault("club_ar", ep["club_en"])
+        reel = Reel(ep)
+        reel.card.cover().save(out / f"tm{pid}" / "cover.jpg", quality=92)
+        if not args.cover_only:
+            reel.render(out / f"tm{pid}" / "reel.mp4")
+        print(f"✓ {ep['name_en']} · {ep['difficulty']} · {len(ep['career'])} clubs · photo verified={ep['photo_verified']}"
+              f" -> {out / f'tm{pid}'}")
+        if ep.get("caption"):
+            print("   " + ep["caption"].replace("\n", "\n   "))
+    return 0
+
+
+def cmd_prepare(args) -> int:
+    cfg, state = load_config(), st.load()
+    now = datetime.now(timezone.utc)
+    tm = Transfermarkt()
+    QUEUE_DIR.mkdir(exist_ok=True)
+    have = len(queued(state))
+    made = 0
+    while have + made < args.count:
+        sim = {**state, "posts": state["posts"] + [{"tm_id": 0, "at": now.isoformat()}] * (have + made)}
+        sim["done_before"] = list(state.get("done_before", [])) + [
+            int(json.loads((d / "episode.json").read_text(encoding="utf-8"))["tm_id"]) for d in queued(state)]
+        try:
+            ep, _ = make_episode(sim, cfg, now, tm, None, QUEUE_DIR)
+        except (EpisodeError, TransfermarktError) as exc:
+            print(f"stopped: {exc}")
+            break
+        state["failed"], state["known"] = sim["failed"], sim["known"]
+        made += 1
+        print(f"queued {ep['name_en']} ({ep['difficulty']})")
+    st.save(state)
+    print(f"queue now has {len(queued(state))} episodes")
+    return 0
+
+
+def cmd_pool_add(args) -> int:
+    tm = Transfermarkt()
+    data = yaml.safe_load(POOL_PATH.read_text(encoding="utf-8")) if POOL_PATH.exists() else {}
+    players = data.get("players") or []
+    have = {int(p["tm"]) for p in players}
+    for q in args.names:
+        hits = tm.search_players(q)
+        if not hits:
+            print(f"✗ {q}: not found"); continue
+        tm_id, name, club = hits[0]
+        if tm_id in have:
+            print(f"= {q}: already in pool ({name})"); continue
+        players.append({"tm": tm_id, "name": name, "club": club})
+        have.add(tm_id)
+        print(f"+ {q} -> {name} ({club}) tm={tm_id}")
+    data["players"] = players
+    header = "# Players the bot picks from. tm = Transfermarkt id. Optional: difficulty: easy|medium|hard\n"
+    POOL_PATH.write_text(header + yaml.safe_dump(data, allow_unicode=True, sort_keys=False), encoding="utf-8")
+    return 0
+
+
+def cmd_pool_refill(args) -> int:
+    cfg, state = load_config(), st.load()
+    n = refill(state, cfg, datetime.now(timezone.utc), Transfermarkt(), force=True)
+    print(f"added {n} players")
+    return 0
+
+
+def cmd_check_token(args) -> int:
+    from .publish.instagram import Instagram
+    ig = Instagram(os.environ["IG_USER_ID"], os.environ["IG_ACCESS_TOKEN"], os.environ.get("IG_API_VERSION", ""))
+    print("token ok for", ig.check().get("username"))
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
+    logging.getLogger("httpx").setLevel(logging.WARNING)
+    ap = argparse.ArgumentParser(prog="hakam")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    c = sub.add_parser("check"); c.add_argument("--force", action="store_true"); c.set_defaults(f=cmd_check)
+    b = sub.add_parser("build"); b.add_argument("--player", type=int); b.set_defaults(f=cmd_build)
+    p = sub.add_parser("publish"); p.add_argument("--manifest", required=True); p.add_argument("--base-url", required=True)
+    p.add_argument("--site", default=str(SITE_DIR)); p.set_defaults(f=cmd_publish)
+    v = sub.add_parser("preview"); v.add_argument("players", nargs="+")
+    v.add_argument("--cover-only", action="store_true"); v.add_argument("--no-text", action="store_true")
+    v.set_defaults(f=cmd_preview)
+    q = sub.add_parser("prepare"); q.add_argument("--count", type=int, default=7); q.set_defaults(f=cmd_prepare)
+    a = sub.add_parser("pool-add"); a.add_argument("names", nargs="+"); a.set_defaults(f=cmd_pool_add)
+    r = sub.add_parser("pool-refill"); r.set_defaults(f=cmd_pool_refill)
+    t = sub.add_parser("check-token"); t.set_defaults(f=cmd_check_token)
+    args = ap.parse_args(argv)
+    return args.f(args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

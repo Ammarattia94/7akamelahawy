@@ -1,0 +1,170 @@
+name: Post reel
+
+on:
+  schedule:
+    # Every 20 minutes from 08:00 to 22:59 UTC (covers 11:00-00:30 Cairo, summer and winter).
+    # Each run first checks cheaply; it only builds when a reel is due (5 h since the last one,
+    # inside the active hours in config.yaml -> schedule).
+    - cron: "*/20 8-22 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: build the reel but do not post (download it from the run's artifacts)"
+        type: boolean
+        default: true
+      player:
+        description: "Optional Transfermarkt player id (otherwise the bot picks from players.yaml)"
+        type: string
+        default: ""
+      force:
+        description: "Post now even if the last reel was less than 5 hours ago"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: hakam
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Is a reel due?
+        id: check
+        env:
+          PYTHONPATH: src
+        run: python -m hakam check ${{ (github.event_name == 'workflow_dispatch' && (inputs.dry_run || inputs.force || inputs.player != '')) && '--force' || '' }}
+
+  build:
+    needs: check
+    if: needs.check.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      skip: ${{ steps.build.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: Build reel
+        id: build
+        env:
+          PYTHONPATH: src
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: python -m hakam build ${{ inputs.player && format('--player {0}', inputs.player) || '' }}
+
+      - name: Save what the bot learned (names, skipped players, new pool players, crests)
+        if: always() && !(github.event_name == 'workflow_dispatch' && inputs.dry_run)
+        run: |
+          git config user.name "hakam-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/ players.yaml assets/crests/
+          git commit -m "state: build ${{ github.run_id }}" || exit 0
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+
+      - name: Save build output
+        if: steps.build.outputs.skip == 'false'
+        uses: actions/upload-artifact@v4
+        with:
+          name: reel
+          path: |
+            out/manifest.json
+            site/
+          retention-days: 7
+
+      - name: Prepare reel for GitHub Pages
+        if: steps.build.outputs.skip == 'false'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.skip == 'false' && (github.event_name != 'workflow_dispatch' || !inputs.dry_run)
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  publish:
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: reel
+      - name: Publish to Instagram
+        env:
+          PYTHONPATH: src
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_API_VERSION: ${{ vars.IG_API_VERSION }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -m hakam publish --manifest out/manifest.json --base-url "${{ needs.deploy.outputs.page_url }}" --site site
+      - name: Save posted memory
+        if: always()
+        run: |
+          git config user.name "hakam-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A state/ queue/
+          git commit -m "state: posted reel from run ${{ github.run_id }}" || exit 0
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+
+  alert:
+    needs: [check, build, deploy, publish]
+    if: failure()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tell Telegram
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -z "$TOKEN" ] || [ -z "$CHAT" ]; then exit 0; fi
+          curl -s -X POST "https://api.telegram.org/bot$TOKEN/sendMessage" \
+            --data-urlencode "chat_id=$CHAT" \
+            --data-urlencode "text=❌ حكم القهاوي reel failed. Details: $RUN_URL" > /dev/null

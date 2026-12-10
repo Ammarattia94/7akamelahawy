@@ -1,0 +1,42 @@
+# حكم القهاوي bot configuration. Edit freely; no code changes needed.
+
+brand:
+  name: "حكم القهاوي"
+
+schedule:
+  timezone: "Africa/Cairo"
+  interval_hours: 5              # a reel every 5 hours...
+  active_from: "11:00"           # ...but only between these Cairo times (no posts while people sleep)
+  active_until: "00:30"          # -> about 11:00, 16:00, 21:00
+  # difficulty rotation, one step per post
+  rotation: ["easy", "medium", "hard", "medium"]
+
+difficulty:                      # from the player's peak Transfermarkt market value
+  easy_from_eur: 50000000        # >= €50M  -> سهل
+  medium_from_eur: 12000000      # >= €12M  -> متوسط, below -> صعب
+  home_nations: ["Egypt"]        # always سهل for our audience
+  arab_nations: ["Morocco", "Algeria", "Tunisia", "Libya", "Sudan", "Saudi Arabia", "Qatar", "UAE",
+                 "United Arab Emirates", "Kuwait", "Bahrain", "Oman", "Jordan", "Palestine", "Iraq",
+                 "Syria", "Lebanon", "Yemen", "Mauritania"]   # one step easier
+
+pool:                            # auto-refill players.yaml from Transfermarkt squads when it runs low
+  min_ready: 30                  # refill when fewer players than this are left to post
+  add_per_refill: 25
+  max_clubs_per_refill: 5
+  sources:                       # league code on Transfermarkt, how many top clubs, minimum market value
+    - {league: EGY1, top_clubs: 4,  min_value_eur: 400000}     # Egyptian Premier League
+    - {league: SA1,  top_clubs: 8,  min_value_eur: 4000000}    # Saudi Pro League
+    - {league: GB1,  top_clubs: 20, min_value_eur: 15000000}   # Premier League
+    - {league: ES1,  top_clubs: 10, min_value_eur: 15000000}   # LaLiga
+    - {league: IT1,  top_clubs: 10, min_value_eur: 15000000}   # Serie A
+    - {league: L1,   top_clubs: 8,  min_value_eur: 15000000}   # Bundesliga
+    - {league: FR1,  top_clubs: 8,  min_value_eur: 15000000}   # Ligue 1
+
+instagram:
+  share_to_feed: true            # reel also shows in the profile grid
+
+hashtags: ["#حكم_القهاوي", "#من_اللاعب", "#كورة", "#كرة_القدم", "#football", "#guesstheplayer", "#footballquiz"]
+
+writer:
+  model: "sonnet"                # Claude Code model alias (runs on your Claude subscription)
+  timeout_seconds: 180

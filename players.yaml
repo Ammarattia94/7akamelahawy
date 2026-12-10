@@ -1,0 +1,363 @@
+# Players the bot picks from. tm = Transfermarkt id. Optional: difficulty: easy|medium|hard
+players:
+- tm: 445939
+  name: Omar Marmoush
+  club: Tottenham Hotspur
+- tm: 462348
+  name: Mostafa Mohamed
+  club: Konyaspor
+- tm: 160438
+  name: Mohamed Elneny
+  club: Levadiakos
+- tm: 171424
+  name: Riyad Mahrez
+  club: Al-Shamal SC
+- tm: 433049
+  name: Youssef En-Nesyri
+  club: Al-Ittihad Club
+- tm: 593482
+  name: Azzedine Ounahi
+  club: Panathinaikos
+- tm: 578391
+  name: Rayan Aït-Nouri
+  club: Manchester City
+- tm: 340456
+  name: Noussair Mazraoui
+  club: Manchester United
+- tm: 314678
+  name: Brahim Díaz
+  club: Real Madrid
+- tm: 702869
+  name: Ismael Saibari
+  club: FC Bayern Munich
+- tm: 284732
+  name: Ramy Bensebaini
+  club: Borussia Dortmund
+- tm: 351816
+  name: Ismaël Bennacer
+  club: Al-Gharafa SC
+- tm: 395693
+  name: Houssem Aouar
+  club: Al-Ittihad Club
+- tm: 207834
+  name: Yassine Bounou
+  club: Al-Hilal SFC
+- tm: 232271
+  name: Sofiane Boufal
+  club: Al-Ittihad SC
+- tm: 372711
+  name: Amine Harit
+  club: Olympique Marseille
+- tm: 724520
+  name: Abde Ezzalzouli
+  club: Real Betis Balompié
+- tm: 654982
+  name: Bilal El Khannouss
+  club: VfB Stuttgart
+- tm: 604008
+  name: Emam Ashour
+  club: Al Ahly FC
+- tm: 290532
+  name: Saïd Benrahma
+  club: NEOM SC
+- tm: 416108
+  name: Youcef Atal
+  club: Al-Sadd SC
+- tm: 228645
+  name: Wout Weghorst
+  club: FC Twente Enschede
+- tm: 108725
+  name: Chris Wood
+  club: Nottingham Forest
+- tm: 134294
+  name: Danny Ings
+  club: Wycombe Wanderers
+- tm: 123682
+  name: Callum Wilson
+  club: Brentford FC
+- tm: 217115
+  name: Neal Maupay
+  club: Olympique Marseille
+- tm: 649317
+  name: Jhon Durán
+  club: SL Benfica
+- tm: 429014
+  name: Morgan Gibbs-White
+  club: Nottingham Forest
+- tm: 95810
+  name: Kieran Trippier
+  club: Wolverhampton Wanderers
+- tm: 324358
+  name: Ollie Watkins
+  club: Al-Hilal SFC
+- tm: 314875
+  name: Jarrod Bowen
+  club: West Ham United
+- tm: 479999
+  name: Eberechi Eze
+  club: Arsenal FC
+- tm: 258889
+  name: Dominic Solanke
+  club: Tottenham Hotspur
+- tm: 251664
+  name: Ivan Toney
+  club: Al-Ahli SFC
+- tm: 349066
+  name: Alexander Isak
+  club: Liverpool FC
+- tm: 325443
+  name: Viktor Gyökeres
+  club: Arsenal FC
+- tm: 627442
+  name: Benjamin Šeško
+  club: Manchester United
+- tm: 462250
+  name: João Félix
+  club: Al-Nassr FC
+- tm: 128223
+  name: Álvaro Morata
+  club: CD Leganés
+- tm: 96341
+  name: Romelu Lukaku
+  club: Fenerbahce
+- tm: 167850
+  name: Memphis Depay
+  club: Sport Club Corinthians Paulista
+- tm: 243714
+  name: Kingsley Coman
+  club: Al-Nassr FC
+- tm: 568177
+  name: Cole Palmer
+  club: Chelsea FC
+- tm: 125781
+  name: Antoine Griezmann
+  club: Orlando City SC
+- tm: 58864
+  name: Pierre-Emerick Aubameyang
+  club: Deportivo A Coruña
+- tm: 401923
+  name: Victor Osimhen
+  club: Galatasaray
+- tm: 406040
+  name: Ademola Lookman
+  club: Atlético de Madrid
+- tm: 364135
+  name: Moise Kean
+  club: Como 1907
+- tm: 357498
+  name: Dušan Vlahović
+  club: Beşiktaş JK
+- tm: 341092
+  name: Federico Chiesa
+  club: Liverpool FC
+- tm: 331726
+  name: Tammy Abraham
+  club: Aston Villa
+- tm: 566723
+  name: Michael Olise
+  club: FC Bayern Munich
+- tm: 502670
+  name: Khvicha Kvaratskhelia
+  club: Paris Saint-Germain
+- tm: 315779
+  name: Christian Pulisic
+  club: AC Milan
+- tm: 28396
+  name: Edin Džeko
+  club: FC Schalke 04
+- tm: 82442
+  name: Olivier Giroud
+  club: LOSC Lille
+- tm: 80444
+  name: Philippe Coutinho
+  club: Santos FC
+- tm: 88103
+  name: James Rodríguez
+  club: Atlético Nacional
+- tm: 343052
+  name: Nicolas Pépé
+  club: Villarreal CF
+- tm: 413039
+  name: Bryan Mbeumo
+  club: Manchester United
+- tm: 583255
+  name: Antoine Semenyo
+  club: Manchester City
+- tm: 709726
+  name: Hugo Ekitiké
+  club: Liverpool FC
+- tm: 532826
+  name: Mason Greenwood
+  club: Fenerbahce
+- tm: 258923
+  name: Marcus Rashford
+  club: Manchester United
+- tm: 182712
+  name: João Cancelo
+  club: FC Barcelona
+- tm: 75489
+  name: Niclas Füllkrug
+  club: SV Werder Bremen
+- tm: 270541
+  name: Serhou Guirassy
+  club: Borussia Dortmund
+- tm: 368887
+  name: Loïs Openda
+  club: Olympique Lyon
+- tm: 533738
+  name: Jonathan David
+  club: Atlético de Madrid
+- tm: 320722
+  name: Zizo
+  club: Al Ahly FC
+- tm: 234189
+  name: Trezeguet
+  club: Al-Riyadh SC
+- tm: 361256
+  name: Berke Özer
+  club: LOSC Lille
+  from: FR1
+- tm: 548254
+  name: Nathan Ngoy
+  club: LOSC Lille
+  from: FR1
+- tm: 648020
+  name: Alexsandro
+  club: LOSC Lille
+  from: FR1
+- tm: 1016015
+  name: Ngal'ayel Mukau
+  club: LOSC Lille
+  from: FR1
+- tm: 652275
+  name: Hákon Arnar Haraldsson
+  club: LOSC Lille
+  from: FR1
+- tm: 1184007
+  name: Soriba Diaoune
+  club: LOSC Lille
+  from: FR1
+- tm: 540664
+  name: Dilane Bakwa
+  club: LOSC Lille
+  from: FR1
+- tm: 903666
+  name: Ethan Mbappé
+  club: LOSC Lille
+  from: FR1
+- tm: 589128
+  name: Ayase Ueda
+  club: LOSC Lille
+  from: FR1
+- tm: 566799
+  name: James Trafford
+  club: Leeds United
+  from: GB1
+- tm: 679423
+  name: Tarik Muharemović
+  club: Leeds United
+  from: GB1
+- tm: 371851
+  name: Jaka Bijol
+  club: Leeds United
+  from: GB1
+- tm: 297212
+  name: Joe Rodon
+  club: Leeds United
+  from: GB1
+- tm: 362108
+  name: Gabriel Gudmundsson
+  club: Leeds United
+  from: GB1
+- tm: 465717
+  name: Jayden Bogle
+  club: Leeds United
+  from: GB1
+- tm: 413220
+  name: James Justin
+  club: Leeds United
+  from: GB1
+- tm: 344069
+  name: Anton Stach
+  club: Leeds United
+  from: GB1
+- tm: 489359
+  name: Ao Tanaka
+  club: Leeds United
+  from: GB1
+- tm: 393323
+  name: Brenden Aaronson
+  club: Leeds United
+  from: GB1
+- tm: 346890
+  name: Noah Okafor
+  club: Leeds United
+  from: GB1
+- tm: 939964
+  name: Jean-Mattéo Bahoya
+  club: Leeds United
+  from: GB1
+- tm: 279455
+  name: Harry Wilson
+  club: Leeds United
+  from: GB1
+- tm: 306024
+  name: Dominic Calvert-Lewin
+  club: Leeds United
+  from: GB1
+- tm: 338670
+  name: Mile Svilar
+  club: AS Roma
+  from: IT1
+- tm: 371149
+  name: Evan Ndicka
+  club: AS Roma
+  from: IT1
+- tm: 669380
+  name: Kōnstantinos Koulierakīs
+  club: AS Roma
+  from: IT1
+- tm: 575998
+  name: Leonardo Balerdi
+  club: AS Roma
+  from: IT1
+- tm: 701819
+  name: Daniele Ghilardi
+  club: AS Roma
+  from: IT1
+- tm: 256448
+  name: Gianluca Mancini
+  club: AS Roma
+  from: IT1
+- tm: 964580
+  name: Wesley
+  club: AS Roma
+  from: IT1
+- tm: 424042
+  name: Nahuel Molina
+  club: AS Roma
+  from: IT1
+- tm: 624690
+  name: Manu Koné
+  club: AS Roma
+  from: IT1
+- tm: 813137
+  name: Niccolò Pisilli
+  club: AS Roma
+  from: IT1
+- tm: 957653
+  name: Rodrigo Mora
+  club: AS Roma
+  from: IT1
+- tm: 668951
+  name: Matías Soulé
+  club: AS Roma
+  from: IT1
+- tm: 326029
+  name: Donyell Malen
+  club: AS Roma
+  from: IT1
+- tm: 849520
+  name: Santiago Castro
+  club: AS Roma
+  from: IT1

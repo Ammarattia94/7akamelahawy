@@ -1,0 +1,240 @@
+"""«من اللاعب؟» reel, 1080x1920 at 30 fps, about 15-20 seconds, made for loops and retention:
+
+  1) clubs pop in one by one along the path (a pop per club)
+  2) a 10 second counter with a progress ring: 0-3 أسطورة · 4-6 جيد · 7-10 عادي
+     halfway, the level badge flips to a hint (position + flag)
+  3) buzzer, then the reveal: sharp photo (or club crest) + name banner + market value
+
+Sound is synthesised (no music licences needed).
+"""
+from __future__ import annotations
+
+import functools
+import math
+import subprocess
+import wave
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+from . import ar_text as T
+from .card import (BRASS, CAIRO, CREAM, DEEP, GREENL, GREY, INK, RAKKAS, STEAL, H, W, Card, ar_num)
+
+FPS = 30
+SR = 48000
+COUNT_SECS = 10
+TIERS = [(4, "أسطورة", BRASS, INK), (7, "جيد", STEAL, CREAM), (COUNT_SECS + 1, "عادي", GREY, INK)]
+
+
+def eob(t, s=1.7):
+    t -= 1
+    return t * t * ((s + 1) * t + s) + 1
+
+
+def clamp(x, a=0.0, b=1.0):
+    return max(a, min(b, x))
+
+
+def seg(t, a, b):
+    return clamp((t - a) / (b - a))
+
+
+@functools.lru_cache(maxsize=None)
+def glyph(text, px, col, font=RAKKAS, wght=None, rtl=True):
+    img, _, _ = T.render(font, text, px, wght, col, rtl)
+    return img
+
+
+def paste_c(base, img, cx, cy, scale=1.0, opacity=1.0, sx=None):
+    sy = scale; sx = scale if sx is None else sx
+    if sx != 1.0 or sy != 1.0:
+        img = img.resize((max(1, int(img.width * sx)), max(1, int(img.height * sy))), Image.LANCZOS)
+    if opacity < 1.0:
+        img = img.copy(); img.putalpha(img.split()[3].point(lambda p: int(p * opacity)))
+    base.alpha_composite(img, (int(cx - img.width / 2), int(cy - img.height / 2)))
+
+
+class Timeline:
+    def __init__(self, n_clubs: int):
+        self.n = n_clubs
+        self.club0, self.gap, self.pop = 0.35, 0.42 if n_clubs <= 8 else 0.32, 0.38
+        self.clubs_end = self.club0 + (n_clubs - 1) * self.gap + self.pop
+        self.count_start = self.clubs_end + 0.45
+        self.hint_at = self.count_start + COUNT_SECS / 2
+        self.count_end = self.count_start + COUNT_SECS
+        self.reveal = self.count_end + 0.6
+        self.dur = self.reveal + 3.8
+        self.frames = int(FPS * self.dur)
+
+    def club_t(self, i):
+        return self.club0 + i * self.gap
+
+
+class Reel:
+    def __init__(self, ep: dict):
+        self.ep = ep
+        self.card = Card(ep)
+        self.tl = Timeline(len(ep["career"]))
+        c = self.card
+        self.base_static = c.static(with_badge=True)
+        self.base_full = c.full(with_badge=True)
+        self.base_full_nobadge = c.full(with_badge=False)
+
+    # ---- sprites ----------------------------------------------------------------------------
+    @functools.lru_cache(maxsize=None)
+    def tier_pill(self, name, fill, tc):
+        return Card._pill(name, 48, fill, tc, bh=76)
+
+    @functools.lru_cache(maxsize=None)
+    def name_banner(self):
+        name, club = self.ep["name_ar"], self.ep["club_ar"]
+        nf, cf, pad = 84, 50, 30
+        nw = T.width(RAKKAS, name, nf, None); cw = T.width(CAIRO, club, cf, 900)
+        bw = int(max(nw, cw)) + 150; bh = 225
+        img = Image.new("RGBA", (bw + 2 * pad, bh + 2 * pad), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+        x0 = y0 = pad; cx = x0 + bw // 2
+        d.rounded_rectangle([x0 - 8, y0 - 8, x0 + bw + 8, y0 + bh + 8], radius=40, outline=INK + (255,), width=7)
+        d.rounded_rectangle([x0, y0, x0 + bw, y0 + bh], radius=34, fill=GREENL + (255,), outline=BRASS + (255,), width=8)
+        T.blit(img, (cx, y0 + 80), RAKKAS, name, nf, None, BRASS, anchor="mm", soff=5)
+        d.line([x0 + 55, y0 + 140, x0 + bw - 55, y0 + 140], fill=BRASS + (255,), width=3)
+        T.blit(img, (cx, y0 + 182), CAIRO, club, cf, 900, CREAM, anchor="mm", soff=4)
+        return img
+
+    @functools.lru_cache(maxsize=None)
+    def fact_pill(self):
+        mv = self.ep.get("market_value_ar")
+        return Card._pill(f"القيمة السوقية: {mv}", 38, BRASS, INK) if mv else None
+
+    def ring(self, base, frac, col):
+        c = self.card
+        R = int(max(c.PW, c.PH) * 0.53); box = [c.PCX - R, c.PCY - R, c.PCX + R, c.PCY + R]
+        ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
+        d.arc(box, 0, 360, fill=(255, 255, 255, 40), width=16)
+        if frac > 0:
+            d.arc(box, -90, -90 + 360 * clamp(frac), fill=col + (255,), width=18)
+            ang = math.radians(-90 + 360 * clamp(frac))
+            hx, hy = c.PCX + R * math.cos(ang), c.PCY + R * math.sin(ang)
+            d.ellipse([hx - 14, hy - 14, hx + 14, hy + 14], fill=CREAM + (255,), outline=INK + (255,), width=3)
+        base.alpha_composite(ov)
+
+    def badge(self, base, t):
+        """Level badge, flipping (squash on x) into the hint badge at hint_at."""
+        tl, c = self.tl, self.card
+        p = seg(t, tl.hint_at - 0.2, tl.hint_at + 0.2)
+        if p <= 0:
+            return False                                   # level badge is in the base layer
+        if p < 0.5:
+            paste_c(base, c.difficulty_badge(), W // 2, c.BADGE_Y, sx=max(0.02, 1 - p * 2), scale=1.0)
+        else:
+            paste_c(base, c.hint_badge(), W // 2, c.BADGE_Y, sx=max(0.02, (p - 0.5) * 2) if p < 1 else 1.0)
+        return True
+
+    # ---- frames -----------------------------------------------------------------------------
+    def frame(self, t: float) -> Image.Image:
+        tl, c = self.tl, self.card
+        if t < tl.count_start:                                   # clubs entering
+            base = self.base_static.copy(); d = ImageDraw.Draw(base)
+            shown = sum(1 for i in range(tl.n) if t >= tl.club_t(i))
+            c.draw_connectors(d, shown - 1)
+            for i in range(shown):
+                tp = seg(t, tl.club_t(i), tl.club_t(i) + tl.pop)
+                c.place_coin(base, i, pop=max(0.05, eob(tp)) if tp < 1 else 1.0)
+            paste_c(base, glyph("؟", 260, CREAM), c.PCX, c.PCY)
+        elif t < tl.reveal:
+            base = (self.base_full_nobadge if t >= tl.hint_at - 0.2 else self.base_full).copy()
+            self.badge(base, t)
+            if t < tl.count_end:                                 # counter
+                el = t - tl.count_start; sec = min(COUNT_SECS, int(el))
+                name, fill, tc = next((n, f, k) for lim, n, f, k in TIERS if sec < lim)
+                self.ring(base, el / COUNT_SECS, fill)
+                sub = el - int(el); pop = 1.0 + 0.14 * (1 - clamp(sub * 4))
+                paste_c(base, glyph(ar_num(sec), 210, CREAM, rtl=False), c.PCX, c.PCY - 24, scale=pop)
+                paste_c(base, self.tier_pill(name, fill, tc), c.PCX, c.PCY + 150 * c.PH / 470)
+            else:                                                # buzzer hold
+                self.ring(base, 1.0, GREY)
+                paste_c(base, glyph(ar_num(COUNT_SECS), 210, CREAM, rtl=False), c.PCX, c.PCY - 24)
+                fl = seg(t, tl.count_end, tl.count_end + 0.15)
+                if fl < 1:
+                    base.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(120 * (1 - fl)))))
+        else:                                                    # reveal
+            base = self.base_full_nobadge.copy()
+            paste_c(base, c.hint_badge(), W // 2, c.BADGE_Y)
+            rp = t - tl.reveal
+            base.alpha_composite(Image.new("RGBA", (W, H), DEEP + (int(205 * seg(t, tl.reveal, tl.reveal + 0.4)),)))
+            fade = seg(t, tl.reveal, tl.reveal + 0.5)
+            paste_c(base, c.photo_reveal(), c.PCX, c.PCY - 60, scale=0.88 + 0.24 * eob(fade), opacity=fade)
+            if rp < 0.18:
+                base.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(150 * (1 - rp / 0.18)))))
+            nb = seg(t, tl.reveal + 0.35, tl.reveal + 0.7)
+            if nb > 0:
+                paste_c(base, self.name_banner(), c.PCX, 1450, scale=0.9 + 0.1 * eob(nb), opacity=nb)
+            fp = seg(t, tl.reveal + 0.8, tl.reveal + 1.1)
+            if fp > 0 and self.fact_pill() is not None:
+                paste_c(base, self.fact_pill(), c.PCX, 1640, scale=0.9 + 0.1 * eob(fp), opacity=fp)
+        fout = seg(t, tl.dur - 0.3, tl.dur)
+        if fout > 0:
+            base.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, int(255 * fout))))
+        return base.convert("RGB")
+
+    # ---- sound ------------------------------------------------------------------------------
+    def audio(self, path: Path) -> Path:
+        tl = self.tl
+        n = int(SR * tl.dur); track = np.zeros(n, np.float32)
+        rng = np.random.default_rng(7)
+
+        def add(a, t):
+            i = int(t * SR); j = min(n, i + len(a))
+            if i < n:
+                track[i:j] += a[: j - i]
+
+        def tone(freq, dur, vol=0.5, decay=28, square=False):
+            tt = np.linspace(0, dur, int(SR * dur), False)
+            w = np.sign(np.sin(2 * np.pi * freq * tt)) if square else np.sin(2 * np.pi * freq * tt)
+            return (w * np.exp(-decay * tt) * vol).astype(np.float32)
+
+        def crowd(dur=2.4, vol=0.32):
+            m = int(SR * dur); nz = rng.standard_normal(m).astype(np.float32)
+            nz = np.convolve(nz, np.ones(380) / 380, mode="same")
+            env = np.minimum(np.linspace(0, 1, m) * 3, 1) * np.exp(-1.5 * np.linspace(0, dur, m))
+            return (nz * env * vol).astype(np.float32)
+
+        for i in range(tl.n):
+            add(tone(620 + 40 * min(i, 8), 0.09, 0.45, 26), tl.club_t(i))
+        add(np.concatenate([tone(1200, 0.10, 0.55, 14), tone(1600, 0.16, 0.55, 10)]), tl.count_start)
+        for k in range(COUNT_SECS + 1):
+            add(tone(1350 if k in (4, 7, 10) else 1050, 0.05, 0.5, 55), tl.count_start + k)
+        add(np.concatenate([tone(988, 0.08, 0.4, 12), tone(1319, 0.2, 0.4, 9)]), tl.hint_at)
+        add(tone(190, 0.55, 0.6, 3.2, square=True) + tone(240, 0.55, 0.5, 3.2), tl.count_end + 0.02)
+        add(np.concatenate([tone(784, 0.10, 0.5, 10), tone(1047, 0.10, 0.5, 9), tone(1568, 0.6, 0.55, 5)]), tl.reveal)
+        add(crowd(), tl.reveal + 0.05)
+        pcm = (np.clip(track, -1, 1) * 32767).astype(np.int16)
+        with wave.open(str(path), "wb") as wf:
+            wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(SR); wf.writeframes(pcm.tobytes())
+        return path
+
+    # ---- encode -----------------------------------------------------------------------------
+    def render(self, out: Path, ffmpeg: str | None = None, progress=None) -> Path:
+        if ffmpeg is None:
+            import imageio_ffmpeg
+            ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
+        out.parent.mkdir(parents=True, exist_ok=True)
+        wav = self.audio(out.with_suffix(".wav"))
+        cmd = [ffmpeg, "-y", "-loglevel", "error",
+               "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "pipe:0",
+               "-i", str(wav),
+               "-c:v", "libx264", "-profile:v", "high", "-pix_fmt", "yuv420p", "-preset", "medium", "-crf", "19",
+               "-c:a", "aac", "-b:a", "192k", "-ar", str(SR), "-shortest", "-movflags", "+faststart", str(out)]
+        p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+        try:
+            for i in range(self.tl.frames):
+                p.stdin.write(self.frame(i / FPS).tobytes())
+                if progress and i % 90 == 0:
+                    progress(i, self.tl.frames)
+        finally:
+            p.stdin.close()
+            rc = p.wait()
+            wav.unlink(missing_ok=True)
+        if rc != 0:
+            raise RuntimeError(f"ffmpeg failed ({rc})")
+        return out

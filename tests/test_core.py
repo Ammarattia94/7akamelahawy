@@ -1,0 +1,157 @@
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+
+import pytest
+
+from hakam.__main__ import is_due, wanted_difficulty
+from hakam.career import build_path, is_reserve, is_youth, parent_name
+from hakam.episode import difficulty_for, euros, money_ar
+from hakam.render.card import Card, row_split
+from hakam.tm import parse_competition, parse_profile, parse_squad
+from hakam.writer import write_episode
+
+FIX = Path(__file__).parent / "fixtures"
+
+
+def transfers(tm_id):
+    return json.loads((FIX / f"transfers_{tm_id}.json").read_text(encoding="utf-8"))["transfers"]
+
+
+# ---- career path ----------------------------------------------------------------------------------
+def test_rogers_path_matches_hand_made_episode():
+    path = build_path(transfers(503743), lambda name: (281, "Manchester City") if name == "Man City" else None)
+    assert [(m.club, m.year, m.loan) for m in path] == [
+        ("Manchester City", 2019, False), ("Lincoln City", 2021, True), ("Bournemouth", 2021, True),
+        ("Blackpool", 2023, True), ("Middlesbrough", 2023, False), ("Aston Villa", 2024, False),
+        ("Chelsea", 2026, False)]
+
+
+def test_haissem_hassan_reserve_team_and_promotion_collapse():
+    path = build_path(transfers(620164))
+    assert [(m.club, m.year, m.loan) for m in path][:5] == [
+        ("LB Châteauroux", 2018, False), ("Villarreal", 2020, False), ("CD Mirandés", 2021, True),
+        ("Sporting Gijón", 2023, True), ("Real Oviedo", 2024, False)]
+
+
+@pytest.mark.parametrize("name", ["Man City U23", "Villarreal CF B", "Jong PSV", "Real Madrid Castilla", "Bayern Munich II"])
+def test_reserve_names(name):
+    assert is_reserve(name) and not is_youth(name)
+
+
+@pytest.mark.parametrize("name", ["West Brom U18", "Paris FC Youth", "Châteauroux U17", "Ajax U19"])
+def test_youth_names(name):
+    assert is_youth(name)
+
+
+def test_parent_name():
+    assert parent_name("Man City U23") == "Man City"
+    assert parent_name("Jong PSV") == "PSV"
+
+
+def test_loan_made_permanent_shows_without_tag():
+    t = [
+        {"date": "01/07/2022", "dateUnformatted": "2022-07-01", "fee": "loan transfer",
+         "from": {"clubName": "A", "href": "/a/verein/1"}, "to": {"clubName": "B", "href": "/b/verein/2"}},
+        {"date": "30/06/2023", "dateUnformatted": "2023-06-30", "fee": "End of loan",
+         "from": {"clubName": "B", "href": "/b/verein/2"}, "to": {"clubName": "A", "href": "/a/verein/1"}},
+        {"date": "01/07/2023", "dateUnformatted": "2023-07-01", "fee": "€5.00M",
+         "from": {"clubName": "A", "href": "/a/verein/1"}, "to": {"clubName": "B", "href": "/b/verein/2"}},
+    ]
+    path = build_path(list(reversed(t)))
+    assert [(m.club, m.year, m.loan) for m in path] == [("B", 2022, False)]
+
+
+# ---- Transfermarkt profile ------------------------------------------------------------------------
+def test_parse_profile():
+    p = parse_profile((FIX / "profile_503743.html").read_text(encoding="utf-8"), 503743)
+    assert p.name == "Morgan Rogers"
+    assert (p.club, p.club_id) == ("Chelsea FC", 631)
+    assert p.joined.isoformat() == "2026-07-21"
+    assert p.position == "Left Winger"
+    assert (p.nation, p.nation_flag_id) == ("England", 189)
+    assert p.market_value == "€120.00M"
+    assert p.photo_url.endswith("/portrait/big/503743-1793960714.jpg")
+    assert p.photo_uploaded.date().isoformat() == "2026-11-06"
+
+
+# ---- money & difficulty ---------------------------------------------------------------------------
+def test_money():
+    assert euros("€120.00M") == 120e6 and euros("€850k") == 850e3 and euros("-") == 0
+    assert money_ar(120e6) == "١٢٠ مليون يورو"
+    assert money_ar(1.2e6) == "١٫٢ مليون يورو"
+    assert money_ar(850e3) == "٨٥٠ ألف يورو"
+
+
+CFG = {"difficulty": {"easy_from_eur": 50e6, "medium_from_eur": 12e6, "home_nations": ["Egypt"],
+                      "arab_nations": ["Algeria", "Morocco"]},
+       "schedule": {"timezone": "Africa/Cairo", "interval_hours": 5, "active_from": "11:00",
+                    "active_until": "00:30", "rotation": ["easy", "medium", "hard"]}}
+
+
+def test_difficulty_audience():
+    assert difficulty_for(90e6, CFG, "England") == "easy"
+    assert difficulty_for(20e6, CFG, "England") == "medium"
+    assert difficulty_for(5e6, CFG, "England") == "hard"
+    assert difficulty_for(5e6, CFG, "Egypt") == "easy"          # Egyptian audience knows him
+    assert difficulty_for(20e6, CFG, "Algeria") == "easy"       # Arab: one step easier
+    assert difficulty_for(5e6, CFG, "Morocco") == "medium"
+
+
+# ---- schedule -------------------------------------------------------------------------------------
+def utc(h, m=0, day=10):
+    return datetime(2026, 12, day, h, m, tzinfo=timezone.utc)   # Cairo = UTC+2 in December
+
+
+def test_every_five_hours_inside_active_hours():
+    state = {"posts": []}
+    assert not is_due(state, CFG, utc(7))          # 09:00 Cairo: too early
+    assert is_due(state, CFG, utc(9))              # 11:00 Cairo: first reel
+    state["posts"].append({"tm_id": 1, "at": utc(9).isoformat()})
+    assert not is_due(state, CFG, utc(12))         # 3 h later
+    assert is_due(state, CFG, utc(13, 55))         # 4h55 later is close enough
+    state["posts"].append({"tm_id": 2, "at": utc(14).isoformat()})
+    assert is_due(state, CFG, utc(19))             # 21:00 Cairo
+    state["posts"].append({"tm_id": 3, "at": utc(19).isoformat()})
+    assert not is_due(state, CFG, utc(0, day=11))  # 02:00 Cairo: sleeping hours
+    assert is_due(state, CFG, utc(9, day=11))      # next morning
+
+
+def test_rotation():
+    assert wanted_difficulty({"posts": []}, CFG) == "easy"
+    assert wanted_difficulty({"posts": [{}] * 4}, CFG) == "medium"
+
+
+# ---- layout ---------------------------------------------------------------------------------------
+def test_row_split():
+    assert row_split(2) == [2] and row_split(4) == [4]
+    assert row_split(5) == [3, 2] and row_split(7) == [4, 3] and row_split(8) == [4, 4]
+    assert row_split(9) == [3, 3, 3] and row_split(12) == [4, 4, 4]
+
+
+def test_layout_stays_on_canvas_and_snakes():
+    ep = {"career": [{"crest": "x", "year": 2000 + i, "loan": False} for i in range(10)]}
+    c = Card(ep)
+    xs = [c.coin_pos(i)[0] for i in range(10)]
+    assert all(80 < x < 1000 for x in xs)
+    assert xs[0] > xs[3]          # first row right to left
+    assert xs[4] < xs[6]          # second row snakes back left to right
+
+
+# ---- writer safety --------------------------------------------------------------------------------
+def test_caption_never_gives_the_answer(monkeypatch, tmp_path):
+    import hakam.writer as w
+    monkeypatch.setattr(w, "NAMES_PATH", tmp_path / "names.json")
+    monkeypatch.setattr(w, "run_claude", lambda *a, **k: {
+        "name_ar": "مورجان روجرز", "club_ar": "تشيلسي", "caption": "سهلة! ده مورجان روجرز طبعًا"})
+    out = write_episode({"tm_id": 1, "name_en": "Morgan Rogers", "club_en": "Chelsea FC", "club_id": 631,
+                         "difficulty": "easy"}, {})
+    assert "روجرز" not in out["caption"] and out["name_ar"] == "مورجان روجرز"
+
+
+def test_league_and_squad_parsers():
+    clubs = parse_competition((FIX / "competition_EGY1.html").read_text(encoding="utf-8"))
+    assert clubs[:3] == [(664, "Zamalek SC"), (7, "Al Ahly FC"), (44664, "Pyramids FC")]
+    assert len({c for c, _ in clubs}) == len(clubs)
+    squad = parse_squad((FIX / "squad_1110.html").read_text(encoding="utf-8"))
+    assert len(squad) > 15 and squad[0] == (1018834, "Matty Young", "€450.0K")
