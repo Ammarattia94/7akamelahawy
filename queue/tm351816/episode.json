@@ -1,0 +1,89 @@
+{
+ "id": "tm351816",
+ "tm_id": 351816,
+ "name_en": "Ismaël Bennacer",
+ "club_en": "Al-Gharafa SC",
+ "club_id": 6297,
+ "joined": "2026-09-14",
+ "position_en": "Defensive Midfield",
+ "position_ar": "وسط دفاعي",
+ "nation_en": "Algeria",
+ "flag": "flag.png",
+ "market_value": "€7.00M",
+ "market_value_ar": "٧ مليون يورو",
+ "peak_value_eur": 15000000.0,
+ "difficulty": "easy",
+ "career": [
+  {
+   "club_id": 11300,
+   "club": "AC Arles-Avignon",
+   "year": 2015,
+   "loan": false,
+   "crest": "assets/crests/11300.png"
+  },
+  {
+   "club_id": 11,
+   "club": "Arsenal FC",
+   "year": 2015,
+   "loan": false,
+   "crest": "assets/crests/11.png"
+  },
+  {
+   "club_id": 3161,
+   "club": "Tours FC",
+   "year": 2017,
+   "loan": true,
+   "crest": "assets/crests/3161.png"
+  },
+  {
+   "club_id": 749,
+   "club": "FC Empoli",
+   "year": 2017,
+   "loan": false,
+   "crest": "assets/crests/749.png"
+  },
+  {
+   "club_id": 5,
+   "club": "AC Milan",
+   "year": 2019,
+   "loan": false,
+   "crest": "assets/crests/5.png"
+  },
+  {
+   "club_id": 244,
+   "club": "Marseille",
+   "year": 2025,
+   "loan": true,
+   "crest": "assets/crests/244.png"
+  },
+  {
+   "club_id": 419,
+   "club": "GNK Dinamo",
+   "year": 2025,
+   "loan": true,
+   "crest": "assets/crests/419.png"
+  },
+  {
+   "club_id": 6297,
+   "club": "Al-Gharafa",
+   "year": 2026,
+   "loan": false,
+   "crest": "assets/crests/6297.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2022-09-19T08:11:29+00:00",
+ "photo_verified": false,
+ "last_move": {
+  "date": "14/09/2026",
+  "fee": "-",
+  "from": "Without Club",
+  "to": "Al-Gharafa"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/351816",
+ "prepared_at": "2026-12-10T09:21:30+00:00",
+ "name_ar": "إسماعيل بن ناصر",
+ "club_ar": "الغرافة",
+ "caption": "لو مش عارفه، اعتزل متابعة الكرة 😄\nمسيرة فيها شعارات شايفها كل يوم...\nاتفرج وقولنا في الكومنتس مين اللاعب ده قبل ما تشوف الكشف! ⚽",
+ "used_ai": true
+}

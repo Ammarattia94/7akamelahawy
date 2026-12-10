@@ -1,0 +1,82 @@
+{
+ "id": "tm325443",
+ "tm_id": 325443,
+ "name_en": "Viktor Gyökeres",
+ "club_en": "Arsenal FC",
+ "club_id": 11,
+ "joined": "2025-07-26",
+ "position_en": "Centre-Forward",
+ "position_ar": "مهاجم صريح",
+ "nation_en": "Sweden",
+ "flag": "flag.png",
+ "market_value": "€55.00M",
+ "market_value_ar": "٥٥ مليون يورو",
+ "peak_value_eur": 75000000.0,
+ "difficulty": "easy",
+ "career": [
+  {
+   "club_id": 1092,
+   "club": "Brommapojkarna",
+   "year": 2016,
+   "loan": false,
+   "crest": "assets/crests/1092.png"
+  },
+  {
+   "club_id": 1237,
+   "club": "Brighton",
+   "year": 2018,
+   "loan": false,
+   "crest": "assets/crests/1237.png"
+  },
+  {
+   "club_id": 35,
+   "club": "St. Pauli",
+   "year": 2019,
+   "loan": true,
+   "crest": "assets/crests/35.png"
+  },
+  {
+   "club_id": 2288,
+   "club": "Swansea",
+   "year": 2020,
+   "loan": true,
+   "crest": "assets/crests/2288.png"
+  },
+  {
+   "club_id": 990,
+   "club": "Coventry",
+   "year": 2021,
+   "loan": false,
+   "crest": "assets/crests/990.png"
+  },
+  {
+   "club_id": 336,
+   "club": "Sporting",
+   "year": 2023,
+   "loan": false,
+   "crest": "assets/crests/336.png"
+  },
+  {
+   "club_id": 11,
+   "club": "Arsenal",
+   "year": 2025,
+   "loan": false,
+   "crest": "assets/crests/11.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2025-01-22T21:38:16+00:00",
+ "photo_verified": false,
+ "last_move": {
+  "date": "26/07/2025",
+  "fee": "€69.87M",
+  "from": "Sporting",
+  "to": "Arsenal"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/325443",
+ "prepared_at": "2026-12-10T09:19:28+00:00",
+ "name_ar": "فيكتور يوكيريس",
+ "club_ar": "أرسنال",
+ "caption": "كل اللي بيتفرج كورة المفروض يعرف اللاعب ده 🎯\nمسيرته كانت وعرة قبل ما يلمع ويوصل للقمة\nإيه اسمه؟ اكتب في الكومنتس قبل ما تشوف الكشف في آخر الفيديو 👇",
+ "used_ai": true
+}

@@ -1,0 +1,54 @@
+{
+ "id": "tm413220",
+ "tm_id": 413220,
+ "name_en": "James Justin",
+ "club_en": "Leeds United",
+ "club_id": 399,
+ "joined": "2025-08-25",
+ "position_en": "Right-Back",
+ "position_ar": "ظهير أيمن",
+ "nation_en": "England",
+ "flag": "flag.png",
+ "market_value": "€16.00M",
+ "market_value_ar": "١٦ مليون يورو",
+ "peak_value_eur": 16000000.0,
+ "difficulty": "medium",
+ "career": [
+  {
+   "club_id": 1031,
+   "club": "Luton",
+   "year": 2016,
+   "loan": false,
+   "crest": "assets/crests/1031.png"
+  },
+  {
+   "club_id": 1003,
+   "club": "Leicester",
+   "year": 2019,
+   "loan": false,
+   "crest": "assets/crests/1003.png"
+  },
+  {
+   "club_id": 399,
+   "club": "Leeds",
+   "year": 2025,
+   "loan": false,
+   "crest": "assets/crests/399.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2025-05-07T19:28:33+00:00",
+ "photo_verified": false,
+ "last_move": {
+  "date": "25/08/2025",
+  "fee": "€9.30M",
+  "from": "Leicester",
+  "to": "Leeds"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/413220",
+ "prepared_at": "2026-12-10T09:18:59+00:00",
+ "name_ar": "جيمس جاستن",
+ "club_ar": "ليدز",
+ "caption": "واحد من كل عشرة بس هيعرفه 👀\nبدأ مسيرته من ناد صغير وعمل طريقه لنفسه خطوة خطوة\nشايف المسيرة؟ مين اللاعب ده؟\nاكتب إجابتك في الكومنتس دلوقتي قبل ما يتكشف ⚽",
+ "used_ai": true
+}
