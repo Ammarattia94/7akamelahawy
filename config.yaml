@@ -2,6 +2,7 @@
 
 brand:
   name: "حكم القهاوي"
+  handle: "@7akamelahawy"         # the Instagram username (the dashboard links to it)
 
 schedule:
   timezone: "Africa/Cairo"
