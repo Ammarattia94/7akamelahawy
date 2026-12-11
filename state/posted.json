@@ -67,6 +67,18 @@
    "name": "Neal Maupay",
    "reason": "Neal Maupay: history ends at Sevilla FC, profile says Olympique Marseille",
    "at": "2026-12-10T09:21:16+00:00"
+  },
+  {
+   "tm_id": 228645,
+   "name": "Wout Weghorst",
+   "reason": "Wout Weghorst: 13 clubs on the path (need 2-12)",
+   "at": "2026-12-11T12:04:34+00:00"
+  },
+  {
+   "tm_id": 58864,
+   "name": "Pierre-Emerick Aubameyang",
+   "reason": "Pierre-Emerick Aubameyang: 13 clubs on the path (need 2-12)",
+   "at": "2026-12-11T12:05:06+00:00"
   }
  ],
  "known": {
@@ -85,7 +97,10 @@
   "258889": "medium",
   "351816": "easy",
   "465717": "medium",
-  "346890": "medium"
+  "346890": "medium",
+  "243714": "medium",
+  "462348": "easy",
+  "96341": "easy"
  },
  "done_before": [
   28003,

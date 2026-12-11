@@ -1,0 +1,54 @@
+{
+ "id": "tm465717",
+ "tm_id": 465717,
+ "name_en": "Jayden Bogle",
+ "club_en": "Leeds United",
+ "club_id": 399,
+ "joined": "2024-07-20",
+ "position_en": "Right-Back",
+ "position_ar": "ظهير أيمن",
+ "nation_en": "England",
+ "flag": "flag.png",
+ "market_value": "€18.00M",
+ "market_value_ar": "١٨ مليون يورو",
+ "peak_value_eur": 18000000.0,
+ "difficulty": "medium",
+ "career": [
+  {
+   "club_id": 22,
+   "club": "Derby",
+   "year": 2018,
+   "loan": false,
+   "crest": "assets/crests/22.png"
+  },
+  {
+   "club_id": 350,
+   "club": "Sheff Utd",
+   "year": 2020,
+   "loan": false,
+   "crest": "assets/crests/350.png"
+  },
+  {
+   "club_id": 399,
+   "club": "Leeds",
+   "year": 2024,
+   "loan": false,
+   "crest": "assets/crests/399.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2025-12-04T09:31:59+00:00",
+ "photo_verified": true,
+ "last_move": {
+  "date": "20/07/2024",
+  "fee": "€5.95M",
+  "from": "Sheff Utd",
+  "to": "Leeds"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/465717",
+ "prepared_at": "2026-12-11T12:03:47+00:00",
+ "name_ar": "جايدن بوجل",
+ "club_ar": "ليدز",
+ "caption": "مش صعبة أوي.. بس مش كل الناس هتعرف 👀\nظهير أيمن إنجليزي عمل مشواره من الدرجة التانية للبريميرليج وفضل يثبت نفسه محطة بمحطة\nشايف الشعارات دي؟ اكتب إجابتك في الكومنتس دلوقتي قبل ما الكشف يجي ⚽",
+ "used_ai": true
+}

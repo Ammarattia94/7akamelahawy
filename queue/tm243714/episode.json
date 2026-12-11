@@ -1,0 +1,61 @@
+{
+ "id": "tm243714",
+ "tm_id": 243714,
+ "name_en": "Kingsley Coman",
+ "club_en": "Al-Nassr FC",
+ "club_id": 18544,
+ "joined": "2025-08-15",
+ "position_en": "Left Winger",
+ "position_ar": "جناح أيسر",
+ "nation_en": "France",
+ "flag": "flag.png",
+ "market_value": "€20.00M",
+ "market_value_ar": "٢٠ مليون يورو",
+ "peak_value_eur": 30000000.0,
+ "difficulty": "medium",
+ "career": [
+  {
+   "club_id": 583,
+   "club": "PSG",
+   "year": 2013,
+   "loan": false,
+   "crest": "assets/crests/583.png"
+  },
+  {
+   "club_id": 506,
+   "club": "Juventus",
+   "year": 2014,
+   "loan": false,
+   "crest": "assets/crests/506.png"
+  },
+  {
+   "club_id": 27,
+   "club": "FC Bayern",
+   "year": 2015,
+   "loan": false,
+   "crest": "assets/crests/27.png"
+  },
+  {
+   "club_id": 18544,
+   "club": "Al-Nassr",
+   "year": 2025,
+   "loan": false,
+   "crest": "assets/crests/18544.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2023-11-15T09:24:16+00:00",
+ "photo_verified": false,
+ "last_move": {
+  "date": "15/08/2025",
+  "fee": "€25.00M",
+  "from": "FC Bayern",
+  "to": "Al-Nassr"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/243714",
+ "prepared_at": "2026-12-11T12:05:23+00:00",
+ "name_ar": "كينجسلي كومان",
+ "club_ar": "النصر",
+ "caption": "مسيرة لاعب لف على أكبر أندية أوروبا 🧐\nمش الكل هيعرفه من الشعارات بس...\nقولنا اسمه في الكومنتس دلوقتي قبل الكشف!",
+ "used_ai": true
+}
