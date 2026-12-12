@@ -1,9 +1,19 @@
 # حكم القهاوي bot
 
-Posts a «من اللاعب؟» reel to Instagram and YouTube Shorts five times a day (10:00, 13:00, 16:00, 19:00 and 22:00 Cairo time), fully automatically and for free.
+Posts a football quiz reel to Instagram and YouTube Shorts five times a day, a different game in each slot (Cairo time), fully automatically and for free:
+
+| slot | game | file |
+|---|---|---|
+| 10:00 | «من اللاعب؟» guess the player from his clubs | render/video.py |
+| 13:00 | «أغلى ولا أرخص؟» whose market value is higher | render/duel.py |
+| 16:00 | «مين الغريب؟» three played for one club, one didn't | render/odd.py |
+| 19:00 | «خمّن النادي» a pixelated crest that sharpens + clue players | render/club.py |
+| 22:00 | «صح ولا غلط؟» three quick «X played for Y?» | render/truefalse.py |
+
+The line-up is `schedule.games` in `config.yaml`. The other games use players already revealed in «من اللاعب؟» (`library/`), plus queued players beyond the next five; a game that lacks material posts «من اللاعب؟» instead. `src/hakam/games.py` picks the material and never repeats a pair, club or statement within 45 days.
 
 **Two halves**, because Transfermarkt answers home connections but blocks GitHub's servers:
-- **This PC** (Windows scheduled task `hakam-bot queue`, every 6 hours and at logon) fetches players from Transfermarkt, writes the text, and pushes ready episodes to `queue/`. It keeps 15 ready, about 5 days of reels.
+- **This PC** (Windows scheduled task `hakam-bot queue`, every 6 hours and at logon) fetches players from Transfermarkt, writes the text, and pushes ready episodes to `queue/`. It keeps 20 ready.
 - **GitHub Actions** renders the next queued episode and posts it at each slot. A watcher workflow (`watch.yml`) stays awake and starts the post run on time, because GitHub's own schedule often runs hours late. A slot missed by more than 3 hours is skipped. If the queue runs out, you get one Telegram message every 12 hours instead of failures.
 
 For each reel:
@@ -21,11 +31,14 @@ src/hakam/
   career.py      transfer history -> club path (youth dropped, B/U23 -> parent, loans tagged)
   episode.py     one episode: data + quality gates + photo rule -> episode.json
   writer.py      Arabic names + caption via `claude -p` (cached in state/names_ar.json)
-  render/        card.py (auto layout for 1-12 clubs), video.py (timeline, sound, ffmpeg)
+  games.py       the other games: line-up, material picking, captions
+  render/        card.py (auto layout for 1-12 clubs), video.py (timeline, intro, encode), foley.py (sound),
+                 duel.py, odd.py, club.py, truefalse.py, pieces.py (shared tiles, countdown, covers)
   publish/       Instagram Reels (Graph API)
 config.yaml      schedule, difficulty rules, hashtags
 players.yaml     the player pool (add more: python -m hakam pool-add "Name")
 state/           what was posted, skipped players, Arabic name cache (committed by the bot)
+library/         players already revealed, material for the other games (committed by the bot)
 ```
 
 ## Rules the bot keeps

@@ -2,9 +2,11 @@ name: Watch the clock
 # GitHub's own schedule runs late on this repo (often 1.5-2 hours between "every 20 minutes" runs,
 # sometimes nothing for an evening), so reels went out late or not at all. This job stays awake
 # instead: it checks every 2 minutes whether a slot in config.yaml -> schedule.slots is open and
-# starts "Post reel" the moment one is. Each run lasts about 5h40; the hourly start below queues the
-# next one behind it (only one waits; GitHub cancels older waiting ones), so one is nearly always
-# watching. The 20-minute schedule in post.yml stays as a backup; the publish guard stops doubles.
+# starts "Post reel" the moment one is. Each run lasts about 5h40 and, first thing, queues the next
+# run behind itself (the concurrency group keeps it waiting until this one ends), so a watcher is
+# always on duty. GitHub's own hourly schedule below is only a backup: on this repo it can go a
+# whole day without firing. The 20-minute schedule in post.yml stays as a backup too; the publish
+# guard stops doubles.
 
 on:
   schedule:
@@ -24,6 +26,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
+      - name: Queue the next watcher behind this one
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run watch.yml -R "$GITHUB_REPOSITORY" || true
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:

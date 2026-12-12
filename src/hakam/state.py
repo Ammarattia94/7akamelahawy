@@ -30,7 +30,22 @@ def save(state: dict, path: Path = STATE_PATH) -> None:
 
 
 def posted_ids(state: dict) -> set[int]:
-    return {int(p["tm_id"]) for p in state["posts"]} | {int(x) for x in state.get("done_before", [])}
+    """Players revealed in «من اللاعب؟» (game posts have no tm_id: their players stay available)."""
+    return {int(p["tm_id"]) for p in state["posts"] if p.get("tm_id")} | {int(x) for x in state.get("done_before", [])}
+
+
+def already_posted(state: dict, m: dict) -> bool:
+    if m.get("game"):
+        return any(p.get("id") == m["id"] for p in state["posts"])
+    return int(m["tm_id"]) in posted_ids(state)
+
+
+def post_entry(m: dict) -> dict:
+    """What state/posted.json keeps about a post (media id, link and time are added by the caller)."""
+    e = {"tm_id": m.get("tm_id"), "id": m["id"], "name": m["name_en"], "difficulty": m.get("difficulty", "")}
+    if m.get("game"):
+        e.update(game=m["game"], keys=m.get("keys", []), players=m.get("players", []))
+    return e
 
 
 def blocked_ids(state: dict, now: datetime | None = None) -> set[int]:

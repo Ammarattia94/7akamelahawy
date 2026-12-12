@@ -18,6 +18,10 @@ on:
         description: "Optional Transfermarkt player id (otherwise the bot picks from players.yaml)"
         type: string
         default: ""
+      game:
+        description: "Optional game: who, duel, odd, club or tf (otherwise the slot's game from config.yaml)"
+        type: string
+        default: ""
       force:
         description: "Post now even if the last reel was less than 5 hours ago"
         type: boolean
@@ -105,7 +109,7 @@ jobs:
         env:
           PYTHONPATH: src
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-        run: python -m hakam build ${{ inputs.player && format('--player {0}', inputs.player) || '' }}
+        run: python -m hakam build ${{ inputs.player && format('--player {0}', inputs.player) || '' }} ${{ inputs.game && format('--game {0}', inputs.game) || '' }}
 
       - name: Name the reel (for the Telegram messages)
         id: describe
@@ -216,7 +220,7 @@ jobs:
         run: |
           git config user.name "hakam-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A state/ queue/
+          git add -A state/ queue/ library/
           git commit -m "state: posted reel from run ${{ github.run_id }}" || exit 0
           for i in 1 2 3 4 5; do
             git pull --rebase && git push && exit 0

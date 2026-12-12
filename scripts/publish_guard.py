@@ -130,11 +130,12 @@ def settle(manifest_path: Path, tracker: Tracker) -> tuple[str, str]:
     if result == "refused":
         return "safe", "Instagram turned the publish request down before doing anything"
     state = st.load()
-    if int(m["tm_id"]) in st.posted_ids(state):
+    if st.already_posted(state, m):
         return "posted", "the reel is out and was already recorded"
     sure = result == "published"
-    entry = {"tm_id": m["tm_id"], "id": m["id"], "name": m["name_en"] + ("" if sure else UNCONFIRMED), "difficulty": m["difficulty"],
-             "media_id": media_id, "permalink": "", "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    entry = {**st.post_entry(m), "media_id": media_id, "permalink": "",
+             "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    entry["name"] += "" if sure else UNCONFIRMED
     state["posts"].append(entry if sure else {**entry, "unconfirmed": True})  # in "posts": the player is never picked again
     st.save(state)
     if sure:

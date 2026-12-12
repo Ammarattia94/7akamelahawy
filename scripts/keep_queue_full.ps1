@@ -13,7 +13,7 @@ Write-Log "start"
 git pull --rebase --autostash --quiet 2>&1 | ForEach-Object { Write-Log "git: $_" }
 $env:PYTHONPATH = "src"
 $env:PYTHONIOENCODING = "utf-8"
-python -m hakam prepare --count 15 2>&1 | ForEach-Object { Write-Log "$_" }
+python -m hakam prepare --count 20 2>&1 | ForEach-Object { Write-Log "$_" }
 git add queue state players.yaml assets/crests 2>&1 | Out-Null
 $changes = git status --porcelain queue state players.yaml assets/crests
 if ($changes) {

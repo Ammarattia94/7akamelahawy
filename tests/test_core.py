@@ -1,8 +1,10 @@
 import json
 from datetime import datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import pytest
+import yaml
 
 from hakam.__main__ import is_due, open_slot, wanted_difficulty
 from hakam.career import build_path, is_reserve, is_youth, parent_name
@@ -213,3 +215,60 @@ def test_league_and_squad_parsers():
     assert len({c for c, _ in clubs}) == len(clubs)
     squad = parse_squad((FIX / "squad_1110.html").read_text(encoding="utf-8"))
     assert len(squad) > 15 and squad[0] == (1018834, "Matty Young", "€450.0K")
+
+
+# ---- the other games ------------------------------------------------------------------------------
+def _eps(tmp_path):
+    from PIL import Image
+    photo = tmp_path / "p.jpg"; Image.new("RGB", (60, 60), (90, 90, 90)).save(photo)
+    car = {1: [5, 31], 2: [5, 11], 3: [5, 27], 4: [631, 11], 5: [27, 31], 6: [418, 5]}
+    vals = {1: "€20.00M", 2: "€30.00M", 3: "€8.00M", 4: "€55.00M", 5: "€12.00M", 6: "€3.00M"}
+    return [{"tm_id": i, "id": f"tm{i}", "name_en": f"P{i}", "name_ar": f"لاعب {i}", "club_id": c[-1],
+             "market_value": vals[i], "peak_value_eur": 1e7 * i, "photo": str(photo),
+             "career": [{"club_id": x} for x in c]} for i, c in car.items()]
+
+
+def test_slot_picks_its_game():
+    from hakam.games import game_for
+    cfg = yaml.safe_load(Path(__file__).resolve().parents[1].joinpath("config.yaml").read_text(encoding="utf-8"))
+    cairo = ZoneInfo("Africa/Cairo")
+    got = [game_for(cfg, datetime(2026, 12, 12, int(h), 0, tzinfo=cairo)) for h in (10, 13, 16, 19, 22)]
+    assert got == ["who", "duel", "odd", "club", "tf"] and game_for(cfg, None) == "who"
+
+
+def test_games_pick_real_material_and_never_repeat(tmp_path):
+    import random
+    from hakam import games
+    eps = _eps(tmp_path)
+    odd = games.pick_odd(eps, random.Random(1))
+    stranger = odd["players"][odd["odd"]]
+    assert odd["club_id"] == 5 and 5 not in {c["club_id"] for c in stranger["career"]}
+    assert sum(5 in {c["club_id"] for c in p["career"]} for p in odd["players"]) == 3
+    tf = games.pick_truefalse(eps, random.Random(2))
+    for r in tf:
+        played = {c["club_id"] for c in r["player"]["career"]}
+        assert (r["club_id"] in played) == r["truth"] and r["club_ar"]
+    assert {r["truth"] for r in tf} == {True, False}
+    used = set()
+    for _ in range(3):                                    # a pair shown once is not shown again
+        pair = games.pick("duel", eps, random.Random(3), used)
+        k = games.keys_of("duel", pair)[0]
+        assert k not in used
+        used.add(k)
+    club = games.pick("club", eps, random.Random(4), {"club:5"})
+    assert club and club["club_id"] != 5
+
+
+def test_game_posts_do_not_block_players():
+    from hakam import state as st
+    state = st.empty()
+    m = {"id": "duel-20261212-1300", "tm_id": None, "game": "duel", "name_en": "x", "keys": ["duel:1-2"], "players": [1, 2]}
+    state["posts"].append({**st.post_entry(m), "at": "2026-12-12T11:00:00+00:00"})
+    assert st.posted_ids(state) == set() and st.already_posted(state, m)
+    assert not st.already_posted(state, {**m, "id": "duel-20261213-1300"})
+
+
+def test_game_cover_box_fits_grid_and_feed_crops():
+    from hakam.render.pieces import COVER_BOX
+    x0, y0, x1, y1 = COVER_BOX
+    assert 75 <= x0 and x1 <= 1005 and 285 < 390 - 100 and y0 > 540 and y1 < 1478 - 50 and 1575 + 25 < 1635

@@ -1,7 +1,9 @@
 """حكم القهاوي bot.
 
   python -m hakam check                 is a reel due now? (writes run=true/false for GitHub Actions)
-  python -m hakam build [--player ID]   pick a player, make the reel + caption -> out/manifest.json, site/
+  python -m hakam build [--player ID] [--game G]
+                                        make the slot's game (config.yaml -> schedule.games) + caption
+                                        -> out/manifest.json, site/
   python -m hakam publish --manifest out/manifest.json --base-url URL
   python -m hakam preview ID [ID ...]   render reels locally into out/preview/ (no state, no posting)
   python -m hakam prepare --count N     fetch episodes ahead into queue/ (if Transfermarkt blocks the cloud)
@@ -30,6 +32,9 @@ from .episode import EpisodeError, load as load_episode, prepare
 from .pool import refill
 from .tm import Transfermarkt, TransfermarktError
 from .writer import finish_caption
+
+LIBRARY_DIR = QUEUE_DIR.parent / "library"     # players already revealed: material for the other games
+RESERVE = 5                                    # the next «من اللاعب؟» players, never shown by another game
 
 log = logging.getLogger("hakam")
 
@@ -98,7 +103,7 @@ def is_due(state: dict, cfg: dict, now: datetime) -> bool:
 
 def wanted_difficulty(state: dict, cfg: dict) -> str:
     rot = cfg["schedule"].get("rotation") or ["easy", "medium", "hard"]
-    return rot[len(state["posts"]) % len(rot)]
+    return rot[sum(1 for p in state["posts"] if not p.get("game")) % len(rot)]
 
 
 # ---- choosing an episode -------------------------------------------------------------------------
@@ -190,25 +195,81 @@ def warn_queue_empty(state: dict, now: datetime, reason: str) -> None:
     state["warned_empty_at"] = now.isoformat(timespec="seconds")
 
 
-def render_to_site(ep: dict, cfg: dict) -> dict:
+def render_to_site(ep: dict, cfg: dict, reel=None, cover_img=None) -> dict:
+    """Video + cover into site/ (GitHub Pages). «من اللاعب؟» by default; another game passes its reel."""
     from .render.video import Reel
     reels = SITE_DIR / "reels"
     if SITE_DIR.exists():
         shutil.rmtree(SITE_DIR)
     reels.mkdir(parents=True)
-    reel = Reel(ep)
+    if reel is None:
+        reel = Reel(ep)
+        cover_img = reel.card.cover()
     video = reel.render(reels / f"{ep['id']}.mp4", progress=lambda i, n: log.info("frame %d/%d", i, n))
     cover = reels / f"{ep['id']}.jpg"
-    reel.card.cover().save(cover, quality=92)
+    (cover_img if cover_img is not None else reel.cover()).save(cover, quality=92)
     (SITE_DIR / "index.html").write_text("<!doctype html><title>hakam</title>", encoding="utf-8")
     return {"video": video.relative_to(SITE_DIR).as_posix(), "cover": cover.relative_to(SITE_DIR).as_posix(),
             "duration": round(reel.tl.dur, 1)}
+
+
+def game_material(state: dict, cfg: dict) -> tuple[list[dict], list[dict]]:
+    """(library, spare queue) episodes. The spare queue skips the next RESERVE «من اللاعب؟» players."""
+    def read(dirs):
+        out = []
+        for d in dirs:
+            try:
+                out.append({**load_episode(d), "_dir": d.as_posix()})
+            except (OSError, ValueError, KeyError):
+                continue
+        return out
+    lib = read(sorted(LIBRARY_DIR.glob("tm*"))) if LIBRARY_DIR.exists() else []
+    have = {int(e["tm_id"]) for e in lib}
+    spare = [e for e in read(queued(state, cfg)[RESERVE:]) if int(e["tm_id"]) not in have]
+    return lib, spare
+
+
+def build_game(game: str, state: dict, cfg: dict, now: datetime) -> dict | None:
+    """Material, reel, cover and caption for one of the other games; None if there isn't enough."""
+    from . import games
+    lib, spare = game_material(state, cfg)
+    used = games.used_keys(state)
+    rng = random.Random(now.strftime("%Y%m%d%H") + game)
+    g = games.pick(game, lib, rng, used) or games.pick(game, lib + spare, rng, used)
+    if g is None:
+        return None
+    players = games.players_of(game, g)
+    local = now.astimezone(ZoneInfo(cfg["schedule"]["timezone"]))
+    gid = f"{game}-{local:%Y%m%d-%H%M}"
+    reel = games.reel_for(game, g)
+    built = render_to_site({"id": gid}, cfg, reel, reel.cover())
+    title = games.GAMES[game]["title"]
+    return {
+        "id": gid, "tm_id": None, "game": game, "keys": games.keys_of(game, g),
+        "players": [int(p["tm_id"]) for p in players],
+        "name_en": f"{title} " + " / ".join(dict.fromkeys(p["name_en"] for p in players)),
+        "name_ar": " / ".join(dict.fromkeys(p["name_ar"] for p in players)),
+        "club_en": "", "difficulty": "", "photo_verified": True, "clubs": 0, "used_ai": False,
+        "source": f"game:{game}",
+        "from_queue": sorted({f"queue/{Path(p['_dir']).name}" for p in players if "/queue/" in p["_dir"]}),
+        "caption": finish_caption(games.caption(game, g, rng), games.hashtags(game, cfg.get("hashtags", []))), **built,
+    }
 
 
 def cmd_build(args) -> int:
     cfg, state = load_config(), st.load()
     now = datetime.now(timezone.utc)
     OUT_DIR.mkdir(exist_ok=True)
+    from .games import game_for
+    game = "who" if args.player else (args.game or game_for(cfg, open_slot(cfg, now)))
+    if game != "who":
+        manifest = build_game(game, state, cfg, now)
+        if manifest:
+            (OUT_DIR / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
+            log.info("built %s (%ss)", manifest["name_en"], manifest["duration"])
+            gh_output(skip=False, state_changed=False)
+            return 0
+        log.warning("not enough players for %s yet; posting «من اللاعب؟» instead", game)
     changed, source = False, "live"
     queue = [] if args.player else queued(state)
     if queue:
@@ -250,7 +311,7 @@ def cmd_publish(args) -> int:
     from .publish.instagram import Instagram
     cfg, state = load_config(), st.load()
     m = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
-    if int(m["tm_id"]) in st.posted_ids(state):
+    if st.already_posted(state, m):
         log.warning("%s was already posted; not posting again", m["name_en"])
         return 0
     base = args.base_url.rstrip("/")
@@ -258,21 +319,39 @@ def cmd_publish(args) -> int:
     media_id = ig.post_reel(f"{base}/{m['video']}", m["caption"], cover_url=f"{base}/{m['cover']}",
                             share_to_feed=cfg.get("instagram", {}).get("share_to_feed", True))
     link = ig.permalink(media_id)
-    state["posts"].append({"tm_id": m["tm_id"], "id": m["id"], "name": m["name_en"], "difficulty": m["difficulty"],
-                           "media_id": media_id, "permalink": link,
+    state["posts"].append({**st.post_entry(m), "media_id": media_id, "permalink": link,
                            "at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
     st.save(state)
-    if m.get("source", "").startswith("queue/"):
-        shutil.rmtree(Path(__file__).resolve().parents[2] / m["source"], ignore_errors=True)
+    to_library(m)
     video = Path(args.site) / m["video"]
     level = {"easy": "سهل", "medium": "متوسط", "hard": "صعب"}.get(m["difficulty"], "")
     yt_line = youtube_upload(m, video, level, state)
-    head = f"✅ Reel posted: {m['name_en']} ({m['name_ar']}) · {level} · {m['clubs']} clubs"
+    if m.get("game"):
+        from .games import GAMES
+        head = f"✅ {GAMES[m['game']]['title']} posted: {m['name_ar']}"
+    else:
+        head = f"✅ Reel posted: {m['name_en']} ({m['name_ar']}) · {level} · {m['clubs']} clubs"
     if not m.get("photo_verified"):
         head += "\nℹ️ his photo is older than his current club (he may be in an old shirt)"
     text = f"{head}\n{link}" + (f"\n{yt_line}" if yt_line else "")
     notify.send_video(video, text) if video.exists() else notify.send_text(text)
     return 0
+
+
+def to_library(m: dict) -> None:
+    """Revealed players move from queue/ to library/, where the other games can show them."""
+    root = Path(__file__).resolve().parents[2]
+    dirs = list(m.get("from_queue") or [])
+    if m.get("source", "").startswith("queue/"):
+        dirs.append(m["source"])
+    for d in dirs:
+        src = Path(d) if Path(d).is_absolute() else root / d
+        if not src.exists():
+            continue
+        dest = root / "library" / src.name
+        dest.parent.mkdir(exist_ok=True)
+        shutil.rmtree(dest, ignore_errors=True)
+        shutil.move(str(src), str(dest))
 
 
 def youtube_upload(m: dict, video: Path, level: str, state: dict, post: dict | None = None) -> str:
@@ -283,9 +362,11 @@ def youtube_upload(m: dict, video: Path, level: str, state: dict, post: dict | N
     if not video.exists():
         return "⚠️ YouTube: the video file was missing, not uploaded"
     from .publish.youtube import YouTube
-    title = f"من اللاعب؟ ⚽ خمّن اللاعب من مسيرته | المستوى: {level} #shorts"
+    from .games import GAMES
+    g = GAMES.get(m.get("game") or "who", GAMES["who"])
+    title = g["yt"] + (f" | المستوى: {level}" if level and not m.get("game") else "") + " #shorts"
     desc = f"{m['caption']}\n\n#shorts #كورة #حكم_القهاوي"
-    tags = ["كورة", "كرة القدم", "من اللاعب", "خمن اللاعب", "football quiz", "guess the player", "shorts"]
+    tags = ["كورة", "كرة القدم", "football quiz", "shorts", *g["tags"]]
     yt = YouTube(os.environ["YT_CLIENT_ID"], os.environ["YT_CLIENT_SECRET"], os.environ["YT_REFRESH_TOKEN"])
     for attempt in (1, 2):
         try:
@@ -318,7 +399,7 @@ def cmd_youtube_latest(args) -> int:
     ig = Instagram(os.environ["IG_USER_ID"], os.environ["IG_ACCESS_TOKEN"], os.environ.get("IG_API_VERSION", ""))
     caption = ig._call("GET", post["media_id"], fields="caption").get("caption", "")
     level = {"easy": "سهل", "medium": "متوسط", "hard": "صعب"}.get(post.get("difficulty"), "")
-    line = youtube_upload({"caption": caption}, video, level, state, post)
+    line = youtube_upload({"caption": caption, "game": post.get("game")}, video, level, state, post)
     print(line)
     return 0 if post.get("youtube") else 1
 
@@ -423,7 +504,8 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="hakam")
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("check"); c.add_argument("--force", action="store_true"); c.set_defaults(f=cmd_check)
-    b = sub.add_parser("build"); b.add_argument("--player", type=int); b.set_defaults(f=cmd_build)
+    b = sub.add_parser("build"); b.add_argument("--player", type=int)
+    b.add_argument("--game", choices=["who", "duel", "odd", "club", "tf"]); b.set_defaults(f=cmd_build)
     p = sub.add_parser("publish"); p.add_argument("--manifest", required=True); p.add_argument("--base-url", required=True)
     p.add_argument("--site", default=str(SITE_DIR)); p.set_defaults(f=cmd_publish)
     v = sub.add_parser("preview"); v.add_argument("players", nargs="+")

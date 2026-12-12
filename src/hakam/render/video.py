@@ -15,7 +15,6 @@ from __future__ import annotations
 import functools
 import math
 import subprocess
-import wave
 from pathlib import Path
 
 import numpy as np
@@ -23,6 +22,7 @@ from PIL import Image, ImageDraw
 
 from . import ar_text as T
 from ..config import ROOT
+from .foley import Foley
 from .card import (BRASS, CAIRO, CREAM, DEEP, GREENL, GREY, INK, RAKKAS, STEAL, H, W, Card, ar_num,
                    circle_mask, stripes)
 
@@ -83,7 +83,77 @@ class Timeline:
         return self.club0 + i * self.gap
 
 
-class Reel:
+class BaseReel:
+    """What every حكم القهاوي video shares: the logo + «جاهز؟» intro and the H.264/AAC encode.
+    A game subclass sets self.tl (with LOGO_END, dur, frames) and implements frame(t) and audio(path)."""
+    INTRO_LINE = ""                                              # the line under «جاهز؟»
+
+    # ---- intro ------------------------------------------------------------------------------
+    @functools.lru_cache(maxsize=None)
+    def logo_img(self, d: int = 640):
+        if LOGO.exists():
+            src = Image.open(LOGO).convert("RGB").resize((d, d), Image.LANCZOS)
+        else:                                                # no logo file: the name on green
+            src = Image.new("RGB", (d, d), GREENL)
+            T.blit(src, (d // 2, d // 2), RAKKAS, "حكم القهاوي", 110, None, BRASS, anchor="mm")
+        out = Image.new("RGBA", (d + 24, d + 24), (0, 0, 0, 0)); dd = ImageDraw.Draw(out)
+        dd.ellipse([0, 0, d + 23, d + 23], fill=BRASS + (255,))
+        out.paste(src, (12, 12), circle_mask(d))
+        return out
+
+    @functools.lru_cache(maxsize=1)
+    def intro_bg(self):
+        return stripes().convert("RGBA")
+
+    def intro(self, t: float) -> Image.Image:
+        tl = self.tl
+        base = self.intro_bg().copy()
+        if t < tl.LOGO_END:
+            p = seg(t, 0.0, 0.35); out = seg(t, 0.85, 1.0)
+            paste_c(base, self.logo_img(), W // 2, 820, scale=(0.55 + 0.45 * eob(p)) * (1 + 0.15 * out),
+                    opacity=max(0.0, 1 - out))
+        else:
+            p = seg(t, 1.0, 1.3)
+            paste_c(base, glyph("جاهز؟", 250, BRASS), W // 2, 760, scale=0.5 + 0.5 * eob(p))
+            q = seg(t, 1.2, 1.45)
+            if q > 0:
+                paste_c(base, glyph(self.intro_line(), 64, CREAM, font=CAIRO, wght=900), W // 2, 1010, opacity=q)
+        return base
+
+    def intro_line(self) -> str:
+        return self.INTRO_LINE
+
+    # ---- encode -----------------------------------------------------------------------------
+    def render(self, out: Path, ffmpeg: str | None = None, progress=None) -> Path:
+        if ffmpeg is None:
+            import imageio_ffmpeg
+            ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
+        out.parent.mkdir(parents=True, exist_ok=True)
+        wav = self.audio(out.with_suffix(".wav"))
+        cmd = [ffmpeg, "-y", "-loglevel", "error",
+               "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "pipe:0",
+               "-i", str(wav),
+               "-c:v", "libx264", "-profile:v", "high", "-pix_fmt", "yuv420p", "-preset", "medium", "-crf", "19",
+               "-c:a", "aac", "-b:a", "192k", "-ar", str(SR), "-shortest", "-movflags", "+faststart", str(out)]
+        p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+        try:
+            for i in range(self.tl.frames):
+                p.stdin.write(self.frame(i / FPS).tobytes())
+                if progress and i % 90 == 0:
+                    progress(i, self.tl.frames)
+        finally:
+            p.stdin.close()
+            rc = p.wait()
+            wav.unlink(missing_ok=True)
+        if rc != 0:
+            raise RuntimeError(f"ffmpeg failed ({rc})")
+        return out
+
+
+class Reel(BaseReel):
+    def intro_line(self) -> str:
+        return f"خمّن اللاعب في {ar_num(COUNT_SECS)} {'ثواني' if COUNT_SECS <= 10 else 'ثانية'}"
+
     def __init__(self, ep: dict):
         self.ep = ep
         self.card = Card(ep)
@@ -149,39 +219,6 @@ class Reel:
         else:
             paste_c(base, c.hint_badge(), W // 2, c.BADGE_Y, sx=max(0.02, (p - 0.5) * 2) if p < 1 else 1.0)
         return True
-
-    # ---- intro ------------------------------------------------------------------------------
-    @functools.lru_cache(maxsize=None)
-    def logo_img(self, d: int = 640):
-        if LOGO.exists():
-            src = Image.open(LOGO).convert("RGB").resize((d, d), Image.LANCZOS)
-        else:                                                # no logo file: the name on green
-            src = Image.new("RGB", (d, d), GREENL)
-            T.blit(src, (d // 2, d // 2), RAKKAS, "حكم القهاوي", 110, None, BRASS, anchor="mm")
-        out = Image.new("RGBA", (d + 24, d + 24), (0, 0, 0, 0)); dd = ImageDraw.Draw(out)
-        dd.ellipse([0, 0, d + 23, d + 23], fill=BRASS + (255,))
-        out.paste(src, (12, 12), circle_mask(d))
-        return out
-
-    @functools.lru_cache(maxsize=1)
-    def intro_bg(self):
-        return stripes().convert("RGBA")
-
-    def intro(self, t: float) -> Image.Image:
-        tl = self.tl
-        base = self.intro_bg().copy()
-        if t < tl.LOGO_END:
-            p = seg(t, 0.0, 0.35); out = seg(t, 0.85, 1.0)
-            paste_c(base, self.logo_img(), W // 2, 820, scale=(0.55 + 0.45 * eob(p)) * (1 + 0.15 * out),
-                    opacity=max(0.0, 1 - out))
-        else:
-            p = seg(t, 1.0, 1.3)
-            paste_c(base, glyph("جاهز؟", 250, BRASS), W // 2, 760, scale=0.5 + 0.5 * eob(p))
-            q = seg(t, 1.2, 1.45)
-            if q > 0:
-                paste_c(base, glyph(f"خمّن اللاعب في {ar_num(COUNT_SECS)} {'ثواني' if COUNT_SECS <= 10 else 'ثانية'}", 64, CREAM, font=CAIRO, wght=900),
-                        W // 2, 1010, opacity=q)
-        return base
 
     # ---- frames -----------------------------------------------------------------------------
     REVEAL_TOP = 528            # the reveal darkens everything below the header + hint
@@ -261,143 +298,19 @@ class Reel:
         T.blit(img, (350, 35), CAIRO, "تابعنا لتحدي جديد كل يوم", 34, 800, BRASS, anchor="mm", soff=3)
         return img
 
-    # ---- sound: domino, cards and tea ---------------------------------------------------------
-
+    # ---- sound: domino, cards and tea (see foley.py) -------------------------------------------
     def audio(self, path: Path) -> Path:
         tl = self.tl
-        n = int(SR * tl.dur)
-        fx = np.zeros(n, np.float32)       # the foreground effects
-        rng = np.random.default_rng(self.ep.get("tm_id", 7))
-
-        def put(track, sig, t, vol=1.0):
-            i = int(t * SR)
-            if 0 <= i < n:
-                j = min(n, i + len(sig)); track[i:j] += sig[: j - i] * vol
-
-        def tt(dur):
-            return np.arange(int(SR * dur)) / SR
-
-        def band(x, lo, hi):
-            """Soft band-pass through the FFT (smooth edges, no ringing)."""
-            X = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / SR)
-            w = 1 / (1 + (np.maximum(0, lo - f) / (lo * 0.35)) ** 4) / (1 + (np.maximum(0, f - hi) / (hi * 0.35)) ** 4)
-            return np.fft.irfft(X * w, len(x)).astype(np.float32)
-
-        def noise(dur):
-            return rng.standard_normal(int(SR * dur)).astype(np.float32)
-
-        def domino(pitch=1.0):
-            """A tile put down hard: a bright click, the tile's ring and a knock on the wooden table,
-            then a small second tap as it settles."""
-            x = tt(0.18)
-            click = band(noise(0.18), 1800 * pitch, 7000) * np.exp(-x * 420)
-            ring = sum(a * np.sin(2 * np.pi * f * pitch * x) * np.exp(-x * d)
-                       for f, a, d in ((2300, .5, 70), (3650, .3, 95), (5200, .15, 130)))
-            knock = np.sin(2 * np.pi * 170 * x) * np.exp(-x * 45) * .55
-            hit = (click * 2.2 + ring + knock).astype(np.float32)
-            out = hit.copy(); k = int(SR * rng.uniform(0.012, 0.022))
-            out[k:] += hit[: len(hit) - k] * 0.35
-            return out / max(1e-6, np.abs(out).max())
-
-        def card_slap(strong=1.0):
-            """A card slapped down on the table: a papery smack with a low thump."""
-            x = tt(0.22)
-            smack = band(noise(0.22), 350, 5000) * np.exp(-x * 55)
-            thump = np.sin(2 * np.pi * 95 * x) * np.exp(-x * 30) * 0.7 * strong
-            out = (smack * 1.6 + thump).astype(np.float32)
-            out[: int(SR * 0.002)] *= np.linspace(0, 1, int(SR * 0.002))
-            return out / max(1e-6, np.abs(out).max())
-
-        def riffle(dur=0.45):
-            """Shuffling the deck: a fast run of card flicks that speeds up and stops."""
-            out = np.zeros(int(SR * (dur + 0.05)), np.float32)
-            k, t = 0, 0.0
-            while t < dur:
-                x = tt(0.012)
-                flick = band(noise(0.012), 2000, 9000) * np.exp(-x * 600)
-                i = int(t * SR); out[i:i + len(flick)] += flick * rng.uniform(0.5, 1.0)
-                t += 0.03 * (1 - 0.6 * t / dur) * rng.uniform(0.8, 1.2); k += 1
-            return out / max(1e-6, np.abs(out).max())
-
-        def glass(pitch=1.0, dur=0.9):
-            """A spoon on a thin tea glass (estikana): bright, slightly detuned partials."""
-            x = tt(dur)
-            out = sum(a * np.sin(2 * np.pi * f * pitch * x) * np.exp(-x * d)
-                      for f, a, d in ((2950, 1.0, 7), (2972, .5, 7.5), (4870, .55, 11), (7050, .3, 16), (9300, .15, 24)))
-            out = out + band(noise(dur), 4000, 10000) * np.exp(-x * 300) * 0.6        # the spoon's touch
-            return (out / max(1e-6, np.abs(out).max())).astype(np.float32)
-
-        def stir(at, clinks=4):
-            t = at
-            for k in range(clinks):
-                put(fx, glass(rng.uniform(0.98, 1.03), 0.6), t, rng.uniform(0.25, 0.4))
-                t += rng.uniform(0.1, 0.15)
-
-        def whistle(dur=0.55):
-            """Referee whistle: ~2.9 kHz with the pea's rattle (fast pitch and volume wobble)."""
-            x = tt(dur)
-            rattle = np.sin(2 * np.pi * 42 * x)
-            f = 2900 + 90 * rattle
-            tone = np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.18 * np.sin(4 * np.pi * np.cumsum(f) / SR)
-            env = np.minimum(1, x / 0.02) * np.minimum(1, (dur - x) / 0.08).clip(0)
-            out = tone * (0.75 + 0.25 * rattle) * env + band(noise(dur), 2500, 6000) * env * 0.12
-            return (out / max(1e-6, np.abs(out).max())).astype(np.float32)
-
-        def tick(accent=False):
-            x = tt(0.06)
-            f = 2100 if accent else 1700
-            out = np.sin(2 * np.pi * f * x) * np.exp(-x * 110) + band(noise(0.06), 3000, 8000) * np.exp(-x * 500) * .4
-            return (out / max(1e-6, np.abs(out).max())).astype(np.float32)
-
-        # -- the story: only table sounds (dominoes, cards, tea glass) and the whistle; no background bed
-        put(fx, domino(0.95), 0.0, 1.0)                            # logo lands: a domino slammed down
-        put(fx, riffle(0.5), 0.15, 0.7)                            # then the deck is shuffled
-        stir(0.62, clinks=2)                                       # a quick stir of the tea
-        put(fx, card_slap(1.2), tl.LOGO_END, 1.0)                  # «جاهز؟»: a card slapped down
-        put(fx, domino(1.05), tl.LOGO_END + 0.05, 0.6)
+        f = Foley(tl.dur, self.ep.get("tm_id", 7))
+        f.intro(tl.LOGO_END)
         for i in range(tl.n):                                      # each club: a domino put down
-            put(fx, domino(1.0 + 0.025 * min(i, 8)), tl.club_t(i), 0.9)
-        put(fx, riffle(), tl.count_start - 0.05, 0.5)              # counter starts: shuffle
+            f.put(f.domino(1.0 + 0.025 * min(i, 8)), tl.club_t(i), 0.9)
+        f.put(f.riffle(), tl.count_start - 0.05, 0.5)              # counter starts: shuffle
         for k in range(COUNT_SECS + 1):
-            put(fx, tick(k in ACCENTS), tl.count_start + k, 0.35 if k in ACCENTS else 0.25)
-        put(fx, glass(1.0), tl.hint_at, 0.5)                       # hint: one clink
-        put(fx, whistle(), tl.count_end + 0.02, 0.45)              # time's up
-        put(fx, card_slap(1.3), tl.reveal, 1.0)                    # the answer, slapped down
-        put(fx, domino(0.9), tl.reveal + 0.08, 0.7)
-        put(fx, glass(1.02), tl.reveal + 0.45, 0.45)
-
-        mix = fx
-        x = np.arange(n) / SR
-        mix *= np.minimum(1, (tl.dur - x) / 0.35).clip(0)                 # fade out only: the first domino must hit
-        mix /= max(1e-6, float(np.abs(mix).max()))
-        mix = np.tanh(2.5 * mix) / np.tanh(2.5) * 0.9           # soft limiter: louder on a phone, no clipping
-        pcm = (np.clip(mix, -1, 1) * 32767).astype(np.int16)
-        with wave.open(str(path), "wb") as wf:
-            wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(SR); wf.writeframes(pcm.tobytes())
-        return path
-
-    # ---- encode -----------------------------------------------------------------------------
-    def render(self, out: Path, ffmpeg: str | None = None, progress=None) -> Path:
-        if ffmpeg is None:
-            import imageio_ffmpeg
-            ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
-        out.parent.mkdir(parents=True, exist_ok=True)
-        wav = self.audio(out.with_suffix(".wav"))
-        cmd = [ffmpeg, "-y", "-loglevel", "error",
-               "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "pipe:0",
-               "-i", str(wav),
-               "-c:v", "libx264", "-profile:v", "high", "-pix_fmt", "yuv420p", "-preset", "medium", "-crf", "19",
-               "-c:a", "aac", "-b:a", "192k", "-ar", str(SR), "-shortest", "-movflags", "+faststart", str(out)]
-        p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-        try:
-            for i in range(self.tl.frames):
-                p.stdin.write(self.frame(i / FPS).tobytes())
-                if progress and i % 90 == 0:
-                    progress(i, self.tl.frames)
-        finally:
-            p.stdin.close()
-            rc = p.wait()
-            wav.unlink(missing_ok=True)
-        if rc != 0:
-            raise RuntimeError(f"ffmpeg failed ({rc})")
-        return out
+            f.put(f.tick(k in ACCENTS), tl.count_start + k, 0.35 if k in ACCENTS else 0.25)
+        f.put(f.glass(1.0), tl.hint_at, 0.5)                       # hint: one clink
+        f.put(f.whistle(), tl.count_end + 0.02, 0.45)              # time's up
+        f.put(f.card_slap(1.3), tl.reveal, 1.0)                    # the answer, slapped down
+        f.put(f.domino(0.9), tl.reveal + 0.08, 0.7)
+        f.put(f.glass(1.02), tl.reveal + 0.45, 0.45)
+        return f.write(path)
