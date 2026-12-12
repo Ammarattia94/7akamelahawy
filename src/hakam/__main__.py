@@ -379,6 +379,10 @@ def youtube_upload(m: dict, video: Path, level: str, state: dict, post: dict | N
             vid = yt.upload_short(video, title, desc, tags)
             (post or state["posts"][-1])["youtube"] = vid
             st.save(state)
+            try:                                     # file it in the page's playlist; never fails the post
+                yt.add_to_playlist(vid, yt.playlist(PLAYLIST, PLAYLIST_ABOUT))
+            except Exception as exc:                 # noqa: BLE001 - e.g. the old upload-only login
+                log.warning("YouTube playlist: %s", exc)
             return f"▶️ YouTube: {YouTube.link(vid)}"
         except Exception as exc:                     # noqa: BLE001 - reported, never fatal
             log.warning("YouTube upload attempt %d failed: %s", attempt, exc)
@@ -386,6 +390,11 @@ def youtube_upload(m: dict, video: Path, level: str, state: dict, post: dict | N
             if "login failed" in err:
                 break
     return f"⚠️ YouTube upload failed: {err[:250]}"
+
+
+PLAYLIST = "حكم القهاوي"
+PLAYLIST_ABOUT = ("تحديات كورة يومية من القهوة ☕⚽ من اللاعب؟ أغلى ولا أرخص؟ مين الغريب؟ خمّن النادي؟ صح ولا غلط؟ "
+                  "جاوب في الكومنتس 👇")
 
 
 def cmd_youtube_latest(args) -> int:

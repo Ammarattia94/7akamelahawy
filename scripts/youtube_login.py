@@ -4,7 +4,11 @@
 
 Opens Google's login page in the browser (choose the YouTube channel, then Allow), catches the answer
 on a local port, and stores YT_CLIENT_ID, YT_CLIENT_SECRET and YT_REFRESH_TOKEN as GitHub Actions
-secrets with the GitHub CLI. Nothing secret is printed or written to disk.
+secrets with the GitHub CLI, plus a copy in anime-football/.env (git-ignored) for the Toon Ammar
+publisher on the same channel. Nothing secret is printed.
+
+Scope "youtube" (upload + playlists). After the login it files every hakam video already posted in the
+«حكم القهاوي» playlist (made if missing).
 """
 from __future__ import annotations
 
@@ -24,7 +28,8 @@ import httpx
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "Ammarattia94/7akamelahawy"
-SCOPE = "https://www.googleapis.com/auth/youtube.upload"
+SCOPE = "https://www.googleapis.com/auth/youtube"
+TOON_ENV = ROOT.parents[1] / "anime-football" / ".env"
 
 
 def main() -> int:
@@ -77,12 +82,33 @@ def main() -> int:
     if r.status_code != 200 or "refresh_token" not in tok:
         print("Google did not return a refresh token:", r.status_code, tok.get("error"), tok.get("error_description"))
         return 1
-    # a quick check that the token can see a channel is not possible with the upload-only scope; the first
-    # upload is the real test.
-    for name, value in (("YT_CLIENT_ID", cid), ("YT_CLIENT_SECRET", csecret), ("YT_REFRESH_TOKEN", tok["refresh_token"])):
+    sys.path.insert(0, str(ROOT / "src"))
+    from hakam.publish.youtube import YouTube
+    yt = YouTube(cid, csecret, tok["refresh_token"])
+    print("Signed in to the YouTube channel:", yt.channel_title() or "?")
+    vals = (("YT_CLIENT_ID", cid), ("YT_CLIENT_SECRET", csecret), ("YT_REFRESH_TOKEN", tok["refresh_token"]))
+    for name, value in vals:
         subprocess.run(["gh", "secret", "set", name, "--repo", REPO], input=value.encode(), check=True)
         print(f"saved GitHub secret {name}")
-    print("Done. The bot will now upload each reel to YouTube Shorts too.")
+    if TOON_ENV.parent.exists():                       # the Toon Ammar films go to the same channel
+        keep = [l for l in (TOON_ENV.read_text(encoding="utf-8").splitlines() if TOON_ENV.exists() else [])
+                if not l.startswith("YT_")]
+        TOON_ENV.write_text("\n".join(keep + [f"{k}={v}" for k, v in vals]) + "\n", encoding="utf-8")
+        print("saved the same login for Toon Ammar (anime-football/.env)")
+    # file everything hakam already posted on YouTube in its playlist
+    from hakam.__main__ import PLAYLIST, PLAYLIST_ABOUT
+    subprocess.run(["git", "-C", str(ROOT), "pull", "-q"], check=False)
+    posts = json.loads((ROOT / "state" / "posted.json").read_text(encoding="utf-8")).get("posts", [])
+    vids = [p["youtube"] for p in posts if p.get("youtube")]
+    pl = yt.playlist(PLAYLIST, PLAYLIST_ABOUT)
+    done = 0
+    for v in vids:
+        try:
+            yt.add_to_playlist(v, pl); done += 1
+        except Exception as exc:                       # noqa: BLE001 - a deleted video, say
+            print("  skipped", v, str(exc)[:120])
+    print(f"Playlist «{PLAYLIST}»: {done} of {len(vids)} videos filed. New ones are added automatically.")
+    print("Done.")
     return 0
 
 
