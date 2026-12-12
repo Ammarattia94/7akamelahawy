@@ -66,7 +66,7 @@ def main() -> int:
         "code_challenge": challenge, "code_challenge_method": "S256"})
     t = threading.Thread(target=lambda: [srv.handle_request() for _ in range(20) if not got], daemon=True)
     t.start()
-    print("Opening Google login in your browser. Choose the حكم القهاوي YouTube channel and click Allow.")
+    print("Opening Google login in your browser. Choose the حكاوي عمار YouTube channel and click Allow.")
     print("(If you see 'Google hasn't verified this app': Advanced -> Go to hakam shorts.)")
     webbrowser.open(url)
     t.join(timeout=600)
@@ -87,14 +87,22 @@ def main() -> int:
     yt = YouTube(cid, csecret, tok["refresh_token"])
     print("Signed in to the YouTube channel:", yt.channel_title() or "?")
     vals = (("YT_CLIENT_ID", cid), ("YT_CLIENT_SECRET", csecret), ("YT_REFRESH_TOKEN", tok["refresh_token"]))
-    for name, value in vals:
-        subprocess.run(["gh", "secret", "set", name, "--repo", REPO], input=value.encode(), check=True)
-        print(f"saved GitHub secret {name}")
-    if TOON_ENV.parent.exists():                       # the Toon Ammar films go to the same channel
+    if TOON_ENV.parent.exists():                       # saved on this PC first, so a network hiccup loses nothing
         keep = [l for l in (TOON_ENV.read_text(encoding="utf-8").splitlines() if TOON_ENV.exists() else [])
                 if not l.startswith("YT_")]
         TOON_ENV.write_text("\n".join(keep + [f"{k}={v}" for k, v in vals]) + "\n", encoding="utf-8")
-        print("saved the same login for Toon Ammar (toonammar/.env)")
+        print("saved the login on this PC (toonammar/.env)")
+    import time
+    for name, value in vals:                           # GitHub secrets; this PC's line to GitHub drops often
+        for attempt in range(6):
+            if subprocess.run(["gh", "secret", "set", name, "--repo", REPO], input=value.encode()).returncode == 0:
+                print(f"saved GitHub secret {name}")
+                break
+            print(f"  GitHub did not answer, trying again ({attempt + 1}/6)...")
+            time.sleep(5)
+        else:
+            print(f"Could not reach GitHub for {name}. The login is kept on this PC; tell Claude to finish it.")
+            return 1
     # file everything hakam already posted on YouTube in its playlist
     from hakam.__main__ import PLAYLIST, PLAYLIST_ABOUT
     subprocess.run(["git", "-C", str(ROOT), "pull", "-q"], check=False)
