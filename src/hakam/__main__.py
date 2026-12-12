@@ -275,7 +275,7 @@ def cmd_publish(args) -> int:
     return 0
 
 
-def youtube_upload(m: dict, video: Path, level: str, state: dict) -> str:
+def youtube_upload(m: dict, video: Path, level: str, state: dict, post: dict | None = None) -> str:
     """The same reel as a YouTube Short, once Instagram has it. A YouTube problem never undoes or
     repeats the Instagram post: it is only reported in the Telegram message."""
     if not os.environ.get("YT_REFRESH_TOKEN"):
@@ -290,7 +290,7 @@ def youtube_upload(m: dict, video: Path, level: str, state: dict) -> str:
     for attempt in (1, 2):
         try:
             vid = yt.upload_short(video, title, desc, tags)
-            state["posts"][-1]["youtube"] = vid
+            (post or state["posts"][-1])["youtube"] = vid
             st.save(state)
             return f"▶️ YouTube: {YouTube.link(vid)}"
         except Exception as exc:                     # noqa: BLE001 - reported, never fatal
@@ -299,6 +299,28 @@ def youtube_upload(m: dict, video: Path, level: str, state: dict) -> str:
             if "login failed" in err:
                 break
     return f"⚠️ YouTube upload failed: {err[:250]}"
+
+
+def cmd_youtube_latest(args) -> int:
+    """Put the most recent Instagram reel on YouTube if it is not there yet (e.g. it went out before
+    YouTube was connected). Video from GitHub Pages, caption from Instagram. Only the latest post."""
+    import httpx
+    from .publish.instagram import Instagram
+    state = st.load()
+    post = state["posts"][-1] if state["posts"] else None
+    if not post or post.get("youtube"):
+        print("nothing to do: the latest post is already on YouTube" if post else "no posts yet")
+        return 0
+    OUT_DIR.mkdir(exist_ok=True)
+    video = OUT_DIR / f"{post['id']}.mp4"
+    r = httpx.get(f"{args.base_url.rstrip('/')}/reels/{post['id']}.mp4", timeout=120, follow_redirects=True)
+    r.raise_for_status(); video.write_bytes(r.content)
+    ig = Instagram(os.environ["IG_USER_ID"], os.environ["IG_ACCESS_TOKEN"], os.environ.get("IG_API_VERSION", ""))
+    caption = ig._call("GET", post["media_id"], fields="caption").get("caption", "")
+    level = {"easy": "سهل", "medium": "متوسط", "hard": "صعب"}.get(post.get("difficulty"), "")
+    line = youtube_upload({"caption": caption}, video, level, state, post)
+    print(line)
+    return 0 if post.get("youtube") else 1
 
 
 def cmd_preview(args) -> int:
@@ -410,6 +432,7 @@ def main(argv: list[str] | None = None) -> int:
     a = sub.add_parser("pool-add"); a.add_argument("names", nargs="+"); a.set_defaults(f=cmd_pool_add)
     r = sub.add_parser("pool-refill"); r.set_defaults(f=cmd_pool_refill)
     t = sub.add_parser("check-token"); t.set_defaults(f=cmd_check_token)
+    y = sub.add_parser("youtube-latest"); y.add_argument("--base-url", required=True); y.set_defaults(f=cmd_youtube_latest)
     args = ap.parse_args(argv)
     return args.f(args)
 
