@@ -181,10 +181,49 @@ def youtube(entry: dict, posted: dict) -> bool:
     return True
 
 
+def check() -> int:
+    """Morning check, hours before the 20:00 post: the Instagram and YouTube logins work and today's film is ready."""
+    bad = []
+    try:
+        ig("GET", os.environ["TOON_IG_USER_ID"], fields="username")
+    except Exception as exc:  # noqa: BLE001
+        bad.append(f"Instagram login for @toonammar does not work: {str(exc)[:200]}")
+    try:
+        upload_toon.login()._access_token()
+    except Exception as exc:  # noqa: BLE001
+        bad.append(f"YouTube login does not work: {str(exc)[:200]}")
+    cfg = yaml.safe_load((TOON / "config.yaml").read_text(encoding="utf-8"))
+    posted = json.loads((TOON / "state" / "posted.json").read_text(encoding="utf-8"))
+    done = {p["id"] for p in posted["posts"]}
+    http = httpx.Client(timeout=60, follow_redirects=True)
+    todo = [x["slug"] for x in cfg["lineup"]["legends"] if x["slug"] not in done]
+    ready_n = 0
+    for slug in todo[:14]:
+        if ready(http, slug):
+            ready_n += 1
+        else:
+            break
+    if ready_n == 0:
+        bad.append("No film is ready for tonight's 20:00 post.")
+    elif ready_n < 3:
+        summary(f"Only {ready_n} film(s) ready in a row: time to make the next batch on the PC.")
+        telegram(f"🎬 Toon Ammar: only {ready_n} film(s) ready. Time to make the next batch on the PC.")
+    for b in bad:
+        print(f"::error::{b}")
+    if bad:
+        telegram("⚠️ Toon Ammar morning check:\n" + "\n".join("• " + b for b in bad))
+        return 1
+    summary(f"Logins work; {ready_n} film(s) ready in a row.")
+    return 0
+
+
 def main() -> int:
     a = argparse.ArgumentParser()
     a.add_argument("--slug", default="")
+    a.add_argument("--check", action="store_true", help="only check the logins and that a film is ready (morning run)")
     args = a.parse_args()
+    if args.check:
+        return check()
     cfg = yaml.safe_load((TOON / "config.yaml").read_text(encoding="utf-8"))
     posted = json.loads((TOON / "state" / "posted.json").read_text(encoding="utf-8"))
     http = httpx.Client(timeout=60, follow_redirects=True)

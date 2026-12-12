@@ -11,6 +11,7 @@ on:
     - cron: "25 18 * * *"
     - cron: "10 19 * * *"
     - cron: "30 21 * * *"
+    - cron: "0 7 * * *"          # 09:00 Cairo: morning check of the logins and the film stock (no posting)
   workflow_dispatch:
     inputs:
       slug:
@@ -49,9 +50,11 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GITHUB_TOKEN: ${{ github.token }}
           SLUG: ${{ inputs.slug }}
-        run: python scripts/post_toon.py --slug "$SLUG"
+          MORNING: ${{ github.event.schedule == '0 7 * * *' }}
+        run: |
+          if [ "$MORNING" = "true" ]; then python scripts/post_toon.py --check; else python scripts/post_toon.py --slug "$SLUG"; fi
       - name: Tell Telegram it failed
-        if: failure()
+        if: failure() && github.event.schedule != '0 7 * * *'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
