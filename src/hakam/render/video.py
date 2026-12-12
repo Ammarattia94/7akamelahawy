@@ -1,11 +1,11 @@
-"""«من اللاعب؟» reel, 1080x1920 at 30 fps, about 23 seconds:
+"""«من اللاعب؟» reel, 1080x1920 at 30 fps, about 22-28 seconds (longer careers take longer):
 
   0-1 s      logo                              a domino slammed, the deck shuffled, a quick tea stir
   1-2 s      «جاهز؟»                           a card slapped on the table
-  2-4.2 s    clubs drop into their slots       a domino clack per club
-  4.3-19.3 s 15 second counter (hint at 7.5 s) soft ticks; card riffle at the start, glass clink at the hint
-  19.3 s     time's up                         referee whistle (the brand's صفّارة)
-  19.7-23 s  reveal: photo, name, market value card slap + domino + glass
+  from 2 s   clubs drop in, one every 0.5 s     a domino clack per club
+  then       15 second counter (hint at 7.5 s) soft ticks; card riffle at the start, glass clink at the hint
+  then       time's up                         referee whistle (the brand's صفّارة)
+  last 3.3 s reveal: photo, name, market value card slap + domino + glass
   no background bed: only table sounds and the whistle
 
 All sound is synthesised in code: no recordings, no licences.
@@ -63,16 +63,16 @@ def paste_c(base, img, cx, cy, scale=1.0, opacity=1.0, sx=None):
 
 
 class Timeline:
-    """Fixed plan (about 23 s); only the club spacing depends on the career length."""
+    """Intro 2 s, then one club every half second, a 15 s counter and the reveal (about 22-28 s)."""
     LOGO_END, READY_END = 1.0, 2.0
-    COUNT_START = 4.3
+    CLUB_GAP = 0.5
 
     def __init__(self, n_clubs: int):
         self.n = n_clubs
-        self.club0, self.pop = 2.15, 0.3
-        self.gap = min(0.42, 1.75 / max(1, n_clubs - 1))       # every club is down by ~4.2 s
+        self.club0, self.pop = 2.15, 0.38
+        self.gap = self.CLUB_GAP                                 # same calm pace for every career
         self.clubs_end = self.club0 + (n_clubs - 1) * self.gap + self.pop
-        self.count_start = self.COUNT_START
+        self.count_start = self.clubs_end + 0.4
         self.hint_at = self.count_start + COUNT_SECS / 2
         self.count_end = self.count_start + COUNT_SECS
         self.reveal = self.count_end + 0.4
