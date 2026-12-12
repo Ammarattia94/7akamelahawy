@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from hakam.__main__ import is_due, wanted_difficulty
+from hakam.__main__ import is_due, open_slot, wanted_difficulty
 from hakam.career import build_path, is_reserve, is_youth, parent_name
 from hakam.episode import difficulty_for, euros, money_ar
 from hakam.render.card import Card, row_split
@@ -122,18 +122,50 @@ def test_rotation():
     assert wanted_difficulty({"posts": [{}] * 4}, CFG) == "medium"
 
 
+SLOTS = {**CFG, "schedule": {**CFG["schedule"], "slots": ["11:00", "16:00", "21:00"], "grace_hours": 3,
+                               "min_gap_hours": 2}}
+
+
+def test_fixed_slots():
+    state = {"posts": []}
+    assert not is_due(state, SLOTS, utc(8, 50))        # 10:50 Cairo: before the first slot
+    assert is_due(state, SLOTS, utc(9, 5))             # 11:05
+    state["posts"].append({"tm_id": 1, "at": utc(9, 6).isoformat()})
+    assert not is_due(state, SLOTS, utc(11))           # 13:00: the 11:00 slot is served
+    assert is_due(state, SLOTS, utc(14, 1))            # 16:01
+    state["posts"].append({"tm_id": 2, "at": utc(14, 3).isoformat()})
+    assert not is_due(state, SLOTS, utc(15))
+    # the 21:00 slot is not served until 00:30: too late, skipped
+    assert is_due(state, SLOTS, utc(21))               # 23:00, still inside grace
+    assert not is_due(state, SLOTS, utc(22, 30, day=10))   # 00:30: grace is over
+    assert open_slot(SLOTS, utc(22, 30)) is None
+    assert open_slot(SLOTS, utc(20)).hour == 21        # late slot found from the next local day too
+    # a late post for one slot does not let the next slot double up within the minimum gap
+    state["posts"].append({"tm_id": 3, "at": utc(8, 0, day=11).isoformat()})   # 10:00 (manual)
+    assert not is_due(state, SLOTS, utc(9, 10, day=11))   # 11:10: posted 30+ min before... gap rule
+    assert is_due(state, SLOTS, utc(10, 1, day=11))       # 12:01: two hours since, slot still open
+
+
 # ---- layout ---------------------------------------------------------------------------------------
 def test_row_split():
-    assert row_split(2) == [2] and row_split(4) == [4]
-    assert row_split(5) == [3, 2] and row_split(7) == [4, 3] and row_split(8) == [4, 4]
-    assert row_split(9) == [3, 3, 3] and row_split(12) == [4, 4, 4]
+    assert row_split(2) == [2] and row_split(3) == [3] and row_split(4) == [2, 2]
+    assert row_split(5) == [3, 2] and row_split(7) == [3, 2, 2] and row_split(9) == [3, 3, 3]
+    assert row_split(10) == [4, 3, 3] and row_split(12) == [4, 4, 4]
 
 
-def test_layout_stays_on_canvas_and_snakes():
-    ep = {"career": [{"crest": "x", "year": 2000 + i, "loan": False} for i in range(10)]}
-    c = Card(ep)
+def test_layout_stays_in_instagram_safe_zone_and_snakes():
+    from hakam.render.card import BUTTONS_X, BUTTONS_Y, SAFE_BOTTOM, SAFE_TOP
+    for n in range(2, 13):
+        c = Card({"career": [{"crest": "x", "year": 2000 + i, "loan": False} for i in range(n)]})
+        r = c.COIN * c.scale / 2
+        for i in range(n):
+            x, y = c.coin_pos(i)
+            assert SAFE_TOP < y - r and y + r + 60 < SAFE_BOTTOM          # coin + year label
+            assert x + r < (BUTTONS_X if y + r > BUTTONS_Y else 1060) and x - r > 20
+        assert c.clubs_bottom < c.PCY - c.RING_R                          # photo sits under the clubs
+        assert c.PCY + c.RING_R + 45 < SAFE_BOTTOM                        # ring + tier pill above caption
+    c = Card({"career": [{"crest": "x", "year": 2000 + i, "loan": False} for i in range(10)]})
     xs = [c.coin_pos(i)[0] for i in range(10)]
-    assert all(80 < x < 1000 for x in xs)
     assert xs[0] > xs[3]          # first row right to left
     assert xs[4] < xs[6]          # second row snakes back left to right
 

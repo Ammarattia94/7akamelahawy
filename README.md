@@ -1,10 +1,10 @@
 # حكم القهاوي bot
 
-Posts a «من اللاعب؟» reel to Instagram every 5 hours (about 11:00, 16:00 and 21:00 Cairo time), fully automatically and for free.
+Posts a «من اللاعب؟» reel to Instagram three times a day (11:00, 16:00 and 21:00 Cairo time), fully automatically and for free.
 
 **Two halves**, because Transfermarkt answers home connections but blocks GitHub's servers:
 - **This PC** (Windows scheduled task `hakam-bot queue`, every 6 hours and at logon) fetches players from Transfermarkt, writes the text, and pushes ready episodes to `queue/`. It keeps 15 ready, about 5 days of reels.
-- **GitHub Actions** renders the next queued episode and posts it every 5 hours. If the queue runs out, you get one Telegram message every 12 hours instead of failures.
+- **GitHub Actions** renders the next queued episode and posts it at each slot. A watcher workflow (`watch.yml`) stays awake and starts the post run on time, because GitHub's own schedule often runs hours late. A slot missed by more than 3 hours is skipped. If the queue runs out, you get one Telegram message every 12 hours instead of failures.
 
 For each reel:
 1. a player is picked from `players.yaml`, rotating سهل / متوسط / صعب and never repeating one. When fewer than 30 are left, the pool refills itself from Transfermarkt squads (Egyptian, Saudi and the big European leagues);

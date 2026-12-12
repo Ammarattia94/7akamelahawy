@@ -1,9 +1,10 @@
 """«من اللاعب؟» reel, 1080x1920 at 30 fps, about 15-20 seconds, made for loops and retention:
 
-  1) clubs pop in one by one along the path (a pop per club)
+  1) the empty path is there from the first frame; clubs pop into their slots one by one
   2) a 10 second counter with a progress ring: 0-3 أسطورة · 4-6 جيد · 7-10 عادي
      halfway, the level badge flips to a hint (position + flag)
-  3) buzzer, then the reveal: sharp photo (or club crest) + name banner + market value
+  3) buzzer, then the reveal: round sharp photo + name banner + market value, all above Instagram's
+     caption area (see card.py for the zones Instagram covers)
 
 Sound is synthesised (no music licences needed).
 """
@@ -87,18 +88,25 @@ class Reel:
         return Card._pill(name, 48, fill, tc, bh=76)
 
     @functools.lru_cache(maxsize=None)
-    def name_banner(self):
+    def name_banner(self, max_w: int = 780):
+        """Name + current club. Fonts shrink until the banner fits max_w (stays clear of the
+        like/comment column on the right)."""
         name, club = self.ep["name_ar"], self.ep["club_ar"]
-        nf, cf, pad = 84, 50, 30
-        nw = T.width(RAKKAS, name, nf, None); cw = T.width(CAIRO, club, cf, 900)
-        bw = int(max(nw, cw)) + 150; bh = 225
+        nf, cf, pad = 84, 48, 30
+        while True:
+            nw = T.width(RAKKAS, name, nf, None); cw = T.width(CAIRO, club, cf, 900)
+            bw = int(max(nw, cw)) + 120
+            if bw <= max_w or nf <= 50:
+                break
+            nf -= 4; cf = max(34, cf - 2)
+        bw = min(bw, max_w); bh = 215
         img = Image.new("RGBA", (bw + 2 * pad, bh + 2 * pad), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
         x0 = y0 = pad; cx = x0 + bw // 2
         d.rounded_rectangle([x0 - 8, y0 - 8, x0 + bw + 8, y0 + bh + 8], radius=40, outline=INK + (255,), width=7)
         d.rounded_rectangle([x0, y0, x0 + bw, y0 + bh], radius=34, fill=GREENL + (255,), outline=BRASS + (255,), width=8)
-        T.blit(img, (cx, y0 + 80), RAKKAS, name, nf, None, BRASS, anchor="mm", soff=5)
-        d.line([x0 + 55, y0 + 140, x0 + bw - 55, y0 + 140], fill=BRASS + (255,), width=3)
-        T.blit(img, (cx, y0 + 182), CAIRO, club, cf, 900, CREAM, anchor="mm", soff=4)
+        T.blit(img, (cx, y0 + 76), RAKKAS, name, nf, None, BRASS, anchor="mm", soff=5)
+        d.line([x0 + 55, y0 + 134, x0 + bw - 55, y0 + 134], fill=BRASS + (255,), width=3)
+        T.blit(img, (cx, y0 + 174), CAIRO, club, cf, 900, CREAM, anchor="mm", soff=4)
         return img
 
     @functools.lru_cache(maxsize=None)
@@ -107,15 +115,16 @@ class Reel:
         return Card._pill(f"القيمة السوقية: {mv}", 38, BRASS, INK) if mv else None
 
     def ring(self, base, frac, col):
+        """Counter ring hugging the round photo, with a cream head on the moving end."""
         c = self.card
-        R = int(max(c.PW, c.PH) * 0.53); box = [c.PCX - R, c.PCY - R, c.PCX + R, c.PCY + R]
+        R = c.RING_R; box = [c.PCX - R, c.PCY - R, c.PCX + R, c.PCY + R]
         ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
-        d.arc(box, 0, 360, fill=(255, 255, 255, 40), width=16)
+        d.arc(box, 0, 360, fill=(255, 255, 255, 45), width=16)
         if frac > 0:
             d.arc(box, -90, -90 + 360 * clamp(frac), fill=col + (255,), width=18)
             ang = math.radians(-90 + 360 * clamp(frac))
             hx, hy = c.PCX + R * math.cos(ang), c.PCY + R * math.sin(ang)
-            d.ellipse([hx - 14, hy - 14, hx + 14, hy + 14], fill=CREAM + (255,), outline=INK + (255,), width=3)
+            d.ellipse([hx - 15, hy - 15, hx + 15, hy + 15], fill=CREAM + (255,), outline=INK + (255,), width=3)
         base.alpha_composite(ov)
 
     def badge(self, base, t):
@@ -131,29 +140,44 @@ class Reel:
         return True
 
     # ---- frames -----------------------------------------------------------------------------
+    REVEAL_TOP = 528            # the reveal darkens everything below the header + hint
+    REVEAL_D = 470              # revealed photo diameter
+
+    def reveal_layout(self):
+        """Photo, name banner, value pill, handle: stacked inside y 528-1540."""
+        ph = self.REVEAL_D + 32
+        y_photo = self.REVEAL_TOP + 26 + ph // 2
+        y_name = y_photo + ph // 2 + 18 + 137
+        y_fact = y_name + 137 + 52
+        y_handle = y_fact + 76
+        return y_photo, y_name, y_fact, y_handle
+
     def frame(self, t: float) -> Image.Image:
         tl, c = self.tl, self.card
-        if t < tl.count_start:                                   # clubs entering
+        q = int(c.D * 0.62)
+        if t < tl.count_start:                                   # clubs filling their slots
             base = self.base_static.copy(); d = ImageDraw.Draw(base)
             shown = sum(1 for i in range(tl.n) if t >= tl.club_t(i))
             c.draw_connectors(d, shown - 1)
             for i in range(shown):
                 tp = seg(t, tl.club_t(i), tl.club_t(i) + tl.pop)
                 c.place_coin(base, i, pop=max(0.05, eob(tp)) if tp < 1 else 1.0)
-            paste_c(base, glyph("؟", 260, CREAM), c.PCX, c.PCY)
+            self.ring(base, 0, BRASS)
+            paste_c(base, glyph("؟", q, CREAM), c.PCX, c.PCY)
         elif t < tl.reveal:
             base = (self.base_full_nobadge if t >= tl.hint_at - 0.2 else self.base_full).copy()
             self.badge(base, t)
+            num = int(c.D * 0.5)
             if t < tl.count_end:                                 # counter
                 el = t - tl.count_start; sec = min(COUNT_SECS, int(el))
                 name, fill, tc = next((n, f, k) for lim, n, f, k in TIERS if sec < lim)
                 self.ring(base, el / COUNT_SECS, fill)
                 sub = el - int(el); pop = 1.0 + 0.14 * (1 - clamp(sub * 4))
-                paste_c(base, glyph(ar_num(sec), 210, CREAM, rtl=False), c.PCX, c.PCY - 24, scale=pop)
-                paste_c(base, self.tier_pill(name, fill, tc), c.PCX, c.PCY + 150 * c.PH / 470)
+                paste_c(base, glyph(ar_num(sec), num, CREAM, rtl=False), c.PCX, c.PCY - c.D * 0.05, scale=pop)
+                paste_c(base, self.tier_pill(name, fill, tc), c.PCX, c.PCY + c.RING_R)
             else:                                                # buzzer hold
                 self.ring(base, 1.0, GREY)
-                paste_c(base, glyph(ar_num(COUNT_SECS), 210, CREAM, rtl=False), c.PCX, c.PCY - 24)
+                paste_c(base, glyph(ar_num(COUNT_SECS), num, CREAM, rtl=False), c.PCX, c.PCY - c.D * 0.05)
                 fl = seg(t, tl.count_end, tl.count_end + 0.15)
                 if fl < 1:
                     base.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(120 * (1 - fl)))))
@@ -161,21 +185,32 @@ class Reel:
             base = self.base_full_nobadge.copy()
             paste_c(base, c.hint_badge(), W // 2, c.BADGE_Y)
             rp = t - tl.reveal
-            base.alpha_composite(Image.new("RGBA", (W, H), DEEP + (int(205 * seg(t, tl.reveal, tl.reveal + 0.4)),)))
+            dim = Image.new("RGBA", (W, H - self.REVEAL_TOP), DEEP + (int(232 * seg(t, tl.reveal, tl.reveal + 0.4)),))
+            base.alpha_composite(dim, (0, self.REVEAL_TOP))
+            y_photo, y_name, y_fact, y_handle = self.reveal_layout()
             fade = seg(t, tl.reveal, tl.reveal + 0.5)
-            paste_c(base, c.photo_reveal(), c.PCX, c.PCY - 60, scale=0.88 + 0.24 * eob(fade), opacity=fade)
+            paste_c(base, c.photo_reveal(self.REVEAL_D), W // 2, y_photo, scale=0.86 + 0.14 * eob(fade), opacity=fade)
             if rp < 0.18:
                 base.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(150 * (1 - rp / 0.18)))))
             nb = seg(t, tl.reveal + 0.35, tl.reveal + 0.7)
             if nb > 0:
-                paste_c(base, self.name_banner(), c.PCX, 1450, scale=0.9 + 0.1 * eob(nb), opacity=nb)
+                paste_c(base, self.name_banner(), W // 2, y_name, scale=0.9 + 0.1 * eob(nb), opacity=nb)
             fp = seg(t, tl.reveal + 0.8, tl.reveal + 1.1)
             if fp > 0 and self.fact_pill() is not None:
-                paste_c(base, self.fact_pill(), c.PCX, 1640, scale=0.9 + 0.1 * eob(fp), opacity=fp)
+                paste_c(base, self.fact_pill(), W // 2, y_fact, scale=0.9 + 0.1 * eob(fp), opacity=fp)
+            hp = seg(t, tl.reveal + 1.2, tl.reveal + 1.6)
+            if hp > 0:
+                paste_c(base, self.handle(), W // 2, y_handle, opacity=hp)
         fout = seg(t, tl.dur - 0.3, tl.dur)
         if fout > 0:
             base.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, int(255 * fout))))
         return base.convert("RGB")
+
+    @functools.lru_cache(maxsize=None)
+    def handle(self):
+        img = Image.new("RGBA", (700, 70), (0, 0, 0, 0))
+        T.blit(img, (350, 35), CAIRO, "تابعنا لتحدي جديد كل يوم", 34, 800, BRASS, anchor="mm", soff=3)
+        return img
 
     # ---- sound ------------------------------------------------------------------------------
     def audio(self, path: Path) -> Path:

@@ -18,7 +18,7 @@ import os
 import random
 import shutil
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -59,14 +59,39 @@ def in_active_hours(cfg: dict, now: datetime) -> bool:
     return a <= t < b if a < b else (t >= a or t < b)
 
 
+def open_slot(cfg: dict, now: datetime) -> datetime | None:
+    """The posting slot (config.yaml -> schedule.slots, Cairo times) that is open now: it opened
+    at most `grace_hours` ago. A slot missed for longer than that is skipped, not posted late."""
+    sch = cfg["schedule"]
+    tz = ZoneInfo(sch["timezone"])
+    local = now.astimezone(tz)
+    grace = float(sch.get("grace_hours", 3)) * 3600
+    best = None
+    for back in (0, 1):                                   # a late-night slot may belong to yesterday
+        day = (local - timedelta(days=back)).date()
+        for hhmm in sch["slots"]:
+            h, m = map(int, hhmm.split(":"))
+            at = datetime(day.year, day.month, day.day, h, m, tzinfo=tz)
+            if 0 <= (local - at).total_seconds() < grace and (best is None or at > best):
+                best = at
+    return best
+
+
 def is_due(state: dict, cfg: dict, now: datetime) -> bool:
-    """Due inside the active hours once `interval_hours` have passed since the last reel
-    (10 minutes early is fine: the 20-minute schedule is never exact)."""
+    """With schedule.slots: due once a slot opens, until a reel goes out for it. Otherwise: inside
+    the active hours once `interval_hours` have passed since the last reel."""
+    last = max((datetime.fromisoformat(p["at"]) for p in state["posts"]), default=None)
+    if cfg["schedule"].get("slots"):
+        slot = open_slot(cfg, now)
+        if slot is None:
+            return False
+        min_gap = float(cfg["schedule"].get("min_gap_hours", 2)) * 3600
+        # 30 minutes early counts for the slot (a manual post just before it, say)
+        return last is None or (last < slot - timedelta(minutes=30) and (now - last).total_seconds() >= min_gap)
     if not in_active_hours(cfg, now):
         return False
-    if not state["posts"]:
+    if last is None:
         return True
-    last = max(datetime.fromisoformat(p["at"]) for p in state["posts"])
     gap = float(cfg["schedule"].get("interval_hours", 5)) * 3600 - 600
     return (now - last).total_seconds() >= gap
 

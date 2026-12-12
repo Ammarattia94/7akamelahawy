@@ -1,0 +1,52 @@
+name: Watch the clock
+# GitHub's own schedule runs late on this repo (often 1.5-2 hours between "every 20 minutes" runs,
+# sometimes nothing for an evening), so reels went out late or not at all. This job stays awake
+# instead: it checks every 2 minutes whether a slot in config.yaml -> schedule.slots is open and
+# starts "Post reel" the moment one is. Each run lasts about 5h40; the hourly start below queues the
+# next one behind it (only one waits; GitHub cancels older waiting ones), so one is nearly always
+# watching. The 20-minute schedule in post.yml stays as a backup; the publish guard stops doubles.
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write          # to start post.yml
+
+concurrency:
+  group: watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install the packages (three tries)
+        run: pip install -r requirements.txt || { sleep 15; pip install -r requirements.txt; } || { sleep 45; pip install -r requirements.txt; }
+      - name: Watch for the next slot
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: src
+        run: |
+          end=$(( $(date +%s) + 5*3600 + 40*60 ))
+          while [ "$(date +%s)" -lt "$end" ]; do
+            git pull -q --ff-only || true                       # latest state/posted.json
+            if GITHUB_OUTPUT=/dev/null python -m hakam check 2>/dev/null | grep -q '^run=true'; then
+              busy=$(gh run list -w post.yml -L 10 --json status -q '[.[] | select(.status != "completed")] | length' || echo 1)
+              if [ "$busy" = "0" ]; then
+                echo "$(TZ=Africa/Cairo date '+%H:%M') Cairo: a slot is open, starting Post reel"
+                gh workflow run post.yml -f dry_run=false -f force=false -f player= -f attempt=1 || true
+                sleep 900                                       # give it time to post and commit
+                continue
+              fi
+            fi
+            sleep 120
+          done

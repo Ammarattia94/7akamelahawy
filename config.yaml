@@ -11,9 +11,15 @@ photo:
 
 schedule:
   timezone: "Africa/Cairo"
-  interval_hours: 5              # a reel every 5 hours...
-  active_from: "11:00"           # ...but only between these Cairo times (no posts while people sleep)
-  active_until: "00:30"          # -> about 11:00, 16:00, 21:00
+  # Fixed posting times (Cairo). The watcher workflow starts the post run when a slot opens; a slot
+  # GitHub could not serve within grace_hours is skipped rather than posted at a strange hour.
+  slots: ["11:00", "16:00", "21:00"]
+  grace_hours: 3
+  min_gap_hours: 2               # never two reels closer than this
+  # used only if slots is removed: a reel every interval_hours inside the active hours
+  interval_hours: 5
+  active_from: "11:00"
+  active_until: "00:30"
   # difficulty rotation, one step per post
   rotation: ["easy", "medium", "hard", "medium"]
 
