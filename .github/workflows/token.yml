@@ -1,4 +1,4 @@
-name: Instagram token check
+name: Instagram token check (and YouTube login)
 
 # Weekly: refreshes an Instagram-Login token (they expire after 60 days) and confirms the
 # token still works. If this fails, GitHub emails you, so you hear about it before posts stop.
@@ -45,4 +45,7 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_API_VERSION: ${{ vars.IG_API_VERSION }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: python -m hakam check-token

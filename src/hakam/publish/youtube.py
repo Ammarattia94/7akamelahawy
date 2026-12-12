@@ -62,6 +62,18 @@ class YouTube:
             log.warning("YouTube kept video %s %s (not public)", vid, privacy)
         return vid
 
+    def check(self) -> None:
+        """Opens an upload session (the exact call an upload starts with) and sends no video, so
+        nothing is created; the unused session simply expires. Raises if the login or the API is off."""
+        token = self._access_token()
+        meta = {"snippet": {"title": "check", "categoryId": SPORTS}, "status": {"privacyStatus": "private"}}
+        r = self.http.post(UPLOAD_URL, params={"uploadType": "resumable", "part": "snippet,status"},
+                           headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json; charset=UTF-8",
+                                    "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": "1000000"},
+                           content=json.dumps(meta).encode())
+        if r.status_code != 200 or "location" not in r.headers:
+            raise YouTubeError(f"YouTube would refuse an upload ({r.status_code}): {r.text[:400]}")
+
     @staticmethod
     def link(video_id: str) -> str:
         return f"https://youtube.com/shorts/{video_id}"

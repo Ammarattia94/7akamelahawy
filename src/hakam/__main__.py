@@ -7,7 +7,7 @@
   python -m hakam prepare --count N     fetch episodes ahead into queue/ (if Transfermarkt blocks the cloud)
   python -m hakam pool-add "Name" ...   find players on Transfermarkt and add them to players.yaml
   python -m hakam pool-refill           add players from league squads now (also automatic when low)
-  python -m hakam check-token           confirm the Instagram token works
+  python -m hakam check-token           confirm the Instagram token (and the YouTube login) work
 """
 from __future__ import annotations
 
@@ -383,6 +383,10 @@ def cmd_check_token(args) -> int:
     from .publish.instagram import Instagram
     ig = Instagram(os.environ["IG_USER_ID"], os.environ["IG_ACCESS_TOKEN"], os.environ.get("IG_API_VERSION", ""))
     print("token ok for", ig.check().get("username"))
+    if os.environ.get("YT_REFRESH_TOKEN"):
+        from .publish.youtube import YouTube
+        YouTube(os.environ["YT_CLIENT_ID"], os.environ["YT_CLIENT_SECRET"], os.environ["YT_REFRESH_TOKEN"]).check()
+        print("youtube ok: login works and uploads are allowed")
     return 0
 
 
