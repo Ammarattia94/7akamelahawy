@@ -213,8 +213,8 @@ def check() -> int:
         bad.append("No film is ready for tonight's 20:00 post.")
     elif ready_n + approved < 7:
         msg = (f"🎬 Toon Ammar: {ready_n} film(s) ready ({ready_n} days of posts), {approved} being made."
-               + (f"\n{wait_ok} stories wait for your OK: move them to '2 - Approved' in the Toon Stories folder."
-                  if wait_ok else "\nTime to write the next stories."))
+               + (f"\n{wait_ok} stories are written and wait for the fact-check (then the PC makes them)."
+                  if wait_ok else "\nTime to write the next stories: open Claude and say 'write the next toon batch'."))
         summary(msg)
         telegram(msg)
     for b in bad:
