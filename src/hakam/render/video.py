@@ -1,12 +1,12 @@
 """«من اللاعب؟» reel, 1080x1920 at 30 fps, about 23 seconds:
 
-  0-1 s      logo                              tea spoon stirring in a glass
+  0-1 s      logo                              a domino slammed, the deck shuffled, a quick tea stir
   1-2 s      «جاهز؟»                           a card slapped on the table
   2-4.2 s    clubs drop into their slots       a domino clack per club
   4.3-19.3 s 15 second counter (hint at 7.5 s) soft ticks; card riffle at the start, glass clink at the hint
   19.3 s     time's up                         referee whistle (the brand's صفّارة)
-  19.7-23 s  reveal: photo, name, market value card slap + crowd
-  a quiet café murmur (with the odd far-off domino and glass) runs underneath
+  19.7-23 s  reveal: photo, name, market value card slap + domino + glass
+  no background bed: only table sounds and the whistle
 
 All sound is synthesised in code: no recordings, no licences.
 """
@@ -262,13 +262,11 @@ class Reel:
         return img
 
     # ---- sound: domino, cards and tea ---------------------------------------------------------
-    SFX_VOL = 0.6            # effects sit a bit lower; the café bed fills the gaps
 
     def audio(self, path: Path) -> Path:
         tl = self.tl
         n = int(SR * tl.dur)
         fx = np.zeros(n, np.float32)       # the foreground effects
-        bed = np.zeros(n, np.float32)      # the café in the background
         rng = np.random.default_rng(self.ep.get("tm_id", 7))
 
         def put(track, sig, t, vol=1.0):
@@ -351,40 +349,26 @@ class Reel:
             out = np.sin(2 * np.pi * f * x) * np.exp(-x * 110) + band(noise(0.06), 3000, 8000) * np.exp(-x * 500) * .4
             return (out / max(1e-6, np.abs(out).max())).astype(np.float32)
 
-        def crowd(dur=2.6):
-            x = tt(dur)
-            env = np.minimum(1, x / 0.35) * np.exp(-1.1 * x)
-            return (band(noise(dur), 300, 3000) * env).astype(np.float32)
-
-        # -- the café underneath: murmur that breathes, plus far-off dominoes and glasses
-        mur = band(noise(tl.dur), 180, 1100)
-        lfo = 0.75 + 0.15 * np.sin(2 * np.pi * 0.23 * tt(tl.dur) + 1.3) + 0.1 * np.sin(2 * np.pi * 0.61 * tt(tl.dur))
-        bed += (mur / max(1e-6, np.abs(mur).max()) * lfo[: n] * 0.16)[: n]
-        t = rng.uniform(0.6, 1.4)
-        while t < tl.dur - 0.5:
-            if rng.random() < 0.6:
-                put(bed, domino(rng.uniform(0.85, 1.1)), t, rng.uniform(0.06, 0.11))
-            else:
-                put(bed, glass(rng.uniform(0.9, 1.1), 0.6), t, rng.uniform(0.03, 0.06))
-            t += rng.uniform(0.9, 2.2)
-
-        # -- the story
-        stir(0.08)                                                 # logo: tea being stirred
-        put(fx, card_slap(), tl.LOGO_END + 0.02, 0.9)              # «جاهز؟»
+        # -- the story: only table sounds (dominoes, cards, tea glass) and the whistle; no background bed
+        put(fx, domino(0.95), 0.0, 1.0)                            # logo lands: a domino slammed down
+        put(fx, riffle(0.5), 0.15, 0.7)                            # then the deck is shuffled
+        stir(0.62, clinks=2)                                       # a quick stir of the tea
+        put(fx, card_slap(1.2), tl.LOGO_END, 1.0)                  # «جاهز؟»: a card slapped down
+        put(fx, domino(1.05), tl.LOGO_END + 0.05, 0.6)
         for i in range(tl.n):                                      # each club: a domino put down
-            put(fx, domino(1.0 + 0.025 * min(i, 8)), tl.club_t(i), 0.8)
-        put(fx, riffle(), tl.count_start - 0.05, 0.45)             # counter starts: shuffle
+            put(fx, domino(1.0 + 0.025 * min(i, 8)), tl.club_t(i), 0.9)
+        put(fx, riffle(), tl.count_start - 0.05, 0.5)              # counter starts: shuffle
         for k in range(COUNT_SECS + 1):
-            put(fx, tick(k in ACCENTS), tl.count_start + k, 0.4 if k in ACCENTS else 0.3)
-        put(fx, glass(1.0), tl.hint_at, 0.45)                      # hint: one clink
-        put(fx, whistle(), tl.count_end + 0.02, 0.75)              # time's up
+            put(fx, tick(k in ACCENTS), tl.count_start + k, 0.35 if k in ACCENTS else 0.25)
+        put(fx, glass(1.0), tl.hint_at, 0.5)                       # hint: one clink
+        put(fx, whistle(), tl.count_end + 0.02, 0.45)              # time's up
         put(fx, card_slap(1.3), tl.reveal, 1.0)                    # the answer, slapped down
-        put(fx, domino(0.9), tl.reveal + 0.06, 0.5)
-        put(fx, crowd(), tl.reveal + 0.08, 0.35)
+        put(fx, domino(0.9), tl.reveal + 0.08, 0.7)
+        put(fx, glass(1.02), tl.reveal + 0.45, 0.45)
 
-        mix = fx * self.SFX_VOL + bed
+        mix = fx
         x = np.arange(n) / SR
-        mix *= np.minimum(1, x / 0.15) * np.minimum(1, (tl.dur - x) / 0.35).clip(0)
+        mix *= np.minimum(1, (tl.dur - x) / 0.35).clip(0)                 # fade out only: the first domino must hit
         mix /= max(1e-6, float(np.abs(mix).max()))
         mix = np.tanh(2.5 * mix) / np.tanh(2.5) * 0.9           # soft limiter: louder on a phone, no clipping
         pcm = (np.clip(mix, -1, 1) * 32767).astype(np.int16)
