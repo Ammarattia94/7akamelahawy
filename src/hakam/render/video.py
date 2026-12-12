@@ -6,7 +6,7 @@
   3) buzzer, then the reveal: round sharp photo + name banner + market value, all above Instagram's
      caption area (see card.py for the zones Instagram covers)
 
-Sound is synthesised (no music licences needed).
+Sound is synthesised (no music licences needed): a calm, tense music bed under quieter effects.
 """
 from __future__ import annotations
 
@@ -213,6 +213,86 @@ class Reel:
         return img
 
     # ---- sound ------------------------------------------------------------------------------
+    BPM = 92
+    MUSIC_VOL = 1.0          # the music bed
+    SFX_VOL = 0.6            # pops, ticks, buzzer, reveal: quieter so the music carries the reel
+
+    def music(self, n: int) -> np.ndarray:
+        """Calm but tense bed, A minor: soft pad + plucked arpeggio + low pulse. It thickens during
+        the counter, cuts for the buzzer and resolves to A major on the reveal."""
+        tl = self.tl
+        out = np.zeros(n, np.float32)
+        beat = 60 / self.BPM
+
+        def hz(midi):
+            return 440.0 * 2 ** ((midi - 69) / 12)
+
+        def add(sig, t):
+            i = int(t * SR)
+            if i >= n:
+                return
+            j = min(n, i + len(sig)); out[i:j] += sig[: j - i]
+
+        def pad(midis, t0, dur, vol):
+            m = int(SR * dur); tt = np.arange(m) / SR
+            env = np.minimum(1, tt / 0.6) * np.minimum(1, (dur - tt) / 0.5).clip(0)
+            sig = np.zeros(m, np.float32)
+            for k in midis:
+                f = hz(k)
+                for det in (-0.12, 0.12):                       # slight chorus
+                    ph = 2 * np.pi * f * (1 + det / 100) * tt
+                    sig += (np.sin(ph) + 0.25 * np.sin(2 * ph) + 0.08 * np.sin(3 * ph)).astype(np.float32)
+            add(sig * env * vol / len(midis), t0)
+
+        def pluck(midi, t0, vol, decay=5.5, dur=1.2):
+            m = int(SR * dur); tt = np.arange(m) / SR; f = hz(midi)
+            sig = (np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(4 * np.pi * f * tt)) * np.exp(-decay * tt)
+            sig *= np.minimum(1, tt / 0.004)
+            add((sig * vol).astype(np.float32), t0)
+
+        def thump(t0, vol):
+            m = int(SR * 0.35); tt = np.arange(m) / SR
+            f = 45 + 70 * np.exp(-tt * 28)
+            add((np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 9) * vol).astype(np.float32), t0)
+
+        # i - VI - iv - V (Am F Dm E): the E major chord keeps it unresolved until the reveal
+        prog = [(57, [57, 60, 64]), (53, [53, 57, 60]), (50, [50, 53, 57]), (52, [52, 56, 59])]
+        bar = 4 * beat
+        t, k = 0.0, 0
+        while t < tl.count_end:
+            root, chord = prog[k % 4]
+            counting = t >= tl.count_start
+            pad([c for c in chord], t, bar + 0.4, 0.07 if counting else 0.055)
+            pad([root - 12], t, bar + 0.4, 0.05)
+            for b in range(4):
+                tb = t + b * beat
+                if tb >= tl.count_end:
+                    break
+                thump(tb, 0.20 if b in (0, 2) else (0.12 if counting else 0.0))
+                pluck(root - 24, tb, 0.10, decay=4)
+                # arpeggio in eighths; during the counter it climbs an octave higher on the off-beats
+                arp = chord + [chord[1] + 12]
+                for e in range(2):
+                    te = tb + e * beat / 2
+                    if te < tl.count_end:
+                        note = arp[(b * 2 + e) % 4] + 12 + (12 if counting and e == 1 else 0)
+                        pluck(note, te, 0.045 if counting else 0.035)
+            t += bar; k += 1
+        cut = int(tl.count_end * SR)                     # silence under the buzzer
+        fade = int(0.12 * SR)
+        out[cut - fade:cut] *= np.linspace(1, 0, fade)
+        out[cut:] = 0
+        # reveal: A major, warm pad + rising bell arpeggio
+        rv = tl.reveal
+        pad([57, 61, 64, 69], rv, tl.dur - rv, 0.075)
+        pad([45], rv, tl.dur - rv, 0.05)
+        thump(rv, 0.24)
+        for i, note in enumerate([69, 73, 76, 81, 85]):
+            pluck(note, rv + 0.12 + i * 0.14, 0.05, decay=3, dur=2.0)
+        fi = int(0.4 * SR)
+        out[:fi] *= np.linspace(0, 1, fi)                # soft start
+        return out * self.MUSIC_VOL
+
     def audio(self, path: Path) -> Path:
         tl = self.tl
         n = int(SR * tl.dur); track = np.zeros(n, np.float32)
@@ -243,7 +323,10 @@ class Reel:
         add(tone(190, 0.55, 0.6, 3.2, square=True) + tone(240, 0.55, 0.5, 3.2), tl.count_end + 0.02)
         add(np.concatenate([tone(784, 0.10, 0.5, 10), tone(1047, 0.10, 0.5, 9), tone(1568, 0.6, 0.55, 5)]), tl.reveal)
         add(crowd(), tl.reveal + 0.05)
-        pcm = (np.clip(track, -1, 1) * 32767).astype(np.int16)
+        mix = track * self.SFX_VOL + self.music(n)
+        mix /= max(1e-6, float(np.abs(mix).max()))
+        mix = np.tanh(2.0 * mix) / np.tanh(2.0) * 0.92                # gentle limiter: fuller, no clipping
+        pcm = (np.clip(mix, -1, 1) * 32767).astype(np.int16)
         with wave.open(str(path), "wb") as wf:
             wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(SR); wf.writeframes(pcm.tobytes())
         return path
