@@ -48,14 +48,20 @@ def fit_px(font, text, px, wght, max_w, floor):
     return px
 
 
-def player_tile(ep: dict, w: int, d: int, tag: int | None = None, name_px: int = 50) -> Image.Image:
-    """Round photo + Arabic name on a dark card; optional red number tag (١، ٢ ...)."""
+def player_tile(ep: dict, w: int, d: int, tag: int | None = None, name_px: int = 50,
+                mono: bool = False) -> Image.Image:
+    """Round photo + Arabic name on a dark card; optional red number tag (١، ٢ ...).
+    mono: black-and-white photo, so a shirt can't give a club away."""
     pad = max(10, d // 18)
     h = d + 2 * pad + 96
     img = Image.new("RGBA", (w, h), (0, 0, 0, 0)); dd = ImageDraw.Draw(img)
     dd.rounded_rectangle([4, d // 4, w - 4, h - 4], radius=30, fill=(8, 40, 30, 235),
                          outline=BRASSD + (255,), width=5)
-    rp = ring_photo(load_photo(ep), d)
+    ph = load_photo(ep)
+    if mono and ph is not None:
+        a = ph.convert("RGBA").split()[3]
+        ph = ph.convert("L").convert("RGBA"); ph.putalpha(a)
+    rp = ring_photo(ph, d)
     img.alpha_composite(rp, (w // 2 - rp.width // 2, 0))
     name = ep.get("name_ar") or ep.get("name_en", "")
     px = fit_px(RAKKAS, name, name_px, None, w - 36, 30)
