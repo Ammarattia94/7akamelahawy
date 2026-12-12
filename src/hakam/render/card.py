@@ -361,8 +361,97 @@ class Card:
             self.place_coin(base, i)
         return base
 
+    # ---- cover ------------------------------------------------------------------------------
+    # Instagram's profile grid shows only the middle 3:4 of a reel cover (about y 240-1680) and the
+    # feed shows 4:5 (y 285-1635), so everything on the cover lives inside y 300-1600.
+    COVER_TOP, COVER_BOTTOM = 548, 1418          # the clubs' band, between the subtitle and the pills
+
+    def _cover_bg(self) -> Image.Image:
+        """This player's own silhouette, blurred beyond recognition and toned in the brand colours,
+        so no two covers look alike in the grid."""
+        src = self._photo()
+        if src is None:
+            return stripes().convert("RGBA")
+        g = cover_crop(src, W // 4, H // 4, top_bias=0.1).convert("L")
+        g = ImageOps.autocontrast(g, cutoff=2).filter(ImageFilter.GaussianBlur(9)).resize((W, H), Image.LANCZOS)
+        tone = ImageOps.colorize(g, black=DEEP, mid=(20, 78, 58), white=(150, 118, 60)).convert("RGBA")
+        tone = Image.blend(tone, stripes().convert("RGBA"), 0.35)
+        tone.alpha_composite(Image.new("RGBA", (W, H), DEEP + (110,)))       # calm it down behind the text
+        return tone
+
+    def _cover_size(self) -> int:
+        """Coin diameter: as big as the width allows, and small enough that every row, with its
+        order badge above and its year below (about 1.56 x the coin), fits the band."""
+        rows = grid_rows(len(self.career)); cols = max(rows)
+        by_width = 260 if cols <= 2 else (235 if cols == 3 else 170)    # rows stay inside x 80-1000
+        by_height = (self.COVER_BOTTOM - self.COVER_TOP) / ((len(rows) - 1) * 1.66 + 1.56)
+        return int(min(by_width, by_height))
+
+    def _cover_positions(self, dc: int, top: int, bottom: int) -> list[tuple[int, int]]:
+        rows = grid_rows(len(self.career)); cols = max(rows)
+        step = int(dc * 1.32)
+        gap = int(dc * 1.66)
+        used = (len(rows) - 1) * gap + 1.56 * dc
+        y0 = int(top + (bottom - top - used) / 2 + 0.71 * dc)
+        pos = []
+        for r, k in enumerate(rows):
+            xs = [int(W / 2 + ((k - 1) / 2 - j) * step) for j in range(k)]
+            if r % 2 == 1:
+                xs = xs[::-1]
+            pos += [(x, y0 + r * gap) for x in xs]
+        return pos
+
     def cover(self) -> Image.Image:
-        """Thumbnail / Reels cover: the whole puzzle with a big question mark."""
-        base = self.full()
-        txt(base, (self.PCX, self.PCY), "؟", int(self.D * 0.62), None, CREAM, font=RAKKAS, soff=8)
+        """Reel cover: big title, this career's crests big, level + number of clubs, on the player's
+        own blurred silhouette. Every element sits inside the profile-grid crop."""
+        n = len(self.career)
+        dc = self._cover_size()
+        k = dc / self.COIN
+        base = self._cover_bg()
+        diff = self.ep.get("difficulty", "medium")
+        col = DIFF_COL[diff]
+        d = ImageDraw.Draw(base)
+        # side bars in the level colour: the grid reads easy / medium / hard at a glance
+        d.rectangle([0, 0, 16, H], fill=col + (255,)); d.rectangle([W - 17, 0, W, H], fill=col + (255,))
+        # title
+        txt(base, (W // 2, 390), "من اللاعب؟", 190, None, BRASS, font=RAKKAS, soff=8)
+        txt(base, (W // 2, 510), "خمّن اللاعب من مسيرته", 52, 900, CREAM, soff=5)
+        # the clubs
+        pos = self._cover_positions(dc, self.COVER_TOP, self.COVER_BOTTOM)
+        rows = grid_rows(n); row_of = [r for r, kk in enumerate(rows) for _ in range(kk)]
+        for a in range(n - 1):
+            (x0, y0), (x1, y1) = pos[a], pos[a + 1]
+            if row_of[a] == row_of[a + 1]:
+                m = max(1, int(math.hypot(x1 - x0, y1 - y0) // 34))
+                pts = [(x0 + (x1 - x0) * t / m, y0 + (y1 - y0) * t / m) for t in range(1, m)]
+            else:
+                side = -1 if row_of[a] % 2 == 0 else 1
+                cx = (min(x0, x1) - dc * 0.8) if side < 0 else (max(x0, x1) + dc * 0.8)
+                pts = [((1 - t) ** 2 * x0 + 2 * (1 - t) * t * cx + t * t * x1,
+                        (1 - t) ** 2 * y0 + 2 * (1 - t) * t * (y0 + y1) / 2 + t * t * y1)
+                       for t in [i / 14 for i in range(2, 13)]]
+            for x, y in pts:
+                self._dot(d, x, y, 7)
+        for i, (x, y) in enumerate(pos):
+            spr = self.coin_sprite(i)
+            spr = spr.resize((int(self.SPR_W * k), int(self.SPR_H * k)), Image.LANCZOS) if self.scale == 1.0 else \
+                self._unscaled_sprite(i).resize((int(self.SPR_W * k), int(self.SPR_H * k)), Image.LANCZOS)
+            base.alpha_composite(spr, (int(x - self.SCX * k), int(y - self.SCY * k)))
+        # level + number of clubs
+        clubs = "ناديان" if n == 2 else (f"{ar_num(n)} أندية" if n <= 10 else f"{ar_num(n)} ناديًا")
+        lv = self._pill(f"المستوى: {DIFF_AR[diff]}", 50, col, DIFF_TCOL[diff], bh=92, pad=80)
+        cl = self._pill(clubs, 50, CREAM, INK, bh=92, pad=80)
+        gapx = 30; total = lv.width + cl.width + gapx; x = W // 2 - total // 2; y = 1478
+        base.alpha_composite(cl, (x, y - cl.height // 2))                    # RTL: level reads first, on the right
+        base.alpha_composite(lv, (x + cl.width + gapx, y - lv.height // 2))
+        txt(base, (W // 2, 1575), "حكم القهاوي  •  صفّارة • شاي • كوتشينة", 36, 800, BRASS, soff=3)
         return base.convert("RGB")
+
+    def _unscaled_sprite(self, i: int) -> Image.Image:
+        """coin_sprite before the grid scale, for the cover (which picks its own size)."""
+        keep = self.scale
+        try:
+            self.scale = 1.0
+            return Card.coin_sprite.__wrapped__(self, i)
+        finally:
+            self.scale = keep

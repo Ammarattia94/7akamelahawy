@@ -170,6 +170,17 @@ def test_layout_stays_in_instagram_safe_zone_and_snakes():
     assert xs[4] < xs[6]          # second row snakes back left to right
 
 
+def test_cover_fits_instagram_grid_and_feed_crops():
+    """Profile grid shows y 240-1680 of a reel cover (3:4), the feed y 285-1635 (4:5)."""
+    for n in range(2, 13):
+        c = Card({"career": [{"crest": "x", "year": 2000 + i, "loan": False} for i in range(n)]})
+        dc = c._cover_size()
+        for x, y in c._cover_positions(dc, c.COVER_TOP, c.COVER_BOTTOM):
+            assert c.COVER_TOP <= y - 0.71 * dc and y + 0.85 * dc <= c.COVER_BOTTOM      # badge .. year
+            assert 75 <= x - 0.62 * dc and x + 0.62 * dc <= 1005      # coin + its number badge (0.59) + shadow
+        assert 285 < c.COVER_TOP - 260 and c.COVER_BOTTOM + 200 < 1635                    # title .. brand line
+
+
 # ---- writer safety --------------------------------------------------------------------------------
 def test_caption_never_gives_the_answer(monkeypatch, tmp_path):
     import hakam.writer as w
