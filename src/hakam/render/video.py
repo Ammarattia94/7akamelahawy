@@ -1,12 +1,14 @@
-"""«من اللاعب؟» reel, 1080x1920 at 30 fps, about 15-20 seconds, made for loops and retention:
+"""«من اللاعب؟» reel, 1080x1920 at 30 fps, exactly 15 seconds:
 
-  1) the empty path is there from the first frame; clubs pop into their slots one by one
-  2) a 10 second counter with a progress ring: 0-3 أسطورة · 4-6 جيد · 7-10 عادي
-     halfway, the level badge flips to a hint (position + flag)
-  3) buzzer, then the reveal: round sharp photo + name banner + market value, all above Instagram's
-     caption area (see card.py for the zones Instagram covers)
+  0-1 s      logo                              tea spoon stirring in a glass
+  1-2 s      «جاهز؟»                           a card slapped on the table
+  2-4.2 s    clubs drop into their slots       a domino clack per club
+  4.3-11.3 s 7 second counter (hint at 3.5 s)  soft ticks; card riffle at the start, glass clink at the hint
+  11.3 s     time's up                         referee whistle (the brand's صفّارة)
+  11.7-15 s  reveal: photo, name, market value card slap + crowd
+  a quiet café murmur (with the odd far-off domino and glass) runs underneath
 
-Sound is synthesised (no music licences needed): a calm, tense music bed under quieter effects.
+All sound is synthesised in code: no recordings, no licences.
 """
 from __future__ import annotations
 
@@ -20,12 +22,16 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from . import ar_text as T
-from .card import (BRASS, CAIRO, CREAM, DEEP, GREENL, GREY, INK, RAKKAS, STEAL, H, W, Card, ar_num)
+from ..config import ROOT
+from .card import (BRASS, CAIRO, CREAM, DEEP, GREENL, GREY, INK, RAKKAS, STEAL, H, W, Card, ar_num,
+                   circle_mask, stripes)
 
 FPS = 30
 SR = 48000
-COUNT_SECS = 10
-TIERS = [(4, "أسطورة", BRASS, INK), (7, "جيد", STEAL, CREAM), (COUNT_SECS + 1, "عادي", GREY, INK)]
+COUNT_SECS = 7
+TIERS = [(3, "أسطورة", BRASS, INK), (5, "جيد", STEAL, CREAM), (COUNT_SECS + 1, "عادي", GREY, INK)]
+ACCENTS = (3, 5, 7)            # ticks where the tier changes
+LOGO = ROOT / "assets" / "logo.jpg"
 
 
 def eob(t, s=1.7):
@@ -57,15 +63,21 @@ def paste_c(base, img, cx, cy, scale=1.0, opacity=1.0, sx=None):
 
 
 class Timeline:
+    """Fixed 15 second plan; only the club spacing depends on the career length."""
+    LOGO_END, READY_END = 1.0, 2.0
+    COUNT_START = 4.3
+    DUR = 15.0
+
     def __init__(self, n_clubs: int):
         self.n = n_clubs
-        self.club0, self.gap, self.pop = 0.35, 0.42 if n_clubs <= 8 else 0.32, 0.38
+        self.club0, self.pop = 2.15, 0.3
+        self.gap = min(0.42, 1.75 / max(1, n_clubs - 1))       # every club is down by ~4.2 s
         self.clubs_end = self.club0 + (n_clubs - 1) * self.gap + self.pop
-        self.count_start = self.clubs_end + 0.45
+        self.count_start = self.COUNT_START
         self.hint_at = self.count_start + COUNT_SECS / 2
         self.count_end = self.count_start + COUNT_SECS
-        self.reveal = self.count_end + 0.6
-        self.dur = self.reveal + 3.8
+        self.reveal = self.count_end + 0.4
+        self.dur = self.DUR
         self.frames = int(FPS * self.dur)
 
     def club_t(self, i):
@@ -139,6 +151,39 @@ class Reel:
             paste_c(base, c.hint_badge(), W // 2, c.BADGE_Y, sx=max(0.02, (p - 0.5) * 2) if p < 1 else 1.0)
         return True
 
+    # ---- intro ------------------------------------------------------------------------------
+    @functools.lru_cache(maxsize=None)
+    def logo_img(self, d: int = 640):
+        if LOGO.exists():
+            src = Image.open(LOGO).convert("RGB").resize((d, d), Image.LANCZOS)
+        else:                                                # no logo file: the name on green
+            src = Image.new("RGB", (d, d), GREENL)
+            T.blit(src, (d // 2, d // 2), RAKKAS, "حكم القهاوي", 110, None, BRASS, anchor="mm")
+        out = Image.new("RGBA", (d + 24, d + 24), (0, 0, 0, 0)); dd = ImageDraw.Draw(out)
+        dd.ellipse([0, 0, d + 23, d + 23], fill=BRASS + (255,))
+        out.paste(src, (12, 12), circle_mask(d))
+        return out
+
+    @functools.lru_cache(maxsize=1)
+    def intro_bg(self):
+        return stripes().convert("RGBA")
+
+    def intro(self, t: float) -> Image.Image:
+        tl = self.tl
+        base = self.intro_bg().copy()
+        if t < tl.LOGO_END:
+            p = seg(t, 0.0, 0.35); out = seg(t, 0.85, 1.0)
+            paste_c(base, self.logo_img(), W // 2, 820, scale=(0.55 + 0.45 * eob(p)) * (1 + 0.15 * out),
+                    opacity=max(0.0, 1 - out))
+        else:
+            p = seg(t, 1.0, 1.3)
+            paste_c(base, glyph("جاهز؟", 250, BRASS), W // 2, 760, scale=0.5 + 0.5 * eob(p))
+            q = seg(t, 1.2, 1.45)
+            if q > 0:
+                paste_c(base, glyph(f"خمّن اللاعب في {ar_num(COUNT_SECS)} ثواني", 64, CREAM, font=CAIRO, wght=900),
+                        W // 2, 1010, opacity=q)
+        return base
+
     # ---- frames -----------------------------------------------------------------------------
     REVEAL_TOP = 528            # the reveal darkens everything below the header + hint
     REVEAL_D = 470              # revealed photo diameter
@@ -155,6 +200,8 @@ class Reel:
     def frame(self, t: float) -> Image.Image:
         tl, c = self.tl, self.card
         q = int(c.D * 0.62)
+        if t < tl.READY_END - 0.15:
+            return self.intro(t).convert("RGB")
         if t < tl.count_start:                                   # clubs filling their slots
             base = self.base_static.copy(); d = ImageDraw.Draw(base)
             shown = sum(1 for i in range(tl.n) if t >= tl.club_t(i))
@@ -164,6 +211,9 @@ class Reel:
                 c.place_coin(base, i, pop=max(0.05, eob(tp)) if tp < 1 else 1.0)
             self.ring(base, 0, BRASS)
             paste_c(base, glyph("؟", q, CREAM), c.PCX, c.PCY)
+            x = seg(t, tl.READY_END - 0.15, tl.READY_END)
+            if x < 1:
+                base = Image.blend(self.intro(t), base, x)
         elif t < tl.reveal:
             base = (self.base_full_nobadge if t >= tl.hint_at - 0.2 else self.base_full).copy()
             self.badge(base, t)
@@ -212,120 +262,132 @@ class Reel:
         T.blit(img, (350, 35), CAIRO, "تابعنا لتحدي جديد كل يوم", 34, 800, BRASS, anchor="mm", soff=3)
         return img
 
-    # ---- sound ------------------------------------------------------------------------------
-    BPM = 92
-    MUSIC_VOL = 1.0          # the music bed
-    SFX_VOL = 0.6            # pops, ticks, buzzer, reveal: quieter so the music carries the reel
-
-    def music(self, n: int) -> np.ndarray:
-        """Calm but tense bed, A minor: soft pad + plucked arpeggio + low pulse. It thickens during
-        the counter, cuts for the buzzer and resolves to A major on the reveal."""
-        tl = self.tl
-        out = np.zeros(n, np.float32)
-        beat = 60 / self.BPM
-
-        def hz(midi):
-            return 440.0 * 2 ** ((midi - 69) / 12)
-
-        def add(sig, t):
-            i = int(t * SR)
-            if i >= n:
-                return
-            j = min(n, i + len(sig)); out[i:j] += sig[: j - i]
-
-        def pad(midis, t0, dur, vol):
-            m = int(SR * dur); tt = np.arange(m) / SR
-            env = np.minimum(1, tt / 0.6) * np.minimum(1, (dur - tt) / 0.5).clip(0)
-            sig = np.zeros(m, np.float32)
-            for k in midis:
-                f = hz(k)
-                for det in (-0.12, 0.12):                       # slight chorus
-                    ph = 2 * np.pi * f * (1 + det / 100) * tt
-                    sig += (np.sin(ph) + 0.25 * np.sin(2 * ph) + 0.08 * np.sin(3 * ph)).astype(np.float32)
-            add(sig * env * vol / len(midis), t0)
-
-        def pluck(midi, t0, vol, decay=5.5, dur=1.2):
-            m = int(SR * dur); tt = np.arange(m) / SR; f = hz(midi)
-            sig = (np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(4 * np.pi * f * tt)) * np.exp(-decay * tt)
-            sig *= np.minimum(1, tt / 0.004)
-            add((sig * vol).astype(np.float32), t0)
-
-        def thump(t0, vol):
-            m = int(SR * 0.35); tt = np.arange(m) / SR
-            f = 45 + 70 * np.exp(-tt * 28)
-            add((np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 9) * vol).astype(np.float32), t0)
-
-        # i - VI - iv - V (Am F Dm E): the E major chord keeps it unresolved until the reveal
-        prog = [(57, [57, 60, 64]), (53, [53, 57, 60]), (50, [50, 53, 57]), (52, [52, 56, 59])]
-        bar = 4 * beat
-        t, k = 0.0, 0
-        while t < tl.count_end:
-            root, chord = prog[k % 4]
-            counting = t >= tl.count_start
-            pad([c for c in chord], t, bar + 0.4, 0.07 if counting else 0.055)
-            pad([root - 12], t, bar + 0.4, 0.05)
-            for b in range(4):
-                tb = t + b * beat
-                if tb >= tl.count_end:
-                    break
-                thump(tb, 0.20 if b in (0, 2) else (0.12 if counting else 0.0))
-                pluck(root - 24, tb, 0.10, decay=4)
-                # arpeggio in eighths; during the counter it climbs an octave higher on the off-beats
-                arp = chord + [chord[1] + 12]
-                for e in range(2):
-                    te = tb + e * beat / 2
-                    if te < tl.count_end:
-                        note = arp[(b * 2 + e) % 4] + 12 + (12 if counting and e == 1 else 0)
-                        pluck(note, te, 0.045 if counting else 0.035)
-            t += bar; k += 1
-        cut = int(tl.count_end * SR)                     # silence under the buzzer
-        fade = int(0.12 * SR)
-        out[cut - fade:cut] *= np.linspace(1, 0, fade)
-        out[cut:] = 0
-        # reveal: A major, warm pad + rising bell arpeggio
-        rv = tl.reveal
-        pad([57, 61, 64, 69], rv, tl.dur - rv, 0.075)
-        pad([45], rv, tl.dur - rv, 0.05)
-        thump(rv, 0.24)
-        for i, note in enumerate([69, 73, 76, 81, 85]):
-            pluck(note, rv + 0.12 + i * 0.14, 0.05, decay=3, dur=2.0)
-        fi = int(0.4 * SR)
-        out[:fi] *= np.linspace(0, 1, fi)                # soft start
-        return out * self.MUSIC_VOL
+    # ---- sound: domino, cards and tea ---------------------------------------------------------
+    SFX_VOL = 0.6            # effects sit a bit lower; the café bed fills the gaps
 
     def audio(self, path: Path) -> Path:
         tl = self.tl
-        n = int(SR * tl.dur); track = np.zeros(n, np.float32)
-        rng = np.random.default_rng(7)
+        n = int(SR * tl.dur)
+        fx = np.zeros(n, np.float32)       # the foreground effects
+        bed = np.zeros(n, np.float32)      # the café in the background
+        rng = np.random.default_rng(self.ep.get("tm_id", 7))
 
-        def add(a, t):
-            i = int(t * SR); j = min(n, i + len(a))
-            if i < n:
-                track[i:j] += a[: j - i]
+        def put(track, sig, t, vol=1.0):
+            i = int(t * SR)
+            if 0 <= i < n:
+                j = min(n, i + len(sig)); track[i:j] += sig[: j - i] * vol
 
-        def tone(freq, dur, vol=0.5, decay=28, square=False):
-            tt = np.linspace(0, dur, int(SR * dur), False)
-            w = np.sign(np.sin(2 * np.pi * freq * tt)) if square else np.sin(2 * np.pi * freq * tt)
-            return (w * np.exp(-decay * tt) * vol).astype(np.float32)
+        def tt(dur):
+            return np.arange(int(SR * dur)) / SR
 
-        def crowd(dur=2.4, vol=0.32):
-            m = int(SR * dur); nz = rng.standard_normal(m).astype(np.float32)
-            nz = np.convolve(nz, np.ones(380) / 380, mode="same")
-            env = np.minimum(np.linspace(0, 1, m) * 3, 1) * np.exp(-1.5 * np.linspace(0, dur, m))
-            return (nz * env * vol).astype(np.float32)
+        def band(x, lo, hi):
+            """Soft band-pass through the FFT (smooth edges, no ringing)."""
+            X = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / SR)
+            w = 1 / (1 + (np.maximum(0, lo - f) / (lo * 0.35)) ** 4) / (1 + (np.maximum(0, f - hi) / (hi * 0.35)) ** 4)
+            return np.fft.irfft(X * w, len(x)).astype(np.float32)
 
-        for i in range(tl.n):
-            add(tone(620 + 40 * min(i, 8), 0.09, 0.45, 26), tl.club_t(i))
-        add(np.concatenate([tone(1200, 0.10, 0.55, 14), tone(1600, 0.16, 0.55, 10)]), tl.count_start)
+        def noise(dur):
+            return rng.standard_normal(int(SR * dur)).astype(np.float32)
+
+        def domino(pitch=1.0):
+            """A tile put down hard: a bright click, the tile's ring and a knock on the wooden table,
+            then a small second tap as it settles."""
+            x = tt(0.18)
+            click = band(noise(0.18), 1800 * pitch, 7000) * np.exp(-x * 420)
+            ring = sum(a * np.sin(2 * np.pi * f * pitch * x) * np.exp(-x * d)
+                       for f, a, d in ((2300, .5, 70), (3650, .3, 95), (5200, .15, 130)))
+            knock = np.sin(2 * np.pi * 170 * x) * np.exp(-x * 45) * .55
+            hit = (click * 2.2 + ring + knock).astype(np.float32)
+            out = hit.copy(); k = int(SR * rng.uniform(0.012, 0.022))
+            out[k:] += hit[: len(hit) - k] * 0.35
+            return out / max(1e-6, np.abs(out).max())
+
+        def card_slap(strong=1.0):
+            """A card slapped down on the table: a papery smack with a low thump."""
+            x = tt(0.22)
+            smack = band(noise(0.22), 350, 5000) * np.exp(-x * 55)
+            thump = np.sin(2 * np.pi * 95 * x) * np.exp(-x * 30) * 0.7 * strong
+            out = (smack * 1.6 + thump).astype(np.float32)
+            out[: int(SR * 0.002)] *= np.linspace(0, 1, int(SR * 0.002))
+            return out / max(1e-6, np.abs(out).max())
+
+        def riffle(dur=0.45):
+            """Shuffling the deck: a fast run of card flicks that speeds up and stops."""
+            out = np.zeros(int(SR * (dur + 0.05)), np.float32)
+            k, t = 0, 0.0
+            while t < dur:
+                x = tt(0.012)
+                flick = band(noise(0.012), 2000, 9000) * np.exp(-x * 600)
+                i = int(t * SR); out[i:i + len(flick)] += flick * rng.uniform(0.5, 1.0)
+                t += 0.03 * (1 - 0.6 * t / dur) * rng.uniform(0.8, 1.2); k += 1
+            return out / max(1e-6, np.abs(out).max())
+
+        def glass(pitch=1.0, dur=0.9):
+            """A spoon on a thin tea glass (estikana): bright, slightly detuned partials."""
+            x = tt(dur)
+            out = sum(a * np.sin(2 * np.pi * f * pitch * x) * np.exp(-x * d)
+                      for f, a, d in ((2950, 1.0, 7), (2972, .5, 7.5), (4870, .55, 11), (7050, .3, 16), (9300, .15, 24)))
+            out = out + band(noise(dur), 4000, 10000) * np.exp(-x * 300) * 0.6        # the spoon's touch
+            return (out / max(1e-6, np.abs(out).max())).astype(np.float32)
+
+        def stir(at, clinks=4):
+            t = at
+            for k in range(clinks):
+                put(fx, glass(rng.uniform(0.98, 1.03), 0.6), t, rng.uniform(0.25, 0.4))
+                t += rng.uniform(0.1, 0.15)
+
+        def whistle(dur=0.55):
+            """Referee whistle: ~2.9 kHz with the pea's rattle (fast pitch and volume wobble)."""
+            x = tt(dur)
+            rattle = np.sin(2 * np.pi * 42 * x)
+            f = 2900 + 90 * rattle
+            tone = np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.18 * np.sin(4 * np.pi * np.cumsum(f) / SR)
+            env = np.minimum(1, x / 0.02) * np.minimum(1, (dur - x) / 0.08).clip(0)
+            out = tone * (0.75 + 0.25 * rattle) * env + band(noise(dur), 2500, 6000) * env * 0.12
+            return (out / max(1e-6, np.abs(out).max())).astype(np.float32)
+
+        def tick(accent=False):
+            x = tt(0.06)
+            f = 2100 if accent else 1700
+            out = np.sin(2 * np.pi * f * x) * np.exp(-x * 110) + band(noise(0.06), 3000, 8000) * np.exp(-x * 500) * .4
+            return (out / max(1e-6, np.abs(out).max())).astype(np.float32)
+
+        def crowd(dur=2.6):
+            x = tt(dur)
+            env = np.minimum(1, x / 0.35) * np.exp(-1.1 * x)
+            return (band(noise(dur), 300, 3000) * env).astype(np.float32)
+
+        # -- the café underneath: murmur that breathes, plus far-off dominoes and glasses
+        mur = band(noise(tl.dur), 180, 1100)
+        lfo = 0.75 + 0.15 * np.sin(2 * np.pi * 0.23 * tt(tl.dur) + 1.3) + 0.1 * np.sin(2 * np.pi * 0.61 * tt(tl.dur))
+        bed += (mur / max(1e-6, np.abs(mur).max()) * lfo[: n] * 0.16)[: n]
+        t = rng.uniform(0.6, 1.4)
+        while t < tl.dur - 0.5:
+            if rng.random() < 0.6:
+                put(bed, domino(rng.uniform(0.85, 1.1)), t, rng.uniform(0.06, 0.11))
+            else:
+                put(bed, glass(rng.uniform(0.9, 1.1), 0.6), t, rng.uniform(0.03, 0.06))
+            t += rng.uniform(0.9, 2.2)
+
+        # -- the story
+        stir(0.08)                                                 # logo: tea being stirred
+        put(fx, card_slap(), tl.LOGO_END + 0.02, 0.9)              # «جاهز؟»
+        for i in range(tl.n):                                      # each club: a domino put down
+            put(fx, domino(1.0 + 0.025 * min(i, 8)), tl.club_t(i), 0.8)
+        put(fx, riffle(), tl.count_start - 0.05, 0.45)             # counter starts: shuffle
         for k in range(COUNT_SECS + 1):
-            add(tone(1350 if k in (4, 7, 10) else 1050, 0.05, 0.5, 55), tl.count_start + k)
-        add(np.concatenate([tone(988, 0.08, 0.4, 12), tone(1319, 0.2, 0.4, 9)]), tl.hint_at)
-        add(tone(190, 0.55, 0.6, 3.2, square=True) + tone(240, 0.55, 0.5, 3.2), tl.count_end + 0.02)
-        add(np.concatenate([tone(784, 0.10, 0.5, 10), tone(1047, 0.10, 0.5, 9), tone(1568, 0.6, 0.55, 5)]), tl.reveal)
-        add(crowd(), tl.reveal + 0.05)
-        mix = track * self.SFX_VOL + self.music(n)
+            put(fx, tick(k in ACCENTS), tl.count_start + k, 0.4 if k in ACCENTS else 0.3)
+        put(fx, glass(1.0), tl.hint_at, 0.45)                      # hint: one clink
+        put(fx, whistle(), tl.count_end + 0.02, 0.75)              # time's up
+        put(fx, card_slap(1.3), tl.reveal, 1.0)                    # the answer, slapped down
+        put(fx, domino(0.9), tl.reveal + 0.06, 0.5)
+        put(fx, crowd(), tl.reveal + 0.08, 0.35)
+
+        mix = fx * self.SFX_VOL + bed
+        x = np.arange(n) / SR
+        mix *= np.minimum(1, x / 0.15) * np.minimum(1, (tl.dur - x) / 0.35).clip(0)
         mix /= max(1e-6, float(np.abs(mix).max()))
-        mix = np.tanh(2.0 * mix) / np.tanh(2.0) * 0.92                # gentle limiter: fuller, no clipping
+        mix = np.tanh(2.5 * mix) / np.tanh(2.5) * 0.9           # soft limiter: louder on a phone, no clipping
         pcm = (np.clip(mix, -1, 1) * 32767).astype(np.int16)
         with wave.open(str(path), "wb") as wf:
             wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(SR); wf.writeframes(pcm.tobytes())

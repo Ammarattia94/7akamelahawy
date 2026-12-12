@@ -10,7 +10,7 @@ For each reel:
 1. a player is picked from `players.yaml`, rotating سهل / متوسط / صعب and never repeating one. When fewer than 30 are left, the pool refills itself from Transfermarkt squads (Egyptian, Saudi and the big European leagues);
 2. pulls his whole career from **Transfermarkt**: clubs, join years, loans, crests, photo, position, flag and market value;
 3. has Claude (on your subscription) write his Arabic name and an Egyptian-dialect caption that never gives the answer away;
-4. renders an ~18 s 1080×1920 reel in the حكم القهاوي look: clubs pop in, a 10 s counter with tiers, a hint halfway, then the reveal;
+4. renders a 15 s 1080×1920 reel in the حكم القهاوي look: logo, «جاهز؟», clubs drop in, a 7 s counter with tiers, a hint halfway, then the reveal. Sound is café sounds made in code (dominoes, cards, tea glasses, a referee whistle), no music;
 5. posts it as a Reel through the official Instagram API and sends it to your Telegram.
 
 Rendering and posting run on GitHub Actions, with the video served from GitHub Pages, as in AKHBAR. Repo: Ammarattia94/7akamelahawy.
