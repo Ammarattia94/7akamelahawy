@@ -1,0 +1,59 @@
+"""Upload a Toon Ammar film to the same YouTube channel (run by the "Toon Ammar to YouTube" workflow,
+which has the channel's login as secrets).
+
+    python scripts/upload_toon.py <slug>
+
+Reads from the public toonammar repo: the film (release <slug>, first .mp4), the cover
+(covers/<slug>.jpg) and posts/<slug>/youtube.json ({"title", "description", "tags"}). Files the video
+in the "Toon Ammar" playlist when the login allows it. Prints the video id.
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+import tempfile
+from pathlib import Path
+
+import httpx
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from hakam.publish.youtube import YouTube  # noqa: E402
+
+REPO = "Ammarattia94/toonammar"
+RAW = f"https://raw.githubusercontent.com/{REPO}/main"
+PLAYLIST = "Toon Ammar"
+PLAYLIST_ABOUT = "Football legends, told as cartoons. Every story fact-checked. Grab your coffee and hear the story ☕⚽"
+
+
+def main(slug: str) -> int:
+    http = httpx.Client(timeout=600, follow_redirects=True)
+    meta = http.get(f"{RAW}/posts/{slug}/youtube.json").raise_for_status().json()
+    rel = http.get(f"https://api.github.com/repos/{REPO}/releases/tags/{slug}").raise_for_status().json()
+    asset = next(a for a in rel["assets"] if a["name"].endswith(".mp4"))
+    video = Path(tempfile.gettempdir()) / asset["name"]
+    with http.stream("GET", asset["browser_download_url"]) as r, open(video, "wb") as f:
+        r.raise_for_status()
+        for chunk in r.iter_bytes(1 << 20):
+            f.write(chunk)
+    yt = YouTube(os.environ["YT_CLIENT_ID"], os.environ["YT_CLIENT_SECRET"], os.environ["YT_REFRESH_TOKEN"])
+    vid = yt.upload_short(video, meta["title"], meta["description"], meta.get("tags", []), lang="en")
+    print(f"UPLOADED {vid} https://youtu.be/{vid}", flush=True)
+    try:
+        yt.set_thumbnail(vid, http.get(f"{RAW}/covers/{slug}.jpg").raise_for_status().content)
+        print("thumbnail set")
+    except Exception as exc:  # noqa: BLE001 - the video stands without it
+        print("::warning::thumbnail:", exc)
+    try:
+        yt.add_to_playlist(vid, yt.playlist(PLAYLIST, PLAYLIST_ABOUT))
+        print("filed in playlist", PLAYLIST)
+    except Exception as exc:  # noqa: BLE001 - the upload-only login cannot; filed after the new sign-in
+        print("::warning::playlist:", exc)
+    out = os.environ.get("GITHUB_STEP_SUMMARY")
+    if out:
+        Path(out).write_text(f"YouTube: https://youtu.be/{vid}\n", encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1]))

@@ -40,13 +40,14 @@ class YouTube:
             raise YouTubeError(f"YouTube login failed ({r.status_code}): {r.text[:300]}")
         return r.json()["access_token"]
 
-    def upload_short(self, video: Path, title: str, description: str, tags: list[str] | None = None) -> str:
+    def upload_short(self, video: Path, title: str, description: str, tags: list[str] | None = None,
+                     lang: str = "ar") -> str:
         """Resumable upload (two requests: open a session, then send the bytes). Returns the video id."""
         token = self._access_token()
         size = video.stat().st_size
         meta = {
             "snippet": {"title": title[:100], "description": description[:4900], "tags": (tags or [])[:15],
-                        "categoryId": SPORTS, "defaultLanguage": "ar", "defaultAudioLanguage": "ar"},
+                        "categoryId": SPORTS, "defaultLanguage": lang, "defaultAudioLanguage": lang},
             "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False, "embeddable": True},
         }
         r = self.http.post(UPLOAD_URL, params={"uploadType": "resumable", "part": "snippet,status"},
@@ -65,6 +66,13 @@ class YouTube:
         if privacy and privacy != "public":
             log.warning("YouTube kept video %s %s (not public)", vid, privacy)
         return vid
+
+    def set_thumbnail(self, video_id: str, jpeg: bytes) -> None:
+        """Custom thumbnail (allowed with the upload-only login; the channel must be phone-verified)."""
+        r = self.http.post("https://www.googleapis.com/upload/youtube/v3/thumbnails/set", params={"videoId": video_id},
+                           headers={**self._auth(), "Content-Type": "image/jpeg"}, content=jpeg)
+        if r.status_code not in (200, 201):
+            raise YouTubeError(f"YouTube thumbnail ({r.status_code}): {r.text[:300]}")
 
     def _auth(self) -> dict:
         if not getattr(self, "_tok", None):
