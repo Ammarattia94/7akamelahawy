@@ -1,4 +1,7 @@
-"""Private goal review relay. Runs in Actions. Never publishes a release or a social post."""
+"""Private Telegram review. Publish only on a verified, per-video two-platform approval."""
+import hmac
+import tempfile
+from pathlib import Path
 import hashlib
 import json
 import os
@@ -8,6 +11,11 @@ import sys
 import time
 
 import httpx
+
+
+def signature(rel,s,purpose="pending"):
+    payload=json.dumps([purpose,rel["id"],s["nonce"],s["message"],s["sha"],s["caption"],"instagram+youtube-v1"])
+    return hmac.new(os.environ["BOT"].encode(),payload.encode(),"sha256").hexdigest()
 
 
 def decision(query, chat, pending):
@@ -50,29 +58,82 @@ def main():
             if len(items) < 100:
                 break
 
+    def fetch(rel,s):
+        asset=next(a for a in rel["assets"] if a["name"]=="reel.mp4")
+        r=gh.get(api+"/releases/assets/"+str(asset["id"]),headers={"Accept":"application/octet-stream"})
+        url=r.headers.get("location","")
+        if url and (httpx.URL(url).scheme!="https" or not httpx.URL(url).host.endswith(".githubusercontent.com")):
+            raise RuntimeError("Unexpected asset host")
+        raw=httpx.get(url,timeout=100).raise_for_status().content if url else r.raise_for_status().content
+        if hashlib.sha256(raw).hexdigest()!=s["sha"]:
+            raise ValueError("Video mismatch")
+        return raw,url
+
+    def publish(rel,s):
+        from hakam.publish.instagram import Instagram
+        from hakam.publish.youtube import YouTube
+        if s["status"]!="authorized" or not hmac.compare_digest(s.get("authorization",""),signature(rel,s,"approved")):
+            raise ValueError("Missing approval")
+        raw,url=fetch(rel,s)
+        for dest in ("instagram","youtube"):
+            if s.get(dest):
+                continue
+            s[dest]="attempting"
+            save(rel,s)
+            try:
+                if dest=="instagram":
+                    ig=Instagram(os.environ["IG_USER_ID"], os.environ["IG_ACCESS_TOKEN"], os.environ["IG_API_VERSION"])
+                    if not url:
+                        raise ValueError("Missing temporary download link")
+                    post=ig.post_reel(url,s["caption"])
+                    s[dest]=ig.permalink(post) or str(post)
+                else:
+                    yt=YouTube(os.environ["YT_CLIENT_ID"],os.environ["YT_CLIENT_SECRET"],os.environ["YT_REFRESH_TOKEN"])
+                    with tempfile.TemporaryDirectory() as d:
+                        f=Path(d)/"reel.mp4"
+                        f.write_bytes(raw)
+                        vid=yt.upload_short(f,"مين سجّل الجون؟ ⚽ حكم القهاوي #shorts",s["caption"],["football","shorts","حكم القهاوي"])
+                        s[dest]=yt.link(vid)
+            except Exception:
+                s[dest]="check required"
+            save(rel,s)
+        s["status"]="published" if all(s[key] not in ("attempting","check required") for key in ("instagram","youtube")) else "needs_check"
+        save(rel,s)
+        tg("sendMessage",json={"chat_id":chat,"text":"حكم القهاوي ⚽\nInstagram "+s["instagram"]+"\nYouTube "+s["youtube"]})
+
     active = []
+    jobs = []
     for rel in recent():
         s = json.loads(rel["body"])
+        if s.get("status") == "retire" or (s.get("status") in ("pending","approved","rejected") and not s.get("proof")):
+            if s.get("message"):
+                tg("editMessageCaption",json={"chat_id":chat,"message_id":s["message"],
+                   "caption":"نسخة قديمة • استبدلناها بنسخة جديدة","reply_markup":{"inline_keyboard":[]}})
+            s["status"]="retired"
+            save(rel,s)
+            continue
+        if s.get("status")=="authorized":
+            jobs.append((rel,s))
         if s.get("status") not in ("queued","pending"):
             continue
         if s["status"] == "queued":
             assets = {a["name"]:a for a in rel["assets"]}
             if "reel.mp4" not in assets:
                 continue
-            data = gh.get(assets["reel.mp4"]["url"], headers={"Accept":"application/octet-stream"},
-                          follow_redirects=True).raise_for_status().content
-            if hashlib.sha256(data).hexdigest() != s["sha"]:
-                raise ValueError("Video hash mismatch")
+            data,_=fetch(rel,s)
             s["nonce"] = secrets.token_hex(12)
-            keys = [[{"text":"✅ موافق", "callback_data":"hq:"+s["nonce"]+":approved"},
+            keys = [[{"text":"✅ وافق وانشر", "callback_data":"hq:"+s["nonce"]+":approved"},
                      {"text":"❌ ارفض", "callback_data":"hq:"+s["nonce"]+":rejected"}]]
             result = tg("sendVideo", data={"chat_id":chat, "caption":s["caption"]+
-                "\n\n🔒 للمراجعة فقط • الموافقة بتحفظ الفيديو عندك من غير نشر.",
+                "\n\n🔒 الموافقة تعني تأكيد حقوق الاستخدام والنشر على إنستجرام ويوتيوب شورتس.",
                 "reply_markup":json.dumps({"inline_keyboard":keys}),"supports_streaming":"true"},
                 files={"video":("reel.mp4",data,"video/mp4")})
             s.update(status="pending", message=result["message_id"])
+            s["proof"]=signature(rel,s)
             save(rel,s)
         active.append((rel,s))
+    for rel,s in jobs:
+        publish(rel,s)
     if not active:
         return
     # Do not acknowledge unrelated bot updates or change the bot's webhook/subscriptions.
@@ -83,11 +144,17 @@ def main():
             action = decision(q,chat,s)
             if not action:
                 continue
-            s.update(status=action, decided_at=int(time.time()))
+            if not hmac.compare_digest(s.get("proof",""),signature(rel,s)):
+                continue
+            s.update(status="authorized" if action=="approved" else "rejected", decided_at=int(time.time()))
+            if action=="approved":
+                s["authorization"]=signature(rel,s,"approved")
             save(rel,s)
-            note = "✅ وافقت على الفيديو. جاهز للنشر اليدوي." if action=="approved" else "❌ اترفض الفيديو."
+            note = "✅ وافقت على النشر على إنستجرام ويوتيوب." if action=="approved" else "❌ اترفض الفيديو."
             tg("editMessageCaption",json={"chat_id":chat,"message_id":s["message"],
                 "caption":s["caption"]+"\n\n"+note,"reply_markup":{"inline_keyboard":[]}})
+            if action=="approved":
+                publish(rel,s)
             break
 
 
