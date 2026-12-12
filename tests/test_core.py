@@ -146,6 +146,21 @@ def test_fixed_slots():
     assert is_due(state, SLOTS, utc(10, 1, day=11))       # 12:01: two hours since, slot still open
 
 
+def test_real_config_posts_five_a_day():
+    """A watcher checking every 2 minutes, with config.yaml as it is, posts exactly at the 5 slots."""
+    from datetime import timedelta
+    from zoneinfo import ZoneInfo
+    from hakam.config import load_config
+    cfg = load_config()
+    state, t = {"posts": []}, utc(0, day=10)
+    while t < utc(0, day=11):
+        if is_due(state, cfg, t):
+            state["posts"].append({"tm_id": len(state["posts"]), "at": t.isoformat()})
+        t += timedelta(minutes=2)
+    cairo = [datetime.fromisoformat(p["at"]).astimezone(ZoneInfo("Africa/Cairo")).strftime("%H:%M") for p in state["posts"]]
+    assert cairo == cfg["schedule"]["slots"] == ["10:00", "13:00", "16:00", "19:00", "22:00"]
+
+
 # ---- layout ---------------------------------------------------------------------------------------
 def test_row_split():
     assert row_split(2) == [2] and row_split(3) == [3] and row_split(4) == [2, 2]

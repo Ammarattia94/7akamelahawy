@@ -407,8 +407,9 @@ def cmd_check_token(args) -> int:
     print("token ok for", ig.check().get("username"))
     if os.environ.get("YT_REFRESH_TOKEN"):
         from .publish.youtube import YouTube
-        YouTube(os.environ["YT_CLIENT_ID"], os.environ["YT_CLIENT_SECRET"], os.environ["YT_REFRESH_TOKEN"]).check()
-        print("youtube ok: login works and uploads are allowed")
+        full = os.environ.get("YT_FULL_CHECK") == "1"
+        YouTube(os.environ["YT_CLIENT_ID"], os.environ["YT_CLIENT_SECRET"], os.environ["YT_REFRESH_TOKEN"]).check(full)
+        print("youtube ok: login works" + (" and uploads are allowed" if full else ""))
     return 0
 
 

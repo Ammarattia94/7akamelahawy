@@ -13,9 +13,9 @@ schedule:
   timezone: "Africa/Cairo"
   # Fixed posting times (Cairo). The watcher workflow starts the post run when a slot opens; a slot
   # GitHub could not serve within grace_hours is skipped rather than posted at a strange hour.
-  slots: ["11:00", "16:00", "21:00"]
-  grace_hours: 3
-  min_gap_hours: 2               # never two reels closer than this
+  slots: ["10:00", "13:00", "16:00", "19:00", "22:00"]     # 5 Shorts a day
+  grace_hours: 2
+  min_gap_hours: 1.5             # never two reels closer than this
   # used only if slots is removed: a reel every interval_hours inside the active hours
   interval_hours: 5
   active_from: "11:00"
@@ -35,8 +35,8 @@ pool:                            # auto-refill players.yaml from Transfermarkt s
   min_ready: 30                  # refill when fewer players than this are left to post
   add_per_refill: 25
   max_clubs_per_refill: 5
+  exclude_leagues: ["EGY1"]      # never a player whose current club is in these leagues (Egyptian Premier League)
   sources:                       # league code on Transfermarkt, how many top clubs, minimum market value
-    - {league: EGY1, top_clubs: 4,  min_value_eur: 400000}     # Egyptian Premier League
     - {league: SA1,  top_clubs: 8,  min_value_eur: 4000000}    # Saudi Pro League
     - {league: GB1,  top_clubs: 20, min_value_eur: 15000000}   # Premier League
     - {league: ES1,  top_clubs: 10, min_value_eur: 15000000}   # LaLiga

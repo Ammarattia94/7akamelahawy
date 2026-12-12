@@ -74,6 +74,9 @@ def prepare(tm_id: int, out_dir: Path, cfg: dict, tm: Transfermarkt | None = Non
     prof = tm.profile(tm_id)
     if not prof.club_id:
         raise EpisodeError(f"{prof.name or tm_id}: not at a club now")
+    for code in (cfg.get("pool") or {}).get("exclude_leagues") or []:          # e.g. no Egyptian league
+        if prof.club_id in {cid for cid, _ in tm.competition_clubs(code)}:
+            raise EpisodeError(f"{prof.name}: plays in {code} ({prof.club}), a league we leave out")
     transfers = tm.transfers(tm_id)
 
     def resolve_parent(name: str):

@@ -62,10 +62,13 @@ class YouTube:
             log.warning("YouTube kept video %s %s (not public)", vid, privacy)
         return vid
 
-    def check(self) -> None:
-        """Opens an upload session (the exact call an upload starts with) and sends no video, so
-        nothing is created; the unused session simply expires. Raises if the login or the API is off."""
+    def check(self, full: bool = False) -> None:
+        """Confirms the login (costs no API quota). full=True also opens an upload session, the exact
+        call an upload starts with, and sends no video, so nothing is created; that one is counted
+        against the daily upload quota like an upload, so the weekly check does not use it."""
         token = self._access_token()
+        if not full:
+            return
         meta = {"snippet": {"title": "check", "categoryId": SPORTS}, "status": {"privacyStatus": "private"}}
         r = self.http.post(UPLOAD_URL, params={"uploadType": "resumable", "part": "snippet,status"},
                            headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json; charset=UTF-8",

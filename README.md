@@ -1,6 +1,6 @@
 # حكم القهاوي bot
 
-Posts a «من اللاعب؟» reel to Instagram three times a day (11:00, 16:00 and 21:00 Cairo time), fully automatically and for free.
+Posts a «من اللاعب؟» reel to Instagram five times a day (10:00, 13:00, 16:00, 19:00 and 22:00 Cairo time), to Instagram and YouTube Shorts, fully automatically and for free.
 
 **Two halves**, because Transfermarkt answers home connections but blocks GitHub's servers:
 - **This PC** (Windows scheduled task `hakam-bot queue`, every 6 hours and at logon) fetches players from Transfermarkt, writes the text, and pushes ready episodes to `queue/`. It keeps 15 ready, about 5 days of reels.
