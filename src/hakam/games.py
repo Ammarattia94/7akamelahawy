@@ -100,9 +100,11 @@ def _clubs(eps: list[dict], need: int) -> list[tuple[int, list[dict]]]:
 def pick_odd(eps: list[dict], rng: random.Random | None = None, avoid_clubs: set | None = None) -> dict | None:
     """«مين الغريب؟»: three players who all played for one club + one who never did."""
     rng = rng or random.Random(0)
+    avoid = {int(c) for c in (avoid_clubs or set())}
     clubs = _clubs(eps, 3)
-    fresh = [c for c in clubs if str(c[0]) not in (avoid_clubs or set())]
-    for cid, players in fresh + [c for c in clubs if c not in fresh]:
+    for cid, players in clubs:                       # never fall back to a club already used
+        if cid in avoid:
+            continue
         odd = [e for e in eps if _has_photo(e) and cid not in _played_for(e)]
         if not odd:
             continue
@@ -196,15 +198,41 @@ def game_for(cfg: dict, slot) -> str:
     return g if g in GAMES else "who"
 
 
-def used_keys(state: dict, days: int = 45) -> set[str]:
-    """What the games already showed recently (a pair, a club, a statement), so they don't repeat."""
+PLAYER_REST_DAYS = 7   # a player shown in any post sits out the other games this long
+
+
+def used_keys(state: dict, days: int = 45, now=None) -> set[str]:
+    """What the games already showed recently, so nothing repeats or gives another game away:
+    - the games' own keys (a pair, a club with its players, a statement), for `days`;
+    - "clubseen:<id>": a club that was the answer of «مين الغريب؟» or «خمّن النادي», for `days`
+      (the 12 Dec bug: Roma with the same three players in both games, three hours apart);
+    - "player:<id>": everyone shown in any post, «من اللاعب؟» included, for PLAYER_REST_DAYS."""
     from datetime import datetime, timedelta, timezone
-    cutoff = datetime.now(timezone.utc) - timedelta(days=days)
+    now = now or datetime.now(timezone.utc)
+    cutoff = now - timedelta(days=days)
+    rest = now - timedelta(days=PLAYER_REST_DAYS)
     out: set[str] = set()
     for p in state.get("posts", []):
-        if p.get("keys") and datetime.fromisoformat(p["at"]) > cutoff:
+        at = datetime.fromisoformat(p["at"])
+        if p.get("keys") and at > cutoff:
             out.update(p["keys"])
+            for k in p["keys"]:
+                kind, _, rest_k = k.partition(":")
+                if kind in ("odd", "club"):
+                    out.add("clubseen:" + rest_k.split(":")[0])
+        if at > rest:
+            for pid in (p.get("players") or []) + ([p["tm_id"]] if p.get("tm_id") else []):
+                out.add(f"player:{int(pid)}")
     return out
+
+
+def _club_ids(used: set[str]) -> set[int]:
+    """Clubs already used as an answer, by «مين الغريب؟» or «خمّن النادي» alike."""
+    return {int(k.split(":")[1]) for k in used if k.split(":")[0] in ("clubseen", "club", "odd")}
+
+
+def _rested(used: set[str]) -> set[int]:
+    return {int(k.split(":")[1]) for k in used if k.startswith("player:")}
 
 
 def keys_of(game: str, g) -> list[str]:
@@ -221,6 +249,8 @@ def keys_of(game: str, g) -> list[str]:
 
 def pick(game: str, eps: list[dict], rng: random.Random, used: set[str]):
     """The game's material from eps, avoiding anything in `used`; None if there isn't any."""
+    rested = _rested(used)
+    eps = [e for e in eps if int(e["tm_id"]) not in rested]
     for attempt in range(12):
         r = random.Random(rng.random())
         if game == "duel":
@@ -240,9 +270,9 @@ def pick(game: str, eps: list[dict], rng: random.Random, used: set[str]):
                     g = (g[1], g[0])
             return g
         if game == "odd":
-            g = pick_odd(eps, r, avoid_clubs={k.split(":")[1] for k in used if k.startswith("odd:")})
+            g = pick_odd(eps, r, avoid_clubs=_club_ids(used))
         elif game == "club":
-            g = pick_club(eps, r, avoid_ids={int(k.split(":")[1]) for k in used if k.startswith("club:")})
+            g = pick_club(eps, r, avoid_ids=_club_ids(used))
         elif game == "tf":
             g = pick_truefalse(eps, r)
         else:

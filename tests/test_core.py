@@ -259,6 +259,31 @@ def test_games_pick_real_material_and_never_repeat(tmp_path):
     assert club and club["club_id"] != 5
 
 
+def test_one_game_never_gives_another_away(tmp_path):
+    """12 Dec: «مين الغريب؟» showed Roma with three players, and «خمّن النادي» asked for Roma
+    three hours later with the same three. A club used by one game is off for the other, and
+    the players shown sit out the next days."""
+    import random
+    from datetime import datetime, timezone
+    from hakam import games
+    eps = _eps(tmp_path)
+    odd = games.pick_odd(eps, random.Random(1))
+    shown = [int(p["tm_id"]) for p in odd["players"]]
+    state = {"posts": [{"id": "odd-20261212-1600", "game": "odd", "keys": games.keys_of("odd", odd),
+                        "players": shown, "at": "2026-12-12T14:00:00+00:00"}]}
+    used = games.used_keys(state, now=datetime(2026, 12, 12, 17, 0, tzinfo=timezone.utc))
+    for seed in range(20):
+        club = games.pick("club", eps, random.Random(seed), used)
+        if club:
+            assert club["club_id"] != odd["club_id"]
+            assert not {int(p["tm_id"]) for p in club["players"]} & set(shown)
+        again = games.pick("odd", eps, random.Random(seed), used)
+        if again:
+            assert again["club_id"] != odd["club_id"]
+    later = games.used_keys(state, now=datetime(2026, 12, 25, tzinfo=timezone.utc))
+    assert f"player:{shown[0]}" not in later and f"clubseen:{odd['club_id']}" in later
+
+
 def test_game_posts_do_not_block_players():
     from hakam import state as st
     state = st.empty()
