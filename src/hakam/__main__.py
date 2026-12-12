@@ -118,7 +118,9 @@ def photo_ok(ep: dict, folder: Path, cfg: dict) -> bool:
 
 def queued(state: dict, cfg: dict | None = None) -> list[Path]:
     cfg = cfg if cfg is not None else load_config()
+    from .games import rested_players
     done = st.posted_ids(state)
+    rested = rested_players(state)            # shown in a game lately: wait, don't drop them
     eps = []
     for d in sorted(QUEUE_DIR.glob("tm*")) if QUEUE_DIR.exists() else []:
         try:
@@ -126,6 +128,9 @@ def queued(state: dict, cfg: dict | None = None) -> list[Path]:
         except (OSError, ValueError):
             continue
         if int(ep["tm_id"]) in done or not (ep.get("caption") and ep.get("name_ar")):   # complete episodes only
+            continue
+        if int(ep["tm_id"]) in rested:
+            log.info("queue/%s (%s) was in a post this week; it waits", d.name, ep.get("name_en", ""))
             continue
         if not photo_ok(ep, d, cfg):
             log.warning("skip queue/%s (%s): no usable player photo, taking the next one", d.name, ep.get("name_en", ""))
@@ -135,7 +140,8 @@ def queued(state: dict, cfg: dict | None = None) -> list[Path]:
 
 
 def candidates(state: dict, cfg: dict, now: datetime) -> list[dict]:
-    skip = st.posted_ids(state) | st.blocked_ids(state, now)
+    from .games import rested_players
+    skip = st.posted_ids(state) | st.blocked_ids(state, now) | rested_players(state, now)
     pool = [p for p in load_pool() if int(p["tm"]) not in skip]
     random.Random(now.strftime("%Y%m%d")).shuffle(pool)
     want = wanted_difficulty(state, cfg)

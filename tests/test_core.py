@@ -297,3 +297,23 @@ def test_game_cover_box_fits_grid_and_feed_crops():
     from hakam.render.pieces import COVER_BOX
     x0, y0, x1, y1 = COVER_BOX
     assert 75 <= x0 and x1 <= 1005 and 285 < 390 - 100 and y0 > 540 and y1 < 1478 - 50 and 1575 + 25 < 1635
+
+
+def test_who_queue_skips_players_from_recent_games(tmp_path, monkeypatch):
+    """12 Dec: a duel showed two players who were also next in the «من اللاعب؟» queue."""
+    import json
+    from datetime import datetime, timedelta, timezone
+    from hakam import __main__ as M
+    q = tmp_path / "queue"
+    for tm in (111, 222):
+        (q / f"tm{tm}").mkdir(parents=True)
+        (q / f"tm{tm}" / "episode.json").write_text(json.dumps(
+            {"tm_id": tm, "caption": "c", "name_ar": "x", "prepared_at": str(tm)}), encoding="utf-8")
+    monkeypatch.setattr(M, "QUEUE_DIR", q)
+    monkeypatch.setattr(M, "photo_ok", lambda ep, d, cfg: True)
+    now = datetime.now(timezone.utc)
+    state = {"posts": [{"id": "duel-x", "game": "duel", "keys": ["duel:111-999"], "players": [111, 999],
+                        "at": (now - timedelta(hours=3)).isoformat()}]}
+    assert [d.name for d in M.queued(state, {})] == ["tm222"]
+    state["posts"][0]["at"] = (now - timedelta(days=8)).isoformat()      # rested long enough
+    assert [d.name for d in M.queued(state, {})] == ["tm111", "tm222"]

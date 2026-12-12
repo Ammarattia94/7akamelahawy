@@ -182,8 +182,8 @@ CAPTIONS = {
              "{a} ضد {b}.. مين قيمته السوقية أعلى؟ 💰\nجاوب في الكومنتس: ١ ولا ٢؟"],
     "odd":  ["٣ منهم لعبوا في نفس النادي.. وواحد بس غريب 🕵️\nمين الغريب؟ اكتب رقمه في الكومنتس 👇",
              "واحد من الأربعة دول مالوش علاقة بالباقيين 👀\nمين الغريب؟ رقم كام؟"],
-    "club": ["اللاعيبة دول لعبوا كلهم في نادي واحد 🛡️\nإيه هو؟ اكتب اسمه في الكومنتس قبل ما الشعار يوضح!",
-             "الشعار بيوضح كل ٣ ثواني.. هتعرفه إمتى؟ ⏱️\nاكتب اسم النادي في الكومنتس 👇"],
+    "club": ["اللاعيبة دول لعبوا كلهم في نادي واحد 🛡️\nإيه هو؟ اكتب اسمه في الكومنتس 👇",
+             "٣ لاعيبة.. نادي واحد جمعهم 🤔\nعرفته؟ الإجابة عندكم في الكومنتس 👇"],
     "tf":   ["٣ أسئلة صح ولا غلط في ٥ ثواني بس ⏱️\nجبت كام من ٣؟ قولنا في الكومنتس 👇",
              "صح ولا غلط؟ ركّز عشان الوقت قليل 😅\nاكتب نتيجتك في الكومنتس!"],
 }
@@ -229,6 +229,12 @@ def used_keys(state: dict, days: int = 45, now=None) -> set[str]:
 def _club_ids(used: set[str]) -> set[int]:
     """Clubs already used as an answer, by «مين الغريب؟» or «خمّن النادي» alike."""
     return {int(k.split(":")[1]) for k in used if k.split(":")[0] in ("clubseen", "club", "odd")}
+
+
+def rested_players(state: dict, now=None) -> set[int]:
+    """Players shown in any post in the last PLAYER_REST_DAYS days: no post may show them again yet,
+    so two posts in a row never share a player."""
+    return _rested(used_keys(state, now=now))
 
 
 def _rested(used: set[str]) -> set[int]:

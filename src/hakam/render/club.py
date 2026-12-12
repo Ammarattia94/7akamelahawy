@@ -1,6 +1,6 @@
 """«خمّن النادي» reel: a hidden crest (a plain «؟» shield, no colours, no shape) and players who
-played there as clues, in black and white so a shirt can't give the club away. The crest and the
-colour photos appear only at the reveal.
+played there as clues, in black and white so a shirt can't give the club away. The reel never
+shows the answer: it ends on «الإجابة في الكومنتس», and the people answer there.
 1080x1920 at 30 fps, about 20 seconds:
 
   0-2 s      logo, then «جاهز؟»                    shared intro sounds
@@ -8,7 +8,7 @@ colour photos appear only at the reveal.
   then       12 second counter; a clue player      ticks; a card slap per clue
              every 4 seconds
   then       time's up                             referee whistle
-  last 4 s   the crest in colour + the club name   card slap + domino + glass
+  last 4 s   «الإجابة في الكومنتس» (no answer)     card slap + domino + glass
 """
 from __future__ import annotations
 
@@ -18,7 +18,6 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 from . import ar_text as T
-from ..games import crest_path
 from .card import BRASS, BRASSD, CAIRO, CREAM, GREENL, INK, RAKKAS, W, Card, ar_num
 from .foley import Foley
 from .pieces import countdown, fade_out, flash, header, label, player_tile
@@ -54,7 +53,6 @@ class ClubReel(BaseReel):
         self.clues = game["players"][:3]
         self.tl = ClubTimeline(len(self.clues))
         self.base = header(TITLE, SUBTITLE).copy()
-        self._crest = Image.open(crest_path(game["club_id"])).convert("RGBA")
 
     def intro_line(self) -> str:
         return f"اعرف النادي في {ar_num(COUNT)} ثانية"
@@ -83,21 +81,6 @@ class ClubReel(BaseReel):
         T.blit(plate, (c, int(S * 0.47)), RAKKAS, "؟", 150, None, BRASS, anchor="mm", soff=5)
         return plate
 
-    @functools.lru_cache(maxsize=None)
-    def crest(self) -> Image.Image:
-        """The real crest on a cream disc: only for the reveal."""
-        side = int(self.PLATE * 0.62)
-        c = self._crest.copy(); c.thumbnail((side, side), Image.LANCZOS)
-        sq = Image.new("RGBA", (side, side), CREAM + (255,))
-        sq.alpha_composite(c, ((side - c.width) // 2, (side - c.height) // 2))
-        plate = Image.new("RGBA", (self.PLATE - 40, self.PLATE - 40), (0, 0, 0, 0))
-        mask = Image.new("L", plate.size, 0)
-        ImageDraw.Draw(mask).ellipse([0, 0, plate.width - 1, plate.height - 1], fill=255)
-        disc = Image.new("RGBA", plate.size, CREAM + (255,))
-        disc.alpha_composite(sq, ((plate.width - side) // 2, (plate.height - side) // 2))
-        plate.paste(disc, (0, 0), mask)
-        return plate
-
     def tile_x(self, k: int) -> int:
         n = len(self.clues); gap = 260
         return int(W // 2 + (n - 1) * gap / 2 - k * gap)          # right to left, centred
@@ -111,8 +94,8 @@ class ClubReel(BaseReel):
         return Card._pill(ar_num(n), 44, BRASS, INK, pad=60, bh=70)
 
     @functools.lru_cache(maxsize=None)
-    def name_banner(self) -> Image.Image:
-        name = self.g["club_ar"]; nf = 96
+    def name_banner(self, name: str = "الإجابة في الكومنتس") -> Image.Image:
+        nf = 96
         while T.width(RAKKAS, name, nf, None) > 700 and nf > 56:
             nf -= 4
         bw = int(T.width(RAKKAS, name, nf, None)) + 120; bh = 140
@@ -146,9 +129,9 @@ class ClubReel(BaseReel):
             paste_c(base, self.plate(), self.CX, self.CY, scale=sc, opacity=min(1.0, cp * 2))
             if t < tl.reveal:
                 paste_c(base, self.mystery(), self.CX, self.CY, scale=sc, opacity=min(1.0, cp * 2))
-            else:
+            else:                                                 # never the answer: the shield stays
                 rp = seg(t, tl.reveal, tl.reveal + 0.4)
-                paste_c(base, self.crest(), self.CX, self.CY, scale=0.85 + 0.15 * eob(rp))
+                paste_c(base, self.mystery(), self.CX, self.CY, scale=0.92 + 0.08 * eob(rp))
         if t >= tl.count_start - 0.2 and t < tl.reveal:
             countdown(base, self.CX, self.CY, self.RING_R, t - tl.count_start, COUNT, show_number=False)
             left = COUNT - int(min(COUNT, max(0.0, t - tl.count_start)))
@@ -159,8 +142,6 @@ class ClubReel(BaseReel):
             p = seg(t, ct, ct + 0.3)
             if p > 0:
                 im = self.tile(k)
-                if t >= tl.reveal:                                   # colour comes back with the crest
-                    im = Image.blend(im, self.tile(k, False), seg(t, tl.reveal, tl.reveal + 0.4))
                 paste_c(base, im, self.tile_x(k), self.TILE_Y + int(40 * (1 - p)),
                         scale=0.6 + 0.4 * eob(p), opacity=min(1.0, p * 2))
         if t < tl.reveal:
