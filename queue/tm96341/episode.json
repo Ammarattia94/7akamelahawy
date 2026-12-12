@@ -1,0 +1,110 @@
+{
+ "id": "tm96341",
+ "tm_id": 96341,
+ "name_en": "Romelu Lukaku",
+ "club_en": "Fenerbahce",
+ "club_id": 36,
+ "joined": "2026-08-12",
+ "position_en": "Centre-Forward",
+ "position_ar": "مهاجم صريح",
+ "nation_en": "Belgium",
+ "flag": "flag.png",
+ "market_value": "€6.00M",
+ "market_value_ar": "٦ مليون يورو",
+ "peak_value_eur": 100000000.0,
+ "difficulty": "easy",
+ "career": [
+  {
+   "club_id": 58,
+   "club": "Anderlecht",
+   "year": 2009,
+   "loan": false,
+   "crest": "assets/crests/58.png"
+  },
+  {
+   "club_id": 631,
+   "club": "Chelsea",
+   "year": 2011,
+   "loan": false,
+   "crest": "assets/crests/631.png"
+  },
+  {
+   "club_id": 984,
+   "club": "West Brom",
+   "year": 2012,
+   "loan": true,
+   "crest": "assets/crests/984.png"
+  },
+  {
+   "club_id": 29,
+   "club": "Everton",
+   "year": 2013,
+   "loan": false,
+   "crest": "assets/crests/29.png"
+  },
+  {
+   "club_id": 985,
+   "club": "Man United",
+   "year": 2017,
+   "loan": false,
+   "crest": "assets/crests/985.png"
+  },
+  {
+   "club_id": 46,
+   "club": "Inter",
+   "year": 2019,
+   "loan": false,
+   "crest": "assets/crests/46.png"
+  },
+  {
+   "club_id": 631,
+   "club": "Chelsea",
+   "year": 2021,
+   "loan": false,
+   "crest": "assets/crests/631.png"
+  },
+  {
+   "club_id": 46,
+   "club": "Inter",
+   "year": 2022,
+   "loan": true,
+   "crest": "assets/crests/46.png"
+  },
+  {
+   "club_id": 12,
+   "club": "Roma",
+   "year": 2023,
+   "loan": true,
+   "crest": "assets/crests/12.png"
+  },
+  {
+   "club_id": 6195,
+   "club": "Napoli",
+   "year": 2024,
+   "loan": false,
+   "crest": "assets/crests/6195.png"
+  },
+  {
+   "club_id": 36,
+   "club": "Fenerbahçe",
+   "year": 2026,
+   "loan": false,
+   "crest": "assets/crests/36.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2026-10-07T15:31:21+00:00",
+ "photo_verified": true,
+ "last_move": {
+  "date": "12/08/2026",
+  "fee": "€6.00M",
+  "from": "Napoli",
+  "to": "Fenerbahçe"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/96341",
+ "prepared_at": "2026-12-12T13:01:14+00:00",
+ "name_ar": "روميلو لوكاكو",
+ "club_ar": "فنربخشة",
+ "caption": "ده سهل جداً.. لو مش عارفه تبقى مش بتتابع الكورة خالص 😅\nلاعب قضى مسيرته بين أكبر الأندية الأوروبية وخلّف بصمته في كل مكان وطأ فيه.\nاكتب اسمه في الكومنتس دلوقتي قبل ما الكشف يظهر!",
+ "used_ai": true
+}

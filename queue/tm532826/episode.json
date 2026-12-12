@@ -1,0 +1,61 @@
+{
+ "id": "tm532826",
+ "tm_id": 532826,
+ "name_en": "Mason Greenwood",
+ "club_en": "Fenerbahce",
+ "club_id": 36,
+ "joined": "2026-07-14",
+ "position_en": "Right Winger",
+ "position_ar": "جناح أيمن",
+ "nation_en": "England",
+ "flag": "flag.png",
+ "market_value": "€40.00M",
+ "market_value_ar": "٤٠ مليون يورو",
+ "peak_value_eur": 55000000.0,
+ "difficulty": "easy",
+ "career": [
+  {
+   "club_id": 985,
+   "club": "Man United",
+   "year": 2019,
+   "loan": false,
+   "crest": "assets/crests/985.png"
+  },
+  {
+   "club_id": 3709,
+   "club": "Getafe",
+   "year": 2023,
+   "loan": true,
+   "crest": "assets/crests/3709.png"
+  },
+  {
+   "club_id": 244,
+   "club": "Marseille",
+   "year": 2024,
+   "loan": false,
+   "crest": "assets/crests/244.png"
+  },
+  {
+   "club_id": 36,
+   "club": "Fenerbahçe",
+   "year": 2026,
+   "loan": false,
+   "crest": "assets/crests/36.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2026-10-07T15:33:02+00:00",
+ "photo_verified": true,
+ "last_move": {
+  "date": "14/07/2026",
+  "fee": "€39.00M",
+  "from": "Marseille",
+  "to": "Fenerbahçe"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/532826",
+ "prepared_at": "2026-12-12T13:04:14+00:00",
+ "name_ar": "ماسون جرينوود",
+ "club_ar": "فنربخشة",
+ "caption": "ده هيبقى سهل على معظمكم 🎯\nلاعب موهوب عاش قصة مثيرة للجدل... بس الكورة اتكلمت!\nاتفرج على المسيرة وحط إجابتك في التعليقات دلوقتي 👇",
+ "used_ai": true
+}

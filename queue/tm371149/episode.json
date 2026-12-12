@@ -1,0 +1,54 @@
+{
+ "id": "tm371149",
+ "tm_id": 371149,
+ "name_en": "Evan Ndicka",
+ "club_en": "AS Roma",
+ "club_id": 12,
+ "joined": "2023-07-01",
+ "position_en": "Centre-Back",
+ "position_ar": "قلب دفاع",
+ "nation_en": "Cote d'Ivoire",
+ "flag": "flag.png",
+ "market_value": "€35.00M",
+ "market_value_ar": "٣٥ مليون يورو",
+ "peak_value_eur": 35000000.0,
+ "difficulty": "medium",
+ "career": [
+  {
+   "club_id": 290,
+   "club": "AJ Auxerre",
+   "year": 2016,
+   "loan": false,
+   "crest": "assets/crests/290.png"
+  },
+  {
+   "club_id": 24,
+   "club": "Frankfurt",
+   "year": 2018,
+   "loan": false,
+   "crest": "assets/crests/24.png"
+  },
+  {
+   "club_id": 12,
+   "club": "Roma",
+   "year": 2023,
+   "loan": false,
+   "crest": "assets/crests/12.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2025-09-11T15:39:09+00:00",
+ "photo_verified": true,
+ "last_move": {
+  "date": "01/07/2023",
+  "fee": "free transfer",
+  "from": "Frankfurt",
+  "to": "Roma"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/371149",
+ "prepared_at": "2026-12-12T13:03:31+00:00",
+ "name_ar": "إيفان نديكا",
+ "club_ar": "روما",
+ "caption": "مش فاضح أوي بس مش صعب على عارف كورة 🤔\nمدافع أفريقي لفّ على ٣ أندية في أوروبا وعمل اسمه\nاتفرج على المسيرة وقولنا في الكومنتس مين اللاعب ده قبل الكشف!",
+ "used_ai": true
+}

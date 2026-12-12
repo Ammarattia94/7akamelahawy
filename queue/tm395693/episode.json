@@ -1,0 +1,54 @@
+{
+ "id": "tm395693",
+ "tm_id": 395693,
+ "name_en": "Houssem Aouar",
+ "club_en": "Al-Ittihad Club",
+ "club_id": 8023,
+ "joined": "2024-07-18",
+ "position_en": "Attacking Midfield",
+ "position_ar": "وسط هجومي",
+ "nation_en": "Algeria",
+ "flag": "flag.png",
+ "market_value": "€8.00M",
+ "market_value_ar": "٨ مليون يورو",
+ "peak_value_eur": 13000000.0,
+ "difficulty": "easy",
+ "career": [
+  {
+   "club_id": 1041,
+   "club": "Lyon",
+   "year": 2016,
+   "loan": false,
+   "crest": "assets/crests/1041.png"
+  },
+  {
+   "club_id": 12,
+   "club": "Roma",
+   "year": 2023,
+   "loan": false,
+   "crest": "assets/crests/12.png"
+  },
+  {
+   "club_id": 8023,
+   "club": "Al-Ittihad",
+   "year": 2024,
+   "loan": false,
+   "crest": "assets/crests/8023.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2023-09-18T08:27:13+00:00",
+ "photo_verified": false,
+ "last_move": {
+  "date": "18/07/2024",
+  "fee": "€10.50M",
+  "from": "Roma",
+  "to": "Al-Ittihad"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/395693",
+ "prepared_at": "2026-12-12T13:03:02+00:00",
+ "name_ar": "حسيم أوار",
+ "club_ar": "الاتحاد",
+ "caption": "ده سهل والمفروض ما يغلطش فيه حد 👀\nلاعب عمل مشوار حلو في أوروبا وكتّر اسمه\nشفت مساره.. قولنا مين هو في الكومنتس\nقبل ما تبص على الكشف في الآخر!",
+ "used_ai": true
+}

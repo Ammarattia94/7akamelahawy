@@ -1,0 +1,68 @@
+{
+ "id": "tm258889",
+ "tm_id": 258889,
+ "name_en": "Dominic Solanke",
+ "club_en": "Tottenham Hotspur",
+ "club_id": 148,
+ "joined": "2024-08-10",
+ "position_en": "Centre-Forward",
+ "position_ar": "مهاجم صريح",
+ "nation_en": "England",
+ "flag": "flag.png",
+ "market_value": "€25.00M",
+ "market_value_ar": "٢٥ مليون يورو",
+ "peak_value_eur": 40000000.0,
+ "difficulty": "medium",
+ "career": [
+  {
+   "club_id": 9250,
+   "club": "Chelsea",
+   "year": 2015,
+   "loan": false,
+   "crest": "assets/crests/9250.png"
+  },
+  {
+   "club_id": 499,
+   "club": "Vitesse",
+   "year": 2015,
+   "loan": true,
+   "crest": "assets/crests/499.png"
+  },
+  {
+   "club_id": 31,
+   "club": "Liverpool",
+   "year": 2017,
+   "loan": false,
+   "crest": "assets/crests/31.png"
+  },
+  {
+   "club_id": 989,
+   "club": "Bournemouth",
+   "year": 2019,
+   "loan": false,
+   "crest": "assets/crests/989.png"
+  },
+  {
+   "club_id": 148,
+   "club": "Tottenham",
+   "year": 2024,
+   "loan": false,
+   "crest": "assets/crests/148.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2024-02-19T11:01:27+00:00",
+ "photo_verified": false,
+ "last_move": {
+  "date": "10/08/2024",
+  "fee": "€64.30M",
+  "from": "Bournemouth",
+  "to": "Tottenham"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/258889",
+ "prepared_at": "2026-12-12T13:01:59+00:00",
+ "name_ar": "دومينيك سولانكي",
+ "club_ar": "توتنهام",
+ "caption": "مش كتير هيعرفوه من الأول 👀\nمسيرة بدأت في أكاديمية من أشهر أكاديميات العالم، وعدى على أكتر من نادي كبير قبل ما يوصل\nاكتب إجابتك في الكومنتات دلوقتي قبل ما تشوف الكشف 🎯",
+ "used_ai": true
+}

@@ -1,0 +1,54 @@
+{
+ "id": "tm489359",
+ "tm_id": 489359,
+ "name_en": "Ao Tanaka",
+ "club_en": "Leeds United",
+ "club_id": 399,
+ "joined": "2024-08-30",
+ "position_en": "Central Midfield",
+ "position_ar": "وسط ملعب",
+ "nation_en": "Japan",
+ "flag": "flag.png",
+ "market_value": "€15.00M",
+ "market_value_ar": "١٥ مليون يورو",
+ "peak_value_eur": 15000000.0,
+ "difficulty": "medium",
+ "career": [
+  {
+   "club_id": 9598,
+   "club": "Kawasaki Front.",
+   "year": 2017,
+   "loan": false,
+   "crest": "assets/crests/9598.png"
+  },
+  {
+   "club_id": 38,
+   "club": "F. Düsseldorf",
+   "year": 2021,
+   "loan": false,
+   "crest": "assets/crests/38.png"
+  },
+  {
+   "club_id": 399,
+   "club": "Leeds",
+   "year": 2024,
+   "loan": false,
+   "crest": "assets/crests/399.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2026-06-01T14:30:58+00:00",
+ "photo_verified": true,
+ "last_move": {
+  "date": "30/08/2024",
+  "fee": "€4.00M",
+  "from": "F. Düsseldorf",
+  "to": "Leeds"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/489359",
+ "prepared_at": "2026-12-12T13:04:52+00:00",
+ "name_ar": "أو تاناكا",
+ "club_ar": "ليدز",
+ "caption": "مش كل الناس هتعرفه... بس اللي بيتابع كويس مش هيفوته 👀\nمسيرة من آسيا لألمانيا لإنجلترا!\nاتفرج وحط إجابتك في الكومنتس قبل الكشف 🎯",
+ "used_ai": true
+}

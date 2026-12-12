@@ -116,6 +116,12 @@
    "name": "Pierre-Emerick Aubameyang",
    "reason": "Pierre-Emerick Aubameyang: 13 clubs on the path (need 2-12)",
    "at": "2026-12-11T12:05:06+00:00"
+  },
+  {
+   "tm_id": 372711,
+   "name": "Amine Harit",
+   "reason": "Amine Harit: history ends at Basaksehir, profile says Olympique Marseille",
+   "at": "2026-12-12T13:02:34+00:00"
   }
  ],
  "known": {
@@ -139,7 +145,11 @@
   "462348": "easy",
   "96341": "easy",
   "654982": "easy",
-  "362108": "medium"
+  "362108": "medium",
+  "395693": "easy",
+  "28396": "medium",
+  "371149": "medium",
+  "489359": "medium"
  },
  "done_before": [
   28003,
