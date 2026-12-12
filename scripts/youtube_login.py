@@ -4,11 +4,11 @@
 
 Opens Google's login page in the browser (choose the YouTube channel, then Allow), catches the answer
 on a local port, and stores YT_CLIENT_ID, YT_CLIENT_SECRET and YT_REFRESH_TOKEN as GitHub Actions
-secrets with the GitHub CLI, plus a copy in anime-football/.env (git-ignored) for the Toon Ammar
+secrets with the GitHub CLI, plus a copy in toonammar/.env (git-ignored) for the Toon Ammar
 publisher on the same channel. Nothing secret is printed.
 
 Scope "youtube" (upload + playlists). After the login it files every hakam video already posted in the
-«حكم القهاوي» playlist and every Toon Ammar film in «Toon Ammar» (each made if missing).
+«حكم القهاوي» playlist and every Toon Ammar film in «حكاوي عمار» (each made if missing).
 """
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ import httpx
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "Ammarattia94/7akamelahawy"
 SCOPE = "https://www.googleapis.com/auth/youtube"
-TOON_ENV = ROOT.parents[1] / "anime-football" / ".env"
+TOON_ENV = next((d / ".env" for d in (ROOT.parents[1] / "toonammar", ROOT.parents[1] / "anime-football") if (d / "toon").is_dir()), ROOT.parents[1] / "toonammar" / ".env")
 
 
 def main() -> int:
@@ -94,7 +94,7 @@ def main() -> int:
         keep = [l for l in (TOON_ENV.read_text(encoding="utf-8").splitlines() if TOON_ENV.exists() else [])
                 if not l.startswith("YT_")]
         TOON_ENV.write_text("\n".join(keep + [f"{k}={v}" for k, v in vals]) + "\n", encoding="utf-8")
-        print("saved the same login for Toon Ammar (anime-football/.env)")
+        print("saved the same login for Toon Ammar (toonammar/.env)")
     # file everything hakam already posted on YouTube in its playlist
     from hakam.__main__ import PLAYLIST, PLAYLIST_ABOUT
     subprocess.run(["git", "-C", str(ROOT), "pull", "-q"], check=False)

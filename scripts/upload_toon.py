@@ -5,7 +5,7 @@ which has the channel's login as secrets).
 
 Reads from the public toonammar repo: the film (release <slug>, first .mp4), the cover
 (covers/<slug>.jpg) and posts/<slug>/youtube.json ({"title", "description", "tags"}). Files the video
-in the "Toon Ammar" playlist when the login allows it. Prints the video id.
+in the «حكاوي عمار» playlist when the login allows it. Prints the video id.
 """
 from __future__ import annotations
 
@@ -22,11 +22,12 @@ from hakam.publish.youtube import YouTube  # noqa: E402
 
 REPO = "Ammarattia94/toonammar"
 RAW = f"https://raw.githubusercontent.com/{REPO}/main"
-PLAYLIST = "Toon Ammar"
+PLAYLIST = "حكاوي عمار"
 PLAYLIST_ABOUT = "Football legends, told as cartoons. Every story fact-checked. Grab your coffee and hear the story ☕⚽"
 
 
-def main(slug: str) -> int:
+def main(slug: str) -> str:
+    """Uploads the film; returns the YouTube video id."""
     http = httpx.Client(timeout=600, follow_redirects=True)
     meta = http.get(f"{RAW}/posts/{slug}/youtube.json").raise_for_status().json()
     rel = http.get(f"https://api.github.com/repos/{REPO}/releases/tags/{slug}").raise_for_status().json()
@@ -51,9 +52,10 @@ def main(slug: str) -> int:
         print("::warning::playlist:", exc)
     out = os.environ.get("GITHUB_STEP_SUMMARY")
     if out:
-        Path(out).write_text(f"YouTube: https://youtu.be/{vid}\n", encoding="utf-8")
-    return 0
+        with open(out, "a", encoding="utf-8") as f:
+            f.write(f"YouTube: https://youtu.be/{vid}\n")
+    return vid
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1]))
+    main(sys.argv[1])

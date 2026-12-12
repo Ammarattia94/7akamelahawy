@@ -110,6 +110,19 @@ class YouTube:
         return r.json()["id"]
 
     def add_to_playlist(self, video_id: str, playlist_id: str) -> None:
+        """Files a video in a playlist; a video that is in it already (filed by hand, say) is left alone."""
+        page = ""
+        while True:
+            have = self.http.get(ITEMS_URL, params={"part": "contentDetails", "playlistId": playlist_id, "maxResults": 50,
+                                                    **({"pageToken": page} if page else {})}, headers=self._auth())
+            if have.status_code != 200:
+                break
+            data = have.json()
+            if any(i["contentDetails"]["videoId"] == video_id for i in data.get("items", [])):
+                return
+            page = data.get("nextPageToken", "")
+            if not page:
+                break
         r = self.http.post(ITEMS_URL, params={"part": "snippet"}, headers=self._auth(),
                            json={"snippet": {"playlistId": playlist_id,
                                              "resourceId": {"kind": "youtube#video", "videoId": video_id}}})
