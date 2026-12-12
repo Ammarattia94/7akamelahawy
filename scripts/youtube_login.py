@@ -29,7 +29,7 @@ import httpx
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "Ammarattia94/7akamelahawy"
 SCOPE = "https://www.googleapis.com/auth/youtube"
-TOON_ENV = next((d / ".env" for d in (ROOT.parents[1] / "toonammar", ROOT.parents[1] / "anime-football") if (d / "toon").is_dir()), ROOT.parents[1] / "toonammar" / ".env")
+TOON_ENV = next((d / ".env" for d in (ROOT.parents[1] / "Toons ammar", ROOT.parents[1] / "toonammar", ROOT.parents[1] / "anime-football") if (d / "toon").is_dir()), ROOT.parents[1] / "Toons ammar" / ".env")
 
 
 def main() -> int:
