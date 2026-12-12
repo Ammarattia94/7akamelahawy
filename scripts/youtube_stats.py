@@ -39,9 +39,29 @@ def main() -> int:
             page = b.get("nextPageToken")
             if not page:
                 break
+        # YouTube's channel total lags by days (and can leave Shorts out), so add up every upload's own views too
+        # and show the larger: 1 unit per 50 videos
+        summed, page = 0, None
+        try:
+            r = yt.http.get("https://www.googleapis.com/youtube/v3/channels", params={"part": "contentDetails", "mine": "true"},
+                            headers=yt._auth())
+            uploads = r.raise_for_status().json()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+            while True:
+                q = {"part": "contentDetails", "playlistId": uploads, "maxResults": 50, **({"pageToken": page} if page else {})}
+                b = yt.http.get("https://www.googleapis.com/youtube/v3/playlistItems", params=q, headers=yt._auth()).raise_for_status().json()
+                ids = [x["contentDetails"]["videoId"] for x in b.get("items", [])]
+                if ids:
+                    v = yt.http.get("https://www.googleapis.com/youtube/v3/videos", params={"part": "statistics", "id": ",".join(ids)},
+                                    headers=yt._auth()).raise_for_status().json()
+                    summed += sum(int(x["statistics"].get("viewCount", 0)) for x in v.get("items", []))
+                page = b.get("nextPageToken")
+                if not page:
+                    break
+        except Exception as exc:  # noqa: BLE001 - the channel total is still there
+            print("could not add up the videos' views:", str(exc)[:200])
         out = {"updated": now, "channel": ch["snippet"]["title"],
                "subscribers": None if st.get("hiddenSubscriberCount") else int(st.get("subscriberCount", 0)),
-               "views": int(st.get("viewCount", 0)), "videos": int(st.get("videoCount", 0)), "playlists": pls}
+               "views": max(int(st.get("viewCount", 0)), summed), "videos": int(st.get("videoCount", 0)), "playlists": pls}
     except Exception as exc:  # noqa: BLE001 - e.g. the upload-only login (403 insufficient scopes)
         out = {**old, "updated": now, "error": "needs the new YouTube sign-in (scripts/youtube_login.py)"
                if "403" in str(exc) or "insufficient" in str(exc).lower() else str(exc)[:200]}
