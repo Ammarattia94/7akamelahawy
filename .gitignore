@@ -6,3 +6,7 @@ out/
 site/
 cache/
 .env
+
+# Google OAuth files for the YouTube Shorts login: never commit
+client_secret*.json
+youtube_token*.json
