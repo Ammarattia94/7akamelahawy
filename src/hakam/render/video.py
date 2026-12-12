@@ -1,11 +1,11 @@
-"""«من اللاعب؟» reel, 1080x1920 at 30 fps, exactly 15 seconds:
+"""«من اللاعب؟» reel, 1080x1920 at 30 fps, about 23 seconds:
 
   0-1 s      logo                              tea spoon stirring in a glass
   1-2 s      «جاهز؟»                           a card slapped on the table
   2-4.2 s    clubs drop into their slots       a domino clack per club
-  4.3-11.3 s 7 second counter (hint at 3.5 s)  soft ticks; card riffle at the start, glass clink at the hint
-  11.3 s     time's up                         referee whistle (the brand's صفّارة)
-  11.7-15 s  reveal: photo, name, market value card slap + crowd
+  4.3-19.3 s 15 second counter (hint at 7.5 s) soft ticks; card riffle at the start, glass clink at the hint
+  19.3 s     time's up                         referee whistle (the brand's صفّارة)
+  19.7-23 s  reveal: photo, name, market value card slap + crowd
   a quiet café murmur (with the odd far-off domino and glass) runs underneath
 
 All sound is synthesised in code: no recordings, no licences.
@@ -28,9 +28,9 @@ from .card import (BRASS, CAIRO, CREAM, DEEP, GREENL, GREY, INK, RAKKAS, STEAL, 
 
 FPS = 30
 SR = 48000
-COUNT_SECS = 7
-TIERS = [(3, "أسطورة", BRASS, INK), (5, "جيد", STEAL, CREAM), (COUNT_SECS + 1, "عادي", GREY, INK)]
-ACCENTS = (3, 5, 7)            # ticks where the tier changes
+COUNT_SECS = 15
+TIERS = [(5, "أسطورة", BRASS, INK), (10, "جيد", STEAL, CREAM), (COUNT_SECS + 1, "عادي", GREY, INK)]
+ACCENTS = (5, 10, 15)            # ticks where the tier changes
 LOGO = ROOT / "assets" / "logo.jpg"
 
 
@@ -63,10 +63,9 @@ def paste_c(base, img, cx, cy, scale=1.0, opacity=1.0, sx=None):
 
 
 class Timeline:
-    """Fixed 15 second plan; only the club spacing depends on the career length."""
+    """Fixed plan (about 23 s); only the club spacing depends on the career length."""
     LOGO_END, READY_END = 1.0, 2.0
     COUNT_START = 4.3
-    DUR = 15.0
 
     def __init__(self, n_clubs: int):
         self.n = n_clubs
@@ -77,7 +76,7 @@ class Timeline:
         self.hint_at = self.count_start + COUNT_SECS / 2
         self.count_end = self.count_start + COUNT_SECS
         self.reveal = self.count_end + 0.4
-        self.dur = self.DUR
+        self.dur = self.reveal + 3.3
         self.frames = int(FPS * self.dur)
 
     def club_t(self, i):
@@ -180,7 +179,7 @@ class Reel:
             paste_c(base, glyph("جاهز؟", 250, BRASS), W // 2, 760, scale=0.5 + 0.5 * eob(p))
             q = seg(t, 1.2, 1.45)
             if q > 0:
-                paste_c(base, glyph(f"خمّن اللاعب في {ar_num(COUNT_SECS)} ثواني", 64, CREAM, font=CAIRO, wght=900),
+                paste_c(base, glyph(f"خمّن اللاعب في {ar_num(COUNT_SECS)} {'ثواني' if COUNT_SECS <= 10 else 'ثانية'}", 64, CREAM, font=CAIRO, wght=900),
                         W // 2, 1010, opacity=q)
         return base
 
