@@ -69,12 +69,18 @@ class Transfermarkt:
         wait = GAP_SECONDS - (time.monotonic() - self._last)
         if wait > 0:
             time.sleep(wait)
-        try:
-            resp = self.http.get(url)
-        except httpx.HTTPError as exc:
-            raise TransfermarktError(f"GET {url}: {exc}") from exc
-        finally:
-            self._last = time.monotonic()
+        for attempt in range(3):            # this PC's line drops now and then (a badge timed out on 12 Dec 2026)
+            try:
+                resp = self.http.get(url)
+                break
+            except httpx.TransportError as exc:
+                if attempt == 2:
+                    raise TransfermarktError(f"GET {url}: {exc}") from exc
+                time.sleep(10 * (attempt + 1))
+            except httpx.HTTPError as exc:
+                raise TransfermarktError(f"GET {url}: {exc}") from exc
+            finally:
+                self._last = time.monotonic()
         if resp.status_code in (202, 403, 429):     # 202 = bot check page (cloud servers)
             raise TransfermarktError(f"Transfermarkt refused the request ({resp.status_code}) for {url}")
         if resp.status_code != 200:
