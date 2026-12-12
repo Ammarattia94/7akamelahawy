@@ -1,0 +1,61 @@
+{
+ "id": "tm362108",
+ "tm_id": 362108,
+ "name_en": "Gabriel Gudmundsson",
+ "club_en": "Leeds United",
+ "club_id": 399,
+ "joined": "2025-07-08",
+ "position_en": "Left-Back",
+ "position_ar": "ظهير أيسر",
+ "nation_en": "Sweden",
+ "flag": "flag.png",
+ "market_value": "€25.00M",
+ "market_value_ar": "٢٥ مليون يورو",
+ "peak_value_eur": 25000000.0,
+ "difficulty": "medium",
+ "career": [
+  {
+   "club_id": 1011,
+   "club": "Halmstads BK",
+   "year": 2016,
+   "loan": false,
+   "crest": "assets/crests/1011.png"
+  },
+  {
+   "club_id": 202,
+   "club": "FC Groningen",
+   "year": 2019,
+   "loan": false,
+   "crest": "assets/crests/202.png"
+  },
+  {
+   "club_id": 1082,
+   "club": "Lille",
+   "year": 2021,
+   "loan": false,
+   "crest": "assets/crests/1082.png"
+  },
+  {
+   "club_id": 399,
+   "club": "Leeds",
+   "year": 2025,
+   "loan": false,
+   "crest": "assets/crests/399.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2022-10-25T09:46:00+00:00",
+ "photo_verified": false,
+ "last_move": {
+  "date": "08/07/2025",
+  "fee": "€11.60M",
+  "from": "Lille",
+  "to": "Leeds"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/362108",
+ "prepared_at": "2026-12-12T01:00:29+00:00",
+ "name_ar": "جابريل جودموندسون",
+ "club_ar": "ليدز",
+ "caption": "ده مش هيعرفه غير اللي بيتابع الكورة بجد! 👀\nمسيرة لاعب عدى على أكتر من دوري أوروبي قبل ما يوصل لأكبر دوري في العالم\nاتفرج على الشعارات وحاول تعرفه\nاكتب إجابتك في الكومنتس دلوقتي قبل ما تشوف الكشف في آخر الريل ⚽",
+ "used_ai": true
+}
