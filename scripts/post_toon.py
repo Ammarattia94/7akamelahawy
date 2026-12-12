@@ -197,23 +197,32 @@ def check() -> int:
     done = {p["id"] for p in posted["posts"]}
     http = httpx.Client(timeout=60, follow_redirects=True)
     todo = [x["slug"] for x in cfg["lineup"]["legends"] if x["slug"] not in done]
-    ready_n = 0
-    for slug in todo[:14]:
-        if ready(http, slug):
-            ready_n += 1
-        else:
-            break
+    ready_n = sum(1 for slug in todo[:40] if ready(http, slug))
+    # the PC studio's folders (anime-football/toon/autopilot.py writes state/studio.json)
+    try:
+        st = json.loads((TOON / "state" / "studio.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        st = {}
+    wait_ok, approved = len(st.get("waiting_ok", [])), len(st.get("approved", []))
+    if st.get("updated") and (datetime.now(timezone.utc) - datetime.fromisoformat(st["updated"])).days >= 3:
+        bad.append(f"The PC has not made films for {(datetime.now(timezone.utc) - datetime.fromisoformat(st['updated'])).days} days "
+                   "(is it switched on?).")
+    for p in st.get("problems", []):
+        bad.append(f"Story {p['slug']} could not be made: {p['text'].splitlines()[1] if len(p['text'].splitlines()) > 1 else p['text']}"[:250])
     if ready_n == 0:
         bad.append("No film is ready for tonight's 20:00 post.")
-    elif ready_n < 3:
-        summary(f"Only {ready_n} film(s) ready in a row: time to make the next batch on the PC.")
-        telegram(f"🎬 Toon Ammar: only {ready_n} film(s) ready. Time to make the next batch on the PC.")
+    elif ready_n + approved < 7:
+        msg = (f"🎬 Toon Ammar: {ready_n} film(s) ready ({ready_n} days of posts), {approved} being made."
+               + (f"\n{wait_ok} stories wait for your OK: move them to '2 - Approved' in the Toon Stories folder."
+                  if wait_ok else "\nTime to write the next stories."))
+        summary(msg)
+        telegram(msg)
     for b in bad:
         print(f"::error::{b}")
     if bad:
         telegram("⚠️ Toon Ammar morning check:\n" + "\n".join("• " + b for b in bad))
         return 1
-    summary(f"Logins work; {ready_n} film(s) ready in a row.")
+    summary(f"Logins work; {ready_n} film(s) ready, {approved} being made, {wait_ok} waiting for your OK.")
     return 0
 
 
