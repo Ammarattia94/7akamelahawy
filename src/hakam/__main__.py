@@ -266,11 +266,39 @@ def cmd_publish(args) -> int:
         shutil.rmtree(Path(__file__).resolve().parents[2] / m["source"], ignore_errors=True)
     video = Path(args.site) / m["video"]
     level = {"easy": "سهل", "medium": "متوسط", "hard": "صعب"}.get(m["difficulty"], "")
+    yt_line = youtube_upload(m, video, level, state)
     head = f"✅ Reel posted: {m['name_en']} ({m['name_ar']}) · {level} · {m['clubs']} clubs"
     if not m.get("photo_verified"):
         head += "\nℹ️ his photo is older than his current club (he may be in an old shirt)"
-    notify.send_video(video, f"{head}\n{link}") if video.exists() else notify.send_text(f"{head}\n{link}")
+    text = f"{head}\n{link}" + (f"\n{yt_line}" if yt_line else "")
+    notify.send_video(video, text) if video.exists() else notify.send_text(text)
     return 0
+
+
+def youtube_upload(m: dict, video: Path, level: str, state: dict) -> str:
+    """The same reel as a YouTube Short, once Instagram has it. A YouTube problem never undoes or
+    repeats the Instagram post: it is only reported in the Telegram message."""
+    if not os.environ.get("YT_REFRESH_TOKEN"):
+        return ""
+    if not video.exists():
+        return "⚠️ YouTube: the video file was missing, not uploaded"
+    from .publish.youtube import YouTube
+    title = f"من اللاعب؟ ⚽ خمّن اللاعب من مسيرته | المستوى: {level} #shorts"
+    desc = f"{m['caption']}\n\n#shorts #كورة #حكم_القهاوي"
+    tags = ["كورة", "كرة القدم", "من اللاعب", "خمن اللاعب", "football quiz", "guess the player", "shorts"]
+    yt = YouTube(os.environ["YT_CLIENT_ID"], os.environ["YT_CLIENT_SECRET"], os.environ["YT_REFRESH_TOKEN"])
+    for attempt in (1, 2):
+        try:
+            vid = yt.upload_short(video, title, desc, tags)
+            state["posts"][-1]["youtube"] = vid
+            st.save(state)
+            return f"▶️ YouTube: {YouTube.link(vid)}"
+        except Exception as exc:                     # noqa: BLE001 - reported, never fatal
+            log.warning("YouTube upload attempt %d failed: %s", attempt, exc)
+            err = str(exc)
+            if "login failed" in err:
+                break
+    return f"⚠️ YouTube upload failed: {err[:250]}"
 
 
 def cmd_preview(args) -> int:
