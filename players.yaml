@@ -54,9 +54,6 @@ players:
 - tm: 654982
   name: Bilal El Khannouss
   club: VfB Stuttgart
-- tm: 604008
-  name: Emam Ashour
-  club: Al Ahly FC
 - tm: 290532
   name: Saïd Benrahma
   club: NEOM SC
@@ -207,9 +204,6 @@ players:
 - tm: 533738
   name: Jonathan David
   club: Atlético de Madrid
-- tm: 320722
-  name: Zizo
-  club: Al Ahly FC
 - tm: 234189
   name: Trezeguet
   club: Al-Riyadh SC

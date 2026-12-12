@@ -1,0 +1,54 @@
+{
+ "id": "tm654982",
+ "tm_id": 654982,
+ "name_en": "Bilal El Khannouss",
+ "club_en": "VfB Stuttgart",
+ "club_id": 79,
+ "joined": "2026-07-01",
+ "position_en": "Attacking Midfield",
+ "position_ar": "وسط هجومي",
+ "nation_en": "Morocco",
+ "flag": "flag.png",
+ "market_value": "€35.00M",
+ "market_value_ar": "٣٥ مليون يورو",
+ "peak_value_eur": 35000000.0,
+ "difficulty": "easy",
+ "career": [
+  {
+   "club_id": 1184,
+   "club": "Genk",
+   "year": 2021,
+   "loan": false,
+   "crest": "assets/crests/1184.png"
+  },
+  {
+   "club_id": 1003,
+   "club": "Leicester",
+   "year": 2024,
+   "loan": false,
+   "crest": "assets/crests/1003.png"
+  },
+  {
+   "club_id": 79,
+   "club": "Stuttgart",
+   "year": 2025,
+   "loan": false,
+   "crest": "assets/crests/79.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2026-08-21T12:51:00+00:00",
+ "photo_verified": true,
+ "last_move": {
+  "date": "01/07/2026",
+  "fee": "€15.00M",
+  "from": "Leicester",
+  "to": "Stuttgart"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/654982",
+ "prepared_at": "2026-12-12T10:39:33+00:00",
+ "name_ar": "بلال الخنوس",
+ "club_ar": "شتوتغارت",
+ "caption": "لو بتتابع الكورة مفيش عذر متعرفوش 👀\nلاعب مغربي شاب، ٣ أندية في ٣ دول مختلفة في أقل من ٥ سنين\nاكتب إجابتك في الكومنتس دلوقتي قبل ما الفيديو يكشف كل حاجة 🎯",
+ "used_ai": true
+}
