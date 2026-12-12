@@ -482,6 +482,22 @@ def cmd_pool_refill(args) -> int:
     return 0
 
 
+def cmd_stats(args) -> int:
+    """Followers and reel numbers -> state/stats.json and state/growth.json (read by the dashboard). See igstats.py."""
+    from . import igstats
+    from .config import STATE_PATH
+    from .publish.instagram import Instagram
+
+    if not (os.environ.get("IG_USER_ID") and os.environ.get("IG_ACCESS_TOKEN")):
+        print("::notice::Instagram secrets are not set yet.")
+        return 0
+    ig = Instagram(os.environ["IG_USER_ID"], os.environ["IG_ACCESS_TOKEN"], os.environ.get("IG_API_VERSION", ""))
+    # the kind of reel is its game ("who" = guess the player from his clubs); the summary is the player or the game title
+    posts = [{**p, "kind": p.get("game") or "who", "summary": p.get("name", "")} for p in st.load().get("posts") or []]
+    print(igstats.collect(ig, posts, STATE_PATH.parent))
+    return 0
+
+
 def cmd_check_token(args) -> int:
     from .publish.instagram import Instagram
     ig = Instagram(os.environ["IG_USER_ID"], os.environ["IG_ACCESS_TOKEN"], os.environ.get("IG_API_VERSION", ""))
@@ -515,6 +531,7 @@ def main(argv: list[str] | None = None) -> int:
     a = sub.add_parser("pool-add"); a.add_argument("names", nargs="+"); a.set_defaults(f=cmd_pool_add)
     r = sub.add_parser("pool-refill"); r.set_defaults(f=cmd_pool_refill)
     t = sub.add_parser("check-token"); t.set_defaults(f=cmd_check_token)
+    s = sub.add_parser("stats"); s.set_defaults(f=cmd_stats)
     y = sub.add_parser("youtube-latest"); y.add_argument("--base-url", required=True); y.set_defaults(f=cmd_youtube_latest)
     args = ap.parse_args(argv)
     return args.f(args)
