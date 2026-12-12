@@ -8,7 +8,7 @@ secrets with the GitHub CLI, plus a copy in anime-football/.env (git-ignored) fo
 publisher on the same channel. Nothing secret is printed.
 
 Scope "youtube" (upload + playlists). After the login it files every hakam video already posted in the
-«حكم القهاوي» playlist (made if missing).
+«حكم القهاوي» playlist and every Toon Ammar film in «Toon Ammar» (each made if missing).
 """
 from __future__ import annotations
 
@@ -108,6 +108,19 @@ def main() -> int:
         except Exception as exc:                       # noqa: BLE001 - a deleted video, say
             print("  skipped", v, str(exc)[:120])
     print(f"Playlist «{PLAYLIST}»: {done} of {len(vids)} videos filed. New ones are added automatically.")
+    # and the Toon Ammar films (their history is in the public toonammar repo)
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from upload_toon import PLAYLIST as TOON, PLAYLIST_ABOUT as TOON_ABOUT, RAW
+    toon = httpx.get(f"{RAW}/state/posted.json", timeout=60).json().get("posts", [])
+    tvids = [p["youtube"] for p in toon if p.get("youtube")]
+    tpl = yt.playlist(TOON, TOON_ABOUT)
+    tdone = 0
+    for v in tvids:
+        try:
+            yt.add_to_playlist(v, tpl); tdone += 1
+        except Exception as exc:                       # noqa: BLE001
+            print("  skipped", v, str(exc)[:120])
+    print(f"Playlist «{TOON}»: {tdone} of {len(tvids)} films filed.")
     print("Done.")
     return 0
 
