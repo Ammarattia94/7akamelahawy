@@ -1,8 +1,10 @@
 name: Toon Ammar daily
 # Posts one Toon Ammar film a day at 20:00 Cairo: Instagram @toonammar + YouTube (same channel, «حكاوي عمار» playlist).
 # The films are made on the PC and stored in the toonammar repo (release per film); this only posts them, so the PC
-# can be off. It runs here because this repo holds the channel's YouTube login. Later times are backups for GitHub's
-# late timers: a day's film is posted once only. Run by hand with a slug to post that film now.
+# can be off. It runs here because this repo holds the channel's YouTube login. The hakam watcher (watch.yml) starts
+# this every 30 min from 20:00 Cairo until today's film is out, so GitHub's late timers cannot skip a day; the crons
+# below are backups. A day's film is posted once only (Instagram and YouTube are searched before posting).
+# Run by hand with a slug to post that film now.
 on:
   schedule:
     - cron: "0 18 * * *"
@@ -43,5 +45,18 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           TOON_IG_TOKEN: ${{ secrets.TOON_IG_TOKEN }}
           TOON_IG_USER_ID: ${{ secrets.TOON_IG_USER_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GITHUB_TOKEN: ${{ github.token }}
           SLUG: ${{ inputs.slug }}
         run: python scripts/post_toon.py --slug "$SLUG"
+      - name: Tell Telegram it failed
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=⚠️ Toon Ammar daily post failed. The watcher tries again in about 30 minutes (a film is never posted twice). ${URL}" >/dev/null || true

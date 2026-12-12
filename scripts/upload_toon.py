@@ -26,18 +26,44 @@ PLAYLIST = "حكاوي عمار"
 PLAYLIST_ABOUT = "Football legends, told as cartoons. Every story fact-checked. Grab your coffee and hear the story ☕⚽"
 
 
+def login() -> YouTube:
+    return YouTube(os.environ["YT_CLIENT_ID"], os.environ["YT_CLIENT_SECRET"], os.environ["YT_REFRESH_TOKEN"])
+
+
+def find_uploaded(title: str) -> str | None:
+    """The id of a video on the channel with exactly this title (the last 50 uploads), else None. Stops a second
+    upload when an earlier run uploaded but could not save the id. None also when the login cannot read the channel."""
+    try:
+        yt = login()
+        http = httpx.Client(timeout=60)
+        ch = http.get("https://www.googleapis.com/youtube/v3/channels", params={"part": "contentDetails", "mine": "true"},
+                      headers=yt._auth()).raise_for_status().json()
+        uploads = ch["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+        items = http.get("https://www.googleapis.com/youtube/v3/playlistItems",
+                         params={"part": "snippet", "playlistId": uploads, "maxResults": 50},
+                         headers=yt._auth()).raise_for_status().json().get("items", [])
+        for it in items:
+            if it["snippet"]["title"].strip() == title.strip():
+                return it["snippet"]["resourceId"]["videoId"]
+    except Exception as exc:  # noqa: BLE001
+        print("::warning::could not search the channel's uploads:", str(exc)[:200])
+    return None
+
+
 def main(slug: str) -> str:
     """Uploads the film; returns the YouTube video id."""
+    tok = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    gh = {"Authorization": f"Bearer {tok}"} if tok else {}
     http = httpx.Client(timeout=600, follow_redirects=True)
     meta = http.get(f"{RAW}/posts/{slug}/youtube.json").raise_for_status().json()
-    rel = http.get(f"https://api.github.com/repos/{REPO}/releases/tags/{slug}").raise_for_status().json()
+    rel = http.get(f"https://api.github.com/repos/{REPO}/releases/tags/{slug}", headers=gh).raise_for_status().json()
     asset = next(a for a in rel["assets"] if a["name"].endswith(".mp4"))
     video = Path(tempfile.gettempdir()) / asset["name"]
     with http.stream("GET", asset["browser_download_url"]) as r, open(video, "wb") as f:
         r.raise_for_status()
         for chunk in r.iter_bytes(1 << 20):
             f.write(chunk)
-    yt = YouTube(os.environ["YT_CLIENT_ID"], os.environ["YT_CLIENT_SECRET"], os.environ["YT_REFRESH_TOKEN"])
+    yt = login()
     vid = yt.upload_short(video, meta["title"], meta["description"], meta.get("tags", []), lang="en")
     print(f"UPLOADED {vid} https://youtu.be/{vid}", flush=True)
     try:

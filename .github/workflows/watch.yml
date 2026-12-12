@@ -54,5 +54,18 @@ jobs:
                 continue
               fi
             fi
+            # Toon Ammar: from 20:00 Cairo until today's film is posted, start "Toon Ammar daily" every 30 minutes
+            hour=$(TZ=Africa/Cairo date +%H); today=$(TZ=Africa/Cairo date +%F)
+            if [ "$hour" -ge 20 ]; then
+              last=$(curl -s https://raw.githubusercontent.com/Ammarattia94/toonammar/main/state/posted.json \
+                | python -c "import json,sys,datetime as d,zoneinfo as z;p=json.load(sys.stdin)['posts'];print(max([d.datetime.fromisoformat(x['at']).astimezone(z.ZoneInfo('Africa/Cairo')).date().isoformat() for x in p] or ['']))" 2>/dev/null || echo "?")
+              if [ "$last" != "$today" ] && [ "$last" != "?" ]; then
+                ago=$(gh run list -w toon.yml -L 1 --json createdAt -q '.[0].createdAt' 2>/dev/null | xargs -I{} date -d {} +%s 2>/dev/null || echo 0)
+                if [ $(( $(date +%s) - ${ago:-0} )) -gt 1800 ]; then
+                  echo "$(TZ=Africa/Cairo date '+%H:%M') Cairo: today's Toon Ammar film is not out yet, starting Toon Ammar daily"
+                  gh workflow run toon.yml || true
+                fi
+              fi
+            fi
             sleep 120
           done

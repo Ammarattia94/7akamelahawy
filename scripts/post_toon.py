@@ -1,13 +1,18 @@
 """Post today's Toon Ammar film: Instagram @toonammar (Reel) + YouTube (same channel, «حكاوي عمار» playlist).
 
-Run by the "Toon Ammar daily" workflow at 20:00 Cairo, with the toonammar repo checked out at ./toon (it is
-the film store: config.yaml line-up, posts/<slug>/, covers/<slug>.jpg, state/posted.json; each film is the
-release <slug>). Safe to run more than once a day: it posts at most one film per Cairo day.
+Run by the "Toon Ammar daily" workflow from 20:00 Cairo (its own crons, plus the hakam watcher, which starts it when
+20:00 has passed and nothing is posted yet). The toonammar repo is checked out at ./toon: it is the film store
+(config.yaml line-up, posts/<slug>/, covers/<slug>.jpg, state/posted.json; each film is the release <slug>).
 
-    python scripts/post_toon.py [--slug salah] [--youtube-only salah]
+Safe to run any number of times:
+- one film per Cairo day;
+- before posting, Instagram itself is asked whether today's film is already up (a run that posted but could not
+  save its record would otherwise post it again); the same for YouTube (the channel's uploads are searched by title);
+- a film that reached Instagram but not YouTube is uploaded at the next run.
 
-The film of the day = the first legend in the line-up that is not posted yet and whose release, cover and
-captions exist. Nothing ready -> a warning (the PC has not made the next film yet), and no post.
+    python scripts/post_toon.py [--slug salah-95]
+
+Exit code 1 (red run + Telegram alert from the workflow) whenever something failed and needs another try.
 """
 from __future__ import annotations
 
@@ -17,7 +22,7 @@ import os
 import subprocess
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -34,9 +39,26 @@ GRAPH = "https://graph.facebook.com/v21.0"
 CAIRO = ZoneInfo("Africa/Cairo")
 
 
+def gh_headers() -> dict:
+    tok = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    return {"Authorization": f"Bearer {tok}"} if tok else {}
+
+
 def gh_release(http: httpx.Client, slug: str) -> dict | None:
-    r = http.get(f"https://api.github.com/repos/{REPO}/releases/tags/{slug}")
-    return r.json() if r.status_code == 200 else None
+    """The film's release; None only when GitHub says it does not exist (404). Any other error is raised, so a
+    GitHub hiccup is a red run that is tried again, never a silent "no film today"."""
+    for attempt in range(4):
+        try:
+            r = http.get(f"https://api.github.com/repos/{REPO}/releases/tags/{slug}", headers=gh_headers())
+            if r.status_code == 404:
+                return None
+            r.raise_for_status()
+            return r.json()
+        except httpx.HTTPError:
+            if attempt == 3:
+                raise
+            time.sleep(10 * (attempt + 1))
+    return None
 
 
 def ready(http: httpx.Client, slug: str) -> dict | None:
@@ -50,14 +72,36 @@ def ready(http: httpx.Client, slug: str) -> dict | None:
     return {"slug": slug, "video": asset["browser_download_url"]} if asset else None
 
 
-def ig(method: str, path: str, **data) -> dict:
+def ig(method: str, path: str, tries: int = 3, **data) -> dict:
+    """One Graph call. 5xx and network errors are tried again; 4xx are raised at once (retrying cannot help)."""
     tok = os.environ["TOON_IG_TOKEN"]
-    with httpx.Client(timeout=120) as c:
-        r = c.post(f"{GRAPH}/{path}", data={**data, "access_token": tok}) if method == "POST" else \
-            c.get(f"{GRAPH}/{path}", params={**data, "access_token": tok})
-    if r.status_code >= 400:
-        raise RuntimeError(f"Instagram {r.status_code}: {r.text[:400]}")
-    return r.json()
+    for attempt in range(tries):
+        try:
+            with httpx.Client(timeout=120) as c:
+                r = c.post(f"{GRAPH}/{path}", data={**data, "access_token": tok}) if method == "POST" else \
+                    c.get(f"{GRAPH}/{path}", params={**data, "access_token": tok})
+            if r.status_code < 500:
+                if r.status_code >= 400:
+                    raise RuntimeError(f"Instagram {r.status_code}: {r.text[:400]}")
+                return r.json()
+            err = RuntimeError(f"Instagram {r.status_code}: {r.text[:300]}")
+        except httpx.HTTPError as exc:
+            err = exc
+        if attempt < tries - 1:
+            time.sleep(15 * (attempt + 1))
+    raise err
+
+
+def on_instagram(caption: str, hours: float = 30) -> dict | None:
+    """Is a post with this caption already on the account (posted in the last `hours`)? Then return it."""
+    key = caption.strip()[:60]
+    items = ig("GET", f"{os.environ['TOON_IG_USER_ID']}/media", fields="id,caption,permalink,timestamp", limit=10).get("data", [])
+    since = datetime.now(timezone.utc) - timedelta(hours=hours)
+    for m in items:
+        at = datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
+        if at >= since and (m.get("caption") or "").strip()[:60] == key:
+            return {"media_id": m["id"], "permalink": m.get("permalink", ""), "at": at.astimezone(timezone.utc).isoformat()}
+    return None
 
 
 def post_reel(video_url: str, cover_url: str, caption: str) -> dict:
@@ -73,23 +117,42 @@ def post_reel(video_url: str, cover_url: str, caption: str) -> dict:
         time.sleep(5)
     else:
         raise RuntimeError("Instagram is still processing after 10 minutes")
-    mid = ig("POST", f"{uid}/media_publish", creation_id=cid)["id"]
-    return {"media_id": mid, "permalink": ig("GET", mid, fields="permalink").get("permalink", "")}
+    try:
+        mid = ig("POST", f"{uid}/media_publish", tries=1, creation_id=cid)["id"]
+    except Exception:
+        time.sleep(30)                                # did it go out anyway? (a timeout after Instagram published)
+        found = on_instagram(caption, hours=1)
+        if found:
+            return found
+        raise
+    try:
+        link = ig("GET", mid, fields="permalink").get("permalink", "")
+    except Exception:  # noqa: BLE001 - the post is out; the link is only for the dashboard
+        link = ""
+    return {"media_id": mid, "permalink": link}
 
 
 def save(posted: dict, msg: str) -> None:
+    """Commits state/posted.json to toonammar. Rebases on top of any newer commit; undoes a stuck rebase."""
     f = TOON / "state" / "posted.json"
-    f.write_text(json.dumps(posted, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     git = ["git", "-C", str(TOON)]
     subprocess.run(git + ["config", "user.name", "toon-bot"], check=True)
     subprocess.run(git + ["config", "user.email", "toon-bot@users.noreply.github.com"], check=True)
-    subprocess.run(git + ["add", "state/posted.json"], check=True)
-    subprocess.run(git + ["commit", "-q", "-m", msg], check=True)
-    for _ in range(4):
+    for attempt in range(6):
+        f.write_text(json.dumps(posted, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        subprocess.run(git + ["add", "state/posted.json"], check=True)
+        subprocess.run(git + ["commit", "-q", "-m", msg], check=False)     # nothing new to commit is fine
         if subprocess.run(git + ["push", "-q"]).returncode == 0:
             return
-        subprocess.run(git + ["pull", "-q", "--rebase"], check=False)
-    raise RuntimeError("could not push state/posted.json")
+        if subprocess.run(git + ["pull", "-q", "--rebase", "-X", "theirs"]).returncode != 0:
+            subprocess.run(git + ["rebase", "--abort"], check=False)
+            subprocess.run(git + ["fetch", "-q"], check=False)
+            subprocess.run(git + ["reset", "-q", "--hard", "origin/main"], check=False)
+            fresh = json.loads(f.read_text(encoding="utf-8"))            # keep the other side's entries, add ours
+            mine = {p["id"]: p for p in posted["posts"]}
+            posted = {**fresh, "posts": [mine.pop(p["id"], p) for p in fresh["posts"]] + list(mine.values())}
+        time.sleep(5 * (attempt + 1))
+    raise RuntimeError("could not save state/posted.json to the toonammar repo (6 tries)")
 
 
 def summary(text: str) -> None:
@@ -99,63 +162,83 @@ def summary(text: str) -> None:
             f.write(text + "\n")
 
 
+def telegram(text: str) -> None:
+    tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
+    if tok and chat:
+        try:
+            httpx.post(f"https://api.telegram.org/bot{tok}/sendMessage", data={"chat_id": chat, "text": text}, timeout=30)
+        except httpx.HTTPError:
+            pass
+
+
+def youtube(entry: dict, posted: dict) -> bool:
+    """Uploads a posted film to YouTube unless the channel has it already. True when it is on YouTube."""
+    meta = json.loads((TOON / "posts" / entry["id"] / "youtube.json").read_text(encoding="utf-8"))
+    vid = upload_toon.find_uploaded(meta["title"]) or upload_toon.main(entry["id"])
+    entry["youtube"] = vid
+    save(posted, f"{entry['title']} on YouTube: {vid}")
+    summary(f"YouTube: {entry['title']} https://youtu.be/{vid}")
+    return True
+
+
 def main() -> int:
     a = argparse.ArgumentParser()
     a.add_argument("--slug", default="")
-    a.add_argument("--youtube-only", default="", help="only upload this posted film to YouTube")
     args = a.parse_args()
     cfg = yaml.safe_load((TOON / "config.yaml").read_text(encoding="utf-8"))
     posted = json.loads((TOON / "state" / "posted.json").read_text(encoding="utf-8"))
     http = httpx.Client(timeout=60, follow_redirects=True)
-    today = datetime.now(CAIRO).date()
+    now = datetime.now(CAIRO)
+    problems = []
 
-    # 1. a film posted on Instagram that never reached YouTube (the upload failed last time) goes up first
+    # 1. a film on Instagram that never reached YouTube (the upload failed last time) goes up first
     for p in posted["posts"]:
-        if p.get("kind") == "film" and not p.get("youtube") and (not args.youtube_only or p["id"] == args.youtube_only):
+        if p.get("kind") == "film" and not p.get("youtube") and (TOON / "posts" / p["id"] / "youtube.json").exists():
             try:
-                vid = upload_toon.main(p["id"])
-                p["youtube"] = vid
-                save(posted, f"{p['title']} on YouTube: {vid}")
-                summary(f"YouTube: {p['title']} https://youtu.be/{vid}")
-            except Exception as exc:  # noqa: BLE001 - Instagram is done; YouTube is tried again next run
-                print(f"::warning::YouTube upload of {p['id']} failed: {exc}")
-    if args.youtube_only:
-        return 0
+                youtube(p, posted)
+            except Exception as exc:  # noqa: BLE001 - tried again at the next run
+                problems.append(f"YouTube upload of {p['title']}: {exc}")
 
     # 2. today's film
-    if any(datetime.fromisoformat(p["at"]).astimezone(CAIRO).date() == today for p in posted["posts"]) and not args.slug:
+    if any(datetime.fromisoformat(p["at"]).astimezone(CAIRO).date() == now.date() for p in posted["posts"]) and not args.slug:
         summary("Today's film is already posted.")
-        return 0
-    done = {p["id"] for p in posted["posts"]}
-    order = [x["slug"] for x in cfg["lineup"]["legends"]]
-    names = {x["slug"]: x["name"] for x in cfg["lineup"]["legends"]}
-    film = None
-    for slug in ([args.slug] if args.slug else [s for s in order if s not in done]):
-        film = ready(http, slug)
-        if film:
-            break
-    if not film:
-        print("::warning::No Toon Ammar film is ready to post. The PC makes the next films (anime-football / toonammar studio).")
-        summary("No film ready today.")
-        return 0
-    slug = film["slug"]
-    meta = json.loads((TOON / "posts" / slug / "youtube.json").read_text(encoding="utf-8"))
-    caption = (TOON / "posts" / slug / "instagram.txt").read_text(encoding="utf-8").strip()
-    cover = f"https://raw.githubusercontent.com/{REPO}/main/covers/{slug}.jpg"
-    res = post_reel(film["video"], cover, caption)
-    entry = {"id": slug, "title": meta.get("short_title") or names.get(slug, slug.title()), "kind": "film",
-             "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), **res}
-    posted["posts"].append(entry)
-    save(posted, f"Posted {entry['title']} on Instagram")
-    summary(f"Instagram: {entry['title']} {res['permalink']}")
-    try:
-        vid = upload_toon.main(slug)
-        entry["youtube"] = vid
-        save(posted, f"{entry['title']} on YouTube: {vid}")
-        summary(f"YouTube: https://youtu.be/{vid}")
-    except Exception as exc:  # noqa: BLE001 - tried again at the next run (step 1)
-        print(f"::warning::YouTube upload failed, the next run tries again: {exc}")
-    return 0
+    else:
+        done = {p["id"] for p in posted["posts"]}
+        order = [x["slug"] for x in cfg["lineup"]["legends"]]
+        names = {x["slug"]: x["name"] for x in cfg["lineup"]["legends"]}
+        film = None
+        for slug in ([args.slug] if args.slug else [s for s in order if s not in done]):
+            film = ready(http, slug)
+            if film:
+                break
+        if not film:
+            print("::warning::No Toon Ammar film is ready to post.")
+            summary("No film ready today.")
+            if now.hour == 20 and now.minute < 45:            # one alert a day, from the first run
+                telegram("🎬 Toon Ammar: no film is ready for today's 20:00 post. The PC needs to make the next films.")
+        else:
+            slug = film["slug"]
+            meta = json.loads((TOON / "posts" / slug / "youtube.json").read_text(encoding="utf-8"))
+            caption = (TOON / "posts" / slug / "instagram.txt").read_text(encoding="utf-8").strip()
+            cover = f"https://raw.githubusercontent.com/{REPO}/main/covers/{slug}.jpg"
+            res = on_instagram(caption)                        # already out (an earlier run could not save it)?
+            if res:
+                summary("Found today's film already on Instagram; recording it (no second post).")
+            else:
+                res = post_reel(film["video"], cover, caption)
+            entry = {"id": slug, "title": meta.get("short_title") or names.get(slug, slug.title()), "kind": "film",
+                     "at": res.pop("at", None) or datetime.now(timezone.utc).isoformat(timespec="seconds"), **res}
+            posted["posts"] = [p for p in posted["posts"] if p["id"] != slug] + [entry]
+            save(posted, f"Posted {entry['title']} on Instagram")
+            summary(f"Instagram: {entry['title']} {res.get('permalink', '')}")
+            try:
+                youtube(entry, posted)
+            except Exception as exc:  # noqa: BLE001 - tried again at the next run (step 1)
+                problems.append(f"YouTube upload of {entry['title']}: {exc}")
+
+    for p in problems:
+        print(f"::error::{p}")
+    return 1 if problems else 0
 
 
 if __name__ == "__main__":
