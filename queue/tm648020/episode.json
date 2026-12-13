@@ -1,0 +1,68 @@
+{
+ "id": "tm648020",
+ "tm_id": 648020,
+ "name_en": "Alexsandro",
+ "club_en": "LOSC Lille",
+ "club_id": 1082,
+ "joined": "2022-07-01",
+ "position_en": "Centre-Back",
+ "position_ar": "قلب دفاع",
+ "nation_en": "Brazil",
+ "flag": "flag.png",
+ "market_value": "€15.00M",
+ "market_value_ar": "١٥ مليون يورو",
+ "peak_value_eur": 15000000.0,
+ "difficulty": "medium",
+ "career": [
+  {
+   "club_id": 96148,
+   "club": "Resende",
+   "year": 2017,
+   "loan": false,
+   "crest": "assets/crests/96148.png"
+  },
+  {
+   "club_id": 9603,
+   "club": "Praiense",
+   "year": 2019,
+   "loan": false,
+   "crest": "assets/crests/9603.png"
+  },
+  {
+   "club_id": 1414,
+   "club": "Amora FC",
+   "year": 2020,
+   "loan": false,
+   "crest": "assets/crests/1414.png"
+  },
+  {
+   "club_id": 3325,
+   "club": "Chaves",
+   "year": 2021,
+   "loan": false,
+   "crest": "assets/crests/3325.png"
+  },
+  {
+   "club_id": 1082,
+   "club": "Lille",
+   "year": 2022,
+   "loan": false,
+   "crest": "assets/crests/1082.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2022-10-25T09:22:48+00:00",
+ "photo_verified": true,
+ "last_move": {
+  "date": "01/07/2022",
+  "fee": "€2.00M",
+  "from": "Chaves",
+  "to": "Lille"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/648020",
+ "prepared_at": "2026-12-13T01:02:26+00:00",
+ "name_ar": "أليكساندرو",
+ "club_ar": "ليل",
+ "caption": "مسيرة من الصفر... بدأ في أندية ما حدش عرفها وفضل يكافح لحد ما وصل لأوروبا 👀\nمش صعبة أوي المرة دي، بس مين هيعرف؟ اكتب اسمه في الكومنتس قبل ما تشوف الكشف!",
+ "used_ai": true
+}

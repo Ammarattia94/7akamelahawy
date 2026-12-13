@@ -1,0 +1,103 @@
+{
+ "id": "tm251664",
+ "tm_id": 251664,
+ "name_en": "Ivan Toney",
+ "club_en": "Al-Ahli SFC",
+ "club_id": 18487,
+ "joined": "2024-08-31",
+ "position_en": "Centre-Forward",
+ "position_ar": "مهاجم صريح",
+ "nation_en": "England",
+ "flag": "flag.png",
+ "market_value": "€18.00M",
+ "market_value_ar": "١٨ مليون يورو",
+ "peak_value_eur": 50000000.0,
+ "difficulty": "easy",
+ "career": [
+  {
+   "club_id": 1302,
+   "club": "Northampton",
+   "year": 2013,
+   "loan": false,
+   "crest": "assets/crests/1302.png"
+  },
+  {
+   "club_id": 762,
+   "club": "Newcastle",
+   "year": 2015,
+   "loan": false,
+   "crest": "assets/crests/762.png"
+  },
+  {
+   "club_id": 349,
+   "club": "Barnsley",
+   "year": 2015,
+   "loan": true,
+   "crest": "assets/crests/349.png"
+  },
+  {
+   "club_id": 3054,
+   "club": "Shrewsbury",
+   "year": 2016,
+   "loan": true,
+   "crest": "assets/crests/3054.png"
+  },
+  {
+   "club_id": 2964,
+   "club": "Scunthorpe Utd.",
+   "year": 2017,
+   "loan": true,
+   "crest": "assets/crests/2964.png"
+  },
+  {
+   "club_id": 1071,
+   "club": "Wigan",
+   "year": 2017,
+   "loan": true,
+   "crest": "assets/crests/1071.png"
+  },
+  {
+   "club_id": 2964,
+   "club": "Scunthorpe Utd.",
+   "year": 2018,
+   "loan": true,
+   "crest": "assets/crests/2964.png"
+  },
+  {
+   "club_id": 1072,
+   "club": "Peterborough",
+   "year": 2018,
+   "loan": false,
+   "crest": "assets/crests/1072.png"
+  },
+  {
+   "club_id": 1148,
+   "club": "Brentford",
+   "year": 2020,
+   "loan": false,
+   "crest": "assets/crests/1148.png"
+  },
+  {
+   "club_id": 18487,
+   "club": "Al-Ahli",
+   "year": 2024,
+   "loan": false,
+   "crest": "assets/crests/18487.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2023-03-01T13:20:08+00:00",
+ "photo_verified": false,
+ "last_move": {
+  "date": "31/08/2024",
+  "fee": "€42.00M",
+  "from": "Brentford",
+  "to": "Al-Ahli"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/251664",
+ "prepared_at": "2026-12-13T01:01:17+00:00",
+ "name_ar": "إيفان توني",
+ "club_ar": "الأهلي السعودي",
+ "caption": "سهلة والمفروض كلكم تعرفوه 😄\nبدأ إعارة ورا إعارة من الدرجات التحتية لحد ما انفجر وانتقل بالملايين\nمين اللاعب؟ اكتب إجابتك في الكومنتات قبل ما الكشف يجي 👇",
+ "used_ai": true
+}

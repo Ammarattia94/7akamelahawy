@@ -1,0 +1,103 @@
+{
+ "id": "tm28396",
+ "tm_id": 28396,
+ "name_en": "Edin Džeko",
+ "club_en": "FC Schalke 04",
+ "club_id": 33,
+ "joined": "2026-01-22",
+ "position_en": "Centre-Forward",
+ "position_ar": "مهاجم صريح",
+ "nation_en": "Bosnia-Herzegovina",
+ "flag": "flag.png",
+ "market_value": "€1.00M",
+ "market_value_ar": "١ مليون يورو",
+ "peak_value_eur": 30000000.0,
+ "difficulty": "medium",
+ "career": [
+  {
+   "club_id": 2573,
+   "club": "Zeljeznicar",
+   "year": 2003,
+   "loan": false,
+   "crest": "assets/crests/2573.png"
+  },
+  {
+   "club_id": 814,
+   "club": "Teplice",
+   "year": 2005,
+   "loan": false,
+   "crest": "assets/crests/814.png"
+  },
+  {
+   "club_id": 6377,
+   "club": "Usti nad Labem",
+   "year": 2005,
+   "loan": true,
+   "crest": "assets/crests/6377.png"
+  },
+  {
+   "club_id": 82,
+   "club": "Wolfsburg",
+   "year": 2007,
+   "loan": false,
+   "crest": "assets/crests/82.png"
+  },
+  {
+   "club_id": 281,
+   "club": "Man City",
+   "year": 2011,
+   "loan": false,
+   "crest": "assets/crests/281.png"
+  },
+  {
+   "club_id": 12,
+   "club": "Roma",
+   "year": 2015,
+   "loan": false,
+   "crest": "assets/crests/12.png"
+  },
+  {
+   "club_id": 46,
+   "club": "Inter",
+   "year": 2021,
+   "loan": false,
+   "crest": "assets/crests/46.png"
+  },
+  {
+   "club_id": 36,
+   "club": "Fenerbahçe",
+   "year": 2023,
+   "loan": false,
+   "crest": "assets/crests/36.png"
+  },
+  {
+   "club_id": 430,
+   "club": "Fiorentina",
+   "year": 2025,
+   "loan": false,
+   "crest": "assets/crests/430.png"
+  },
+  {
+   "club_id": 33,
+   "club": "FC Schalke 04",
+   "year": 2026,
+   "loan": false,
+   "crest": "assets/crests/33.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2025-07-10T12:45:21+00:00",
+ "photo_verified": false,
+ "last_move": {
+  "date": "22/01/2026",
+  "fee": "free transfer",
+  "from": "Fiorentina",
+  "to": "FC Schalke 04"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/28396",
+ "prepared_at": "2026-12-12T19:00:50+00:00",
+ "name_ar": "إيدن جيكو",
+ "club_ar": "شالكه",
+ "caption": "مسيرة مش هينا تتخمّنها.. حد هيعرفه؟ 👀\nلاعب طاف أكتر من ٥ دول وكان دايمًا من أخطر المهاجمين\nاكتب إجابتك في الكومنتس قبل ما يجي الكشف 🎯",
+ "used_ai": true
+}

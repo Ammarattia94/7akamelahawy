@@ -181,6 +181,12 @@
    "name": "Amine Harit",
    "reason": "Amine Harit: history ends at Basaksehir, profile says Olympique Marseille",
    "at": "2026-12-12T13:02:34+00:00"
+  },
+  {
+   "tm_id": 903666,
+   "name": "Ethan Mbappé",
+   "reason": "Ethan Mbappé: 1 clubs on the path (need 2-12)",
+   "at": "2026-12-13T01:03:49+00:00"
   }
  ],
  "known": {
@@ -208,7 +214,15 @@
   "395693": "easy",
   "28396": "medium",
   "371149": "medium",
-  "489359": "medium"
+  "489359": "medium",
+  "251664": "easy",
+  "361256": "medium",
+  "349066": "easy",
+  "648020": "medium",
+  "1016015": "medium",
+  "424042": "medium",
+  "256448": "medium",
+  "171424": "easy"
  },
  "done_before": [
   28003,

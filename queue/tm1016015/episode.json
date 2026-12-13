@@ -1,0 +1,47 @@
+{
+ "id": "tm1016015",
+ "tm_id": 1016015,
+ "name_en": "Ngal'ayel Mukau",
+ "club_en": "LOSC Lille",
+ "club_id": 1082,
+ "joined": "2024-07-11",
+ "position_en": "Defensive Midfield",
+ "position_ar": "وسط دفاعي",
+ "nation_en": "DR Congo",
+ "flag": "flag.png",
+ "market_value": "€18.00M",
+ "market_value_ar": "١٨ مليون يورو",
+ "peak_value_eur": 18000000.0,
+ "difficulty": "medium",
+ "career": [
+  {
+   "club_id": 354,
+   "club": "Mechelen",
+   "year": 2021,
+   "loan": false,
+   "crest": "assets/crests/354.png"
+  },
+  {
+   "club_id": 1082,
+   "club": "Lille",
+   "year": 2024,
+   "loan": false,
+   "crest": "assets/crests/1082.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2025-03-04T20:30:43+00:00",
+ "photo_verified": true,
+ "last_move": {
+  "date": "11/07/2024",
+  "fee": "€5.00M",
+  "from": "Mechelen",
+  "to": "Lille"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/1016015",
+ "prepared_at": "2026-12-13T01:03:52+00:00",
+ "name_ar": "نجاليل موكاو",
+ "club_ar": "ليل",
+ "caption": "مش كتير هيعرفوه من الشعار الأول 🤔\nمسيرته قصيرة بس فيها وثبة كبيرة\nاللاعب ده مين؟ اكتبلنا في الكومنتس قبل ما تشوف الكشف في آخر الريل 👀",
+ "used_ai": true
+}

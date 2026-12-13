@@ -1,0 +1,82 @@
+{
+ "id": "tm462348",
+ "tm_id": 462348,
+ "name_en": "Mostafa Mohamed",
+ "club_en": "Konyaspor",
+ "club_id": 2293,
+ "joined": "2026-09-01",
+ "position_en": "Centre-Forward",
+ "position_ar": "مهاجم صريح",
+ "nation_en": "Egypt",
+ "flag": "flag.png",
+ "market_value": "€2.00M",
+ "market_value_ar": "٢ مليون يورو",
+ "peak_value_eur": 6500000.0,
+ "difficulty": "easy",
+ "career": [
+  {
+   "club_id": 22707,
+   "club": "El Dakhlia",
+   "year": 2016,
+   "loan": true,
+   "crest": "assets/crests/22707.png"
+  },
+  {
+   "club_id": 23223,
+   "club": "Tanta SC",
+   "year": 2017,
+   "loan": true,
+   "crest": "assets/crests/23223.png"
+  },
+  {
+   "club_id": 9219,
+   "club": "Talaea El Gaish",
+   "year": 2018,
+   "loan": true,
+   "crest": "assets/crests/9219.png"
+  },
+  {
+   "club_id": 664,
+   "club": "Zamalek",
+   "year": 2019,
+   "loan": false,
+   "crest": "assets/crests/664.png"
+  },
+  {
+   "club_id": 141,
+   "club": "Galatasaray",
+   "year": 2021,
+   "loan": false,
+   "crest": "assets/crests/141.png"
+  },
+  {
+   "club_id": 995,
+   "club": "FC Nantes",
+   "year": 2022,
+   "loan": false,
+   "crest": "assets/crests/995.png"
+  },
+  {
+   "club_id": 2293,
+   "club": "Konyaspor",
+   "year": 2026,
+   "loan": false,
+   "crest": "assets/crests/2293.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2026-09-18T13:25:35+00:00",
+ "photo_verified": true,
+ "last_move": {
+  "date": "01/09/2026",
+  "fee": "€750.0K",
+  "from": "FC Nantes",
+  "to": "Konyaspor"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/462348",
+ "prepared_at": "2026-12-12T19:00:16+00:00",
+ "name_ar": "مصطفى محمد",
+ "club_ar": "قونياسبور",
+ "caption": "ده فاضحة لو ماعرفتوهوش! 😅\nلاعب مصري عمل مسيرة حلوة وعدى على أندية كبيرة...\nشوف الفيديو واكتب اسمه في التعليقات دلوقتي قبل ما تشوف الكشف! 👇",
+ "used_ai": true
+}

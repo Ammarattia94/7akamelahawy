@@ -1,0 +1,54 @@
+{
+ "id": "tm256448",
+ "tm_id": 256448,
+ "name_en": "Gianluca Mancini",
+ "club_en": "AS Roma",
+ "club_id": 12,
+ "joined": "2020-09-01",
+ "position_en": "Centre-Back",
+ "position_ar": "قلب دفاع",
+ "nation_en": "Italy",
+ "flag": "flag.png",
+ "market_value": "€15.00M",
+ "market_value_ar": "١٥ مليون يورو",
+ "peak_value_eur": 22000000.0,
+ "difficulty": "medium",
+ "career": [
+  {
+   "club_id": 839,
+   "club": "Perugia",
+   "year": 2015,
+   "loan": false,
+   "crest": "assets/crests/839.png"
+  },
+  {
+   "club_id": 800,
+   "club": "Atalanta",
+   "year": 2017,
+   "loan": false,
+   "crest": "assets/crests/800.png"
+  },
+  {
+   "club_id": 12,
+   "club": "Roma",
+   "year": 2019,
+   "loan": false,
+   "crest": "assets/crests/12.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2022-09-19T09:51:00+00:00",
+ "photo_verified": true,
+ "last_move": {
+  "date": "01/09/2020",
+  "fee": "€24.00M",
+  "from": "Atalanta",
+  "to": "Roma"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/256448",
+ "prepared_at": "2026-12-13T01:04:26+00:00",
+ "name_ar": "جيانلوكا مانشيني",
+ "club_ar": "روما",
+ "caption": "مش صعبة على اللي بيتابع السيريه A 👀\nبيروجا... أتالانتا... ومشوار لسه مكملش\nاحزروا مين هو في الكومنتس قبل ما الكشف يجي!",
+ "used_ai": true
+}

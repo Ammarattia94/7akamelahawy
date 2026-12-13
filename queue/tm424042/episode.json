@@ -1,0 +1,68 @@
+{
+ "id": "tm424042",
+ "tm_id": 424042,
+ "name_en": "Nahuel Molina",
+ "club_en": "AS Roma",
+ "club_id": 12,
+ "joined": "2026-08-12",
+ "position_en": "Right-Back",
+ "position_ar": "ظهير أيمن",
+ "nation_en": "Argentina",
+ "flag": "flag.png",
+ "market_value": "€15.00M",
+ "market_value_ar": "١٥ مليون يورو",
+ "peak_value_eur": 20000000.0,
+ "difficulty": "medium",
+ "career": [
+  {
+   "club_id": 2402,
+   "club": "Defensa",
+   "year": 2018,
+   "loan": true,
+   "crest": "assets/crests/2402.png"
+  },
+  {
+   "club_id": 1418,
+   "club": "Rosario Central",
+   "year": 2019,
+   "loan": true,
+   "crest": "assets/crests/1418.png"
+  },
+  {
+   "club_id": 410,
+   "club": "Udinese",
+   "year": 2020,
+   "loan": false,
+   "crest": "assets/crests/410.png"
+  },
+  {
+   "club_id": 13,
+   "club": "Atlético",
+   "year": 2022,
+   "loan": false,
+   "crest": "assets/crests/13.png"
+  },
+  {
+   "club_id": 12,
+   "club": "Roma",
+   "year": 2026,
+   "loan": false,
+   "crest": "assets/crests/12.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2026-11-26T08:58:20+00:00",
+ "photo_verified": true,
+ "last_move": {
+  "date": "12/08/2026",
+  "fee": "€13.00M",
+  "from": "Atlético",
+  "to": "Roma"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/424042",
+ "prepared_at": "2026-12-13T01:05:32+00:00",
+ "name_ar": "ناهويل مولينا",
+ "club_ar": "روما",
+ "caption": "مش كتير هيعرفوه من الشعار الأول 👀\nمسيرة عدّت على أكتر من دولة ووصّلته لأكبر الملاعب\nاللاعب ده مين؟ اكتبوا إجابتكم في الكومنتس دلوقتي قبل ما تشوفوا الكشف 👇",
+ "used_ai": true
+}

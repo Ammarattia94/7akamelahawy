@@ -1,0 +1,75 @@
+{
+ "id": "tm171424",
+ "tm_id": 171424,
+ "name_en": "Riyad Mahrez",
+ "club_en": "Al-Shamal SC",
+ "club_id": 10775,
+ "joined": "2026-10-14",
+ "position_en": "Right Winger",
+ "position_ar": "جناح أيمن",
+ "nation_en": "Algeria",
+ "flag": "flag.png",
+ "market_value": "€3.20M",
+ "market_value_ar": "٣٫٢ مليون يورو",
+ "peak_value_eur": 50000000.0,
+ "difficulty": "easy",
+ "career": [
+  {
+   "club_id": 23375,
+   "club": "Quimper FC",
+   "year": 2009,
+   "loan": false,
+   "crest": "assets/crests/23375.png"
+  },
+  {
+   "club_id": 738,
+   "club": "Le Havre AC",
+   "year": 2010,
+   "loan": false,
+   "crest": "assets/crests/738.png"
+  },
+  {
+   "club_id": 1003,
+   "club": "Leicester",
+   "year": 2014,
+   "loan": false,
+   "crest": "assets/crests/1003.png"
+  },
+  {
+   "club_id": 281,
+   "club": "Man City",
+   "year": 2018,
+   "loan": false,
+   "crest": "assets/crests/281.png"
+  },
+  {
+   "club_id": 18487,
+   "club": "Al-Ahli",
+   "year": 2023,
+   "loan": false,
+   "crest": "assets/crests/18487.png"
+  },
+  {
+   "club_id": 10775,
+   "club": "Al-Shamal SC",
+   "year": 2026,
+   "loan": false,
+   "crest": "assets/crests/10775.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2023-11-14T07:59:12+00:00",
+ "photo_verified": false,
+ "last_move": {
+  "date": "14/10/2026",
+  "fee": "-",
+  "from": "Without Club",
+  "to": "Al-Shamal SC"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/171424",
+ "prepared_at": "2026-12-13T01:05:06+00:00",
+ "name_ar": "رياض محرز",
+ "club_ar": "الشمال",
+ "caption": "ده لو معرفتوش هتسلّم كرة القدم 😅\nمشوار من فرنسا للبريميرليج للخليج.. شايف الشعارات دي كلها؟\nاكتب اسمه في الكومنتس دلوقتي قبل ما الكشف يجي 👀",
+ "used_ai": true
+}

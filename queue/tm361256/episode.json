@@ -1,0 +1,82 @@
+{
+ "id": "tm361256",
+ "tm_id": 361256,
+ "name_en": "Berke Özer",
+ "club_en": "LOSC Lille",
+ "club_id": 1082,
+ "joined": "2025-08-14",
+ "position_en": "Goalkeeper",
+ "position_ar": "حارس مرمى",
+ "nation_en": "Türkiye",
+ "flag": "flag.png",
+ "market_value": "€15.00M",
+ "market_value_ar": "١٥ مليون يورو",
+ "peak_value_eur": 15000000.0,
+ "difficulty": "medium",
+ "career": [
+  {
+   "club_id": 12374,
+   "club": "Altinordu",
+   "year": 2016,
+   "loan": false,
+   "crest": "assets/crests/12374.png"
+  },
+  {
+   "club_id": 36,
+   "club": "Fenerbahçe",
+   "year": 2018,
+   "loan": false,
+   "crest": "assets/crests/36.png"
+  },
+  {
+   "club_id": 968,
+   "club": "Westerlo",
+   "year": 2019,
+   "loan": true,
+   "crest": "assets/crests/968.png"
+  },
+  {
+   "club_id": 7378,
+   "club": "Portimonense",
+   "year": 2022,
+   "loan": false,
+   "crest": "assets/crests/7378.png"
+  },
+  {
+   "club_id": 7160,
+   "club": "Eyüpspor",
+   "year": 2023,
+   "loan": false,
+   "crest": "assets/crests/7160.png"
+  },
+  {
+   "club_id": 24245,
+   "club": "Ümraniyespor",
+   "year": 2023,
+   "loan": true,
+   "crest": "assets/crests/24245.png"
+  },
+  {
+   "club_id": 1082,
+   "club": "Lille",
+   "year": 2025,
+   "loan": false,
+   "crest": "assets/crests/1082.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2026-03-12T19:17:12+00:00",
+ "photo_verified": true,
+ "last_move": {
+  "date": "14/08/2025",
+  "fee": "€4.50M",
+  "from": "Eyüpspor",
+  "to": "Lille"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/361256",
+ "prepared_at": "2026-12-13T01:00:49+00:00",
+ "name_ar": "بيرك أوزر",
+ "club_ar": "ليل",
+ "caption": "مسيرة حارس شاب لفّ بين تركيا وأوروبا 🤔\nكام واحد فيكم هيعرفه من الشعارات دول؟\nاتفرج كويس واكتب إجابتك في الكومنتس\nقبل ما الكشف يجي في الآخر! 👇",
+ "used_ai": true
+}
