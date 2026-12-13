@@ -15,8 +15,8 @@ class ClubTimeline:
     def __init__(self, n_clues: int):
         self.crest_t = 2.2
         self.count_start = 2.9
-        step = COUNT / max(1, n_clues)
-        self.clue_t = tuple(self.count_start + i * step for i in range(n_clues))
+        self.clues_t = self.count_start          # all clue players land together, not one by one
+        self.clue_t = (self.clues_t,) * n_clues
         self.count_end = self.count_start + COUNT
         self.reveal = self.count_end + 0.4
         self.dur = self.reveal + 4.0
@@ -30,7 +30,7 @@ class ClubReel(BaseReel):
         self.g = game
         self.clues = game["players"][:3]
         self.tl = tl = ClubTimeline(len(self.clues))
-        self.taps = (tl.crest_t, *tl.clue_t)
+        self.taps = (tl.crest_t, tl.clues_t)     # one tap for the three players
         self.clocks = [(tl.count_start, COUNT)]
         self.dings = [tl.reveal]
         self.hero = tl.clue_t[-1] + 0.5
