@@ -369,9 +369,12 @@ def youtube_upload(m: dict, video: Path, level: str, state: dict, post: dict | N
     if not video.exists():
         return "⚠️ YouTube: the video file was missing, not uploaded"
     cfg = load_config()
-    cap = int((cfg.get("youtube") or {}).get("max_per_day", 4))
+    yc = cfg.get("youtube") or {}
     tz = ZoneInfo(cfg["schedule"]["timezone"])
     today = datetime.now(tz).date()
+    cap = int(yc.get("max_per_day", 4))
+    if today.weekday() == 4:                         # Friday: the two weekly long videos need the room
+        cap = int(yc.get("max_per_day_friday", cap))
     on_yt = sum(1 for p in state.get("posts", []) if p.get("youtube") and p.get("at")
                 and datetime.fromisoformat(p["at"]).astimezone(tz).date() == today)
     if on_yt >= cap:                                 # the channel's daily upload limit (see config.yaml)

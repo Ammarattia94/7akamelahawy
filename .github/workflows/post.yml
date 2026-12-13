@@ -141,7 +141,7 @@ jobs:
           path: |
             out/manifest.json
             site/
-          retention-days: 7
+          retention-days: 10   # the Friday weekly video collects the week's reels from here
 
       - name: Prepare reel for GitHub Pages
         if: steps.build.outputs.skip == 'false'

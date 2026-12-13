@@ -56,8 +56,14 @@ class YouTube:
                            content=json.dumps(meta, ensure_ascii=False).encode("utf-8"))
         if r.status_code != 200 or "location" not in r.headers:
             raise YouTubeError(f"YouTube refused the upload ({r.status_code}): {r.text[:400]}")
-        r = self.http.put(r.headers["location"], headers={"Authorization": f"Bearer {token}", "Content-Type": "video/mp4"},
-                          content=video.read_bytes())
+        def chunks():                                   # streamed: the Friday long videos are a few GB
+            with open(video, "rb") as fh:
+                while block := fh.read(8 << 20):
+                    yield block
+
+        r = self.http.put(r.headers["location"], headers={"Authorization": f"Bearer {token}", "Content-Type": "video/mp4",
+                                                          "Content-Length": str(size)},
+                          content=chunks(), timeout=httpx.Timeout(600.0))
         if r.status_code not in (200, 201):
             raise YouTubeError(f"YouTube upload failed ({r.status_code}): {r.text[:400]}")
         body = r.json()

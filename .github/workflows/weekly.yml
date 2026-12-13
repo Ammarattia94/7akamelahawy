@@ -1,0 +1,120 @@
+name: Weekly long videos
+# Every Friday: the week's two long YouTube videos (16:9, 4K), built here from what was posted that week:
+#  - «اختبار الأسبوع»: every حكم القهاوي reel of the last 7 days (from the posting runs' "reel" artifacts);
+#  - Toon Ammar «this week's legends»: every film of the last 7 days, as a storybook (from the toonammar repo).
+# YouTube only (not Instagram). scripts/weekly.py posts on Fridays (Cairo) only and once a week (state/weekly.json).
+# Run by hand with dry_run on to build them without posting (download them from the run's artifacts).
+on:
+  schedule:
+    - cron: "30 17 * * 5"       # Friday 19:30 Cairo in winter (20:30 in summer time), after the 18:00 film
+    - cron: "30 19 * * 5"       # a second chance if the first run failed or GitHub skipped it (posts once only)
+  workflow_dispatch:
+    inputs:
+      which:
+        description: "Which video"
+        type: choice
+        options: [both, hakam, toon]
+        default: both
+      dry_run:
+        description: "Dry run: build only, post nothing (the videos are in the run's artifacts)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write     # state/weekly.json
+  actions: read       # the week's reels (artifacts of the posting runs)
+
+concurrency:
+  group: weekly
+  cancel-in-progress: false
+
+jobs:
+  hakam:
+    if: github.event_name == 'schedule' || inputs.which != 'toon'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install the packages (three tries)
+        run: pip install -r requirements.txt || { sleep 15; pip install -r requirements.txt; } || { sleep 45; pip install -r requirements.txt; }
+      - name: Build and post «اختبار الأسبوع»
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python scripts/weekly.py hakam ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '--dry-run' || '' }}
+      - name: Keep the dry run's video
+        if: github.event_name == 'workflow_dispatch' && inputs.dry_run
+        uses: actions/upload-artifact@v4
+        with:
+          name: weekly-hakam
+          path: |
+            out/weekly/hakam/*.mp4
+            out/weekly/hakam/*.jpg
+            out/weekly/hakam/youtube.json
+          retention-days: 7
+      - name: Tell Telegram it failed
+        if: failure()
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+          URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          [ -z "$TOKEN" ] && exit 0
+          curl -s -X POST "https://api.telegram.org/bot$TOKEN/sendMessage" --data-urlencode "chat_id=$CHAT" \
+            --data-urlencode "text=⚠️ The weekly «اختبار الأسبوع» video failed. The 21:30 run tries again (it posts once only). $URL" > /dev/null || true
+
+  toon:
+    if: github.event_name == 'schedule' || inputs.which != 'hakam'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Ammarattia94/toonammar
+          path: toon
+          ssh-key: ${{ secrets.TOON_DEPLOY_KEY }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install the packages (three tries)
+        run: pip install -r requirements.txt || { sleep 15; pip install -r requirements.txt; } || { sleep 45; pip install -r requirements.txt; }
+      - name: Build and post Toon Ammar's week
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TOON_DIR: toon
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python scripts/weekly.py toon ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '--dry-run' || '' }}
+      - name: Keep the dry run's video
+        if: github.event_name == 'workflow_dispatch' && inputs.dry_run
+        uses: actions/upload-artifact@v4
+        with:
+          name: weekly-toon
+          path: |
+            out/weekly/toon/*.mp4
+            out/weekly/toon/*.jpg
+            out/weekly/toon/youtube.json
+          retention-days: 7
+      - name: Tell Telegram it failed
+        if: failure()
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+          URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          [ -z "$TOKEN" ] && exit 0
+          curl -s -X POST "https://api.telegram.org/bot$TOKEN/sendMessage" --data-urlencode "chat_id=$CHAT" \
+            --data-urlencode "text=⚠️ The weekly Toon Ammar video failed. The 21:30 run tries again (it posts once only). $URL" > /dev/null || true
