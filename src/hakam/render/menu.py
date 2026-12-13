@@ -7,8 +7,8 @@ from functools import lru_cache
 from PIL import Image, ImageDraw
 
 from .card import BRASS, CREAM, INK, RED, YELLOW
-from .pieces import MENU, TITLE, board, chalk, ease, icon, lettering, tile
-from .video import LOGO, glyph, paste_c
+from .pieces import MENU, TITLE, board, chalk, ease, icon, letters, lettering, tile
+from .video import LOGO, paste_c
 
 
 def route(keys, game, episode, landing=30):
@@ -56,7 +56,7 @@ def list_layer(items, omit=None):
         paste_c(im, icon(key).resize((78, 78), Image.Resampling.LANCZOS), 180, y)
         if i != omit:
             lettering(im, title, 785, y, MENU, CREAM, 494, True, True)
-        for x in range(248, 785 - min(494, glyph(title, MENU, CREAM).width) - 18, 18):
+        for x in range(248, 785 - min(494, letters(title, MENU, CREAM, True).width) - 18, 18):
             d.line((x, y + 17, x + 5, y + 16 + i % 2), BRASS, 3)
         chalk(d, [(119, y + 70), (950, y + 66)], (37, 86, 65), 2, i)
     return im
@@ -107,7 +107,7 @@ def draw(reel, t):
     if p < 1:
         paste_c(im, cursor(), 891, y + [0, 6, 3, 0][min(f - end, 3)], opacity=1 - ease(p * 2))
         layer = Image.new("RGBA", (1080, 1920))
-        loop(layer, y, ease((f - end) / 9), min(494, glyph(items[j][1], MENU, CREAM).width))
+        loop(layer, y, ease((f - end) / 9), min(494, letters(items[j][1], MENU, CREAM, True).width))
         paste_c(im, layer, 540, 960, opacity=1 - ease(p * 2))
     if p:
         paste_c(im, icon(reel.GAME), 173, 340, opacity=p)
@@ -115,7 +115,7 @@ def draw(reel, t):
         chalk(ImageDraw.Draw(line), [(105, 438), (952, 432)], BRASS, 5)
         paste_c(im, line, 540, 960, opacity=ease((f - end - 25) / 2))
     # Render at the destination size once and scale down during the move.
-    g = glyph(items[j][1], TITLE, CREAM)
+    g = letters(items[j][1], TITLE, CREAM, True)
     s = (1 - p) * min(MENU / TITLE, 494 / g.width) + p * min(1, 675 / g.width)
     paste_c(im, g, 785 + 147 * p - g.width * s / 2, y + (340 - y) * p, s)
     return im

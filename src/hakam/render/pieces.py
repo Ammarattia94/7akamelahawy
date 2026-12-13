@@ -15,7 +15,6 @@ from .card import (
     CREAM,
     GREENL,
     INK,
-    RAKKAS,
     RED,
     YELLOW,
     ar_num,
@@ -25,7 +24,7 @@ from .card import (
 from .video import glyph, paste_c
 
 COVER_BOX = (90, 575, 930, 1405)
-TITLE, MENU, ANSWER, QUESTION, LABEL, NOTE = 118, 82, 72, 46, 38, 30
+TITLE, MENU, ANSWER, QUESTION, LABEL, NOTE = 118, 82, 72, 50, 42, 32
 
 
 def ease(p):
@@ -33,10 +32,35 @@ def ease(p):
     return p * p * (3 - 2 * p)
 
 
+OUTLINE = (6, 26, 19)
+
+
+@lru_cache(512)
+def letters(text, size, col, display=False):
+    """Clear lettering: Cairo Black everywhere (Rakkas made «حك» read as «صك»). Light letters on the green get a
+    dark ink outline and a soft shadow so they read on a phone; dark letters on paper stay clean."""
+    g = glyph(str(text), round(size * (0.92 if display else 1)), col, CAIRO, 900)
+    if sum(col[:3]) < 420:
+        return g
+    pad = max(4, round(size * 0.12))
+    a = Image.new("L", (g.width + 2 * pad, g.height + 2 * pad))
+    a.paste(g.getchannel("A"), (pad, pad))
+    grow = a.filter(ImageFilter.MaxFilter(max(3, round(size * 0.075)) | 1))
+    out = Image.new("RGBA", a.size, OUTLINE + (0,))
+    shadow = Image.new("RGBA", a.size, OUTLINE + (0,))
+    shadow.putalpha(grow.filter(ImageFilter.GaussianBlur(max(2, size * 0.05))).point(lambda v: v * 3 // 5))
+    out.alpha_composite(shadow, (0, max(2, round(size * 0.04))))
+    ink = Image.new("RGBA", a.size, OUTLINE + (0,))
+    ink.putalpha(grow.filter(ImageFilter.GaussianBlur(0.8)))
+    out.alpha_composite(ink)
+    out.alpha_composite(g, (pad, pad))
+    return out
+
+
 def lettering(im, text, x, y, size=LABEL, col=CREAM, width=822, display=False, right=False, opacity=1):
     if not text:
         return
-    g = glyph(str(text), size, col, RAKKAS if display else CAIRO, None if display else 900)
+    g = letters(str(text), size, tuple(col), display)
     scale = min(1, width / g.width)
     paste_c(im, g, x - (g.width * scale / 2 if right else 0), y, scale, opacity)
 
