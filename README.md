@@ -60,3 +60,36 @@ python -m pytest
 Set `HAKAM_NO_AI=1` to skip Claude.
 
 Setup: [docs/SETUP.md](docs/SETUP.md).
+
+## Animated goal challenge — مين سجّل الجون؟
+
+Run `python -m hakam goal 001` with `src` on PYTHONPATH. This local command writes
+`out/goal/001/reel.mp4`, `cover.jpg` and `caption.txt`. It does not publish or change the five daily slots.
+
+For another round, put the edited 4:3, 30 fps MP4 in `assets/goals/002.mp4` and run the command with
+`002`. Use a numeric filename and check the animation for names, crests, scoreboards and identifying
+text before rendering. The renderer uses the supplied visuals as-is, replaces all sound with
+game effects, and keeps the comment prompt visible without a timer. End on an anonymous celebration. Do not repeat the shot.
+The final shot holds on the last pose for 1.5 seconds. There is no answer field.
+
+### Daily goal game
+
+Windows runs "Hakam - daily animated goal" at logon and every 15 minutes. The PC needs a signed-in
+Windows session. The first check after 09:00 Cairo prepares one review. The new game uses its own
+files under `out/goal/daily` and leaves the five regular games alone. See `pc.log` for errors.
+
+The PC picks from a rotation of well-known goals. Search checks public video titles for the player
+and opponent. The renderer uses original animated shot types, fictional players and a stadium beat.
+These scenes are stylized approximations of the plays. Search does not verify the footage, and
+the bot does not copy the source video or music. Each local `private.json` records the intended
+answer, year, shot type and any reference link. Only the video and public caption go for review.
+A failed lookup triggers another candidate or one of three reserve drafts.
+
+The PC uploads an unpublished draft release for Telegram delivery. The review workflow checks the
+private sender, message, nonce, video hash and caption. Approving authorizes both Hakam channels.
+A rejection prevents publication of that version. No approval means no post. The workflow checks
+for callbacks periodically, so a response may take several minutes. If a platform upload cannot
+be confirmed, check the channel before any retry to prevent duplicates. Keep the shared bot's
+Telegram update queue available to this workflow.
+
+For the custom first round, the current render is `out/goal/006/reel.mp4`. Earlier cuts are obsolete.

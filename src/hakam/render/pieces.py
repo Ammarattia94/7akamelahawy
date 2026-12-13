@@ -1,163 +1,244 @@
-"""Building blocks shared by the newer games (مين الغريب؟، خمّن النادي): header plate, player tile,
-countdown ring, one-line labels."""
-from __future__ import annotations
+"""Surfaces, lettering and marks shared by the menu, games and covers."""
 
-import functools
 import math
+import random
+from functools import lru_cache
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageEnhance
+from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
-from . import ar_text as T
-from .card import (BRASS, BRASSD, CAIRO, CREAM, GREENL, INK, RAKKAS, RED, STEAL, H, W, ar_num, circle_mask,
-                   cover_crop, stripes, txt)
-from .video import clamp, glyph, paste_c
+from ..games import crest_path
+from .card import (
+    BRASS,
+    BRASSD,
+    CAIRO,
+    CREAM,
+    GREENL,
+    INK,
+    RAKKAS,
+    RED,
+    YELLOW,
+    ar_num,
+    cover_crop,
+    stripes,
+)
+from .video import glyph, paste_c
 
-
-@functools.lru_cache(maxsize=None)
-def header(title: str, subtitle: str) -> Image.Image:
-    base = stripes().convert("RGBA"); d = ImageDraw.Draw(base)
-    txt(base, (W // 2, 190), "حكم القهاوي  •  صفّارة • شاي • كوتشينة", 34, 800, BRASS, soff=3)
-    pw, ph = 800, 190; x0, y0 = W // 2 - pw // 2, 330 - ph // 2
-    d.rectangle([x0 - 12, y0 - 12, x0 + pw + 12, y0 + ph + 12], outline=BRASSD, width=7)
-    d.rectangle([x0, y0, x0 + pw, y0 + ph], fill=GREENL, outline=BRASS, width=5)
-    txt(base, (W // 2, y0 + 78), title, 112, None, BRASS, font=RAKKAS, soff=6)
-    txt(base, (W // 2, y0 + 158), subtitle, 38, 900, CREAM, soff=4)
-    return base
-
-
-def ring_photo(src: Image.Image | None, d: int, rim=BRASS) -> Image.Image:
-    pad = max(10, d // 18)
-    out = Image.new("RGBA", (d + 2 * pad, d + 2 * pad), (0, 0, 0, 0)); dd = ImageDraw.Draw(out)
-    dd.ellipse([2, 6, d + 2 * pad - 2, d + 2 * pad + 2], fill=(0, 0, 0, 80))
-    dd.ellipse([0, 0, d + 2 * pad - 1, d + 2 * pad - 1], fill=INK + (255,))
-    dd.ellipse([4, 4, d + 2 * pad - 5, d + 2 * pad - 5], fill=rim + (255,))
-    img = cover_crop(src, d, d) if src is not None else Image.new("RGB", (d, d), GREENL)
-    out.paste(img.convert("RGBA"), (pad, pad), circle_mask(d))
-    return out
+COVER_BOX = (90, 575, 930, 1405)
+TITLE, MENU, ANSWER, QUESTION, LABEL, NOTE = 118, 82, 72, 46, 38, 30
 
 
-def load_photo(ep: dict) -> Image.Image | None:
-    p = ep.get("photo")
-    return Image.open(p).convert("RGB") if p and Path(p).exists() else None
+def ease(p):
+    p = max(0.0, min(1.0, p))
+    return p * p * (3 - 2 * p)
 
 
-def fit_px(font, text, px, wght, max_w, floor):
-    while T.width(font, text, px, wght) > max_w and px > floor:
-        px -= 2
-    return px
+def lettering(im, text, x, y, size=LABEL, col=CREAM, width=822, display=False, right=False, opacity=1):
+    if not text:
+        return
+    g = glyph(str(text), size, col, RAKKAS if display else CAIRO, None if display else 900)
+    scale = min(1, width / g.width)
+    paste_c(im, g, x - (g.width * scale / 2 if right else 0), y, scale, opacity)
 
 
-def player_tile(ep: dict, w: int, d: int, tag: int | None = None, name_px: int = 50,
-                mono: bool = False) -> Image.Image:
-    """Round photo + Arabic name on a dark card; optional red number tag (١، ٢ ...).
-    mono: black-and-white photo, so a shirt can't give a club away."""
-    pad = max(10, d // 18)
-    h = d + 2 * pad + 96
-    img = Image.new("RGBA", (w, h), (0, 0, 0, 0)); dd = ImageDraw.Draw(img)
-    dd.rounded_rectangle([4, d // 4, w - 4, h - 4], radius=30, fill=(8, 40, 30, 235),
-                         outline=BRASSD + (255,), width=5)
-    ph = load_photo(ep)
-    if mono and ph is not None:
-        a = ph.convert("RGBA").split()[3]
-        ph = ph.convert("L").convert("RGBA"); ph.putalpha(a)
-    rp = ring_photo(ph, d)
-    img.alpha_composite(rp, (w // 2 - rp.width // 2, 0))
-    name = ep.get("name_ar") or ep.get("name_en", "")
-    px = fit_px(RAKKAS, name, name_px, None, w - 36, 30)
-    T.blit(img, (w // 2, d + 2 * pad + 44), RAKKAS, name, px, None, BRASS, anchor="mm", soff=4)
-    if tag is not None:
-        tx, ty = w // 2 + d // 2, 30
-        dd.ellipse([tx - 32, ty - 32, tx + 32, ty + 32], fill=RED + (255,), outline=CREAM + (255,), width=4)
-        T.blit(img, (tx, ty), CAIRO, ar_num(tag), 38, 900, CREAM, anchor="mm", rtl=False, soff=0)
+def chalk(d, points, col=CREAM, width=4, seed=7):
+    rng = random.Random(seed)
+    path = [points[0]]
+    for (x, y), (u, v) in zip(points, points[1:]):
+        n = max(1, int(math.hypot(u - x, v - y) / 11))
+        for i in range(1, n):
+            path.append(
+                (
+                    round(x + (u - x) * i / n) + rng.choice([-1, 0, 0, 1]),
+                    round(y + (v - y) * i / n) + rng.choice([-1, 0, 0, 1]),
+                )
+            )
+        path.append((u, v))
+    d.line(path, fill=col, width=width, joint="curve")
+
+
+@lru_cache(24)
+def tile(w, h, col=CREAM):
+    rng = random.Random(w * 10000 + h)
+    im = Image.new("RGBA", (w, h), col)
+    d = ImageDraw.Draw(im)
+    for _ in range(w * h // 55):
+        x, y = rng.randrange(w), rng.randrange(h)
+        c = rng.choice((-14, -8, 9))
+        d.line((x, y, x + rng.randrange(4), y), tuple(max(0, min(255, v + c)) for v in col))
+    for x in range(w):
+        d.line((x, 0, x, rng.randrange(3)), (0, 0, 0, 0))
+        d.line((x, h - 1, x, h - 1 - rng.randrange(4)), (0, 0, 0, 0))
+    return im
+
+
+@lru_cache(1)
+def board():
+    im = stripes().convert("RGBA")
+    d = ImageDraw.Draw(im)
+    rng = random.Random(1974)
+    for inset, col, w in [(41, INK, 24), (49, BRASSD, 13), (62, BRASS, 3), (75, GREENL, 9)]:
+        d.rounded_rectangle(
+            (inset, 134 + inset, 1080 - inset, 1565 + 85 - inset), 23, outline=col, width=w
+        )
+    for _ in range(32000):
+        x, y = rng.randrange(1080), rng.randrange(1920)
+        c = rng.choice([-9, 5, 12, 21])
+        if x in range(42, 56) or x in range(1025, 1039):
+            c = -70
+        d.line(
+            (x, y, x + rng.randrange(1, 5), y),
+            tuple(max(0, min(255, v + c)) for v in im.getpixel((x, y))[:3]),
+        )
+    # Two tarnished hanging straps above the enamel lip.
+    for x in (227, 824):
+        d.polygon([(x - 14, 0), (x + 9, 0), (x + 15, 204), (x - 9, 204)], INK)
+        chalk(d, [(x - 5, 0), (x, 200)], BRASSD, 10)
+        d.rectangle((x - 23, 174, x + 23, 219), BRASSD, INK, 3)
+        d.rectangle((x - 12, 188, x + 11, 205), INK)
+        d.line((x - 16, 179, x + 16, 179), BRASS, 3)
+    for x in (86, 992):
+        for y in (221, 1554):
+            d.ellipse((x - 8, y - 8, x + 8, y + 8), BRASSD)
+            d.line((x - 4, y + 5, x + 4, y - 5), INK, 3)
+    return im
+
+
+@lru_cache(36)
+def icon(kind, col=BRASS):
+    im = Image.new("RGBA", (100, 100))
+    d = ImageDraw.Draw(im)
+
+    def line(*pts):
+        chalk(d, pts, col, 5)
+
+    if kind == "who":
+        line((18, 25), (61, 11), (84, 74), (42, 90), (18, 25))
+        line((30, 56), (72, 42))
+        for x, y in [(38, 32), (57, 39), (49, 63), (57, 67), (67, 71)]:
+            d.ellipse((x - 4, y - 4, x + 4, y + 4), col)
+    elif kind == "duel":
+        line((19, 70), (10, 24), (53, 13), (57, 24))
+        line((36, 28), (81, 20), (90, 80), (44, 88), (36, 28))
+        d.polygon([(60, 34), (77, 51), (66, 73), (50, 56)], col)
+    elif kind == "odd":
+        line((21, 22), (76, 22), (68, 79), (31, 79), (21, 22))
+        line((11, 85), (86, 85))
+        d.polygon([(28, 44), (70, 43), (64, 73), (35, 73)], col)
+        line((53, 42), (80, 6))
+    elif kind == "club":
+        line((13, 18), (49, 10), (85, 19), (80, 60), (68, 76), (50, 89), (28, 74), (18, 58), (13, 18))
+        line((21, 55), (67, 17))
+        line((29, 69), (83, 25))
+    elif kind == "tf":
+        line(
+            (15, 39),
+            (30, 25),
+            (49, 30),
+            (87, 14),
+            (90, 33),
+            (60, 55),
+            (57, 72),
+            (41, 84),
+            (22, 80),
+            (11, 63),
+            (15, 39),
+        )
+        d.ellipse((24, 43, 46, 66), outline=col, width=5)
+        line((59, 27), (64, 39))
+    else:
+        d.ellipse((10, 10, 90, 90), outline=col, width=5)
+        d.polygon([(49, 31), (68, 44), (60, 65), (38, 65), (31, 42)], col)
+        for a, b in [
+            ((49, 31), (48, 10)),
+            ((68, 44), (88, 37)),
+            ((60, 65), (73, 82)),
+            ((38, 65), (27, 81)),
+            ((31, 42), (11, 36)),
+        ]:
+            line(a, b)
+    return im
+
+
+def header(game, title, question, cover=False):
+    im = board().copy()
+    y = 486 if cover else 340
+    paste_c(im, icon(game), 173, y)
+    lettering(im, title, 932, y, TITLE, CREAM, 675, True, True)
+    if not cover or game != "goal":
+        chalk(ImageDraw.Draw(im), [(105, y + 98), (952, y + 92)], BRASS, 5)
+    if not cover:
+        lettering(im, question, 924, 508, QUESTION, CREAM, 810, right=True)
+    else:
+        lettering(im, "حكم القهاوي", 928, 303, ANSWER, BRASS, display=True, right=True)
+    return im
+
+
+def hint(im, text, y=1297):
+    lettering(im, text, 520, y, LABEL, YELLOW, 779)
+
+
+def countdown(im, elapsed, total):
+    left = max(0, total - max(0, elapsed))
+    d = ImageDraw.Draw(im)
+    chalk(d, [(125, 1426), (754, 1423)], GREENL, 16)
+    if left:
+        chalk(d, [(754 - round(629 * left / total), 1426), (754, 1423)], BRASS if left > 3 else RED, 13)
+    for n in range(total + 1):
+        x = 754 - round(629 * n / total)
+        d.line((x, 1411, x - 1, 1439), CREAM, 2)
+    lettering(im, ar_num(math.ceil(left)), 849, 1422, 94, CREAM, 130, True)
+
+
+@lru_cache(12)
+def answer_slip(text, detail):
+    slip = tile(817, 182).copy()
+    lettering(slip, text, 408, 68 if detail else 91, ANSWER, INK, 758, True)
+    lettering(slip, detail, 410, 139, LABEL, RED, 760)
+    return slip.rotate(1, expand=True, resample=Image.Resampling.BICUBIC)
+
+
+def reveal(im, text, detail=""):
+    paste_c(im, answer_slip(text, detail), 519, 1411)
+
+
+def cover(im, question):
+    slip = tile(810, 115, YELLOW).copy()
+    lettering(slip, question, 405, 56, QUESTION, INK, 764)
+    paste_c(im, slip, 518, 1416)
+    return im.convert("RGB")
+
+
+def name(ep):
+    return ep.get("name_ar") or ep.get("name_en", "")
+
+
+@lru_cache(30)
+def portrait(path, w, h):
+    if not path or not Path(path).exists():
+        im = Image.new("RGBA", (w, h), GREENL)
+        lettering(im, "؟", w / 2, h / 2, ANSWER, CREAM, display=True)
+        return im
+    with Image.open(path) as src:
+        img = cover_crop(src.convert("RGB"), w, h, top_bias=0.35)
+    return ImageOps.colorize(img.convert("L"), INK, CREAM).convert("RGBA")
+
+
+@lru_cache(80)
+def crest(cid, size, frost=False):
+    path = crest_path(cid)
+    if not path:
+        return icon("club", INK).resize((size, size))
+    with Image.open(path) as src:
+        img = ImageOps.contain(src.convert("RGBA"), (size, size))
+    if frost:
+        img = img.resize((7, 7)).resize(img.size).filter(ImageFilter.GaussianBlur(27))
     return img
 
 
-def dimmed(img: Image.Image) -> Image.Image:
-    a = img.split()[3]
-    out = ImageEnhance.Brightness(ImageEnhance.Color(img.convert("RGB")).enhance(0.15)).enhance(0.45).convert("RGBA")
-    out.putalpha(a)
-    return out
-
-
-@functools.lru_cache(maxsize=None)
-def label(text: str, px: int = 40, col=CREAM, font=CAIRO, wght=900, w: int = 900, h: int = 80) -> Image.Image:
-    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    T.blit(img, (w // 2, h // 2), font, text, px, wght, col, anchor="mm", soff=3)
-    return img
-
-
-def countdown(base, cx, cy, R, el, total, show_number=True, number_px=120):
-    """Ring that empties as the seconds run out: green, then brass, red for the last three."""
-    el = clamp(el, 0, total); left = total - int(el) if el < total else 0
-    col = STEAL if left > 6 else (BRASS if left > 3 else RED)
-    ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
-    if show_number:
-        d.ellipse([cx - R + 14, cy - R + 14, cx + R - 14, cy + R - 14], fill=(6, 28, 21, 200))
-    box = [cx - R, cy - R, cx + R, cy + R]
-    d.arc(box, 0, 360, fill=(255, 255, 255, 45), width=18)
-    frac = 1 - el / total
-    if frac > 0:
-        d.arc(box, -90, -90 + 360 * frac, fill=col + (255,), width=20)
-        ang = math.radians(-90 + 360 * frac)
-        hx, hy = cx + R * math.cos(ang), cy + R * math.sin(ang)
-        d.ellipse([hx - 15, hy - 15, hx + 15, hy + 15], fill=CREAM + (255,), outline=INK + (255,), width=3)
-    base.alpha_composite(ov)
-    if show_number:
-        sub = el - int(el); pop = 1.0 + 0.14 * (1 - clamp(sub * 4)) if el < total else 1.0
-        paste_c(base, glyph(ar_num(left), number_px, CREAM, rtl=False), cx, cy - 6, scale=pop)
-
-
-def flash(base, p, alpha=150):
-    if p < 1:
-        base.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(alpha * (1 - p)))))
-
-
-def fade_out(base, p):
-    if p > 0:
-        base.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, int(255 * p))))
-
-
-# ---- covers -------------------------------------------------------------------------------------
-# The profile grid shows y 240-1680 of a reel cover and the feed y 285-1635: everything lives inside
-# y 300-1600, with the game's own colour on the side bars so the grid reads which game is which.
-COVER_BOX = (90, 575, 990, 1405)              # x0, y0, x1, y1 for the game's picture
-
-
-def tone_bg(ep: dict | None) -> Image.Image:
-    from PIL import ImageFilter, ImageOps
-    from .card import DEEP
-    src = load_photo(ep) if ep else None
-    if src is None:
-        return stripes().convert("RGBA")
-    g = cover_crop(src, W // 4, H // 4, top_bias=0.1).convert("L")
-    g = ImageOps.autocontrast(g, cutoff=2).filter(ImageFilter.GaussianBlur(9)).resize((W, H), Image.LANCZOS)
-    tone = ImageOps.colorize(g, black=DEEP, mid=(20, 78, 58), white=(150, 118, 60)).convert("RGBA")
-    tone = Image.blend(tone, stripes().convert("RGBA"), 0.35)
-    tone.alpha_composite(Image.new("RGBA", (W, H), DEEP + (110,)))
-    return tone
-
-
-def game_cover(title: str, subtitle: str, content: Image.Image, pills: list[tuple[str, tuple, tuple]],
-               accent: tuple, bg_ep: dict | None = None) -> Image.Image:
-    from .card import Card
-    base = tone_bg(bg_ep); d = ImageDraw.Draw(base)
-    d.rectangle([0, 0, 16, H], fill=accent + (255,)); d.rectangle([W - 17, 0, W, H], fill=accent + (255,))
-    tpx = fit_px(RAKKAS, title, 180, None, 880, 110)
-    txt(base, (W // 2, 390), title, tpx, None, BRASS, font=RAKKAS, soff=8)
-    spx = fit_px(CAIRO, subtitle, 50, 900, 900, 34)
-    txt(base, (W // 2, 512), subtitle, spx, 900, CREAM, soff=5)
-    x0, y0, x1, y1 = COVER_BOX
-    bb = content.getbbox() or (0, 0, content.width, content.height)
-    content = content.crop(bb)
-    k = min((x1 - x0) / content.width, (y1 - y0) / content.height, 1.25)
-    content = content.resize((int(content.width * k), int(content.height * k)), Image.LANCZOS)
-    base.alpha_composite(content, ((x0 + x1) // 2 - content.width // 2, (y0 + y1) // 2 - content.height // 2))
-    imgs = [Card._pill(t, 50, f, c, bh=92, pad=80) for t, f, c in pills]
-    gap = 30; total = sum(i.width for i in imgs) + gap * (len(imgs) - 1); x = W // 2 + total // 2
-    for im in imgs:                                            # right to left
-        x -= im.width
-        base.alpha_composite(im, (x, 1478 - im.height // 2))
-        x -= gap
-    txt(base, (W // 2, 1575), "حكم القهاوي  •  صفّارة • شاي • كوتشينة", 36, 800, BRASS, soff=3)
-    return base.convert("RGB")
+def arrive(im, obj, x, y, t, start, angle=0):
+    p = ease((t - start) * 4)
+    if p:
+        if angle:
+            obj = obj.rotate(angle, expand=True, resample=Image.Resampling.BICUBIC)
+        paste_c(im, obj, x, y + round(28 * (1 - p)), opacity=p)
