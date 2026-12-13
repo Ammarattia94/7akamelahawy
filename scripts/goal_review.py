@@ -103,6 +103,7 @@ def main():
 
     active = []
     jobs = []
+    sent_preview = False
     for rel in recent():
         s = json.loads(rel["body"])
         if (rel.get("name")=="Private review revision-003" and s.get("status")=="pending") or s.get("status") == "retire" or (s.get("status") in ("pending","approved","rejected") and not s.get("proof")):
@@ -128,6 +129,7 @@ def main():
                 "\n\n🔒 الموافقة تعني تأكيد حقوق الاستخدام والنشر على إنستجرام ويوتيوب شورتس.",
                 "reply_markup":json.dumps({"inline_keyboard":keys}),"supports_streaming":"true"},
                 files={"video":("reel.mp4",data,"video/mp4")})
+            sent_preview = True
             s.update(status="pending", message=result["message_id"])
             s["proof"]=signature(rel,s)
             save(rel,s)
@@ -136,26 +138,38 @@ def main():
         publish(rel,s)
     if not active:
         return
-    # Do not acknowledge unrelated bot updates or change the bot's webhook/subscriptions.
-    updates = tg("getUpdates",json={"timeout":0,"limit":100})
-    for update in updates:
-        q = update.get("callback_query",{})
-        for rel,s in active:
-            action = decision(q,chat,s)
-            if not action:
-                continue
-            if not hmac.compare_digest(s.get("proof",""),signature(rel,s)):
-                continue
-            s.update(status="authorized" if action=="approved" else "rejected", decided_at=int(time.time()))
-            if action=="approved":
-                s["authorization"]=signature(rel,s,"approved")
-            save(rel,s)
-            note = "✅ وافقت على النشر على إنستجرام ويوتيوب." if action=="approved" else "❌ اترفض الفيديو."
-            tg("editMessageCaption",json={"chat_id":chat,"message_id":s["message"],
-                "caption":s["caption"]+"\n\n"+note,"reply_markup":{"inline_keyboard":[]}})
-            if action=="approved":
-                publish(rel,s)
-            break
+    # A new preview starts a bounded listener inside the existing serialized run.
+    # Don't consume unrelated updates on the shared bot or modify its subscriptions.
+    window = min(1200, int(os.getenv("REVIEW_WINDOW_SECONDS", "0"))) if sent_preview else 0
+    deadline = time.monotonic() + window
+    while True:
+        updates = tg("getUpdates",json={"timeout":0,"limit":100})
+        for update in updates:
+            q = update.get("callback_query",{})
+            for rel,s in active:
+                action = decision(q,chat,s)
+                if not action or not hmac.compare_digest(s.get("proof",""),signature(rel,s)):
+                    continue
+                if q.get("id"):
+                    try:
+                        tg("answerCallbackQuery",json={"callback_query_id":q["id"],
+                           "text":"جاري النشر…" if action=="approved" else "تم الرفض"})
+                    except (RuntimeError, httpx.HTTPError):
+                        # Telegram expires old button notifications. The signed decision still applies.
+                        pass
+                s.update(status="authorized" if action=="approved" else "rejected", decided_at=int(time.time()))
+                if action=="approved":
+                    s["authorization"]=signature(rel,s,"approved")
+                save(rel,s)
+                note = "✅ وافقت على النشر على إنستجرام ويوتيوب." if action=="approved" else "❌ اترفض الفيديو."
+                tg("editMessageCaption",json={"chat_id":chat,"message_id":s["message"],
+                    "caption":s["caption"]+"\n\n"+note,"reply_markup":{"inline_keyboard":[]}})
+                if action=="approved":
+                    publish(rel,s)
+                break
+        if any(s["status"]!="pending" for _,s in active) or time.monotonic()>=deadline:
+            return
+        time.sleep(4)
 
 
 if __name__ == "__main__":
