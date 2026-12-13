@@ -268,7 +268,11 @@ def cmd_build(args) -> int:
     now = datetime.now(timezone.utc)
     OUT_DIR.mkdir(exist_ok=True)
     from .games import game_for
-    game = "who" if args.player else (args.game or game_for(cfg, open_slot(cfg, now)))
+    from agency_strategy import rotate
+    slot = open_slot(cfg,now) if not args.player and not args.game else None
+    if slot:
+        cfg["schedule"]["games"] = rotate(cfg["schedule"].get("games",{}),slot,slot.date())
+    game = "who" if args.player else (args.game or game_for(cfg, slot))
     if game != "who":
         manifest = build_game(game, state, cfg, now)
         if manifest:
@@ -297,6 +301,11 @@ def cmd_build(args) -> int:
                 st.save(state)
             gh_output(skip=True, state_changed=changed)
             return 0 if isinstance(exc, TransfermarktError) else 1
+    # Repair a leaked answer before rendering and before any publishing attempt.
+    if any(ep.get(k) and ep[k].casefold() in ep.get("caption","").casefold()
+           for k in ("name_ar","name_en","club_ar","club_en")):
+        ep["caption"]="مين اللاعب؟ اكتب إجابتك قبل الكشف ⚽"
+        log.info("Replaced a spoiler with a neutral quiz prompt")
     built = render_to_site(ep, cfg)
     manifest = {
         "id": ep["id"], "tm_id": ep["tm_id"], "name_en": ep["name_en"], "name_ar": ep["name_ar"],

@@ -64,6 +64,7 @@ REEL = {"id": "tm999001", "tm_id": 999001, "name_en": "Test Player", "name_ar": 
 
 @pytest.fixture
 def publish(tmp_path, monkeypatch):
+    monkeypatch.setattr("agency_gate.approve", lambda channel,caption,sources: caption)
     """Runs the guard (and with it the bot's publish command). Returns (exit code, verdict, state, pretend Instagram)."""
     from hakam import state as st
 

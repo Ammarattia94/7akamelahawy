@@ -19,9 +19,11 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             scripts/goal_review.py
+            src/agency_gate.py
             src/hakam/publish/
             src/hakam/__init__.py
           sparse-checkout-cone-mode: false
+      - run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
       - run: python -m pip install -q httpx==0.28.1
       - name: Sync private reviews
         env:

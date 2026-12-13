@@ -112,6 +112,8 @@ def on_instagram(caption: str, hours: float = 30) -> dict | None:
 
 def post_reel(video_url: str, cover_url: str, caption: str) -> dict:
     uid = os.environ["TOON_IG_USER_ID"]
+    import agency_gate
+    caption = agency_gate.approve("toon",caption,[video_url,cover_url])
     cid = ig("POST", f"{uid}/media", media_type="REELS", video_url=video_url, caption=caption, cover_url=cover_url,
              share_to_feed="true")["id"]
     for _ in range(120):                              # Instagram fetches and processes the video (up to ~10 min)
@@ -258,6 +260,39 @@ def check() -> int:
     return 0
 
 
+def learn_film_caption(posted, now):
+    """Only use measured public interactions at comparable post ages."""
+    from agency_strategy import remember
+    samples={}
+    for item in posted.get("posts",[]):
+        if not item.get("tag_variant") or not item.get("media_id"): continue
+        if item["id"] in posted.get("strategy24",{}): continue
+        age=(now-datetime.fromisoformat(item["at"])).total_seconds()/3600
+        if not 24<=age<36: continue
+        try:
+            m=ig("GET", item["media_id"],tries=1,fields="like_count,comments_count")
+            samples[item["id"]]={"at":item["at"],"read":now.isoformat(),"kind":item["tag_variant"],
+                                  "likes":m["like_count"],"comments":m["comments_count"]}
+        except Exception:
+            print("Film metrics unavailable, keep current strategy")
+    if samples:
+        posted["strategy24"]=remember(posted.get("strategy24",{}),samples,now)
+        save(posted,"Measure published film engagement")
+
+
+def film_caption(original,posted,slug):
+    from agency_strategy import winner
+    prefix,sep,line=original.rpartition("\n")
+    tags=line.split()
+    if len(tags)<6 or not sep or not all(t.startswith("#") for t in tags): return original,None
+    variant=winner(posted.get("strategy24",{}),["short","full"],slug)
+    if not variant:
+        variant="short" if sum(bool(p.get("tag_variant")) for p in posted["posts"])%2 else "full"
+    if variant=="short":
+        return prefix+sep+" ".join(tags[:4]+tags[-1:]),variant
+    return original,variant
+
+
 def main() -> int:
     a = argparse.ArgumentParser()
     a.add_argument("--slug", default="")
@@ -276,6 +311,8 @@ def main() -> int:
     http = httpx.Client(timeout=60, follow_redirects=True)
     now = datetime.now(CAIRO)
     problems = []
+
+    learn_film_caption(posted,now)
 
     # 1. a film on Instagram that never reached YouTube (the upload failed last time) goes up first
     for p in posted["posts"]:
@@ -309,13 +346,14 @@ def main() -> int:
             slug = film["slug"]
             meta = json.loads((TOON / "posts" / slug / "youtube.json").read_text(encoding="utf-8"))
             caption = (TOON / "posts" / slug / "instagram.txt").read_text(encoding="utf-8").strip()
+            caption,variant=film_caption(caption,posted,slug)
             cover = f"https://raw.githubusercontent.com/{REPO}/main/covers/{slug}.jpg"
             res = on_instagram(caption)                        # already out (an earlier run could not save it)?
             if res:
                 summary("Found today's film already on Instagram; recording it (no second post).")
             else:
                 res = post_reel(film["video"], cover, caption)
-            entry = {"id": slug, "title": meta.get("short_title") or names.get(slug, slug.title()), "kind": "film",
+            entry = {"id": slug,"tag_variant":variant, "title": meta.get("short_title") or names.get(slug, slug.title()), "kind": "film",
                      "at": res.pop("at", None) or datetime.now(timezone.utc).isoformat(timespec="seconds"), **res}
             posted["posts"] = [p for p in posted["posts"] if p["id"] != slug] + [entry]
             save(posted, f"Posted {entry['title']} on Instagram")

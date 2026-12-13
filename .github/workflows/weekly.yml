@@ -37,6 +37,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.ref_name }}  # include IDs saved while a previous run was rendering
+      - name: Check editorial media tools
+        run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/editor-v1
+          key: editorial-cpu-b8299-qwen3vl-52d6c8-v1
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -86,6 +92,12 @@ jobs:
           repository: Ammarattia94/toonammar
           path: toon
           ssh-key: ${{ secrets.TOON_DEPLOY_KEY }}
+      - name: Check editorial media tools
+        run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/editor-v1
+          key: editorial-cpu-b8299-qwen3vl-52d6c8-v1
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

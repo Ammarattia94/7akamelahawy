@@ -43,6 +43,10 @@ class YouTube:
     def upload_short(self, video: Path, title: str, description: str, tags: list[str] | None = None,
                      lang: str = "ar") -> str:
         """Resumable upload (two requests: open a session, then send the bytes). Returns the video id."""
+        import agency_gate
+        title = agency_gate.normalize(title)[:100]
+        if not title: raise agency_gate.Hold("Missing YouTube title")
+        description = agency_gate.approve("youtube", description[:4900], [Path(video)], title)
         token = self._access_token()
         size = video.stat().st_size
         meta = {
