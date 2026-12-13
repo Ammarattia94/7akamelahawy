@@ -14,7 +14,10 @@ import httpx
 
 
 def signature(rel,s,purpose="pending"):
-    payload=json.dumps([purpose,rel["id"],s["nonce"],s["message"],s["sha"],s["caption"],"instagram+youtube-v1"])
+    fields=[purpose,rel["id"],s["nonce"],s["message"],s["sha"],s["caption"],"instagram+youtube-v1"]
+    if "cover_sha" in s:
+        fields.append(s["cover_sha"])
+    payload=json.dumps(fields)
     return hmac.new(os.environ["BOT"].encode(),payload.encode(),"sha256").hexdigest()
 
 
@@ -58,15 +61,15 @@ def main():
             if len(items) < 100:
                 break
 
-    def fetch(rel,s):
-        asset=next(a for a in rel["assets"] if a["name"]=="reel.mp4")
+    def fetch(rel,s,filename="reel.mp4",digest="sha"):
+        asset=next(a for a in rel["assets"] if a["name"]==filename)
         r=gh.get(api+"/releases/assets/"+str(asset["id"]),headers={"Accept":"application/octet-stream"})
         url=r.headers.get("location","")
         if url and (httpx.URL(url).scheme!="https" or not httpx.URL(url).host.endswith(".githubusercontent.com")):
             raise RuntimeError("Unexpected asset host")
         raw=httpx.get(url,timeout=100).raise_for_status().content if url else r.raise_for_status().content
-        if hashlib.sha256(raw).hexdigest()!=s["sha"]:
-            raise ValueError("Video mismatch")
+        if hashlib.sha256(raw).hexdigest()!=s[digest]:
+            raise ValueError("Review asset mismatch")
         return raw,url
 
     def publish(rel,s):
@@ -75,6 +78,11 @@ def main():
         if s["status"]!="authorized" or not hmac.compare_digest(s.get("authorization",""),signature(rel,s,"approved")):
             raise ValueError("Missing approval")
         raw,url=fetch(rel,s)
+        cover_url=""
+        if "cover_sha" in s and not s.get("instagram"):
+            _,cover_url=fetch(rel,s,"cover.jpg","cover_sha")
+            if not cover_url:
+                raise ValueError("No signed Instagram cover URL")
         for dest in ("instagram","youtube"):
             if s.get(dest):
                 continue
@@ -85,7 +93,7 @@ def main():
                     ig=Instagram(os.environ["IG_USER_ID"], os.environ["IG_ACCESS_TOKEN"], os.environ["IG_API_VERSION"])
                     if not url:
                         raise ValueError("Missing temporary download link")
-                    post=ig.post_reel(url,s["caption"])
+                    post=ig.post_reel(url,s["caption"],cover_url=cover_url)
                     s[dest]=ig.permalink(post) or str(post)
                 else:
                     yt=YouTube(os.environ["YT_CLIENT_ID"],os.environ["YT_CLIENT_SECRET"],os.environ["YT_REFRESH_TOKEN"])
@@ -119,8 +127,10 @@ def main():
             continue
         if s["status"] == "queued":
             assets = {a["name"]:a for a in rel["assets"]}
-            if "reel.mp4" not in assets:
+            if "reel.mp4" not in assets or ("cover_sha" in s and "cover.jpg" not in assets):
                 continue
+            if "cover_sha" in s:
+                fetch(rel,s,"cover.jpg","cover_sha")
             data,_=fetch(rel,s)
             s["nonce"] = secrets.token_hex(12)
             keys = [[{"text":"✅ وافق وانشر", "callback_data":"hq:"+s["nonce"]+":approved"},
