@@ -388,6 +388,14 @@ def youtube_upload(m: dict, video: Path, level: str, state: dict, post: dict | N
             vid = yt.upload_short(video, title, desc, tags)
             (post or state["posts"][-1])["youtube"] = vid
             st.save(state)
+            cover = video.parent / Path(m.get("cover") or "").name
+            if m.get("cover") and cover.exists():          # the reel's own cover as the thumbnail; never fails the post
+                try:
+                    yt.set_thumbnail(vid, cover.read_bytes())
+                    (post or state["posts"][-1])["yt_cover"] = True
+                    st.save(state)
+                except Exception as exc:               # noqa: BLE001
+                    log.warning("YouTube cover: %s", exc)
             try:                                     # file it in the page's playlist; never fails the post
                 yt.add_to_playlist(vid, yt.playlist(PLAYLIST, PLAYLIST_ABOUT))
             except Exception as exc:                 # noqa: BLE001 - e.g. the old upload-only login

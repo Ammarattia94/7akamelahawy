@@ -187,8 +187,31 @@ def youtube(entry: dict, posted: dict) -> bool:
     return True
 
 
+def covers(posted: dict) -> list[str]:
+    """Every film on YouTube gets its own cover (covers/<slug>.jpg) as the video thumbnail, once. Films whose cover
+    could not be set (e.g. before the channel was phone-verified) are retried at every run until it works."""
+    problems, yt = [], None
+    for p in posted["posts"]:
+        if not p.get("youtube") or p.get("yt_cover"):
+            continue
+        jpg = TOON / "covers" / f"{p['id']}.jpg"
+        if not jpg.exists():
+            continue
+        try:
+            yt = yt or upload_toon.login()
+            yt.set_thumbnail(p["youtube"], jpg.read_bytes())
+            p["yt_cover"] = True
+            save(posted, f"{p['title']}: YouTube cover set")
+            summary(f"YouTube cover set: {p['title']} https://youtu.be/{p['youtube']}")
+        except Exception as exc:  # noqa: BLE001 - the film stands without it; tried again next run
+            problems.append(f"YouTube cover of {p['title']}: {str(exc)[:300]}")
+    return problems
+
+
 def check() -> int:
     """Morning check, hours before the evening post: the Instagram and YouTube logins work and today's film is ready."""
+    for c in covers(json.loads((TOON / "state" / "posted.json").read_text(encoding="utf-8"))):
+        print(f"::warning::{c}")                      # a missing cover never fails the morning check
     bad = []
     try:
         ig("GET", os.environ["TOON_IG_USER_ID"], fields="username")
@@ -236,9 +259,15 @@ def main() -> int:
     a = argparse.ArgumentParser()
     a.add_argument("--slug", default="")
     a.add_argument("--check", action="store_true", help="only check the logins and that a film is ready (morning run)")
+    a.add_argument("--covers", action="store_true", help="only set missing YouTube covers (never posts)")
     args = a.parse_args()
     if args.check:
         return check()
+    if args.covers:
+        probs = covers(json.loads((TOON / "state" / "posted.json").read_text(encoding="utf-8")))
+        for p in probs:
+            print(f"::error::{p}")
+        return 1 if probs else 0
     cfg = yaml.safe_load((TOON / "config.yaml").read_text(encoding="utf-8"))
     posted = json.loads((TOON / "state" / "posted.json").read_text(encoding="utf-8"))
     http = httpx.Client(timeout=60, follow_redirects=True)
@@ -292,6 +321,10 @@ def main() -> int:
                 youtube(entry, posted)
             except Exception as exc:  # noqa: BLE001 - tried again at the next run (step 1)
                 problems.append(f"YouTube upload of {entry['title']}: {exc}")
+
+    # 3. every film on YouTube carries its own cover (warned, not failed: the film is out either way)
+    for c in covers(posted):
+        print(f"::warning::{c}")
 
     for p in problems:
         print(f"::error::{p}")

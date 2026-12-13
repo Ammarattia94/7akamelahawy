@@ -20,6 +20,10 @@ on:
         description: "film slug to post now (empty = today's film from the line-up)"
         required: false
         default: ""
+      covers_only:
+        description: "only set missing YouTube covers on films already posted (posts nothing)"
+        type: boolean
+        default: false
 
 concurrency:
   group: toon-youtube
@@ -53,7 +57,9 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           SLUG: ${{ inputs.slug }}
           MORNING: ${{ github.event.schedule == '0 7 * * *' }}
+          COVERS_ONLY: ${{ inputs.covers_only }}
         run: |
+          if [ "$COVERS_ONLY" = "true" ]; then python scripts/post_toon.py --covers; exit $?; fi
           # the morning timer can fire late and lose its name: before noon Cairo a timed run only checks, never posts
           H=$(TZ=Africa/Cairo date +%-H)
           if [ "$MORNING" = "true" ] || { [ -z "$SLUG" ] && [ "$H" -lt 12 ]; }; then python scripts/post_toon.py --check; else python scripts/post_toon.py --slug "$SLUG"; fi
