@@ -47,13 +47,13 @@ def main():
         url = api+"/releases/"+str(release["id"])
         if not gh.get(url).raise_for_status().json()["draft"]:
             raise ValueError("Release must remain private")
-        gh.patch(url, json={"body":json.dumps(state)}).raise_for_status()
+        gh.patch(url, json={"body":json.dumps(state),"tag_name":"hq-private-"+state["sha"][:20],"draft":True}).raise_for_status()
 
     def recent():
         for page in range(1, 11):
             items = gh.get(api+f"/releases?per_page=100&page={page}").raise_for_status().json()
             for rel in items:
-                if rel["draft"] and re.fullmatch(r"hq-private-[a-f0-9]{20}", rel["tag_name"]):
+                if rel["draft"] and ((rel.get("name") or "").startswith("Private review ") or re.fullmatch(r"hq-private-[a-f0-9]{20}", rel["tag_name"])):
                     yield rel
             if len(items) < 100:
                 break
@@ -105,7 +105,7 @@ def main():
     jobs = []
     for rel in recent():
         s = json.loads(rel["body"])
-        if s.get("status") == "retire" or (s.get("status") in ("pending","approved","rejected") and not s.get("proof")):
+        if (rel.get("name")=="Private review revision-003" and s.get("status")=="pending") or s.get("status") == "retire" or (s.get("status") in ("pending","approved","rejected") and not s.get("proof")):
             if s.get("message"):
                 tg("editMessageCaption",json={"chat_id":chat,"message_id":s["message"],
                    "caption":"نسخة قديمة • استبدلناها بنسخة جديدة","reply_markup":{"inline_keyboard":[]}})
