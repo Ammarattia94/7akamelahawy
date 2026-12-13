@@ -1,0 +1,61 @@
+{
+ "id": "tm627442",
+ "tm_id": 627442,
+ "name_en": "Benjamin Šeško",
+ "club_en": "Manchester United",
+ "club_id": 985,
+ "joined": "2025-08-09",
+ "position_en": "Centre-Forward",
+ "position_ar": "مهاجم صريح",
+ "nation_en": "Slovenia",
+ "flag": "flag.png",
+ "market_value": "€75.00M",
+ "market_value_ar": "٧٥ مليون يورو",
+ "peak_value_eur": 75000000.0,
+ "difficulty": "easy",
+ "career": [
+  {
+   "club_id": 409,
+   "club": "Salzburg",
+   "year": 2019,
+   "loan": false,
+   "crest": "assets/crests/409.png"
+  },
+  {
+   "club_id": 37024,
+   "club": "FC Liefering",
+   "year": 2019,
+   "loan": true,
+   "crest": "assets/crests/37024.png"
+  },
+  {
+   "club_id": 23826,
+   "club": "Leipzig",
+   "year": 2023,
+   "loan": false,
+   "crest": "assets/crests/23826.png"
+  },
+  {
+   "club_id": 985,
+   "club": "Man United",
+   "year": 2025,
+   "loan": false,
+   "crest": "assets/crests/985.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2026-05-26T13:51:18+00:00",
+ "photo_verified": true,
+ "last_move": {
+  "date": "09/08/2025",
+  "fee": "€76.50M",
+  "from": "Leipzig",
+  "to": "Man United"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/627442",
+ "prepared_at": "2026-12-13T13:00:16+00:00",
+ "name_ar": "بنيامين شيشكو",
+ "club_ar": "مانشستر يونايتد",
+ "caption": "سهلة على أي حد بيتابع الكورة 👀\nاتفرج على المسيرة كويس كويس وقولنا مين اللاعب ده\nاكتب إجابتك في الكومنتات دلوقتي قبل ما الكشف يجي!",
+ "used_ai": true
+}

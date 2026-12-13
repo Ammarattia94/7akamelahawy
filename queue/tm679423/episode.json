@@ -1,0 +1,68 @@
+{
+ "id": "tm679423",
+ "tm_id": 679423,
+ "name_en": "Tarik Muharemović",
+ "club_en": "Leeds United",
+ "club_id": 399,
+ "joined": "2026-07-17",
+ "position_en": "Centre-Back",
+ "position_ar": "قلب دفاع",
+ "nation_en": "Bosnia-Herzegovina",
+ "flag": "flag.png",
+ "market_value": "€40.00M",
+ "market_value_ar": "٤٠ مليون يورو",
+ "peak_value_eur": 40000000.0,
+ "difficulty": "medium",
+ "career": [
+  {
+   "club_id": 34298,
+   "club": "A. Klagenfurt J",
+   "year": 2010,
+   "loan": false,
+   "crest": "assets/crests/34298.png"
+  },
+  {
+   "club_id": 4441,
+   "club": "Wolfsberger AC",
+   "year": 2020,
+   "loan": false,
+   "crest": "assets/crests/4441.png"
+  },
+  {
+   "club_id": 41101,
+   "club": "Juve",
+   "year": 2022,
+   "loan": false,
+   "crest": "assets/crests/41101.png"
+  },
+  {
+   "club_id": 6574,
+   "club": "Sassuolo",
+   "year": 2024,
+   "loan": false,
+   "crest": "assets/crests/6574.png"
+  },
+  {
+   "club_id": 399,
+   "club": "Leeds",
+   "year": 2026,
+   "loan": false,
+   "crest": "assets/crests/399.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2025-07-03T07:51:51+00:00",
+ "photo_verified": false,
+ "last_move": {
+  "date": "17/07/2026",
+  "fee": "€37.00M",
+  "from": "Sassuolo",
+  "to": "Leeds"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/679423",
+ "prepared_at": "2026-12-13T13:02:28+00:00",
+ "name_ar": "طارق موهاريموفيتش",
+ "club_ar": "ليدز",
+ "caption": "مين اللاعب ده؟ 🤔\nشايل جواه شعار من أكبر الأندية في أوروبا\nالمستوى متوسط.. مش صعب أوي بس مش سهل\nاكتبلنا اسمه في الكومنتات قبل الكشف 👇",
+ "used_ai": true
+}
