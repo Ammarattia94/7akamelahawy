@@ -16,7 +16,7 @@ At 30 fps the cursor reaches the chosen line on frame 30. Distribute earlier arr
 
 ## Objects
 
-Chalk links the career crests. A tray holds two tea glasses for market values. Four dominoes carry portraits, with one reversed independently of the answer. Frosted glass obscures the mystery crest. A referee card carries each claim. A chalk score rail frames the goal footage. Portraits and badges come from prepared episodes.
+Chalk links the career crests. A tray holds two tea glasses for market values. Four dominoes carry portraits, with one reversed independently of the answer. An opaque panel hides the mystery crest completely until the reveal; no colour or outline shows through. A referee card carries each claim. A chalk score rail frames the goal footage. Portraits and badges come from prepared episodes.
 
 ## Production and review
 

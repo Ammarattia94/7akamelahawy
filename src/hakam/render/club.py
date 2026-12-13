@@ -41,8 +41,9 @@ class ClubReel(BaseReel):
         im = P.tile(469, 368, GREENL).copy()
         d = ImageDraw.Draw(im)
         d.rectangle((6, 5, 461, 360), outline=BRASS, width=6)
-        paste_c(im, P.crest(self.g["club_id"], 298, not answer), 235, 182)
-        if not answer:
+        if answer:                               # fully opaque until the reveal: no colour or shape leaks
+            paste_c(im, P.crest(self.g["club_id"], 298), 235, 182)
+        else:
             for i in range(18, 453, 7):
                 d.line((i, 14, i - 2, 352), (48, 99, 79), 2)
             P.lettering(im, "؟", 235, 181, 192, CREAM, display=True)
