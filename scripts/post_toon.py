@@ -1,7 +1,7 @@
 """Post today's Toon Ammar film: Instagram @toonammar (Reel) + YouTube (same channel, «حكاوي عمار» playlist).
 
-Run by the "Toon Ammar daily" workflow from 20:00 Cairo (its own crons, plus the hakam watcher, which starts it when
-20:00 has passed and nothing is posted yet). The toonammar repo is checked out at ./toon: it is the film store
+Run by the "Toon Ammar daily" workflow from the posting time (config lineup.time, 18:00 Cairo; its own crons, plus the hakam
+watcher, which starts it when that time has passed and nothing is posted yet). Never posts before that time. The toonammar repo is checked out at ./toon: it is the film store
 (config.yaml line-up, posts/<slug>/, covers/<slug>.jpg, state/posted.json; each film is the release <slug>).
 
 Safe to run any number of times:
@@ -37,6 +37,12 @@ TOON = Path(os.environ.get("TOON_DIR", "toon"))
 REPO = "Ammarattia94/toonammar"
 GRAPH = "https://graph.facebook.com/v21.0"
 CAIRO = ZoneInfo("Africa/Cairo")
+
+
+def post_time(cfg: dict) -> tuple[int, int]:
+    """The daily posting time in Cairo, from the toonammar config (lineup.time, "18:00")."""
+    h, m = str(cfg["lineup"].get("time", "18:00")).split(":")
+    return int(h), int(m)
 
 
 def gh_headers() -> dict:
@@ -182,7 +188,7 @@ def youtube(entry: dict, posted: dict) -> bool:
 
 
 def check() -> int:
-    """Morning check, hours before the 20:00 post: the Instagram and YouTube logins work and today's film is ready."""
+    """Morning check, hours before the evening post: the Instagram and YouTube logins work and today's film is ready."""
     bad = []
     try:
         ig("GET", os.environ["TOON_IG_USER_ID"], fields="username")
@@ -210,7 +216,7 @@ def check() -> int:
     for p in st.get("problems", []):
         bad.append(f"Story {p['slug']} could not be made: {p['text'].splitlines()[1] if len(p['text'].splitlines()) > 1 else p['text']}"[:250])
     if ready_n == 0:
-        bad.append("No film is ready for tonight's 20:00 post.")
+        bad.append(f"No film is ready for tonight's {cfg['lineup'].get('time', '18:00')} post.")
     elif ready_n + approved < 7:
         msg = (f"🎬 Toon Ammar: {ready_n} film(s) ready ({ready_n} days of posts), {approved} being made."
                + (f"\n{wait_ok} stories are written and wait for the fact-check (then the PC makes them)."
@@ -247,8 +253,11 @@ def main() -> int:
             except Exception as exc:  # noqa: BLE001 - tried again at the next run
                 problems.append(f"YouTube upload of {p['title']}: {exc}")
 
-    # 2. today's film
-    if any(datetime.fromisoformat(p["at"]).astimezone(CAIRO).date() == now.date() for p in posted["posts"]) and not args.slug:
+    # 2. today's film -- never before the posting time (a late morning timer once posted at 09:38)
+    hh, mm = post_time(cfg)
+    if not args.slug and (now.hour, now.minute) < (hh, mm):
+        summary(f"Not posting yet: the film goes out at {hh:02d}:{mm:02d} Cairo (now {now:%H:%M}).")
+    elif any(datetime.fromisoformat(p["at"]).astimezone(CAIRO).date() == now.date() for p in posted["posts"]) and not args.slug:
         summary("Today's film is already posted.")
     else:
         done = {p["id"] for p in posted["posts"]}
@@ -262,8 +271,8 @@ def main() -> int:
         if not film:
             print("::warning::No Toon Ammar film is ready to post.")
             summary("No film ready today.")
-            if now.hour == 20 and now.minute < 45:            # one alert a day, from the first run
-                telegram("🎬 Toon Ammar: no film is ready for today's 20:00 post. The PC needs to make the next films.")
+            if now.hour == hh and now.minute < mm + 45:        # one alert a day, from the first run
+                telegram(f"🎬 Toon Ammar: no film is ready for today's {hh:02d}:{mm:02d} post. The PC needs to make the next films.")
         else:
             slug = film["slug"]
             meta = json.loads((TOON / "posts" / slug / "youtube.json").read_text(encoding="utf-8"))

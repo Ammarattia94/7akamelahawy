@@ -54,9 +54,9 @@ jobs:
                 continue
               fi
             fi
-            # Toon Ammar: from 20:00 Cairo until today's film is posted, start "Toon Ammar daily" every 30 minutes
+            # Toon Ammar: from 18:00 Cairo until today's film is posted, start "Toon Ammar daily" every 30 minutes
             hour=$(TZ=Africa/Cairo date +%H); today=$(TZ=Africa/Cairo date +%F)
-            if [ "$hour" -ge 20 ]; then
+            if [ "$((10#$hour))" -ge 18 ]; then
               last=$(curl -s https://raw.githubusercontent.com/Ammarattia94/toonammar/main/state/posted.json \
                 | python -c "import json,sys,datetime as d,zoneinfo as z;p=json.load(sys.stdin)['posts'];print(max([d.datetime.fromisoformat(x['at']).astimezone(z.ZoneInfo('Africa/Cairo')).date().isoformat() for x in p] or ['']))" 2>/dev/null || echo "?")
               if [ "$last" != "$today" ] && [ "$last" != "?" ]; then

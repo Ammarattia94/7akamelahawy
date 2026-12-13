@@ -1,16 +1,18 @@
 name: Toon Ammar daily
-# Posts one Toon Ammar film a day at 20:00 Cairo: Instagram @toonammar + YouTube (same channel, «حكاوي عمار» playlist).
+# Posts one Toon Ammar film a day at 18:00 Cairo (toonammar config lineup.time): Instagram @toonammar + YouTube (same channel, «حكاوي عمار» playlist).
 # The films are made on the PC and stored in the toonammar repo (release per film); this only posts them, so the PC
 # can be off. It runs here because this repo holds the channel's YouTube login. The hakam watcher (watch.yml) starts
-# this every 30 min from 20:00 Cairo until today's film is out, so GitHub's late timers cannot skip a day; the crons
+# this every 30 min from 18:00 Cairo until today's film is out, so GitHub's late timers cannot skip a day; the crons
 # below are backups. A day's film is posted once only (Instagram and YouTube are searched before posting).
 # Run by hand with a slug to post that film now.
 on:
   schedule:
-    - cron: "0 18 * * *"
-    - cron: "25 18 * * *"
-    - cron: "10 19 * * *"
-    - cron: "30 21 * * *"
+    # 18:00 Cairo = 16:00 UTC in winter, 15:00 UTC in summer time; post_toon.py never posts before 18:00 Cairo
+    - cron: "0 15 * * *"
+    - cron: "0 16 * * *"
+    - cron: "25 16 * * *"
+    - cron: "10 17 * * *"
+    - cron: "30 19 * * *"
     - cron: "0 7 * * *"          # 09:00 Cairo: morning check of the logins and the film stock (no posting)
   workflow_dispatch:
     inputs:
@@ -52,7 +54,9 @@ jobs:
           SLUG: ${{ inputs.slug }}
           MORNING: ${{ github.event.schedule == '0 7 * * *' }}
         run: |
-          if [ "$MORNING" = "true" ]; then python scripts/post_toon.py --check; else python scripts/post_toon.py --slug "$SLUG"; fi
+          # the morning timer can fire late and lose its name: before noon Cairo a timed run only checks, never posts
+          H=$(TZ=Africa/Cairo date +%-H)
+          if [ "$MORNING" = "true" ] || { [ -z "$SLUG" ] && [ "$H" -lt 12 ]; }; then python scripts/post_toon.py --check; else python scripts/post_toon.py --slug "$SLUG"; fi
       - name: Tell Telegram it failed
         if: failure() && github.event.schedule != '0 7 * * *'
         env:
