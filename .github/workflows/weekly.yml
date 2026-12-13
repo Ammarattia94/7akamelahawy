@@ -35,6 +35,8 @@ jobs:
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}  # include IDs saved while a previous run was rendering
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -77,6 +79,8 @@ jobs:
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}  # include IDs saved while a previous run was rendering
       - uses: actions/checkout@v4
         with:
           repository: Ammarattia94/toonammar

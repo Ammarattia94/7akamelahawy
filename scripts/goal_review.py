@@ -86,6 +86,11 @@ def main():
         for dest in ("instagram","youtube"):
             if s.get(dest):
                 continue
+            if dest == "youtube":
+                from hakam.publish.priority import weekly_pending
+                if weekly_pending():
+                    # Keep authorization for the next review run. Instagram is already recorded.
+                    return
             s[dest]="attempting"
             save(rel,s)
             try:

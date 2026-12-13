@@ -97,7 +97,9 @@ def save_state(kind: str, key: str, entry: dict) -> None:
         subprocess.run(git + ["commit", "-q", "-m", f"state: weekly {kind} video {key}"], check=False)
         if subprocess.run(git + ["push", "-q"]).returncode == 0:
             return
-        subprocess.run(git + ["pull", "-q", "--rebase", "-X", "theirs"], check=False)
+        # During rebase "ours" is upstream. Preserve the sibling job's ID on
+        # conflict, then reapply our entry to that fresh state on the next pass.
+        subprocess.run(git + ["pull", "-q", "--rebase", "-X", "ours"], check=True)
         time.sleep(5 * (attempt + 1))
     raise RuntimeError("could not save state/weekly.json (6 tries)")
 

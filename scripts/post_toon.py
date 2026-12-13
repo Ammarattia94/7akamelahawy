@@ -179,6 +179,10 @@ def telegram(text: str) -> None:
 
 def youtube(entry: dict, posted: dict) -> bool:
     """Uploads a posted film to YouTube unless the channel has it already. True when it is on YouTube."""
+    from hakam.publish.priority import weekly_pending
+    if weekly_pending():
+        summary("Daily film queued for YouTube until both Friday videos are uploaded.")
+        return False
     meta = json.loads((TOON / "posts" / entry["id"] / "youtube.json").read_text(encoding="utf-8"))
     vid = upload_toon.find_uploaded(meta["title"]) or upload_toon.main(entry["id"])
     entry["youtube"] = vid

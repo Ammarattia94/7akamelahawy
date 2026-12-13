@@ -372,6 +372,9 @@ def youtube_upload(m: dict, video: Path, level: str, state: dict, post: dict | N
     yc = cfg.get("youtube") or {}
     tz = ZoneInfo(cfg["schedule"]["timezone"])
     today = datetime.now(tz).date()
+    from .publish.priority import weekly_pending
+    if weekly_pending():
+        return "YouTube reserved for both weekly videos. This reel is on Instagram only."
     cap = int(yc.get("max_per_day", 4))
     if today.weekday() == 4:                         # Friday: the two weekly long videos need the room
         cap = int(yc.get("max_per_day_friday", cap))
