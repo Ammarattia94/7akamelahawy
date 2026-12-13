@@ -243,11 +243,10 @@ def check() -> int:
     for p in st.get("problems", []):
         bad.append(f"Story {p['slug']} could not be made: {p['text'].splitlines()[1] if len(p['text'].splitlines()) > 1 else p['text']}"[:250])
     if ready_n == 0:
-        bad.append(f"No film is ready for tonight's {cfg['lineup'].get('time', '18:00')} post.")
-    elif ready_n + approved < 7:
-        msg = (f"🎬 Toon Ammar: {ready_n} film(s) ready ({ready_n} days of posts), {approved} being made."
-               + (f"\n{wait_ok} stories are written and wait for the fact-check (then the PC makes them)."
-                  if wait_ok else "\nTime to write the next stories: open Claude and say 'write the next toon batch'."))
+        bad.append(f"Reserve 0/14. No film is ready for tonight's {cfg['lineup'].get('time', '18:00')} post.")
+    elif ready_n < 14:
+        msg = (f"Toon Ammar reserve: {ready_n}/14 days ready. Finish {14-ready_n} more films. "
+               f"{approved} in production, {wait_ok} awaiting checks or animation.")
         summary(msg)
         telegram(msg)
     for b in bad:
@@ -255,7 +254,7 @@ def check() -> int:
     if bad:
         telegram("⚠️ Toon Ammar morning check:\n" + "\n".join("• " + b for b in bad))
         return 1
-    summary(f"Logins work; {ready_n} film(s) ready, {approved} being made, {wait_ok} waiting for your OK.")
+    summary(f"Logins work; {ready_n} film(s) ready, {approved} being made, {wait_ok} awaiting checks or animation.")
     return 0
 
 
