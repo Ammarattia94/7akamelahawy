@@ -1,0 +1,68 @@
+{
+ "id": "tm297212",
+ "tm_id": 297212,
+ "name_en": "Joe Rodon",
+ "club_en": "Leeds United",
+ "club_id": 399,
+ "joined": "2024-07-02",
+ "position_en": "Centre-Back",
+ "position_ar": "قلب دفاع",
+ "nation_en": "Wales",
+ "flag": "flag.png",
+ "market_value": "€18.00M",
+ "market_value_ar": "١٨ مليون يورو",
+ "peak_value_eur": 18000000.0,
+ "difficulty": "medium",
+ "career": [
+  {
+   "club_id": 2288,
+   "club": "Swansea",
+   "year": 2015,
+   "loan": false,
+   "crest": "assets/crests/2288.png"
+  },
+  {
+   "club_id": 3371,
+   "club": "Cheltenham",
+   "year": 2018,
+   "loan": true,
+   "crest": "assets/crests/3371.png"
+  },
+  {
+   "club_id": 148,
+   "club": "Tottenham",
+   "year": 2020,
+   "loan": false,
+   "crest": "assets/crests/148.png"
+  },
+  {
+   "club_id": 273,
+   "club": "Rennes",
+   "year": 2022,
+   "loan": true,
+   "crest": "assets/crests/273.png"
+  },
+  {
+   "club_id": 399,
+   "club": "Leeds",
+   "year": 2023,
+   "loan": false,
+   "crest": "assets/crests/399.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2022-10-25T11:46:33+00:00",
+ "photo_verified": false,
+ "last_move": {
+  "date": "02/07/2024",
+  "fee": "€11.80M",
+  "from": "Tottenham",
+  "to": "Leeds"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/297212",
+ "prepared_at": "2026-12-13T19:00:37+00:00",
+ "name_ar": "جو رودون",
+ "club_ar": "ليدز",
+ "caption": "مش كل واحد هيعرفه، بس اللي بيتابع الكورة الإنجليزية صح هيجاوب 👀\nمسيرة بين إنجلترا وفرنسا... مدافع محترم عنده وزنه\nاكتب إجابتك في الكومنتات دلوقتي قبل ما تشوف الكشف 🎯",
+ "used_ai": true
+}

@@ -1,0 +1,103 @@
+{
+ "id": "tm75489",
+ "tm_id": 75489,
+ "name_en": "Niclas Füllkrug",
+ "club_en": "SV Werder Bremen",
+ "club_id": 86,
+ "joined": "2026-08-18",
+ "position_en": "Centre-Forward",
+ "position_ar": "مهاجم صريح",
+ "nation_en": "Germany",
+ "flag": "flag.png",
+ "market_value": "€4.50M",
+ "market_value_ar": "٤٫٥ مليون يورو",
+ "peak_value_eur": 15000000.0,
+ "difficulty": "medium",
+ "career": [
+  {
+   "club_id": 87,
+   "club": "SV Werder Bremen II",
+   "year": 2011,
+   "loan": false,
+   "crest": "assets/crests/87.png"
+  },
+  {
+   "club_id": 86,
+   "club": "Werder Bremen",
+   "year": 2012,
+   "loan": false,
+   "crest": "assets/crests/86.png"
+  },
+  {
+   "club_id": 65,
+   "club": "Greuther Fürth",
+   "year": 2013,
+   "loan": true,
+   "crest": "assets/crests/65.png"
+  },
+  {
+   "club_id": 4,
+   "club": "1.FC Nuremberg",
+   "year": 2014,
+   "loan": false,
+   "crest": "assets/crests/4.png"
+  },
+  {
+   "club_id": 42,
+   "club": "Hannover 96",
+   "year": 2016,
+   "loan": false,
+   "crest": "assets/crests/42.png"
+  },
+  {
+   "club_id": 86,
+   "club": "Werder Bremen",
+   "year": 2019,
+   "loan": false,
+   "crest": "assets/crests/86.png"
+  },
+  {
+   "club_id": 16,
+   "club": "Dortmund",
+   "year": 2023,
+   "loan": false,
+   "crest": "assets/crests/16.png"
+  },
+  {
+   "club_id": 379,
+   "club": "West Ham",
+   "year": 2024,
+   "loan": false,
+   "crest": "assets/crests/379.png"
+  },
+  {
+   "club_id": 5,
+   "club": "AC Milan",
+   "year": 2026,
+   "loan": true,
+   "crest": "assets/crests/5.png"
+  },
+  {
+   "club_id": 86,
+   "club": "Werder Bremen",
+   "year": 2026,
+   "loan": true,
+   "crest": "assets/crests/86.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2026-01-19T09:35:37+00:00",
+ "photo_verified": false,
+ "last_move": {
+  "date": "18/08/2026",
+  "fee": "loan transfer",
+  "from": "West Ham",
+  "to": "Werder Bremen"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/75489",
+ "prepared_at": "2026-12-13T19:03:30+00:00",
+ "name_ar": "نيكلاس فولكروج",
+ "club_ar": "فيردر بريمن",
+ "caption": "مين اللي هيعرفه من المسيرة دي؟ 🤔\nلاعب دار على تلت دوريات كبار، وكان بيرجع لنفس النقطة كل شوية...\nمش كتير هيمسكوه من الأول — اكتب إجابتك في الكومنتس دلوقتي قبل ما الاسم يبان 👇",
+ "used_ai": true
+}

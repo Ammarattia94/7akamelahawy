@@ -1,0 +1,47 @@
+{
+ "id": "tm568177",
+ "tm_id": 568177,
+ "name_en": "Cole Palmer",
+ "club_en": "Chelsea FC",
+ "club_id": 631,
+ "joined": "2023-09-01",
+ "position_en": "Attacking Midfield",
+ "position_ar": "وسط هجومي",
+ "nation_en": "England",
+ "flag": "flag.png",
+ "market_value": "€110.00M",
+ "market_value_ar": "١١٠ مليون يورو",
+ "peak_value_eur": 110000000.0,
+ "difficulty": "easy",
+ "career": [
+  {
+   "club_id": 281,
+   "club": "Man City",
+   "year": 2020,
+   "loan": false,
+   "crest": "assets/crests/281.png"
+  },
+  {
+   "club_id": 631,
+   "club": "Chelsea",
+   "year": 2023,
+   "loan": false,
+   "crest": "assets/crests/631.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2024-04-05T12:43:06+00:00",
+ "photo_verified": true,
+ "last_move": {
+  "date": "01/09/2023",
+  "fee": "€47.00M",
+  "from": "Man City",
+  "to": "Chelsea"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/568177",
+ "prepared_at": "2026-12-13T19:00:12+00:00",
+ "name_ar": "كول بالمر",
+ "club_ar": "تشيلسي",
+ "caption": "اللاعب ده مفيش حد المفروض ميعرفوش 👀\nمسيرته قصيرة بس ضجتها أكبر من عمره...\nناديين بس وواحد منهم من أضخم أندية العالم!\nاكتب إجابتك في الكومنتس دلوقتي قبل الكشف 👇",
+ "used_ai": true
+}

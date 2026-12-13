@@ -1,0 +1,75 @@
+{
+ "id": "tm349066",
+ "tm_id": 349066,
+ "name_en": "Alexander Isak",
+ "club_en": "Liverpool FC",
+ "club_id": 31,
+ "joined": "2025-09-01",
+ "position_en": "Centre-Forward",
+ "position_ar": "مهاجم صريح",
+ "nation_en": "Sweden",
+ "flag": "flag.png",
+ "market_value": "€90.00M",
+ "market_value_ar": "٩٠ مليون يورو",
+ "peak_value_eur": 120000000.0,
+ "difficulty": "easy",
+ "career": [
+  {
+   "club_id": 272,
+   "club": "AIK",
+   "year": 2016,
+   "loan": false,
+   "crest": "assets/crests/272.png"
+  },
+  {
+   "club_id": 16,
+   "club": "Dortmund",
+   "year": 2017,
+   "loan": false,
+   "crest": "assets/crests/16.png"
+  },
+  {
+   "club_id": 403,
+   "club": "Willem",
+   "year": 2019,
+   "loan": true,
+   "crest": "assets/crests/403.png"
+  },
+  {
+   "club_id": 681,
+   "club": "Real Sociedad",
+   "year": 2019,
+   "loan": false,
+   "crest": "assets/crests/681.png"
+  },
+  {
+   "club_id": 762,
+   "club": "Newcastle",
+   "year": 2022,
+   "loan": false,
+   "crest": "assets/crests/762.png"
+  },
+  {
+   "club_id": 31,
+   "club": "Liverpool",
+   "year": 2025,
+   "loan": false,
+   "crest": "assets/crests/31.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2023-04-06T14:28:59+00:00",
+ "photo_verified": false,
+ "last_move": {
+  "date": "01/09/2025",
+  "fee": "€145.00M",
+  "from": "Newcastle",
+  "to": "Liverpool"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/349066",
+ "prepared_at": "2026-12-13T19:03:03+00:00",
+ "name_ar": "ألكسندر إيساك",
+ "club_ar": "ليفربول",
+ "caption": "ده المفروض سهل على أي متابع كورة 😏\nاتفرج على المسيرة كويس كويس...\nاللي جاي في دماغك اكتبه في الكومنتس دلوقتي قبل ما الكشف يجي 👇",
+ "used_ai": true
+}

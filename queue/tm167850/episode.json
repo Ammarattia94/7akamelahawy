@@ -1,0 +1,75 @@
+{
+ "id": "tm167850",
+ "tm_id": 167850,
+ "name_en": "Memphis Depay",
+ "club_en": "Sport Club Corinthians Paulista",
+ "club_id": 199,
+ "joined": "2024-09-09",
+ "position_en": "Centre-Forward",
+ "position_ar": "مهاجم صريح",
+ "nation_en": "Netherlands",
+ "flag": "flag.png",
+ "market_value": "€5.00M",
+ "market_value_ar": "٥ مليون يورو",
+ "peak_value_eur": 45000000.0,
+ "difficulty": "medium",
+ "career": [
+  {
+   "club_id": 383,
+   "club": "PSV",
+   "year": 2012,
+   "loan": false,
+   "crest": "assets/crests/383.png"
+  },
+  {
+   "club_id": 985,
+   "club": "Man United",
+   "year": 2015,
+   "loan": false,
+   "crest": "assets/crests/985.png"
+  },
+  {
+   "club_id": 1041,
+   "club": "Lyon",
+   "year": 2017,
+   "loan": false,
+   "crest": "assets/crests/1041.png"
+  },
+  {
+   "club_id": 131,
+   "club": "Barcelona",
+   "year": 2021,
+   "loan": false,
+   "crest": "assets/crests/131.png"
+  },
+  {
+   "club_id": 13,
+   "club": "Atlético",
+   "year": 2023,
+   "loan": false,
+   "crest": "assets/crests/13.png"
+  },
+  {
+   "club_id": 199,
+   "club": "Corinthians",
+   "year": 2024,
+   "loan": false,
+   "crest": "assets/crests/199.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2026-05-27T14:41:43+00:00",
+ "photo_verified": true,
+ "last_move": {
+  "date": "09/09/2024",
+  "fee": "-",
+  "from": "Without Club",
+  "to": "Corinthians"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/167850",
+ "prepared_at": "2026-12-13T19:02:25+00:00",
+ "name_ar": "ممفيس ديباي",
+ "club_ar": "كورينثيانز",
+ "caption": "مش صعبة أوي... بس خد بالك من المفاجأة! 👀\nمسيرة خدت اللاعب ده من ملاعب أوروبا الكبيرة لمكان مش متوقع خالص\nكتب تخمينك في التعليقات دلوقتي قبل ما تشوف الكشف",
+ "used_ai": true
+}

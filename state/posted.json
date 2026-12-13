@@ -256,6 +256,12 @@
    "name": "Ethan Mbappé",
    "reason": "Ethan Mbappé: 1 clubs on the path (need 2-12)",
    "at": "2026-12-13T01:03:49+00:00"
+  },
+  {
+   "tm_id": 393323,
+   "name": "Brenden Aaronson",
+   "reason": "Brenden Aaronson: history ends at Union Berlin, profile says Leeds United",
+   "at": "2026-12-13T19:01:18+00:00"
   }
  ],
  "known": {
@@ -297,7 +303,16 @@
   "568177": "easy",
   "314875": "medium",
   "964580": "medium",
-  "297212": "medium"
+  "297212": "medium",
+  "128223": "easy",
+  "167850": "medium",
+  "315779": "easy",
+  "75489": "medium",
+  "724520": "easy",
+  "939964": "medium",
+  "401923": "easy",
+  "578391": "easy",
+  "533738": "medium"
  },
  "done_before": [
   28003,

@@ -1,0 +1,68 @@
+{
+ "id": "tm724520",
+ "tm_id": 724520,
+ "name_en": "Abde Ezzalzouli",
+ "club_en": "Real Betis Balompié",
+ "club_id": 150,
+ "joined": "2023-09-01",
+ "position_en": "Left Winger",
+ "position_ar": "جناح أيسر",
+ "nation_en": "Morocco",
+ "flag": "flag.png",
+ "market_value": "€40.00M",
+ "market_value_ar": "٤٠ مليون يورو",
+ "peak_value_eur": 40000000.0,
+ "difficulty": "easy",
+ "career": [
+  {
+   "club_id": 44098,
+   "club": "Hércules Alican",
+   "year": 2016,
+   "loan": false,
+   "crest": "assets/crests/44098.png"
+  },
+  {
+   "club_id": 7971,
+   "club": "Hércules CF",
+   "year": 2018,
+   "loan": false,
+   "crest": "assets/crests/7971.png"
+  },
+  {
+   "club_id": 131,
+   "club": "Barcelona",
+   "year": 2021,
+   "loan": false,
+   "crest": "assets/crests/131.png"
+  },
+  {
+   "club_id": 331,
+   "club": "CA Osasuna",
+   "year": 2022,
+   "loan": true,
+   "crest": "assets/crests/331.png"
+  },
+  {
+   "club_id": 150,
+   "club": "Real Betis",
+   "year": 2023,
+   "loan": false,
+   "crest": "assets/crests/150.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2025-09-25T06:46:54+00:00",
+ "photo_verified": true,
+ "last_move": {
+  "date": "01/09/2023",
+  "fee": "€7.50M",
+  "from": "Barcelona",
+  "to": "Real Betis"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/724520",
+ "prepared_at": "2026-12-13T19:04:50+00:00",
+ "name_ar": "عبده الزلزولي",
+ "club_ar": "ريال بيتيس",
+ "caption": "المفروض كلكم تعرفوه.. اللي مش عارف يراجع نفسه 👀\nشعارات مسيرته واضحة وفيها اسم مش هتغلط فيه!\nاكتب اسم اللاعب في الكومنتس دلوقتي قبل ما الكشف يجي 🎯",
+ "used_ai": true
+}

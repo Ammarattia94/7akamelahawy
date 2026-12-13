@@ -1,0 +1,110 @@
+{
+ "id": "tm128223",
+ "tm_id": 128223,
+ "name_en": "Álvaro Morata",
+ "club_en": "CD Leganés",
+ "club_id": 1244,
+ "joined": "2026-08-28",
+ "position_en": "Centre-Forward",
+ "position_ar": "مهاجم صريح",
+ "nation_en": "Spain",
+ "flag": "flag.png",
+ "market_value": "€3.00M",
+ "market_value_ar": "٣ مليون يورو",
+ "peak_value_eur": 50000000.0,
+ "difficulty": "easy",
+ "career": [
+  {
+   "club_id": 6767,
+   "club": "RM",
+   "year": 2010,
+   "loan": false,
+   "crest": "assets/crests/6767.png"
+  },
+  {
+   "club_id": 418,
+   "club": "Real Madrid",
+   "year": 2013,
+   "loan": false,
+   "crest": "assets/crests/418.png"
+  },
+  {
+   "club_id": 506,
+   "club": "Juventus",
+   "year": 2014,
+   "loan": false,
+   "crest": "assets/crests/506.png"
+  },
+  {
+   "club_id": 418,
+   "club": "Real Madrid",
+   "year": 2016,
+   "loan": false,
+   "crest": "assets/crests/418.png"
+  },
+  {
+   "club_id": 631,
+   "club": "Chelsea",
+   "year": 2017,
+   "loan": false,
+   "crest": "assets/crests/631.png"
+  },
+  {
+   "club_id": 13,
+   "club": "Atlético",
+   "year": 2019,
+   "loan": false,
+   "crest": "assets/crests/13.png"
+  },
+  {
+   "club_id": 506,
+   "club": "Juventus",
+   "year": 2020,
+   "loan": true,
+   "crest": "assets/crests/506.png"
+  },
+  {
+   "club_id": 5,
+   "club": "AC Milan",
+   "year": 2024,
+   "loan": false,
+   "crest": "assets/crests/5.png"
+  },
+  {
+   "club_id": 141,
+   "club": "Galatasaray",
+   "year": 2025,
+   "loan": true,
+   "crest": "assets/crests/141.png"
+  },
+  {
+   "club_id": 1047,
+   "club": "Como",
+   "year": 2025,
+   "loan": false,
+   "crest": "assets/crests/1047.png"
+  },
+  {
+   "club_id": 1244,
+   "club": "CD Leganés",
+   "year": 2026,
+   "loan": true,
+   "crest": "assets/crests/1244.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2024-07-03T06:48:21+00:00",
+ "photo_verified": false,
+ "last_move": {
+  "date": "28/08/2026",
+  "fee": "loan transfer",
+  "from": "Como",
+  "to": "CD Leganés"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/128223",
+ "prepared_at": "2026-12-13T19:01:53+00:00",
+ "name_ar": "ألفارو موراتا",
+ "club_ar": "ليغانيس",
+ "caption": "ده سهل، المفروض كلكم تعرفوه 🎯\nلاعب طاف نص أوروبا ولعب في أكبر الأندية في العالم\nاتعرفتوا عليه؟\nاكتبوا إجابتكم في الكومنتات دلوقتي قبل الكشف!",
+ "used_ai": true
+}
