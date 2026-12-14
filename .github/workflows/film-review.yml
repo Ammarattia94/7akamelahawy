@@ -1,0 +1,56 @@
+name: Private film review
+run-name: Film review ${{ inputs.ticket }}
+on:
+  workflow_dispatch:
+    inputs:
+      ticket:
+        required: true
+        type: string
+      asset:
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  delivery:
+    if: github.actor == github.repository_owner && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: python3 -c 'import cryptography, requests' || python3 -m pip install cryptography requests
+      - name: Send encrypted review to configured private chat
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TICKET: ${{ inputs.ticket }}
+          ASSET: ${{ inputs.asset }}
+          KEY: ${{ secrets.TOON_REVIEW_AES_V1 }}
+          BOT: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python3 - <<'PY'
+          import os,re,requests,subprocess,json
+          from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+          env=os.environ
+          assert env['ASSET'].isdigit() and re.fullmatch('[a-f0-9]{24}',env['TICKET'])
+          def telegram(method,**kwargs):
+              try:
+                  res=requests.post('https://api.telegram.org/bot'+env['BOT']+'/'+method,
+                    data={'chat_id':env['CHAT'],**kwargs.pop('data',{})},timeout=180,**kwargs)
+                  body=res.json()
+              except Exception:
+                  raise SystemExit('Telegram response unavailable. Verify receipt before retrying.')
+              if not body.get('ok'):
+                  raise SystemExit('Telegram declined request '+str(res.status_code))
+              return body['result']
+          if telegram('getChat')['type']!='private':
+              raise SystemExit('Private chat required')
+          payload=subprocess.check_output(['gh','api','repos/'+env['GITHUB_REPOSITORY']+'/releases/assets/'+env['ASSET'],'-H','Accept: application/octet-stream'])
+          plain=AESGCM(bytes.fromhex(env['KEY'])).decrypt(payload[:12],payload[12:],env['TICKET'].encode())
+          info,video=plain.split(b'\n',1)
+          meta=json.loads(info)
+          assert len(video)<49000000 and video[4:8]==b'ftyp'
+          result=telegram('sendVideo',data={'caption':meta['caption'][:1000],'supports_streaming':'true'},
+             files={'video':('review.mp4',video,'video/mp4')})
+          assert result.get('message_id') and result.get('video')
+          print('Telegram confirmed video delivery')
+          PY
