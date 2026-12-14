@@ -21,7 +21,8 @@ def test_arabic_counts_and_dates():
     assert questions_ar(2) == "سؤالين"
     assert questions_ar(7) == "٧ أسئلة"
     assert questions_ar(35) == "٣٥ سؤال"
-    assert date_ar(datetime(2026, 12, 18).date()) == "١٨ ديسمبر"
+    assert date_ar(datetime(2026, 12, 18).date()) == "الجمعة ١٨ ديسمبر"
+    assert date_ar(datetime(2026, 12, 14).date()) == "الاثنين ١٤ ديسمبر"
 
 
 def test_chapters_only_when_youtube_shows_them(tmp_path):

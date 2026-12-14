@@ -34,6 +34,7 @@ class Question:
     game: str
     video: Path
     name: str = ""          # the answer, for the description only
+    id: str = ""            # the reel's posted.json id (a weekly video never repeats one)
 
 
 def title_of(game: str) -> str:
@@ -49,7 +50,9 @@ def questions_ar(n: int) -> str:
 
 
 def date_ar(d: date) -> str:
-    return f"{ar_num(d.day)} {MONTHS[d.month - 1]}"
+    """«الجمعة ١٨ ديسمبر»: the weekday and the date (the video is normally posted on a Friday)."""
+    days = ("الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت", "الأحد")
+    return f"{days[d.weekday()]} {ar_num(d.day)} {MONTHS[d.month - 1]}"
 
 
 @lru_cache(256)
@@ -108,7 +111,7 @@ class Quiz:
             mask = Image.new("L", (W, H), 0)
             ImageDraw.Draw(mask).rectangle((W - round(W * p), 0, W, H), 255)
             im.alpha_composite(Image.composite(g, Image.new("RGBA", (W, H)), mask))
-            text(im, f"{questions_ar(len(self.qs))} من القهوة · الجمعة {date_ar(self.friday)}", 960, 460, 50,
+            text(im, f"{questions_ar(len(self.qs))} من القهوة · {date_ar(self.friday)}", 960, 460, 50,
                  YELLOW, 1200, opacity=ease((t - 3.2) * 2.5))
         step = min(92, 420 / max(1, len(self.rounds) - 1))
         for i, g_ in enumerate(self.rounds):          # the week's rounds, like the menu
@@ -210,4 +213,4 @@ class Quiz:
         return "\n".join(lines)
 
     def title(self) -> str:
-        return f"اختبار الأسبوع ☕ {questions_ar(len(self.qs))} كورة من حكم القهاوي | الجمعة {date_ar(self.friday)}"
+        return f"اختبار الأسبوع ☕ {questions_ar(len(self.qs))} كورة من حكم القهاوي | {date_ar(self.friday)}"

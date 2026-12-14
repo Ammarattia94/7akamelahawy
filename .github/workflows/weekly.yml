@@ -19,6 +19,10 @@ on:
         description: "Dry run: build only, post nothing (the videos are in the run's artifacts)"
         type: boolean
         default: true
+      now:
+        description: "hakam only: post today (any day) from every saved reel not yet in a weekly video"
+        type: boolean
+        default: false
 
 permissions:
   contents: write     # state/weekly.json
@@ -60,7 +64,7 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python scripts/weekly.py hakam ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '--dry-run' || '' }}
+        run: python scripts/weekly.py hakam ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '--dry-run' || '' }} ${{ (github.event_name == 'workflow_dispatch' && inputs.now) && '--now' || '' }}
       - name: Keep the dry run's video
         if: github.event_name == 'workflow_dispatch' && inputs.dry_run
         uses: actions/upload-artifact@v4
@@ -83,7 +87,7 @@ jobs:
             --data-urlencode "text=⚠️ The weekly «اختبار الأسبوع» video failed. The 21:30 run tries again (it posts once only). $URL" > /dev/null || true
 
   toon:
-    if: github.event_name == 'schedule' || inputs.which != 'hakam'
+    if: github.event_name == 'schedule' || (inputs.which != 'hakam' && !inputs.now)
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:

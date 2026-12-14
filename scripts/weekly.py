@@ -8,7 +8,9 @@ posting run saves its reel as the "reel" artifact (kept 10 days), and this colle
 toon: Toon Ammar «this week's legends», every film posted in the last 7 days (state/posted.json in the toonammar
 repo, checked out at ./toon; each film is the release <slug>).
 
-Each video is posted once a week (state/weekly.json, keyed by the Friday's date). A dry run builds the video and its
+Each video is posted once a week (state/weekly.json, keyed by the Friday's date). A hakam video never repeats a reel
+of an earlier weekly video (each entry keeps the reels it used). `--now` posts a one-off hakam video today, any day,
+from every reel still saved (the launch video of 14 Dec 2026); the next Friday then uses only newer reels. A dry run builds the video and its
 cover into out/weekly/ and posts nothing. Exit code 1 when something failed (red run + Telegram message).
 """
 from __future__ import annotations
@@ -105,9 +107,15 @@ def save_state(kind: str, key: str, entry: dict) -> None:
 
 
 # ---- the week's material --------------------------------------------------------------------------------------
+def used_reels() -> set[str]:
+    """The reels already in an earlier weekly video."""
+    return {i for e in load_state().get("hakam", {}).values() for i in e.get("used", [])}
+
+
 def hakam_questions(since: datetime, work: Path, limit: int = 0) -> list[Question]:
     posts = json.loads((ROOT / "state" / "posted.json").read_text(encoding="utf-8"))["posts"]
-    week_posts = [p for p in posts if p.get("at") and datetime.fromisoformat(p["at"]) >= since]
+    used = used_reels()
+    week_posts = [p for p in posts if p.get("at") and datetime.fromisoformat(p["at"]) >= since and p["id"] not in used]
     want = {p["id"]: p for p in week_posts}
     http = gh()
     found: dict[str, dict] = {}
@@ -140,7 +148,7 @@ def hakam_questions(since: datetime, work: Path, limit: int = 0) -> list[Questio
     missing = [p["id"] for p in week_posts if p["id"] not in found]
     if missing:
         say(f"⚠️ {len(missing)} of the week's reels have no saved video and are left out: {', '.join(missing)}")
-    qs = [Question(found[p["id"]]["game"], found[p["id"]]["video"], found[p["id"]]["name"])
+    qs = [Question(found[p["id"]]["game"], found[p["id"]]["video"], found[p["id"]]["name"], p["id"])
           for p in week_posts if p["id"] in found]
     return qs[:limit] if limit else qs
 
@@ -182,7 +190,7 @@ def thumbnail(img, path: Path) -> bytes:
 
 
 def post(kind: str, video: Path, cover: bytes, title: str, desc: str, tags: list[str], lang: str, playlist: str,
-         key: str) -> str:
+         key: str, used: list[str]) -> str:
     yt = YouTube(os.environ["YT_CLIENT_ID"], os.environ["YT_CLIENT_SECRET"], os.environ["YT_REFRESH_TOKEN"])
     err = ""
     for attempt in (1, 2):
@@ -198,7 +206,7 @@ def post(kind: str, video: Path, cover: bytes, title: str, desc: str, tags: list
     else:
         raise RuntimeError(err)
     save_state(kind, key, {"youtube": vid, "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                           "title": title})
+                           "title": title, "used": used})
     for what, call in (("cover", lambda: yt.set_thumbnail(vid, cover)),
                        ("playlist", lambda: yt.add_to_playlist(vid, yt.playlist(playlist)))):
         try:
@@ -214,10 +222,15 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--limit", type=int, default=0, help="only the first N questions/films (for a quick test)")
     ap.add_argument("--preset", default="fast", help="x264 preset (ultrafast for a quick test)")
+    ap.add_argument("--now", action="store_true", help="hakam only: post today (any day) from every saved reel")
     a = ap.parse_args()
     now = datetime.now(timezone.utc)
     since, key = week(now)
-    if not a.dry_run and now.astimezone(CAIRO).weekday() != 4:
+    if a.now:
+        if a.kind != "hakam":
+            ap.error("--now is for the hakam video only")
+        since, key = datetime(2000, 1, 1, tzinfo=timezone.utc), now.astimezone(CAIRO).date().isoformat()
+    if not a.dry_run and not a.now and now.astimezone(CAIRO).weekday() != 4:
         say("The weekly videos are posted on Fridays only (Cairo): nothing posted today.")
         return 0
     if not a.dry_run and load_state().get(a.kind, {}).get(key):
@@ -233,6 +246,7 @@ def main() -> int:
             say(f"Only {len(qs)} reel(s) this week: no weekly video.")
             return 0 if a.dry_run else 1
         show = Quiz(qs, friday, work / "parts", a.preset)
+        used = [q.id for q in qs]
         tags, lang, playlist, label = ["كورة", "كرة القدم", "football quiz", "اختبار كورة", "حكم القهاوي"], "ar", HAKAM_PLAYLIST, "اختبار الأسبوع"
     else:
         stories = toon_stories(since, work, a.limit)
@@ -240,6 +254,7 @@ def main() -> int:
             say(f"Only {len(stories)} film(s) this week: no weekly video.")
             return 0 if a.dry_run else 1
         show = Legends(stories, work / "parts", a.preset)
+        used = [s.slug for s in stories]
         tags, lang, playlist, label = (["football stories", "football legends", "animation", "cartoon", "Toon Ammar",
                                         *[s.name for s in stories]], "en", TOON_PLAYLIST, "this week's legends")
     t0 = time.time()
@@ -253,7 +268,7 @@ def main() -> int:
     if a.dry_run:
         say("Dry run: nothing posted.")
         return 0
-    vid = post(a.kind, video, cover, title, desc, tags, lang, playlist, key)
+    vid = post(a.kind, video, cover, title, desc, tags, lang, playlist, key, used)
     link = f"https://youtu.be/{vid}"
     say(f"Posted: {link}")
     telegram(f"🎬 Weekly video posted ({label}): {title}\n{link}")
