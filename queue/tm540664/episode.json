@@ -1,0 +1,61 @@
+{
+ "id": "tm540664",
+ "tm_id": 540664,
+ "name_en": "Dilane Bakwa",
+ "club_en": "LOSC Lille",
+ "club_id": 1082,
+ "joined": "2026-08-26",
+ "position_en": "Right Winger",
+ "position_ar": "جناح أيمن",
+ "nation_en": "France",
+ "flag": "flag.png",
+ "market_value": "€22.00M",
+ "market_value_ar": "٢٢ مليون يورو",
+ "peak_value_eur": 28000000.0,
+ "difficulty": "medium",
+ "career": [
+  {
+   "club_id": 40,
+   "club": "G. Bordeaux",
+   "year": 2019,
+   "loan": false,
+   "crest": "assets/crests/40.png"
+  },
+  {
+   "club_id": 667,
+   "club": "R. Strasbourg",
+   "year": 2023,
+   "loan": false,
+   "crest": "assets/crests/667.png"
+  },
+  {
+   "club_id": 703,
+   "club": "Nott'm Forest",
+   "year": 2025,
+   "loan": false,
+   "crest": "assets/crests/703.png"
+  },
+  {
+   "club_id": 1082,
+   "club": "Lille",
+   "year": 2026,
+   "loan": true,
+   "crest": "assets/crests/1082.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2026-04-09T19:23:31+00:00",
+ "photo_verified": false,
+ "last_move": {
+  "date": "26/08/2026",
+  "fee": "loan transfer",
+  "from": "Nott'm Forest",
+  "to": "Lille"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/540664",
+ "prepared_at": "2026-12-14T19:03:23+00:00",
+ "name_ar": "ديلان باكوا",
+ "club_ar": "ليل",
+ "caption": "مسيرة medium... بس اللي هيعرفه مش كتير 🤔\nاتفرج على الأندية كويس كويس وكتب اسمه في الكومنتس\nقبل ما الكشف يجي!",
+ "used_ai": true
+}

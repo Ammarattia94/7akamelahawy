@@ -1,0 +1,82 @@
+{
+ "id": "tm445939",
+ "tm_id": 445939,
+ "name_en": "Omar Marmoush",
+ "club_en": "Tottenham Hotspur",
+ "club_id": 148,
+ "joined": "2026-08-27",
+ "position_en": "Centre-Forward",
+ "position_ar": "مهاجم صريح",
+ "nation_en": "Egypt",
+ "flag": "flag.png",
+ "market_value": "€50.00M",
+ "market_value_ar": "٥٠ مليون يورو",
+ "peak_value_eur": 60000000.0,
+ "difficulty": "easy",
+ "career": [
+  {
+   "club_id": 18234,
+   "club": "Wadi Degla ",
+   "year": 2016,
+   "loan": false,
+   "crest": "assets/crests/18234.png"
+  },
+  {
+   "club_id": 82,
+   "club": "Wolfsburg",
+   "year": 2017,
+   "loan": false,
+   "crest": "assets/crests/82.png"
+  },
+  {
+   "club_id": 35,
+   "club": "St. Pauli",
+   "year": 2021,
+   "loan": true,
+   "crest": "assets/crests/35.png"
+  },
+  {
+   "club_id": 79,
+   "club": "Stuttgart",
+   "year": 2021,
+   "loan": true,
+   "crest": "assets/crests/79.png"
+  },
+  {
+   "club_id": 24,
+   "club": "Frankfurt",
+   "year": 2023,
+   "loan": false,
+   "crest": "assets/crests/24.png"
+  },
+  {
+   "club_id": 281,
+   "club": "Man City",
+   "year": 2025,
+   "loan": false,
+   "crest": "assets/crests/281.png"
+  },
+  {
+   "club_id": 148,
+   "club": "Tottenham",
+   "year": 2026,
+   "loan": true,
+   "crest": "assets/crests/148.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2025-05-19T12:08:10+00:00",
+ "photo_verified": false,
+ "last_move": {
+  "date": "27/08/2026",
+  "fee": "loan transfer",
+  "from": "Man City",
+  "to": "Tottenham"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/445939",
+ "prepared_at": "2026-12-14T19:02:42+00:00",
+ "name_ar": "عمر مرموش",
+ "club_ar": "توتنهام",
+ "caption": "المفروض مفيش مصري بيحب الكورة مش عارفه 👀\nمن الأرض المصرية لأكبر الملاعب الأوروبية\nشايف المسيرة؟ اكتب في الكومنتس مين هو قبل ما تشوف الكشف ⚽",
+ "used_ai": true
+}

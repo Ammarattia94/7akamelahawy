@@ -1,0 +1,89 @@
+{
+ "id": "tm207834",
+ "tm_id": 207834,
+ "name_en": "Yassine Bounou",
+ "club_en": "Al-Hilal SFC",
+ "club_id": 1114,
+ "joined": "2023-08-17",
+ "position_en": "Goalkeeper",
+ "position_ar": "حارس مرمى",
+ "nation_en": "Morocco",
+ "flag": "flag.png",
+ "market_value": "€2.80M",
+ "market_value_ar": "٢٫٨ مليون يورو",
+ "peak_value_eur": 12000000.0,
+ "difficulty": "easy",
+ "career": [
+  {
+   "club_id": 37485,
+   "club": "WAC",
+   "year": 2007,
+   "loan": false,
+   "crest": "assets/crests/37485.png"
+  },
+  {
+   "club_id": 6603,
+   "club": "Wydad AC",
+   "year": 2010,
+   "loan": false,
+   "crest": "assets/crests/6603.png"
+  },
+  {
+   "club_id": 3679,
+   "club": "Atl. Madrileño",
+   "year": 2012,
+   "loan": false,
+   "crest": "assets/crests/3679.png"
+  },
+  {
+   "club_id": 13,
+   "club": "Atlético",
+   "year": 2013,
+   "loan": false,
+   "crest": "assets/crests/13.png"
+  },
+  {
+   "club_id": 142,
+   "club": "Real Zaragoza",
+   "year": 2014,
+   "loan": true,
+   "crest": "assets/crests/142.png"
+  },
+  {
+   "club_id": 12321,
+   "club": "Girona",
+   "year": 2016,
+   "loan": false,
+   "crest": "assets/crests/12321.png"
+  },
+  {
+   "club_id": 368,
+   "club": "Sevilla FC",
+   "year": 2019,
+   "loan": false,
+   "crest": "assets/crests/368.png"
+  },
+  {
+   "club_id": 1114,
+   "club": "Al-Hilal",
+   "year": 2023,
+   "loan": false,
+   "crest": "assets/crests/1114.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2022-11-15T09:15:28+00:00",
+ "photo_verified": false,
+ "last_move": {
+  "date": "17/08/2023",
+  "fee": "€21.00M",
+  "from": "Sevilla FC",
+  "to": "Al-Hilal"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/207834",
+ "prepared_at": "2026-12-14T19:05:03+00:00",
+ "name_ar": "ياسين بونو",
+ "club_ar": "الهلال",
+ "caption": "لو معرفتوهوش مش من جماعتنا 😄\nمسيرة بدأت من المغرب وعدّت على أكتر من نادي إسباني..\nمين اللاعب ده؟ اكتبوا إجابتكم في الكومنتس قبل الكشف!",
+ "used_ai": true
+}

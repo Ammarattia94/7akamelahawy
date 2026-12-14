@@ -1,0 +1,96 @@
+{
+ "id": "tm182712",
+ "tm_id": 182712,
+ "name_en": "João Cancelo",
+ "club_en": "FC Barcelona",
+ "club_id": 131,
+ "joined": "2026-08-20",
+ "position_en": "Right-Back",
+ "position_ar": "ظهير أيمن",
+ "nation_en": "Portugal",
+ "flag": "flag.png",
+ "market_value": "€7.00M",
+ "market_value_ar": "٧ مليون يورو",
+ "peak_value_eur": 70000000.0,
+ "difficulty": "easy",
+ "career": [
+  {
+   "club_id": 294,
+   "club": "Benfica",
+   "year": 2013,
+   "loan": false,
+   "crest": "assets/crests/294.png"
+  },
+  {
+   "club_id": 1049,
+   "club": "Valencia",
+   "year": 2014,
+   "loan": false,
+   "crest": "assets/crests/1049.png"
+  },
+  {
+   "club_id": 46,
+   "club": "Inter",
+   "year": 2017,
+   "loan": true,
+   "crest": "assets/crests/46.png"
+  },
+  {
+   "club_id": 506,
+   "club": "Juventus",
+   "year": 2018,
+   "loan": false,
+   "crest": "assets/crests/506.png"
+  },
+  {
+   "club_id": 281,
+   "club": "Man City",
+   "year": 2019,
+   "loan": false,
+   "crest": "assets/crests/281.png"
+  },
+  {
+   "club_id": 27,
+   "club": "FC Bayern",
+   "year": 2023,
+   "loan": true,
+   "crest": "assets/crests/27.png"
+  },
+  {
+   "club_id": 131,
+   "club": "Barcelona",
+   "year": 2023,
+   "loan": true,
+   "crest": "assets/crests/131.png"
+  },
+  {
+   "club_id": 1114,
+   "club": "Al-Hilal",
+   "year": 2024,
+   "loan": false,
+   "crest": "assets/crests/1114.png"
+  },
+  {
+   "club_id": 131,
+   "club": "Barcelona",
+   "year": 2026,
+   "loan": false,
+   "crest": "assets/crests/131.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2026-11-03T21:30:32+00:00",
+ "photo_verified": true,
+ "last_move": {
+  "date": "20/08/2026",
+  "fee": "free transfer",
+  "from": "Al-Hilal",
+  "to": "Barcelona"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/182712",
+ "prepared_at": "2026-12-14T19:01:09+00:00",
+ "name_ar": "جواو كانسيلو",
+ "club_ar": "برشلونة",
+ "caption": "لو ما عرفتوش دي كارثة 😄\nعدى على أكبر أندية أوروبا، وجرّب حظه في السعودية...\nوفي الآخر رجع لنفس النادي تاني مرة!\nاكتب إجابتك في الكومنتات قبل ما تشوف الكشف 👇",
+ "used_ai": true
+}
