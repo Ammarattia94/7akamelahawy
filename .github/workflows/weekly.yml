@@ -44,7 +44,7 @@ jobs:
       - name: Install subscription reviewer if available
         run: npm install -g @anthropic-ai/claude-code --fetch-retries=1 || echo "Use the hosted open reviewer"
       - name: Check editorial media tools
-        run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+        run: command -v ffmpeg || (sudo apt-get update -qq || true; sudo apt-get install -y ffmpeg) || echo "No system ffmpeg: the build uses its own (imageio-ffmpeg)"
       - uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/editor-v1
@@ -102,7 +102,7 @@ jobs:
       - name: Install subscription reviewer if available
         run: npm install -g @anthropic-ai/claude-code --fetch-retries=1 || echo "Use the hosted open reviewer"
       - name: Check editorial media tools
-        run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+        run: command -v ffmpeg || (sudo apt-get update -qq || true; sudo apt-get install -y ffmpeg) || echo "No system ffmpeg: the build uses its own (imageio-ffmpeg)"
       - uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/editor-v1
