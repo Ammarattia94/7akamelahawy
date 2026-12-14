@@ -231,6 +231,25 @@
    "at": "2026-12-14T08:04:10+00:00",
    "youtube": "dONkEVV8YUE",
    "yt_cover": true
+  },
+  {
+   "tm_id": null,
+   "id": "duel-20261214-1302",
+   "name": "أغلى ولا أرخص؟ Bilal El Khannouss / Ivan Toney",
+   "difficulty": "",
+   "game": "duel",
+   "keys": [
+    "duel:251664-654982"
+   ],
+   "players": [
+    654982,
+    251664
+   ],
+   "media_id": "18118673774168173",
+   "permalink": "https://www.instagram.com/reel/Dg7TWu6hGiX/",
+   "at": "2026-12-14T11:04:15+00:00",
+   "youtube": "9x6x_7Mx6Rs",
+   "yt_cover": true
   }
  ],
  "failed": [
