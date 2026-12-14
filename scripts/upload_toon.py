@@ -4,8 +4,7 @@ which has the channel's login as secrets).
     python scripts/upload_toon.py <slug>
 
 Reads from the public toonammar repo: the film (release <slug>, first .mp4), the cover
-(covers/<slug>.jpg) and posts/<slug>/youtube.json ({"title", "description", "tags"}). Files the video
-in the «Toons Ammar | Football Stories» playlist when the login allows it. Prints the video id.
+(covers/<slug>.jpg) and posts/<slug>/youtube.json ({"title", "description", "tags"}). Prints the video id.
 """
 from __future__ import annotations
 
@@ -86,11 +85,6 @@ def main(slug: str) -> str:
         print("thumbnail set")
     except Exception as exc:  # noqa: BLE001 - the video stands without it
         print("::warning::thumbnail:", exc)
-    try:
-        yt.add_to_playlist(vid, yt.playlist(PLAYLIST, PLAYLIST_ABOUT))
-        print("filed in playlist", PLAYLIST)
-    except Exception as exc:  # noqa: BLE001 - the upload-only login cannot; filed after the new sign-in
-        print("::warning::playlist:", exc)
     out = os.environ.get("GITHUB_STEP_SUMMARY")
     if out:
         with open(out, "a", encoding="utf-8") as f:

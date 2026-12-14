@@ -219,8 +219,10 @@ def post(kind: str, video: Path, cover: bytes, title: str, desc: str, tags: list
         raise RuntimeError(err)
     save_state(kind, key, {"youtube": vid, "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                            "title": title, "used": used})
-    for what, call in (("cover", lambda: yt.set_thumbnail(vid, cover)),
-                       ("playlist", lambda: yt.add_to_playlist(vid, yt.playlist(playlist)))):
+    actions = [("cover", lambda: yt.set_thumbnail(vid, cover))]
+    if kind == "hakam":
+        actions.append(("playlist", lambda: yt.add_to_playlist(vid, yt.playlist(playlist))))
+    for what, call in actions:
         try:
             call()
         except Exception as exc:                     # noqa: BLE001 - never undoes the post
