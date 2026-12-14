@@ -271,6 +271,25 @@
    "at": "2026-12-14T14:04:42+00:00",
    "youtube": "o44SxQOxLHA",
    "yt_cover": true
+  },
+  {
+   "tm_id": null,
+   "id": "club-20261214-1902",
+   "name": "خمّن النادي Cole Palmer / Christian Pulisic",
+   "difficulty": "",
+   "game": "club",
+   "keys": [
+    "club:631"
+   ],
+   "players": [
+    568177,
+    315779
+   ],
+   "media_id": "18114393229921765",
+   "permalink": "https://www.instagram.com/reel/Dg7-2reARfG/",
+   "at": "2026-12-14T17:24:22+00:00",
+   "youtube": "sepw_qmdPXA",
+   "yt_cover": true
   }
  ],
  "failed": [
