@@ -10,7 +10,7 @@ on:
         required: true
         type: string
 permissions:
-  contents: read
+  contents: write
 jobs:
   delivery:
     if: github.actor == github.repository_owner && github.ref == 'refs/heads/main'
@@ -54,3 +54,4 @@ jobs:
           assert result.get('message_id') and result.get('video')
           print('Telegram confirmed video delivery')
           PY
+
