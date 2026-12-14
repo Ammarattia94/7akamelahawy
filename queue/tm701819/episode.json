@@ -1,0 +1,61 @@
+{
+ "id": "tm701819",
+ "tm_id": 701819,
+ "name_en": "Daniele Ghilardi",
+ "club_en": "AS Roma",
+ "club_id": 12,
+ "joined": "2026-07-01",
+ "position_en": "Centre-Back",
+ "position_ar": "قلب دفاع",
+ "nation_en": "Italy",
+ "flag": "flag.png",
+ "market_value": "€18.00M",
+ "market_value_ar": "١٨ مليون يورو",
+ "peak_value_eur": 18000000.0,
+ "difficulty": "medium",
+ "career": [
+  {
+   "club_id": 276,
+   "club": "Hellas Verona",
+   "year": 2022,
+   "loan": false,
+   "crest": "assets/crests/276.png"
+  },
+  {
+   "club_id": 2581,
+   "club": "Mantova",
+   "year": 2022,
+   "loan": true,
+   "crest": "assets/crests/2581.png"
+  },
+  {
+   "club_id": 1038,
+   "club": "Sampdoria",
+   "year": 2023,
+   "loan": true,
+   "crest": "assets/crests/1038.png"
+  },
+  {
+   "club_id": 12,
+   "club": "Roma",
+   "year": 2025,
+   "loan": false,
+   "crest": "assets/crests/12.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2026-11-26T08:55:30+00:00",
+ "photo_verified": true,
+ "last_move": {
+  "date": "01/07/2026",
+  "fee": "€8.00M",
+  "from": "Hellas Verona",
+  "to": "Roma"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/701819",
+ "prepared_at": "2026-12-14T13:02:22+00:00",
+ "name_ar": "دانييلي جيلاردي",
+ "club_ar": "روما",
+ "caption": "مش صعبة أوي... بس مش كل واحد هيعرفه 🤔\nلاعب عدى بأكتر من نادي قبل ما يوصل لمكانه الحالي\nاكتب إجابتك في التعليقات دلوقتي قبل ما الكشف يجي ⬇",
+ "used_ai": true
+}

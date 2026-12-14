@@ -1,0 +1,61 @@
+{
+ "id": "tm479999",
+ "tm_id": 479999,
+ "name_en": "Eberechi Eze",
+ "club_en": "Arsenal FC",
+ "club_id": 11,
+ "joined": "2025-08-23",
+ "position_en": "Attacking Midfield",
+ "position_ar": "وسط هجومي",
+ "nation_en": "England",
+ "flag": "flag.png",
+ "market_value": "€60.00M",
+ "market_value_ar": "٦٠ مليون يورو",
+ "peak_value_eur": 60000000.0,
+ "difficulty": "easy",
+ "career": [
+  {
+   "club_id": 1039,
+   "club": "Queens Park Rangers",
+   "year": 2016,
+   "loan": false,
+   "crest": "assets/crests/1039.png"
+  },
+  {
+   "club_id": 2805,
+   "club": "Wycombe",
+   "year": 2017,
+   "loan": true,
+   "crest": "assets/crests/2805.png"
+  },
+  {
+   "club_id": 873,
+   "club": "Crystal Palace",
+   "year": 2020,
+   "loan": false,
+   "crest": "assets/crests/873.png"
+  },
+  {
+   "club_id": 11,
+   "club": "Arsenal",
+   "year": 2025,
+   "loan": false,
+   "crest": "assets/crests/11.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2025-10-21T21:58:51+00:00",
+ "photo_verified": true,
+ "last_move": {
+  "date": "23/08/2025",
+  "fee": "€69.30M",
+  "from": "Crystal Palace",
+  "to": "Arsenal"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/479999",
+ "prepared_at": "2026-12-14T13:01:44+00:00",
+ "name_ar": "إيبيريتشي إيزي",
+ "club_ar": "أرسنال",
+ "caption": "لو ما عرفتوش.. ماتشوفوش كورة تاني 😄\nمن أندية الدرجات الأقل في إنجلترا لحد ما بقى من أهم لاعبي الدوري\nالإجابة في التعليقات.. قبل ما تشوف الكشف في آخر الفيديو 👇",
+ "used_ai": true
+}

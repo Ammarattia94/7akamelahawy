@@ -1,0 +1,54 @@
+{
+ "id": "tm314875",
+ "tm_id": 314875,
+ "name_en": "Jarrod Bowen",
+ "club_en": "West Ham United",
+ "club_id": 379,
+ "joined": "2020-01-31",
+ "position_en": "Right Winger",
+ "position_ar": "جناح أيمن",
+ "nation_en": "England",
+ "flag": "flag.png",
+ "market_value": "€27.00M",
+ "market_value_ar": "٢٧ مليون يورو",
+ "peak_value_eur": 27000000.0,
+ "difficulty": "medium",
+ "career": [
+  {
+   "club_id": 3064,
+   "club": "Hereford Utd.",
+   "year": 2014,
+   "loan": false,
+   "crest": "assets/crests/3064.png"
+  },
+  {
+   "club_id": 3008,
+   "club": "Hull City",
+   "year": 2014,
+   "loan": false,
+   "crest": "assets/crests/3008.png"
+  },
+  {
+   "club_id": 379,
+   "club": "West Ham",
+   "year": 2020,
+   "loan": false,
+   "crest": "assets/crests/379.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2022-09-05T07:13:25+00:00",
+ "photo_verified": true,
+ "last_move": {
+  "date": "31/01/2020",
+  "fee": "€21.30M",
+  "from": "Hull City",
+  "to": "West Ham"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/314875",
+ "prepared_at": "2026-12-14T13:00:21+00:00",
+ "name_ar": "جارود بوين",
+ "club_ar": "ويست هام",
+ "caption": "نص الناس هيعرفوه ونص لأ.. انت منين؟ 👀\nاتفرج في الشعارات كويس وخمّن مين اللاعب ده\nاكتب إجابتك في الكومنتات الأول قبل ما الكشف يجي 🎯",
+ "used_ai": true
+}
