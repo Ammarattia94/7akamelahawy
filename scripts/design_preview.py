@@ -9,7 +9,6 @@ from PIL import Image
 
 from hakam import games
 from hakam.config import ROOT
-from hakam.render import goal
 from hakam.render.video import Reel
 
 out = ROOT / "out" / "design"
@@ -43,23 +42,13 @@ def reels():
         if not game:
             raise ValueError("Missing local material for " + key)
         yield games.reel_for(key, game)
-    yield goal.GoalReel("001")
-
-
-def goal_frame():
-    reader = ff.read_frames(str(ROOT / "assets/goals/001.mp4"), pix_fmt="rgb24")
-    size = next(reader)["size"]
-    for i in range(42):
-        pixels = next(reader)
-    reader.close()
-    return Image.frombytes("RGB", size, pixels).resize((goal.WIDTH, goal.HEIGHT))
 
 
 def comparison():
     """Each four-second segment contains the menu, then a cut to the active game."""
     cmd = [ff.get_ffmpeg_exe(), "-loglevel", "error", "-y"]
     filters, pins = [], []
-    cuts = {"goal": 2.4, "who": 5.9, "duel": 4.6, "odd": 4.6, "club": 11.5, "tf": 3.5}
+    cuts = {"who": 5.9, "duel": 4.6, "odd": 4.6, "club": 11.5, "tf": 3.5}
     for i, (key, hero) in enumerate(cuts.items()):
         cmd += ["-i", str(out / key / "reel.mp4")]
         for j, (start, end) in enumerate([(0, 2.4), (hero, hero + 1.6)]):
@@ -102,7 +91,7 @@ def comparison():
 def main():
     if "compare" in sys.argv:
         return comparison()
-    sheet = Image.new("RGB", (6 * 252, 6 * 448))
+    sheet = Image.new("RGB", (6 * 252, 5 * 448))
     for y, reel in enumerate(reels()):
         key = reel.GAME
         dest = out / key
@@ -110,10 +99,7 @@ def main():
         print(key, flush=True)
         if len(sys.argv) > 1:
             if key in sys.argv or "all" in sys.argv:
-                if key == "goal":
-                    goal.render(ROOT / "assets/goals/001.mp4", dest, episode_id="001")
-                else:
-                    reel.render(dest / "reel.mp4")
+                reel.render(dest / "reel.mp4")
             continue
         frames = [
             reel.intro(f / 30)
@@ -126,17 +112,11 @@ def main():
                 42,
             ]
         ]
-        if key == "goal":
-            shot = goal_frame()
-            hero = goal.frame_design()
-            hero.paste(shot, (goal.X, goal.Y))
-            frames.extend([hero, goal.grid_cover(shot), reel.intro(59 / 30)])
-        else:
-            t = reel.tl.answer(0) if key == "tf" else reel.tl.reveal
-            frames.extend([reel.frame(reel.hero), reel.cover(), reel.frame(t + 0.8)])
+        t = reel.tl.answer(0) if key == "tf" else reel.tl.reveal
+        frames.extend([reel.frame(reel.hero), reel.cover(), reel.frame(t + 0.8)])
         for x, (label, im) in enumerate(
             zip(
-                ["start", "browse", "landed", "hero", "cover", "answer" if key != "goal" else "title"],
+                ["start", "browse", "landed", "hero", "cover", "answer"],
                 frames,
             )
         ):

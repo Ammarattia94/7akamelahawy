@@ -6,12 +6,11 @@ from PIL import ImageChops
 from hakam.render import menu, pieces
 from hakam.render.club import ClubReel
 from hakam.render.duel import DuelReel
-from hakam.render.goal import GoalReel
 from hakam.render.odd import OddReel
 from hakam.render.truefalse import TrueFalseReel
 from hakam.render.video import FPS, BaseReel, Reel
 
-REELS = [Reel, DuelReel, OddReel, ClubReel, TrueFalseReel, GoalReel]
+REELS = [Reel, DuelReel, OddReel, ClubReel, TrueFalseReel]
 
 
 @pytest.mark.parametrize("cls", REELS)

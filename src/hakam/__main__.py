@@ -6,7 +6,6 @@
                                         -> out/manifest.json, site/
   python -m hakam publish --manifest out/manifest.json --base-url URL
   python -m hakam preview ID [ID ...]   render reels locally into out/preview/ (no state, no posting)
-  python -m hakam goal [001]           render a local no-reveal animated goal quiz
   python -m hakam prepare --count N     fetch episodes ahead into queue/ (if Transfermarkt blocks the cloud)
   python -m hakam pool-add "Name" ...   find players on Transfermarkt and add them to players.yaml
   python -m hakam pool-refill           add players from league squads now (also automatic when low)
@@ -580,12 +579,7 @@ def main(argv: list[str] | None = None) -> int:
     t = sub.add_parser("check-token"); t.set_defaults(f=cmd_check_token)
     s = sub.add_parser("stats"); s.set_defaults(f=cmd_stats)
     y = sub.add_parser("youtube-latest"); y.add_argument("--base-url", required=True); y.set_defaults(f=cmd_youtube_latest)
-    g = sub.add_parser("goal", help="render an animated goal quiz locally")
-    g.add_argument("number", nargs="?", default="001")
     args = ap.parse_args(argv)
-    if args.cmd == "goal":
-        from .render.goal import command
-        return command(args)
     return args.f(args)
 
 

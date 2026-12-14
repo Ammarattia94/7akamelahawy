@@ -24,7 +24,7 @@ from ..render.video import paste_c
 from .cut import FPS, H, RW, RX, W, Cut, duration, ease, fill, k
 
 ART = Path(__file__).resolve().parents[3] / "assets" / "weekly"
-ORDER = ["who", "duel", "odd", "club", "tf", "goal"]
+ORDER = ["who", "duel", "odd", "club", "tf"]
 MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
 SKIP = 2.0          # each reel opens on the café menu choosing its game: the long video skips it
 

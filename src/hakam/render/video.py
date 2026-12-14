@@ -63,7 +63,7 @@ class Timeline:
 
 
 class BaseReel:
-    GAMES = {**{k: v["title"] for k, v in SCHEDULED.items()}, "goal": "مين سجّل الجون؟"}
+    GAMES = {k: v["title"] for k, v in SCHEDULED.items()}
     GAME: str
 
     @functools.cached_property
