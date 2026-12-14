@@ -1,11 +1,11 @@
-"""Upload a Toon Ammar film to the same YouTube channel (run by the "Toon Ammar to YouTube" workflow,
+"""Upload a Toon Ammar film to the dedicated Toons Ammar channel (run by the "Toon Ammar to YouTube" workflow,
 which has the channel's login as secrets).
 
     python scripts/upload_toon.py <slug>
 
 Reads from the public toonammar repo: the film (release <slug>, first .mp4), the cover
 (covers/<slug>.jpg) and posts/<slug>/youtube.json ({"title", "description", "tags"}). Files the video
-in the «حكاوي عمار» playlist when the login allows it. Prints the video id.
+in the «Toons Ammar | Football Stories» playlist when the login allows it. Prints the video id.
 """
 from __future__ import annotations
 
@@ -22,12 +22,27 @@ from hakam.publish.youtube import YouTube  # noqa: E402
 
 REPO = "Ammarattia94/toonammar"
 RAW = f"https://raw.githubusercontent.com/{REPO}/main"
-PLAYLIST = "حكاوي عمار"
+PLAYLIST = "Toons Ammar | Football Stories"
 PLAYLIST_ABOUT = "Football legends, told as cartoons. Every story fact-checked. Grab your coffee and hear the story ☕⚽"
 
 
+TOONS_CHANNEL = "UC30IQmuflnkrB5jSV-jGbug"
+
+
+class ToonsYouTube(YouTube):
+    def _access_token(self):
+        token = super()._access_token()
+        response = self.http.get("https://www.googleapis.com/youtube/v3/channels",
+                                 params={"part": "id", "mine": "true"},
+                                 headers={"Authorization": "Bearer " + token})
+        response.raise_for_status()
+        if [item["id"] for item in response.json().get("items", [])] != [TOONS_CHANNEL]:
+            raise RuntimeError("Toons Ammar channel mismatch. Upload blocked.")
+        return token
+
+
 def login() -> YouTube:
-    return YouTube(os.environ["YT_CLIENT_ID"], os.environ["YT_CLIENT_SECRET"], os.environ["YT_REFRESH_TOKEN"])
+    return ToonsYouTube(os.environ["YT_CLIENT_ID"], os.environ["YT_CLIENT_SECRET"], os.environ["TOONS_YT_REFRESH_TOKEN"])
 
 
 def find_uploaded(title: str) -> str | None:

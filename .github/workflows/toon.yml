@@ -1,5 +1,5 @@
 name: Toon Ammar daily
-# Posts one Toon Ammar film a day at 18:00 Cairo (toonammar config lineup.time): Instagram @toonammar + YouTube (same channel, «حكاوي عمار» playlist).
+# Posts one Toon Ammar film a day at 18:00 Cairo (toonammar config lineup.time): Instagram @toonammar + YouTube (dedicated Toons Ammar channel).
 # The films are made on the PC and stored in the toonammar repo (release per film); this only posts them, so the PC
 # can be off. It runs here because this repo holds the channel's YouTube login. The hakam watcher (watch.yml) starts
 # this every 30 min from 18:00 Cairo until today's film is out, so GitHub's late timers cannot skip a day; the crons
@@ -58,7 +58,7 @@ jobs:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          TOONS_YT_REFRESH_TOKEN: ${{ secrets.TOONS_YT_REFRESH_TOKEN }}
           TOON_IG_TOKEN: ${{ secrets.TOON_IG_TOKEN }}
           TOON_IG_USER_ID: ${{ secrets.TOON_IG_USER_ID }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}

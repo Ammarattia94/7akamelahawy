@@ -44,7 +44,7 @@ TOON = Path(os.environ.get("TOON_DIR", ROOT / "toon"))
 STATE = ROOT / "state" / "weekly.json"
 OUT = ROOT / "out" / "weekly"
 HAKAM_PLAYLIST = "حكم القهاوي"
-TOON_PLAYLIST = "حكاوي عمار"
+TOON_PLAYLIST = "Toons Ammar | Football Stories"
 
 
 def say(text: str) -> None:
@@ -197,7 +197,13 @@ def thumbnail(img, path: Path) -> bytes:
 
 def post(kind: str, video: Path, cover: bytes, title: str, desc: str, tags: list[str], lang: str, playlist: str,
          key: str, used: list[str]) -> str:
-    yt = YouTube(os.environ["YT_CLIENT_ID"], os.environ["YT_CLIENT_SECRET"], os.environ["YT_REFRESH_TOKEN"])
+    if kind == "toon":
+        from upload_toon import login
+        yt = login()
+    elif kind == "hakam":
+        yt = YouTube(os.environ["YT_CLIENT_ID"], os.environ["YT_CLIENT_SECRET"], os.environ["YT_REFRESH_TOKEN"])
+    else:
+        raise ValueError("Unknown channel")
     err = ""
     for attempt in (1, 2):
         try:
