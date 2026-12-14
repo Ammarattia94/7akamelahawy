@@ -1,0 +1,82 @@
+{
+ "id": "tm95810",
+ "tm_id": 95810,
+ "name_en": "Kieran Trippier",
+ "club_en": "Wolverhampton Wanderers",
+ "club_id": 543,
+ "joined": "2026-07-01",
+ "position_en": "Right-Back",
+ "position_ar": "ظهير أيمن",
+ "nation_en": "England",
+ "flag": "flag.png",
+ "market_value": "€1.00M",
+ "market_value_ar": "١ مليون يورو",
+ "peak_value_eur": 35000000.0,
+ "difficulty": "medium",
+ "career": [
+  {
+   "club_id": 281,
+   "club": "Manchester City",
+   "year": 2009,
+   "loan": false,
+   "crest": "assets/crests/281.png"
+  },
+  {
+   "club_id": 349,
+   "club": "Barnsley",
+   "year": 2010,
+   "loan": true,
+   "crest": "assets/crests/349.png"
+  },
+  {
+   "club_id": 1132,
+   "club": "Burnley",
+   "year": 2011,
+   "loan": false,
+   "crest": "assets/crests/1132.png"
+  },
+  {
+   "club_id": 148,
+   "club": "Tottenham",
+   "year": 2015,
+   "loan": false,
+   "crest": "assets/crests/148.png"
+  },
+  {
+   "club_id": 13,
+   "club": "Atlético",
+   "year": 2019,
+   "loan": false,
+   "crest": "assets/crests/13.png"
+  },
+  {
+   "club_id": 762,
+   "club": "Newcastle",
+   "year": 2022,
+   "loan": false,
+   "crest": "assets/crests/762.png"
+  },
+  {
+   "club_id": 543,
+   "club": "Wolves",
+   "year": 2026,
+   "loan": false,
+   "crest": "assets/crests/543.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2023-10-04T21:14:36+00:00",
+ "photo_verified": false,
+ "last_move": {
+  "date": "01/07/2026",
+  "fee": "free transfer",
+  "from": "Newcastle",
+  "to": "Wolves"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/95810",
+ "prepared_at": "2026-12-14T01:01:59+00:00",
+ "name_ar": "كيران تريبير",
+ "club_ar": "وولفرهامبتون",
+ "caption": "مش كل الناس هتعرفه.. ده بقى اختبار للمتابع الحقيقي 🤔\nإنجليزي سافر مدريد وعمل موسم بيتكلم فيه لحد دلوقتي\nاكتب اسمه في التعليقات دلوقتي قبل ما تشوف الكشف 👇",
+ "used_ai": true
+}

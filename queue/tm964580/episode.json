@@ -1,0 +1,47 @@
+{
+ "id": "tm964580",
+ "tm_id": 964580,
+ "name_en": "Wesley",
+ "club_en": "AS Roma",
+ "club_id": 12,
+ "joined": "2025-07-28",
+ "position_en": "Right-Back",
+ "position_ar": "ظهير أيمن",
+ "nation_en": "Brazil",
+ "flag": "flag.png",
+ "market_value": "€40.00M",
+ "market_value_ar": "٤٠ مليون يورو",
+ "peak_value_eur": 40000000.0,
+ "difficulty": "medium",
+ "career": [
+  {
+   "club_id": 614,
+   "club": "Flamengo",
+   "year": 2021,
+   "loan": false,
+   "crest": "assets/crests/614.png"
+  },
+  {
+   "club_id": 12,
+   "club": "Roma",
+   "year": 2025,
+   "loan": false,
+   "crest": "assets/crests/12.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2025-03-28T13:12:16+00:00",
+ "photo_verified": false,
+ "last_move": {
+  "date": "28/07/2025",
+  "fee": "€25.00M",
+  "from": "Flamengo",
+  "to": "Roma"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/964580",
+ "prepared_at": "2026-12-14T01:00:49+00:00",
+ "name_ar": "ويسلي",
+ "club_ar": "روما",
+ "caption": "مش هيعرفها غير اللي بيتابع الكورة صح 🤔\nمسيرته مش طويلة.. بس كل خطوة فيها حكاية\nفاكر مين هو؟ اكتبلنا إجابتك في الكومنتات دلوقتي 👇",
+ "used_ai": true
+}

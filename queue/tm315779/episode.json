@@ -1,0 +1,61 @@
+{
+ "id": "tm315779",
+ "tm_id": 315779,
+ "name_en": "Christian Pulisic",
+ "club_en": "AC Milan",
+ "club_id": 5,
+ "joined": "2023-07-13",
+ "position_en": "Right Winger",
+ "position_ar": "جناح أيمن",
+ "nation_en": "United States",
+ "flag": "flag.png",
+ "market_value": "€35.00M",
+ "market_value_ar": "٣٥ مليون يورو",
+ "peak_value_eur": 60000000.0,
+ "difficulty": "easy",
+ "career": [
+  {
+   "club_id": 16,
+   "club": "Dortmund",
+   "year": 2016,
+   "loan": false,
+   "crest": "assets/crests/16.png"
+  },
+  {
+   "club_id": 631,
+   "club": "Chelsea",
+   "year": 2019,
+   "loan": false,
+   "crest": "assets/crests/631.png"
+  },
+  {
+   "club_id": 16,
+   "club": "Dortmund",
+   "year": 2019,
+   "loan": true,
+   "crest": "assets/crests/16.png"
+  },
+  {
+   "club_id": 5,
+   "club": "AC Milan",
+   "year": 2023,
+   "loan": false,
+   "crest": "assets/crests/5.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2023-08-10T19:44:59+00:00",
+ "photo_verified": true,
+ "last_move": {
+  "date": "13/07/2023",
+  "fee": "€20.80M",
+  "from": "Chelsea",
+  "to": "AC Milan"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/315779",
+ "prepared_at": "2026-12-14T01:00:14+00:00",
+ "name_ar": "كريستيان بوليسيتش",
+ "club_ar": "ميلان",
+ "caption": "الريل ده المفروض يبقى سهل على الكل 🤔\nشايف المسيرة دي؟ لاعب عمل بصمة في أكتر من نادي كبير\nاكتب اسمه في الكومنتس دلوقتي قبل ما الكشف يجي\nمين فينا هيعرف من أول شعار؟ 👇",
+ "used_ai": true
+}

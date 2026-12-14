@@ -282,6 +282,12 @@
    "name": "Brenden Aaronson",
    "reason": "Brenden Aaronson: history ends at Union Berlin, profile says Leeds United",
    "at": "2026-12-13T19:01:18+00:00"
+  },
+  {
+   "tm_id": 314678,
+   "name": "Brahim Díaz",
+   "reason": "Brahim Díaz: history ends at AC Milan, profile says Real Madrid",
+   "at": "2026-12-14T01:01:33+00:00"
   }
  ],
  "known": {
@@ -332,7 +338,11 @@
   "939964": "medium",
   "401923": "easy",
   "578391": "easy",
-  "533738": "medium"
+  "533738": "medium",
+  "95810": "medium",
+  "701819": "medium",
+  "232271": "easy",
+  "160438": "easy"
  },
  "done_before": [
   28003,
