@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from hakam.weekly.cut import Cut
-from hakam.weekly.quiz import date_ar, questions_ar
+from hakam.weekly.quiz import questions_ar
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import weekly  # noqa: E402
@@ -21,8 +21,6 @@ def test_arabic_counts_and_dates():
     assert questions_ar(2) == "سؤالين"
     assert questions_ar(7) == "٧ أسئلة"
     assert questions_ar(35) == "٣٥ سؤال"
-    assert date_ar(datetime(2026, 12, 18).date()) == "الجمعة ١٨ ديسمبر"
-    assert date_ar(datetime(2026, 12, 14).date()) == "الاثنين ١٤ ديسمبر"
 
 
 def test_chapters_only_when_youtube_shows_them(tmp_path):

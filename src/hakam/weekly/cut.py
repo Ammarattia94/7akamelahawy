@@ -34,6 +34,25 @@ def run(args: list[str]) -> None:
     subprocess.run([FF, "-y", "-v", "error", *args], check=True)
 
 
+def noisy(f: Path) -> bool:
+    """True when the video's sound has a hiss/murmur bed (the owner's rule: clean tones only, never noise).
+    Clean tonal effects have a spectral flatness near 0.05; a noise bed sits near 0.5. Noisy when over a quarter of
+    the half-second windows with sound are noise-like."""
+    import numpy as np
+    sr = 24000
+    pcm = subprocess.run([FF, "-v", "error", "-i", str(f), "-vn", "-ac", "1", "-ar", str(sr), "-f", "s16le", "-"],
+                         capture_output=True, check=True).stdout
+    x = np.frombuffer(pcm, np.int16) / 32768
+    flat = []
+    for i in range(0, len(x) - sr // 2, sr // 2):
+        s = x[i:i + sr // 2]
+        if np.sqrt((s ** 2).mean()) < 1e-3:              # under -60 dB: silence
+            continue
+        sp = np.abs(np.fft.rfft(s * np.hanning(len(s)))) + 1e-9
+        flat.append(np.exp(np.log(sp).mean()) / sp.mean())
+    return bool(flat) and sum(v > 0.3 for v in flat) / len(flat) > 0.25
+
+
 def duration(f: Path) -> float:
     r = subprocess.run([FF, "-i", str(f)], capture_output=True, text=True, encoding="utf-8", errors="replace")
     h, m, s = r.stderr.split("Duration: ")[1].split(",")[0].split(":")

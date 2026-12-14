@@ -33,6 +33,7 @@ import httpx
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from hakam.publish.youtube import YouTube  # noqa: E402
+from hakam.weekly.cut import noisy  # noqa: E402
 from hakam.weekly.quiz import Question, Quiz  # noqa: E402
 from hakam.weekly.toon import Legends, Story  # noqa: E402
 
@@ -145,7 +146,12 @@ def hakam_questions(since: datetime, work: Path, limit: int = 0) -> list[Questio
         if len(arts) < 100 or not arts:
             break
         page += 1
-    missing = [p["id"] for p in week_posts if p["id"] not in found]
+    loud = [i for i, f in found.items() if noisy(f["video"])]
+    if loud:                                        # made before the murmur bed was removed: never in a long video
+        say(f"🔇 {len(loud)} reel(s) have a noisy sound bed and are left out: {', '.join(loud)}")
+        for i in loud:
+            del found[i]
+    missing = [p["id"] for p in week_posts if p["id"] not in found and p["id"] not in loud]
     if missing:
         say(f"⚠️ {len(missing)} of the week's reels have no saved video and are left out: {', '.join(missing)}")
     qs = [Question(found[p["id"]]["game"], found[p["id"]]["video"], found[p["id"]]["name"], p["id"])
