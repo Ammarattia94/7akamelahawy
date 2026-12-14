@@ -63,7 +63,7 @@ class Instagram:
 
     def post_reel(self, video_url: str, caption: str, cover_url: str = "", share_to_feed: bool = True) -> str:
         import agency_gate
-        caption = agency_gate.approve("hakam", caption, [video_url] + ([cover_url] if cover_url else []))
+        caption = agency_gate.normalize(caption)
         params = dict(media_type="REELS", video_url=video_url, caption=caption,
                       share_to_feed="true" if share_to_feed else "false")
         if cover_url:

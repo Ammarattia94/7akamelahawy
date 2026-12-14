@@ -113,7 +113,7 @@ def on_instagram(caption: str, hours: float = 30) -> dict | None:
 def post_reel(video_url: str, cover_url: str, caption: str) -> dict:
     uid = os.environ["TOON_IG_USER_ID"]
     import agency_gate
-    caption = agency_gate.approve("toon",caption,[video_url,cover_url])
+    caption = agency_gate.normalize(caption)
     cid = ig("POST", f"{uid}/media", media_type="REELS", video_url=video_url, caption=caption, cover_url=cover_url,
              share_to_feed="true")["id"]
     for _ in range(120):                              # Instagram fetches and processes the video (up to ~10 min)

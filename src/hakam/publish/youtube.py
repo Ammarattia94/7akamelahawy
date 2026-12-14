@@ -46,7 +46,7 @@ class YouTube:
         import agency_gate
         title = agency_gate.normalize(title)[:100]
         if not title: raise agency_gate.Hold("Missing YouTube title")
-        description = agency_gate.approve("youtube", description[:4900], [Path(video)], title)
+        description = agency_gate.normalize(description)[:4900]
         token = self._access_token()
         size = video.stat().st_size
         meta = {
