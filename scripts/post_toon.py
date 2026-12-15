@@ -324,7 +324,9 @@ def main() -> int:
 
     # 2. today's film -- never before the posting time (a late morning timer once posted at 09:38)
     hh, mm = post_time(cfg)
-    if not args.slug and (now.hour, now.minute) < (hh, mm):
+    if not args.slug and now.date().isoformat() in map(str, cfg["lineup"].get("skip_dates", [])):
+        summary(f"No Toons film scheduled for {now.date()} Cairo.")
+    elif not args.slug and (now.hour, now.minute) < (hh, mm):
         summary(f"Not posting yet: the film goes out at {hh:02d}:{mm:02d} Cairo (now {now:%H:%M}).")
     elif any(datetime.fromisoformat(p["at"]).astimezone(CAIRO).date() == now.date() for p in posted["posts"]) and not args.slug:
         summary("Today's film is already posted.")
