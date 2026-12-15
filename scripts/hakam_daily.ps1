@@ -7,5 +7,5 @@ $env:Path = "$env:APPDATA\npm;$env:Path"
 New-Item -ItemType Directory -Force out/daily | Out-Null
 $log = "out/daily/run-$(Get-Date -Format yyyy-MM-dd).log"
 $python = (Get-Command python.exe).Source
-$job = Start-Process -FilePath $python -ArgumentList '-u scripts/daily_production.py daily --deploy' -WindowStyle Hidden -Wait -PassThru -RedirectStandardOutput $log -RedirectStandardError "$log.err"
+$job = Start-Process -FilePath $python -ArgumentList '-u scripts/hakam_inventory.py' -WindowStyle Hidden -Wait -PassThru -RedirectStandardOutput $log -RedirectStandardError "$log.err"
 exit $job.ExitCode
