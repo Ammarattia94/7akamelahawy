@@ -1,0 +1,51 @@
+name: Hakam TikTok inbox reminder
+on:
+  workflow_dispatch:
+    inputs:
+      day:
+        description: Cairo release date
+        required: true
+      part:
+        type: choice
+        options: [Short-1, Short-2, Short-3, Short-4]
+        required: true
+permissions:
+  contents: read
+jobs:
+  notify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Send the caption for a confirmed TikTok inbox draft
+        env:
+          DAY: ${{ inputs.day }}
+          PART: ${{ inputs.part }}
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python - <<'PY'
+          import json,os,datetime,urllib.request
+          from pathlib import Path
+          day=datetime.date.fromisoformat(os.environ['DAY']).isoformat()
+          part=os.environ['PART']
+          release=json.loads(Path('cafe',day,'release.json').read_text())
+          item=release['items'][part]
+          slot=next(slot for slot,value in release['slots'].items() if value==part)
+          caption=item['tiktok_caption']
+          assert 1<=len(caption)<=256
+          text=f"⚽ حكم القهاوي | تيك توك @toonammar | {slot} بتوقيت القاهرة\n\n{caption}\n\nانسخ الكابشن وافتح تيك توك ← صندوق الوارد ← إشعار الفيديو. الصق الكابشن واختار الغلاف عند الثانية ٥، وبعدها اضغط نشر."
+          buttons=[[{'text':'📋 نسخ الكابشن والهاشتاجات','copy_text':{'text':caption}}],
+                   [{'text':'افتح تيك توك ↗','url':'https://www.tiktok.com/@toonammar'}]]
+          body=dict(chat_id=os.environ['CHAT'],text=text,link_preview_options={'is_disabled':True},reply_markup={'inline_keyboard':buttons})
+          req=urllib.request.Request('https://api.telegram.org/bot'+os.environ['TOKEN']+'/sendMessage',data=json.dumps(body).encode(),headers={'Content-Type':'application/json'})
+          try:
+              with urllib.request.urlopen(req,timeout=25) as reply:
+                  response=json.load(reply)
+              assert response['ok'] and response['result']['message_id']
+          except Exception:
+              raise SystemExit('Delivery unconfirmed. Check chat before retrying.')
+          print('Telegram delivery confirmed')
+          PY
