@@ -321,6 +321,23 @@
    "at": "2026-12-15T08:03:42+00:00",
    "youtube": "430w1HNv6BU",
    "yt_cover": true
+  },
+  {
+   "tm_id": null,
+   "id": "cafe-001-Full",
+   "name": "تقدر تجيب ٢١ من ٢١؟ تحدي الكورة في خمس جولات | حكم القهاوي",
+   "difficulty": "",
+   "game": "cafe",
+   "keys": [],
+   "players": [],
+   "part": "Full",
+   "video_hash": "f3912147efdf01c619e68bfce22b6dfc756387bf492f3514fcfbce03a426cc52",
+   "at": "2026-12-15T11:02:32.453070+00:00",
+   "platform": "youtube",
+   "permalink": "https://www.youtube.com/watch?v=2ddK08JE72Q",
+   "media_id": "",
+   "youtube": "2ddK08JE72Q",
+   "yt_cover": true
   }
  ],
  "failed": [
