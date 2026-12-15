@@ -1,0 +1,103 @@
+{
+ "id": "tm234189",
+ "tm_id": 234189,
+ "name_en": "Trezeguet",
+ "club_en": "Al-Riyadh SC",
+ "club_id": 31008,
+ "joined": "2026-08-11",
+ "position_en": "Left Winger",
+ "position_ar": "جناح أيسر",
+ "nation_en": "Egypt",
+ "flag": "flag.png",
+ "market_value": "€4.00M",
+ "market_value_ar": "٤ مليون يورو",
+ "peak_value_eur": 10000000.0,
+ "difficulty": "easy",
+ "career": [
+  {
+   "club_id": 7,
+   "club": "Al Ahly",
+   "year": 2012,
+   "loan": false,
+   "crest": "assets/crests/7.png"
+  },
+  {
+   "club_id": 58,
+   "club": "Anderlecht",
+   "year": 2015,
+   "loan": false,
+   "crest": "assets/crests/58.png"
+  },
+  {
+   "club_id": 29228,
+   "club": "Mouscron",
+   "year": 2016,
+   "loan": true,
+   "crest": "assets/crests/29228.png"
+  },
+  {
+   "club_id": 10484,
+   "club": "Kasimpasa",
+   "year": 2017,
+   "loan": false,
+   "crest": "assets/crests/10484.png"
+  },
+  {
+   "club_id": 405,
+   "club": "Aston Villa",
+   "year": 2019,
+   "loan": false,
+   "crest": "assets/crests/405.png"
+  },
+  {
+   "club_id": 6890,
+   "club": "Basaksehir",
+   "year": 2022,
+   "loan": true,
+   "crest": "assets/crests/6890.png"
+  },
+  {
+   "club_id": 449,
+   "club": "Trabzonspor",
+   "year": 2022,
+   "loan": false,
+   "crest": "assets/crests/449.png"
+  },
+  {
+   "club_id": 3229,
+   "club": "Al-Rayyan",
+   "year": 2024,
+   "loan": true,
+   "crest": "assets/crests/3229.png"
+  },
+  {
+   "club_id": 7,
+   "club": "Al Ahly",
+   "year": 2025,
+   "loan": false,
+   "crest": "assets/crests/7.png"
+  },
+  {
+   "club_id": 31008,
+   "club": "Al-Riyadh",
+   "year": 2026,
+   "loan": false,
+   "crest": "assets/crests/31008.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2026-06-08T14:40:45+00:00",
+ "photo_verified": false,
+ "last_move": {
+  "date": "11/08/2026",
+  "fee": "free transfer",
+  "from": "Al Ahly",
+  "to": "Al-Riyadh"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/234189",
+ "prepared_at": "2026-12-15T01:01:44+00:00",
+ "name_ar": "تريزيجيه",
+ "club_ar": "الرياض",
+ "caption": "المفروض ده سهل على أي واحد بيتابع الكورة 😄\nمسيرة من القاهرة للبريميرليج ورجع تاني..\nاكتب اسمه في التعليقات دلوقتي قبل ما تشوف الكشف! ⬇️",
+ "used_ai": true
+}

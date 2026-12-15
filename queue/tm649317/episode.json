@@ -1,0 +1,82 @@
+{
+ "id": "tm649317",
+ "tm_id": 649317,
+ "name_en": "Jhon Durán",
+ "club_en": "SL Benfica",
+ "club_id": 294,
+ "joined": "2026-07-20",
+ "position_en": "Centre-Forward",
+ "position_ar": "مهاجم صريح",
+ "nation_en": "Colombia",
+ "flag": "flag.png",
+ "market_value": "€15.00M",
+ "market_value_ar": "١٥ مليون يورو",
+ "peak_value_eur": 40000000.0,
+ "difficulty": "medium",
+ "career": [
+  {
+   "club_id": 7136,
+   "club": "Envigado",
+   "year": 2019,
+   "loan": false,
+   "crest": "assets/crests/7136.png"
+  },
+  {
+   "club_id": 432,
+   "club": "Chicago",
+   "year": 2022,
+   "loan": false,
+   "crest": "assets/crests/432.png"
+  },
+  {
+   "club_id": 405,
+   "club": "Aston Villa",
+   "year": 2023,
+   "loan": false,
+   "crest": "assets/crests/405.png"
+  },
+  {
+   "club_id": 18544,
+   "club": "Al-Nassr",
+   "year": 2025,
+   "loan": false,
+   "crest": "assets/crests/18544.png"
+  },
+  {
+   "club_id": 36,
+   "club": "Fenerbahçe",
+   "year": 2025,
+   "loan": true,
+   "crest": "assets/crests/36.png"
+  },
+  {
+   "club_id": 964,
+   "club": "Zenit S-Pb",
+   "year": 2026,
+   "loan": true,
+   "crest": "assets/crests/964.png"
+  },
+  {
+   "club_id": 294,
+   "club": "Benfica",
+   "year": 2026,
+   "loan": true,
+   "crest": "assets/crests/294.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2026-11-05T15:30:29+00:00",
+ "photo_verified": true,
+ "last_move": {
+  "date": "20/07/2026",
+  "fee": "Loan fee:<br /><i class=\"normaler-text\">€6.10M</i>",
+  "from": "Al-Nassr",
+  "to": "Benfica"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/649317",
+ "prepared_at": "2026-12-15T01:02:23+00:00",
+ "name_ar": "يون دوران",
+ "club_ar": "بنفيكا",
+ "caption": "مش كتير هيعرفوه دي 👀\nمسيرة غريبة.. أمريكا، أوروبا، خليج، وأوروبا تاني!\nاكتب اسمه في الكوممنتس قبل ما الكشف يجي 🎯",
+ "used_ai": true
+}

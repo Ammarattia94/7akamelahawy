@@ -1,0 +1,54 @@
+{
+ "id": "tm939964",
+ "tm_id": 939964,
+ "name_en": "Jean-Mattéo Bahoya",
+ "club_en": "Leeds United",
+ "club_id": 399,
+ "joined": "2026-09-01",
+ "position_en": "Left Winger",
+ "position_ar": "جناح أيسر",
+ "nation_en": "France",
+ "flag": "flag.png",
+ "market_value": "€25.00M",
+ "market_value_ar": "٢٥ مليون يورو",
+ "peak_value_eur": 25000000.0,
+ "difficulty": "medium",
+ "career": [
+  {
+   "club_id": 1420,
+   "club": "Angers SCO",
+   "year": 2022,
+   "loan": false,
+   "crest": "assets/crests/1420.png"
+  },
+  {
+   "club_id": 24,
+   "club": "Frankfurt",
+   "year": 2024,
+   "loan": false,
+   "crest": "assets/crests/24.png"
+  },
+  {
+   "club_id": 399,
+   "club": "Leeds",
+   "year": 2026,
+   "loan": true,
+   "crest": "assets/crests/399.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2026-11-06T07:50:30+00:00",
+ "photo_verified": true,
+ "last_move": {
+  "date": "01/09/2026",
+  "fee": "Loan fee:<br /><i class=\"normaler-text\">€2.00M</i>",
+  "from": "Frankfurt",
+  "to": "Leeds"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/939964",
+ "prepared_at": "2026-12-15T01:00:16+00:00",
+ "name_ar": "جان ماتيو باهويا",
+ "club_ar": "ليدز",
+ "caption": "مش كتير أوي هيعرفوه... بس المسيرة مش عادية 👀\nمن فرنسا لألمانيا لإنجلترا، كل ده في سنين قليلة\nاكتب اسمه في الكومنتس دلوقتي قبل ما تشوف الكشف!",
+ "used_ai": true
+}
