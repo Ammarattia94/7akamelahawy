@@ -1,0 +1,346 @@
+{
+  "performance-analyst": {
+    "status": "warning",
+    "checked": {
+      "source": "Hakam café Shorts only",
+      "baselines": [],
+      "missing": [
+        "retention",
+        "CTR",
+        "shares",
+        "TikTok",
+        "duration-matched cohorts"
+      ],
+      "direction": "Insufficient comparable data. Keep a balanced mix."
+    },
+    "corrected": []
+  },
+  "researcher": {
+    "status": "pass",
+    "checked": {
+      "sources": "SOURCES.md",
+      "questions": 21,
+      "reserve_round": 1
+    },
+    "corrected": []
+  },
+  "question-writer": {
+    "status": "warning",
+    "checked": {
+      "advice": [
+        4,
+        6,
+        7,
+        8,
+        11,
+        13,
+        16
+      ],
+      "packaging": "All 21 keys and reserve 22 are verified. No replacement slots. Estimated main distribution is 6 easy, 7 medium, 5 hard, 2 very hard and 1 impossible. Shorts 3, 7, 12 and 14 cover four distinct rounds. The title’s 18 kicks are factual. UEFA records two EURO shootouts with that count, so the title and headline do not literally identify the Germany–Italy result. They strongly hint at #12 and repeat the same number. Suggested title «ترجيح لآخر نفس! فاكر اللي حصل؟ | تحدي حكم قهاوي ٢١ سؤال» with headline «١٨ ركلة؟» and subhead «مين صمد؟». Review covers supplied text and within-batch duplication only. Historical reuse and rendered artwork were outside the supplied evidence. No files edited."
+    },
+    "corrected": [
+      1,
+      2,
+      17,
+      19
+    ]
+  },
+  "memory-manager": {
+    "status": "pass",
+    "checked": {
+      "history": "dated Hakam releases and posted cooldown",
+      "shorts": [
+        3,
+        7,
+        12,
+        14
+      ]
+    },
+    "corrected": []
+  },
+  "fact-checker": {
+    "status": "pass",
+    "checked": {
+      "evidence": [
+        {
+          "number": 1,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Keane was suspended and Schmeichel captained United. Beckham, Giggs and substitute Sheringham all participated in the comeback.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/025e-0f8bbd7e5380-eb00803acfbb-1000--champions-league-classics-manchester-united-2-1-bayern/",
+          "note": "Unique answer and clear Egyptian wording."
+        },
+        {
+          "number": 2,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "UEFA lists six Champions League final appearances each for Maldini, Carvajal and Cristiano Ronaldo. Evra made five with Monaco, Manchester United and Juventus.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0252-0e98c715bb79-dea77f56e2bd-1000--champions-league-final-records-and-statistics/",
+          "note": "The 1993 cutoff correctly excludes Maldini’s earlier European Cup appearances."
+        },
+        {
+          "number": 3,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Carlos Alberto, Deco and Alenichev scored Porto’s three goals. Derlei supplied the deflected cross for Alenichev’s third.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/019d-0e6ae5999141-82ce41064ec4-1000/",
+          "note": "All four options are credible. The explanation accurately describes the move."
+        },
+        {
+          "number": 4,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "Paisley won in 1977–78, Clough in 1979–80 and Sacchi in 1989–90. Ferguson’s victories came in 1999 and 2008.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0252-0e98c715bb79-dea77f56e2bd-1000--champions-league-final-records-and-statistics/",
+          "note": "Consider saying «كأس أوروبا للأندية» to make the inclusion of the original competition explicit."
+        },
+        {
+          "number": 5,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "CAF confirms Gedo scored the only goal against Ghana in Luanda with five minutes remaining in 2010, securing Egypt’s third consecutive AFCON title.",
+          "url": "https://www.cafonline.com/caf-africa-cup-of-nations/news/one-year-to-afcon-2025-unforgettable-tournament-finales/",
+          "note": "Good progression from a broad African final to an iconic Egyptian moment."
+        },
+        {
+          "number": 6,
+          "difficulty": "easy",
+          "issue": "advice",
+          "evidence": "Lampard recorded 102 assists and 177 Premier League goals across West Ham, Chelsea and Manchester City. The midfielder scored 41 from outside the area.",
+          "url": "https://www.premierleague.com/en/news/2146455",
+          "note": "The three-club combination is highly revealing at clue two. Consider «لعبت مع فريقين من لندن» before the decisive scoring statistic."
+        },
+        {
+          "number": 7,
+          "difficulty": "easy",
+          "issue": "advice",
+          "evidence": "Kompany joined City from Hamburg, captained four league-winning campaigns and scored against Leicester in the penultimate 2018/19 match. His first long-range league goal came on his 37th long-range attempt.",
+          "url": "https://www.premierleague.com/en/news/2510420",
+          "note": "Clarify the attempt count with «أول جول ليه من بره المنطقة جه من المحاولة رقم ٣٧ من بعيد في الدوري»."
+        },
+        {
+          "number": 8,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "Bergkamp registered 87 goals and 94 assists for Arsenal in the Premier League, supplied four assists against Leicester and scored his celebrated turn-and-finish against Newcastle in 2002.",
+          "url": "https://www.premierleague.com/en/news/2147141",
+          "note": "Use «صنعت في البريميرليج أكتر ما سجّلت» to establish the statistical scope immediately."
+        },
+        {
+          "number": 9,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "UEFA records Bajrami’s opener for Albania against Italy at 23 seconds during EURO 2024, comfortably below 30 seconds.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/028e-1b3b017f1840-79377560e6f7-1000--euro-2024-what-records-were-broken-in-the-group-stage/",
+          "note": "True. Short, natural wording and a precise reveal."
+        },
+        {
+          "number": 10,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "John Jensen scored in the 18th minute and Kim Vilfort in the 78th minute of Denmark’s 1992 final victory over Germany.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0259-0e5e039dd8b6-ac24fc62a240-1000/",
+          "note": "False. The goals came in different halves."
+        },
+        {
+          "number": 11,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "Modrić and Rakitić missed their shootout attempts before Rüştü saved Petrić’s kick. Türkiye won the 2008 quarter-final shootout 3–1 after a 1–1 draw.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/025c-0f49935c75ba-3cad23eda31a-1000--classics-croatia-vs-turkey/",
+          "note": "False. «مودريتش سجّل ركلة الترجيح بتاعته ضد تركيا في يورو ٢٠٠٨» makes the phase explicit."
+        },
+        {
+          "number": 12,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA records 18 shootout kicks in the 2016 Germany–Italy quarter-final, which Germany won 6–5. Eleven conversions leave seven unsuccessful attempts.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0259-0e74d6e5f08a-91b1b93ffe14-1000/",
+          "note": "True. The question is valid independently. The packaging strongly hints at its answer."
+        },
+        {
+          "number": 13,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "Inter lost the 1997 final to Schalke and defeated Lazio 3–0 in Paris in 1998 through Zamorano, Zanetti and Ronaldo. West and Almeyda were dismissed.",
+          "url": "https://www.uefa.com/uefaeuropaleague/news/025d-0f8032ad2ead-b02ef46421c6-1000--europa-league-classics-lazio-0-3-inter-1998/",
+          "note": "Good progression. «والفريقين خلصوا بـ١٠ لاعيبة» reads more naturally than «والتيمَين»."
+        },
+        {
+          "number": 14,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Sevilla beat Middlesbrough 4–0 in 2006. Luís Fabiano opened the scoring, Maresca scored twice after half-time and Kanouté added the fourth. Goalkeeper Schwarzer wore a protective mask.",
+          "url": "https://www.uefa.com/uefaeuropaleague/news/0252-0cd9b1313b03-1633022547b9-1000--sevilla-run-away-with-the-trophy/",
+          "note": "Strong clue progression. The unusual goalkeeper detail rewards knowledgeable fans."
+        },
+        {
+          "number": 15,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "Feyenoord entered the Champions League group stage, finished third, eliminated PSV on penalties and then Inter. Van Hooijdonk scored twice and Tomasson scored the third in the 3–2 victory over Dortmund in 2002.",
+          "url": "https://www.uefa.com/uefaeuropaleague/news/0186-0e6a41ad26e8-1ca3eca8d14f-1000--2001-02-van-hooijdonk-fires-up-feyenoord/",
+          "note": "The opening clue is shared with Dortmund. The knockout sequence and scorer establish a unique answer."
+        },
+        {
+          "number": 16,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "Shakhtar won their first European trophy in Istanbul in 2009. Naldo equalised from a free-kick for Bremen before Jadson converted Srna’s low cross in extra time to win the last UEFA Cup final.",
+          "url": "https://www.uefa.com/uefaeuropaleague/news/01d9-0e7233534cb2-ca7dcb346335-1000--jadson-the-difference-as-shakhtar-triumph/",
+          "note": "The Istanbul clue is unusually distinctive for this competition. Consider «رفعت أول كأس أوروبية في تاريخي» to preserve suspense."
+        },
+        {
+          "number": 17,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Argentina secured their third World Cup title in Qatar in 2022. France had won in 1998 and 2018.",
+          "url": "https://www.uefa.com/european-qualifiers/news/0274-14ce5c537085-08c45b3067c4-1000--2022-world-cup-draw-and-fixtures/",
+          "note": "Correct inclusive cutoff and straightforward comparison."
+        },
+        {
+          "number": 18,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "UEFA’s combined European Cup and Champions League honours board credits Manchester United with three titles and Chelsea with two through 2025.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0275-1541637ad1db-88aeeefefefd-1000--all-time-european-cup-honours-board/",
+          "note": "The wording correctly covers both competition eras."
+        },
+        {
+          "number": 19,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "CAF lists CS Sfaxien as champions in 2007, 2008 and 2013. Raja won in 2018 and 2020/21. Berkane won the 2021/22 edition.",
+          "url": "https://www.cafonline.com/caf-confederation-cup/news/totalenergies-caf-cc-list-of-previous-champions/",
+          "note": "The three-to-two comparison is correct through the specified edition."
+        },
+        {
+          "number": 20,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "Hamburg won in 1978/79, 1981/82 and 1982/83. Kaiserslautern won in 1990/91 and 1997/98, bringing their Bundesliga total to two.",
+          "url": "https://www.bundesliga.com/en/faq/10-things-on-the-bundesliga/german-champions-in-the-bundesliga-10554",
+          "note": "The Bundesliga wording correctly excludes earlier German championships."
+        },
+        {
+          "number": 21,
+          "difficulty": "impossible",
+          "issue": "ok",
+          "evidence": "West Germany led through Hrubesch when Uli Stielike tripped François Van der Elst. UEFA confirms Vandereycken converted the resulting equalising penalty in the 75th minute of the EURO 1980 final.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0253-0d7b30417790-5b9058afc9a7-1000--hrubesch-is-west-germany-s-hero-in-euro-1980-final-again/",
+          "note": "Excellent rare bonus. Both contextual clues identify the incident without revealing the defender."
+        },
+        {
+          "number": 22,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA dates the Champions League relaunch to 1992/93 and lists Ajax, Milan and Juventus among winners in both eras. Benfica’s two victories came in 1961 and 1962.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0275-1541637ad1db-88aeeefefefd-1000--all-time-european-cup-honours-board/",
+          "note": "Verified unused first-round reserve. Its competition-era distinction is separate from the main questions."
+        }
+      ],
+      "reserve": "ok"
+    },
+    "corrected": []
+  },
+  "difficulty-inspector": {
+    "status": "warning",
+    "checked": {
+      "estimates": {
+        "medium": 7,
+        "hard": 5,
+        "easy": 6,
+        "very_hard": 2,
+        "impossible": 1
+      },
+      "target": {
+        "easy": 5,
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      }
+    },
+    "corrected": []
+  },
+  "creative-director": {
+    "status": "pass",
+    "checked": {
+      "lines": [
+        "١٨ ركلة؟",
+        "مين صمد؟"
+      ],
+      "icon": 0,
+      "shorts": [
+        3,
+        7,
+        12,
+        14
+      ]
+    },
+    "corrected": []
+  },
+  "rendering-engineer": {
+    "status": "pass",
+    "checked": {
+      "exports": [
+        "Full.mp4",
+        "Short-1.mp4",
+        "Short-2.mp4",
+        "Short-3.mp4",
+        "Short-4.mp4"
+      ]
+    },
+    "corrected": []
+  },
+  "visual-audio-inspector": {
+    "status": "pass",
+    "checked": "Cover sizes, centered social crops, intro frame comparison, 21 timer lengths",
+    "corrected": []
+  },
+  "playback-inspector": {
+    "status": "pass",
+    "checked": {
+      "full_decode": {
+        "Full.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-1.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-2.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-3.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-4.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        }
+      },
+      "timers": 21,
+      "checks": "Audio peak, black frames, orientation, duration, 4 sampled social frames. No full visual review."
+    },
+    "corrected": []
+  },
+  "22-publishing-manager": {
+    "status": "pass",
+    "checked": {
+      "scope": "Staging only. Live IDs tracked separately.",
+      "slots": {
+        "13:00": "Full",
+        "15:00": "Short-1",
+        "17:00": "Short-2",
+        "19:00": "Short-3",
+        "22:00": "Short-4"
+      },
+      "release": "f4a5e37d550ef27383297cca060d8fe139096992d280cc872bbae87aeab94448"
+    },
+    "corrected": []
+  }
+}
