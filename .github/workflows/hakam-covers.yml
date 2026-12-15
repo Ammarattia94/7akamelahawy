@@ -1,0 +1,36 @@
+name: Update two Hakam quiz covers
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  covers:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: pip install httpx pyyaml
+      - name: Match both public quizzes before changing thumbnails
+        env:
+          PYTHONPATH: src
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          from hakam.publish.youtube import YouTube
+          yt=YouTube(*(os.environ[k] for k in ("YT_CLIENT_ID","YT_CLIENT_SECRET","YT_REFRESH_TOKEN")))
+          expected={"YTuUESCgT1U":"اختبار الأسبوع","2ddK08JE72Q":"٢١ من ٢١"}
+          videos=yt.http.get("https://www.googleapis.com/youtube/v3/videos",params={"part":"snippet,status","id":",".join(expected)},headers=yt._auth()).raise_for_status().json()["items"]
+          assert {v["id"] for v in videos}==set(expected)
+          for v in videos:
+              assert v["snippet"]["channelId"]=="UCXu26K2glngpy6YsAj8m18g"
+              assert expected[v["id"]] in v["snippet"]["title"]
+              assert v["status"]["privacyStatus"]=="public"
+          for key in expected:
+              yt.set_thumbnail(key,Path("covers/youtube",key+".jpg").read_bytes())
+              print("Thumbnail accepted",key,flush=True)
+          PY
