@@ -20,7 +20,7 @@ Use a fixed enamel board with a brass edge and dark diagonal stripes. Keep the p
 ## Atal template
 Use published Short dONkEVV8YUE as the reference for the hanging enamel board throughout the game. Keep the two-stage topic then game roulette. Use the same painted surface, brass frame and straps in landscape. Keep café questions and timing. Use the dedicated centered cover 0.5 s after the roulette for TikTok and its matching JPG for Instagram.
 
-For خمّن اللاعب only, override the standard timers in both formats. Show the first hint at 0 seconds, add the second at 5 and the third at 10. Reveal at 20 seconds. Hold the first hint cover after the Shorts roulette for 1.5 seconds, included in the first five seconds. Keep all earlier hints visible and preserve their original colours.
+For خمّن اللاعب and خمّن النادي, override the standard timers in both formats. Show the first hint at 0 seconds, add the second at 5 and the third at 10. Reveal at 20 seconds. Hold the first hint cover after the Shorts roulette for 1.5 seconds, included in the first five seconds. Keep all earlier hints visible and preserve their original colours.
 
 Hold the completed title and selected roulette board for two seconds each, excluding movement.
 

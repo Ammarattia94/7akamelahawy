@@ -2,8 +2,8 @@
 Use hakam-football-quiz and hakam-football-facts. Write in Egyptian Arabic. Start with a verified answer and a specific explanation. Record sources and exclude reused facts.
 
 For both خمّن اللاعب and خمّن النادي, write three standalone clues.
-1. Difficult. Use an obscure shared fact. Name at least three plausible candidates internally. Never lead with a nickname, kit colour, stadium, signature teammate, record or iconic combination.
+1. Difficult. Use an obscure shared fact. Avoid leading with a nickname, kit colour, stadium, signature teammate, record or iconic combination.
 2. Medium. Add a different fact that narrows the field while leaving a credible alternative.
 3. Decisive. Make the intersection unique without naming the answer or relying on a giveaway.
 
-Check the visible category, title and cover for leaks. Hand clues to the Difficulty Inspector without revealing the key first. On rejection rewrite the earliest weak clue and resubmit all three. Preserve the 5/5/10 timing.
+Work in a single Hakam batch of 21. Prepare spare verified questions alongside the draft. Check title, caption and cover. Apply one targeted correction pass to weak clues or use an unused verified replacement from the same round. Keep a valid easy question if no improvement is available. Never regenerate a full episode for difficulty alone. Maintain the 5/5/10 timing.

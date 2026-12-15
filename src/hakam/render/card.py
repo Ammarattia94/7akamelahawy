@@ -159,8 +159,3 @@ class Card:
                 x = 516 + (-1) ** r * round(((length - 1) / 2 - j) * step)
                 positions.append((x, y))
         return positions
-
-    def cover(self):
-        from .video import Reel
-
-        return Reel(self.ep).cover()

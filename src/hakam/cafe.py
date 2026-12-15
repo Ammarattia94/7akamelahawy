@@ -44,7 +44,7 @@ def stage(m, site, root=ROOT):
     (site / "index.html").write_text("<!doctype html><title>Hakam</title>")
 
 
-def publish_full(m, site, state, playlist):
+def publish_full(m, site, state):
     from .publish.youtube import YouTube
     yt = YouTube(os.environ["YT_CLIENT_ID"], os.environ["YT_CLIENT_SECRET"], os.environ["YT_REFRESH_TOKEN"])
     # Reserve before the network call. A lost response must never cause a second upload.
@@ -62,9 +62,5 @@ def publish_full(m, site, state, playlist):
         st.save(state)
     except Exception:
         logging.exception("Thumbnail failed for %s", vid)
-    try:
-        yt.add_to_playlist(vid, yt.playlist(playlist))
-    except Exception:
-        logging.exception("Playlist failed for %s", vid)
     print(row["permalink"])
     return 0

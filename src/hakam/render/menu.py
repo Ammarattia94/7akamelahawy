@@ -1,13 +1,12 @@
 """The painted menu. Frame numbers here are also the foley cue sheet."""
 
 import hashlib
-import math
 from functools import lru_cache
 
 from PIL import Image, ImageDraw
 
 from .card import BRASS, CREAM, INK, RED, YELLOW
-from .pieces import MENU, TITLE, board, chalk, ease, icon, letters, lettering, tile
+from .pieces import board, chalk, icon, lettering, tile
 from .video import LOGO, paste_c
 
 
@@ -19,10 +18,6 @@ def route(keys, game, episode, landing=30):
     # Reserve the last six frames for the final step, even on the longest route.
     times = [round((landing - 6) * (i / (steps - 1)) ** 1.26) for i in range(steps)] + [landing]
     return tuple((f, (target - steps + i) % n) for i, f in enumerate(times))
-
-
-def row(i):
-    return 589 + 142 * i
 
 
 @lru_cache(2)
@@ -47,21 +42,6 @@ def sign(logo_path=LOGO):
     return im
 
 
-@lru_cache(7)
-def list_layer(items, omit=None):
-    im = sign().copy()
-    d = ImageDraw.Draw(im)
-    for i, (key, title) in enumerate(items):
-        y = row(i)
-        paste_c(im, icon(key).resize((78, 78), Image.Resampling.LANCZOS), 180, y)
-        if i != omit:
-            lettering(im, title, 785, y, MENU, CREAM, 494, True, True)
-        for x in range(248, 785 - min(494, letters(title, MENU, CREAM, True).width) - 18, 18):
-            d.line((x, y + 17, x + 5, y + 16 + i % 2), BRASS, 3)
-        chalk(d, [(119, y + 70), (950, y + 66)], (37, 86, 65), 2, i)
-    return im
-
-
 @lru_cache(1)
 def cursor():
     obj = tile(122, 107, BRASS).copy()
@@ -69,53 +49,3 @@ def cursor():
     d.line((6, 6, 116, 6), YELLOW, 3)
     paste_c(obj, icon("odd", INK), 61, 53, 0.88)
     return obj.rotate(-4, expand=True, resample=Image.Resampling.BICUBIC)
-
-
-def loop(im, y, p, width):
-    pts = []
-    for i in range(1 + round(104 * p)):
-        a = 2 * math.pi * i / 96 - 0.85
-        x = 790 - width / 2 + (width / 2 + 38) * math.cos(a) + 4 * math.sin(3 * a)
-        pts.append((round(x), round(y + 62 * math.sin(a) - 0.028 * (x - 526) + 2 * math.cos(5 * a))))
-    if len(pts) > 1:
-        chalk(ImageDraw.Draw(im), pts, YELLOW, 6)
-
-
-def draw(reel, t):
-    f = round(t * 30)
-    cues = reel.cues
-    end, j = cues[-1]
-    items = tuple(reel.GAMES.items())
-    y = row(j)
-    p = ease((f - end - 14) / 12)
-    im = list_layer(items, j if f >= end else None).copy()
-    if f < end:
-        k = max(i for i, (at, _) in enumerate(cues) if at <= f)
-        a, first = cues[k]
-        b, last = cues[k + 1]
-        u = ease((f - a) / max(1, b - a))
-        if first > last:
-            paste_c(im, cursor(), 891 + 63 * u, row(first), opacity=1 - u)
-            paste_c(im, cursor(), 954 - 63 * u, row(last), opacity=u)
-        else:
-            paste_c(im, cursor(), 891, row(first) + 142 * u)
-        return im
-    dim = ease((f - end) / 6) * 0.59
-    im = Image.blend(im, board(), dim)
-    if p:
-        im = Image.blend(im, board(), ease(p * 2))
-    if p < 1:
-        paste_c(im, cursor(), 891, y + [0, 6, 3, 0][min(f - end, 3)], opacity=1 - ease(p * 2))
-        layer = Image.new("RGBA", (1080, 1920))
-        loop(layer, y, ease((f - end) / 9), min(494, letters(items[j][1], MENU, CREAM, True).width))
-        paste_c(im, layer, 540, 960, opacity=1 - ease(p * 2))
-    if p:
-        paste_c(im, icon(reel.GAME), 173, 340, opacity=p)
-        line = Image.new("RGBA", (1080, 1920))
-        chalk(ImageDraw.Draw(line), [(105, 438), (952, 432)], BRASS, 5)
-        paste_c(im, line, 540, 960, opacity=ease((f - end - 25) / 2))
-    # Render at the destination size once and scale down during the move.
-    g = letters(items[j][1], TITLE, CREAM, True)
-    s = (1 - p) * min(MENU / TITLE, 494 / g.width) + p * min(1, 675 / g.width)
-    paste_c(im, g, 785 + 147 * p - g.width * s / 2, y + (340 - y) * p, s)
-    return im

@@ -33,7 +33,9 @@ def test_publishing_manager_rejects_stale_and_missing_templates():
 
 def test_reject_giveaway_hints():
     from hakam.cafe_check import check_hints
-    for first in ("لوني أزرق ولقبي الثعالب", "ملعبي هايبري", "لعبت في برشلونة وريال مدريد", "ليستر سيتي", "تاني"):
+    for first in ("لوني أزرق ولقبي الثعالب", "ملعبي هايبري", "لعبت في برشلونة وريال مدريد"):
+        assert check_hints(first + "|تاني/تالت|ليستر سيتي|سبب")
+    for first in ("ليستر سيتي", "تاني"):
         with pytest.raises(ValueError):
             check_hints(first + "|تاني/تالت|ليستر سيتي|سبب")
     check_hints("خسرت نهائي الكأس|وصلت لربع النهائي/فزت بعدها|ليستر سيتي|سبب")

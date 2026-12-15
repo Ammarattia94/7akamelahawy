@@ -27,7 +27,7 @@ from zoneinfo import ZoneInfo
 import yaml
 
 from . import state as st
-from .config import OUT_DIR, POOL_PATH, QUEUE_DIR, SITE_DIR, load_config, load_pool
+from .config import ROOT, OUT_DIR, POOL_PATH, QUEUE_DIR, SITE_DIR, load_config, load_pool
 from .episode import EpisodeError, load as load_episode, prepare
 from .pool import refill
 from .tm import Transfermarkt, TransfermarktError
@@ -207,72 +207,13 @@ def warn_queue_empty(state: dict, now: datetime, reason: str) -> None:
     state["warned_empty_at"] = now.isoformat(timespec="seconds")
 
 
-def render_to_site(ep: dict, cfg: dict, reel=None, cover_img=None) -> dict:
-    """Video + cover into site/ (GitHub Pages). «من اللاعب؟» by default; another game passes its reel."""
-    from .render.video import Reel
-    reels = SITE_DIR / "reels"
-    if SITE_DIR.exists():
-        shutil.rmtree(SITE_DIR)
-    reels.mkdir(parents=True)
-    if reel is None:
-        reel = Reel(ep)
-        cover_img = reel.card.cover()
-    video = reel.render(reels / f"{ep['id']}.mp4", progress=lambda i, n: log.info("frame %d/%d", i, n))
-    cover = reels / f"{ep['id']}.jpg"
-    (cover_img if cover_img is not None else reel.cover()).save(cover, quality=92)
-    (SITE_DIR / "index.html").write_text("<!doctype html><title>hakam</title>", encoding="utf-8")
-    return {"video": video.relative_to(SITE_DIR).as_posix(), "cover": cover.relative_to(SITE_DIR).as_posix(),
-            "duration": round(reel.tl.dur, 1)}
-
-
-def game_material(state: dict, cfg: dict) -> tuple[list[dict], list[dict]]:
-    """(library, spare queue) episodes. The spare queue skips the next RESERVE «من اللاعب؟» players."""
-    def read(dirs):
-        out = []
-        for d in dirs:
-            try:
-                out.append({**load_episode(d), "_dir": d.as_posix()})
-            except (OSError, ValueError, KeyError):
-                continue
-        return out
-    lib = read(sorted(LIBRARY_DIR.glob("tm*"))) if LIBRARY_DIR.exists() else []
-    have = {int(e["tm_id"]) for e in lib}
-    spare = [e for e in read(queued(state, cfg)[RESERVE:]) if int(e["tm_id"]) not in have]
-    return lib, spare
-
-
-def build_game(game: str, state: dict, cfg: dict, now: datetime) -> dict | None:
-    """Material, reel, cover and caption for one of the other games; None if there isn't enough."""
-    from . import games
-    lib, spare = game_material(state, cfg)
-    used = games.used_keys(state)
-    rng = random.Random(now.strftime("%Y%m%d%H") + game)
-    g = games.pick(game, lib, rng, used) or games.pick(game, lib + spare, rng, used)
-    if g is None:
-        return None
-    players = games.players_of(game, g)
-    local = now.astimezone(ZoneInfo(cfg["schedule"]["timezone"]))
-    gid = f"{game}-{local:%Y%m%d-%H%M}"
-    reel = games.reel_for(game, g)
-    built = render_to_site({"id": gid}, cfg, reel, reel.cover())
-    title = games.GAMES[game]["title"]
-    return {
-        "id": gid, "tm_id": None, "game": game, "keys": games.keys_of(game, g),
-        "players": [int(p["tm_id"]) for p in players],
-        "name_en": f"{title} " + " / ".join(dict.fromkeys(p["name_en"] for p in players)),
-        "name_ar": " / ".join(dict.fromkeys(p["name_ar"] for p in players)),
-        "club_en": "", "difficulty": "", "photo_verified": True, "clubs": 0, "used_ai": False,
-        "source": f"game:{game}",
-        "from_queue": sorted({f"queue/{Path(p['_dir']).name}" for p in players if "/queue/" in p["_dir"]}),
-        "caption": finish_caption(games.caption(game, g, rng), games.hashtags(game, cfg.get("hashtags", []))), **built,
-    }
-
-
 def cmd_build(args) -> int:
     cfg, state = load_config(), st.load()
     now = datetime.now(timezone.utc)
     OUT_DIR.mkdir(exist_ok=True)
-    if cfg["schedule"].get("format") == "cafe":
+    if cfg["schedule"].get("format") != "cafe":
+        raise ValueError("Hakam only supports the current café release")
+    else:
         from .cafe import select, stage
         slot = open_slot(cfg, now)
         if os.getenv("CAFE_PREVIEW") == "true":
@@ -287,59 +228,6 @@ def cmd_build(args) -> int:
         (OUT_DIR / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False), encoding="utf-8")
         gh_output(skip=False, state_changed=False)
         return 0
-    from .games import game_for
-    from agency_strategy import rotate
-    slot = open_slot(cfg,now) if not args.player and not args.game else None
-    if slot:
-        cfg["schedule"]["games"] = rotate(cfg["schedule"].get("games",{}),slot,slot.date())
-    game = "who" if args.player else (args.game or game_for(cfg, slot))
-    if game != "who":
-        manifest = build_game(game, state, cfg, now)
-        if manifest:
-            (OUT_DIR / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
-            log.info("built %s (%ss)", manifest["name_en"], manifest["duration"])
-            gh_output(skip=False, state_changed=False)
-            return 0
-        log.warning("not enough players for %s yet; posting «من اللاعب؟» instead", game)
-    changed, source = False, "live"
-    queue = [] if args.player else queued(state)
-    if queue:
-        ep, source = load_episode(queue[0]), f"queue/{queue[0].name}"
-    else:
-        try:
-            tm = Transfermarkt()
-            added = 0 if args.player else refill(state, cfg, now, tm)
-            if added:
-                log.info("added %d players to the pool", added)
-            ep, changed = make_episode(state, cfg, now, tm, args.player, OUT_DIR / "episodes")
-        except (EpisodeError, TransfermarktError) as exc:
-            log.warning("no episode: %s", exc)
-            if isinstance(exc, TransfermarktError):
-                warn_queue_empty(state, now, str(exc))
-                changed = True
-            if changed:
-                st.save(state)
-            gh_output(skip=True, state_changed=changed)
-            return 0 if isinstance(exc, TransfermarktError) else 1
-    # Repair a leaked answer before rendering and before any publishing attempt.
-    if any(ep.get(k) and ep[k].casefold() in ep.get("caption","").casefold()
-           for k in ("name_ar","name_en","club_ar","club_en")):
-        ep["caption"]="مين اللاعب؟ اكتب إجابتك قبل الكشف ⚽"
-        log.info("Replaced a spoiler with a neutral quiz prompt")
-    built = render_to_site(ep, cfg)
-    manifest = {
-        "id": ep["id"], "tm_id": ep["tm_id"], "name_en": ep["name_en"], "name_ar": ep["name_ar"],
-        "club_en": ep["club_en"], "difficulty": ep["difficulty"], "photo_verified": ep["photo_verified"],
-        "clubs": len(ep["career"]), "source": source, "used_ai": ep.get("used_ai", False),
-        "caption": finish_caption(ep["caption"], cfg.get("hashtags", [])), **built,
-    }
-    (OUT_DIR / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
-    if changed:
-        st.save(state)
-    log.info("built %s (%s, %d clubs, %ss) from %s", ep["name_en"], ep["difficulty"], len(ep["career"]),
-             built["duration"], source)
-    gh_output(skip=False, state_changed=changed)
-    return 0
 
 
 def cmd_publish(args) -> int:
@@ -347,7 +235,9 @@ def cmd_publish(args) -> int:
     from .publish.instagram import Instagram
     cfg, state = load_config(), st.load()
     m = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
-    if cfg["schedule"].get("format") == "cafe":
+    if cfg["schedule"].get("format") != "cafe":
+        raise ValueError("Hakam only supports the current café release")
+    else:
         from .cafe import select, publish_full
         now = datetime.now(timezone.utc)
         if not is_due(state, cfg, now) or select(open_slot(cfg, now), state) != m:
@@ -356,7 +246,7 @@ def cmd_publish(args) -> int:
         from .publishing_manager import verify_release
         verify_release(m)
         if m["part"] == "Full":
-            return publish_full(m, Path(args.site), state, PLAYLIST)
+            return publish_full(m, Path(args.site), state)
     if st.already_posted(state, m):
         log.warning("%s was already posted; not posting again", m["name_en"])
         return 0
@@ -449,10 +339,6 @@ def youtube_upload(m: dict, video: Path, level: str, state: dict, post: dict | N
                     st.save(state)
                 except Exception as exc:               # noqa: BLE001
                     log.warning("YouTube cover: %s", exc)
-            try:                                     # file it in the page's playlist; never fails the post
-                yt.add_to_playlist(vid, yt.playlist(PLAYLIST, PLAYLIST_ABOUT))
-            except Exception as exc:                 # noqa: BLE001 - e.g. the old upload-only login
-                log.warning("YouTube playlist: %s", exc)
             return f"▶️ YouTube: {YouTube.link(vid)}"
         except Exception as exc:                     # noqa: BLE001 - reported, never fatal
             log.warning("YouTube upload attempt %d failed: %s", attempt, exc)
@@ -460,11 +346,6 @@ def youtube_upload(m: dict, video: Path, level: str, state: dict, post: dict | N
             if "login failed" in err:
                 break
     return f"⚠️ YouTube upload failed: {err[:250]}"
-
-
-PLAYLIST = "حكم القهاوي"
-PLAYLIST_ABOUT = ("تحديات كورة يومية من القهوة ☕⚽ من اللاعب؟ أغلى ولا أرخص؟ مين الغريب؟ خمّن النادي؟ صح ولا غلط؟ "
-                  "جاوب في الكومنتس 👇")
 
 
 def cmd_youtube_latest(args) -> int:
@@ -479,10 +360,25 @@ def cmd_youtube_latest(args) -> int:
     if not post or post.get("youtube"):
         print("nothing to do: the latest post is already on YouTube" if post else "no posts yet")
         return 0
+    if post.get("game") != "cafe" or not post.get("part", "").startswith("Short-"):
+        raise ValueError("Cannot retry a retired Hakam format")
+    from .publishing_manager import verify_release
+    matches = []
+    for path in (ROOT / "cafe").glob("*/release.json"):
+        release = json.loads(path.read_text(encoding="utf8"))
+        if post["id"] == "cafe-" + release["episode"] + "-" + post["part"]:
+            matches.append(release["items"][post["part"]])
+    if len(matches) != 1 or matches[0]["mp4"] != post.get("video_hash"):
+        raise ValueError("Retry requires the exact posted cut")
+    verify_release({"part": post["part"], "assets": matches[0]})
     OUT_DIR.mkdir(exist_ok=True)
     video = OUT_DIR / f"{post['id']}.mp4"
     r = httpx.get(f"{args.base_url.rstrip('/')}/reels/{post['id']}.mp4", timeout=120, follow_redirects=True)
-    r.raise_for_status(); video.write_bytes(r.content)
+    r.raise_for_status()
+    from hashlib import sha256
+    if sha256(r.content).hexdigest() != post["video_hash"]:
+        raise ValueError("Downloaded video differs from posted cut")
+    video.write_bytes(r.content)
     ig = Instagram(os.environ["IG_USER_ID"], os.environ["IG_ACCESS_TOKEN"], os.environ.get("IG_API_VERSION", ""))
     caption = ig._call("GET", post["media_id"], fields="caption").get("caption", "")
     level = {"easy": "سهل", "medium": "متوسط", "hard": "صعب"}.get(post.get("difficulty"), "")
@@ -490,29 +386,6 @@ def cmd_youtube_latest(args) -> int:
                           video, level, state, post)
     print(line)
     return 0 if post.get("youtube") else 1
-
-
-def cmd_preview(args) -> int:
-    from .render.video import Reel
-    cfg = load_config()
-    tm = Transfermarkt()
-    out = OUT_DIR / "preview"
-    for pid in args.players:
-        try:
-            ep = prepare(int(pid), out / f"tm{pid}", cfg, tm, write_text=not args.no_text)
-        except (EpisodeError, TransfermarktError) as exc:
-            print(f"✗ {pid}: {exc}")
-            continue
-        ep.setdefault("name_ar", ep["name_en"]); ep.setdefault("club_ar", ep["club_en"])
-        reel = Reel(ep)
-        reel.card.cover().save(out / f"tm{pid}" / "cover.jpg", quality=92)
-        if not args.cover_only:
-            reel.render(out / f"tm{pid}" / "reel.mp4")
-        print(f"✓ {ep['name_en']} · {ep['difficulty']} · {len(ep['career'])} clubs · photo verified={ep['photo_verified']}"
-              f" -> {out / f'tm{pid}'}")
-        if ep.get("caption"):
-            print("   " + ep["caption"].replace("\n", "\n   "))
-    return 0
 
 
 def cmd_prepare(args) -> int:
@@ -612,9 +485,6 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument("--game", choices=["who", "duel", "odd", "club", "tf"]); b.set_defaults(f=cmd_build)
     p = sub.add_parser("publish"); p.add_argument("--manifest", required=True); p.add_argument("--base-url", required=True)
     p.add_argument("--site", default=str(SITE_DIR)); p.set_defaults(f=cmd_publish)
-    v = sub.add_parser("preview"); v.add_argument("players", nargs="+")
-    v.add_argument("--cover-only", action="store_true"); v.add_argument("--no-text", action="store_true")
-    v.set_defaults(f=cmd_preview)
     q = sub.add_parser("prepare"); q.add_argument("--count", type=int, default=7); q.set_defaults(f=cmd_prepare)
     a = sub.add_parser("pool-add"); a.add_argument("names", nargs="+"); a.set_defaults(f=cmd_pool_add)
     r = sub.add_parser("pool-refill"); r.set_defaults(f=cmd_pool_refill)

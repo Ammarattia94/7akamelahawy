@@ -36,10 +36,12 @@ def test_long_once(tmp_path,monkeypatch):
     for k in ("YT_CLIENT_ID","YT_CLIENT_SECRET","YT_REFRESH_TOKEN"):
         monkeypatch.setenv(k,"test")
     monkeypatch.setattr(state,"save",lambda s: None)
-    cafe.publish_full(item,tmp_path,history,"quiz")
+    cafe.publish_full(item,tmp_path,history)
     assert history["posts"][0]["youtube"]=="video"
     assert cafe.select(at(13),history) is None
     client.upload_short.assert_called_once()
+    client.playlist.assert_not_called()
+    client.add_to_playlist.assert_not_called()
 
 def test_launch_cap(tmp_path,monkeypatch):
     class Time(datetime):
@@ -60,3 +62,5 @@ def test_launch_cap(tmp_path,monkeypatch):
     youtube_upload(m,tmp_path/m["video"],"",history)
     assert history["posts"][-1]["youtube"]=="new"
     client.upload_short.assert_called_once()
+    client.playlist.assert_not_called()
+    client.add_to_playlist.assert_not_called()

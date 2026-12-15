@@ -306,20 +306,6 @@ def caption(game: str, g, rng: random.Random) -> str:
     return text
 
 
-def reel_for(game: str, g):
-    if game == "duel":
-        from .render.duel import DuelReel
-        return DuelReel(*g)
-    if game == "odd":
-        from .render.odd import OddReel
-        return OddReel(g)
-    if game == "club":
-        from .render.club import ClubReel
-        return ClubReel(g)
-    from .render.truefalse import TrueFalseReel
-    return TrueFalseReel(g)
-
-
 def players_of(game: str, g) -> list[dict]:
     if game == "duel":
         return list(g)

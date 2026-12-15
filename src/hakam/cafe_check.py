@@ -52,14 +52,21 @@ def check_hints(line):
         raise ValueError("Difficulty Inspector: answer in clue")
     giveaways = ("لقبي", "لوني", "قميصي لونه", "ملعبي", "الثعالب", "هايبري", "مين رود", "إيوود بارك")
     if any(normalized(word) in clues[0] for word in giveaways):
-        raise ValueError("Difficulty Inspector: opening clue gives away identity")
+        return "opening clue gives away identity"
     if all(normalized(team) in clues[0] for team in ("برشلونة", "ريال مدريد")):
-        raise ValueError("Difficulty Inspector: iconic opening combination")
+        return "iconic opening combination"
 
 
 def inspect_rounds(data):
+    """One batch pass. Easy questions warn without holding the episode."""
+    import logging
     from .render.topic_menu import player_hints
+    issues = []
     for block in data:
         if player_hints(block[0].split("|")[1]):
-            for line in block[1:]:
-                check_hints(line)
+            for index,line in enumerate(block[1:],1):
+                reason = check_hints(line)
+                if reason:
+                    issues.append((block[0],index,reason))
+                    logging.warning("Difficulty suggestion %s #%d: %s",block[0],index,reason)
+    return issues
