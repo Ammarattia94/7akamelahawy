@@ -118,12 +118,10 @@ for ri,block in enumerate(data):
    fx(snd.tick(sec<4),.28)
    for half in range(2):
     a=m.copy()
-    if hints:
-     tm.hint_pipeline(a,seconds-sec+half/2,gold,cream)
-    else:
-     rect(a,(160,568,1058,586),'#03271d',9)
-     rect(a,(160,568,160+int(898*(sec-half/2)/seconds),586),gold if sec>3 else '#fc7549',9)
-     txt(a,1110,577,ar(sec),47,cream)
+    rect(a,(160,568,1058,586),'#03271d',9)
+    rect(a,(160,568,160+int(898*(sec-half/2)/seconds),586),gold if sec>3 else '#fc7549',9)
+    txt(a,1110,577,ar(sec),47,cream)
+    if hints:tm.hint_marks(a,160,577,898,sec-half/2)
     F.shot(a,.5)
     if num==1 and sec==seconds and half==0:a.save(folder/'question.jpg')
   assert round(F.frames)-first==seconds*30

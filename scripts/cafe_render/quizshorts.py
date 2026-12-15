@@ -3,7 +3,7 @@ from hakam.render.foley import SR
 from PIL import ImageFilter
 folder=WORK
 from hakam.render.pieces import board
-from hakam.render.topic_menu import social_cover, player_hints, HINT_SECONDS, hint_pipeline
+from hakam.render.topic_menu import social_cover, player_hints, HINT_SECONDS, hint_marks
 bg=board().convert('RGB').resize((720,1280),R)
 green='#042e22';gold='#ffce68';white='#fff2ca'
 from hakam.render.topic_menu import safe_text
@@ -31,7 +31,8 @@ for n,(ri,qi) in enumerate(choices,1):
  if hints and len(opts)!=2:raise ValueError("Expected three player hints")
  cover=social_cover(cat,q,hints)
  cover.save(folder/f'Short-{n}.jpg',quality=96)
- hold(cover,10)
+ cover_frames=15 if hints else 10
+ hold(cover,cover_frames)
  def add_card(i,op,at):
   y=599+i*(92 if len(opts)==4 else 130)
   rect(m,(88,y-35,632,y+35),white,14,gold)
@@ -42,20 +43,18 @@ for n,(ri,qi) in enumerate(choices,1):
   for i,op in enumerate(opts):
    add_card(i,op,1.8+i*4/len(opts))
    hold(m,int(40/len(opts)))
- # The cover already shows hint one, so its second counts.
+ # The cover already shows hint one, so its full duration counts.
  seconds=sum(HINT_SECONDS) if hints else 15
  start=0 if hints else 5.8
- for j in range(10 if hints else 0,seconds*10):
+ for j in range(cover_frames if hints else 0,seconds*10):
   if hints:
    for i,op in enumerate(opts):
     if j==10*sum(HINT_SECONDS[:i+1]):add_card(i,op,j/10)
   a=m.copy()
   if j%10==0:fx.put(fx.tick(),start+j/10,.23)
-  if hints:
-   hint_pipeline(a,j/10,gold,white)
-  else:
-   txt(a,360,983,str(seconds-j//10).translate(str.maketrans("0123456789","٠١٢٣٤٥٦٧٨٩")),62,gold)
-   rect(a,(97,1014,97+int(526*(1-j/(seconds*10))),1025),gold,6)
+  txt(a,360,983,str(seconds-j//10).translate(str.maketrans("0123456789","٠١٢٣٤٥٦٧٨٩")),62,gold)
+  rect(a,(97,1014,97+int(526*(1-j/(seconds*10))),1025),gold,6)
+  if hints:hint_marks(a,97,1019,526,seconds-j/10)
   hold(a,1)
  fx.put(fx.whistle(.17),start+seconds,.28);fx.put(fx.glass(),start+seconds+.3,.42)
  rect(m,(74,552,646,1016),green,21,gold)

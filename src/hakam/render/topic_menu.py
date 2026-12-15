@@ -106,8 +106,6 @@ def social_cover(topic, prompt, hints=False):
         lettering(m,line,540,1050+110*i-55*(len(lines)-1),76,CREAM,795,True)
     lettering(m,"معاك ٢٠ ثانية" if hints else "معاك ١٥ ثانية",540,1280,59,YELLOW,760,True)
     result = m.convert("RGB").resize((720,1280),Image.Resampling.LANCZOS)
-    if hints:
-        hint_pipeline(result,0,"#ffce68","#fff2ca")
     return result
 
 
@@ -127,25 +125,14 @@ def safe_text(im,x,y,s,n,c,limit=1100,font=None):
     raise ValueError(f"Reflow text before rendering: {s}")
 
 
-def hint_pipeline(im, elapsed, gold, cream):
-    """Read right to left. Show seconds remaining to each upcoming event."""
-    portrait = im.height > im.width
-    x0, x1, y, size = (88,632,984,27) if portrait else (157,1123,580,33)
+def hint_marks(im, x, y, width, remaining):
+    """Two short dashes on the original shrinking bar, one per upcoming hint."""
     draw = ImageDraw.Draw(im)
-    width = x1-x0
     total = sum(HINT_SECONDS)
-    digits = str.maketrans("0123456789","٠١٢٣٤٥٦٧٨٩")
-    left = 0
-    for span,label in zip(HINT_SECONDS,("تلميح ٢","تلميح ٣","الإجابة")):
-        end = left+span
-        r = round(x1-width*left/total)-4
-        l = round(x1-width*end/total)+4
-        draw.rounded_rectangle((l,y,r,y+12),5,fill="#03271d",outline=gold,width=2)
-        progress = min(1,max(0,(elapsed-left)/span))
-        if progress:
-            draw.rounded_rectangle((round(r-(r-l)*progress),y,r,y+12),5,fill=gold)
-        safe_text(im,(l+r)//2,y-56,label,size,cream,r-l)
-        count = math.ceil(end-elapsed)
-        text = (str(count).translate(digits)+" ث") if count>0 else "تم"
-        safe_text(im,(l+r)//2,y-21,text,size,gold,r-l)
-        left = end
+    half = round(width * .014)
+    for n in (1, 2):
+        at = total - sum(HINT_SECONDS[:n])
+        if remaining > at:
+            mid = x + round(width * at / total)
+            end = min(mid + half, x + int(width * remaining / total) - 1)
+            draw.line((mid-half, y, end, y), fill="#03271d", width=3)
