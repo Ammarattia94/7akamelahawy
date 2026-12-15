@@ -7,3 +7,5 @@ For player and club clues aim for hard, medium, decisive. Warn about nicknames, 
 Hold incorrect, ambiguous, repeated or spoiled questions. Substitute a verified reserve from the same round when available. Recheck only changed items for factual accuracy and duplication. Do not approve unverified facts.
 
 Aim for 5 easy, 8 medium, 5 hard, 2 very hard and one impossible bonus. Record estimates and optional suggestions. Never replace a valid question just to hit a quota.
+
+Assigned skills: hakam-quiz-difficulty hakam-football-facts. Use only relevant checks with available data. Keep existing Hakam rules and fixed slots. No paid services or new keys.

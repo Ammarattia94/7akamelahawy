@@ -57,6 +57,20 @@ def summarize(rows):
                 direction=('Test one more specific opening question against the same platform and age median. Keep the layout fixed.'
                            if baselines else 'Insufficient comparable data. Keep a balanced mix.'))
 
+def skill_guidance(*roles):
+    instructions=[]
+    for role in roles:
+        text=(ROOT/'agents'/(role+'.md')).read_text('utf8')
+        instructions.extend(role+" "+x for x in text.splitlines() if x.startswith('Assigned skills:'))
+    culture=Path.home()/'.codex/skills/hakam-egyptian-culture/SKILL.md'
+    return ("Lead wording check for every question and hint: "+
+            (culture.read_text('utf8') if culture.exists() else 'Natural Egyptian café Arabic, precise football facts.')+
+            "\nHakam advisory skills by role:\n"+"\n".join(instructions)+
+            "\nRead relevant local SKILL.md files under "+str(ROOT/'.agents/skills')+
+            " when available. Only public search and supplied data. No external scripts, setup, paid services, keys, logins or publishing. "
+            "Keep the existing format. Use complementary title and thumbnail wording and a short mobile hook. "
+            "Only suggest posting time tests with enough comparable observations. Never change slots.")
+
 def history():
     rows=[]
     for p in previous():
@@ -85,6 +99,7 @@ For rounds 1,3,5 answer must equal one choice exactly. For 2 and 4 use first clu
     from hakam_review import APPROVED
     spec=spec.replace("APPROVED",", ".join(APPROVED))
     spec+="\nAvoid these recent players "+json.dumps(blocked,ensure_ascii=False)+"\nEarlier material to exclude:\n"+"\n".join(history()[-600:])
+    spec+="\n"+skill_guidance("researcher","question-writer","creative-director","performance-analyst","22-publishing-manager")
     spec+="\nPerformance "+json.dumps(perf,ensure_ascii=False)+"\n"+repair
     def obj(**props):
         return dict(type="object",properties=props,required=list(props),additionalProperties=False)

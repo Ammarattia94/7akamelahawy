@@ -16,3 +16,5 @@ Every Short must go to Instagram Reels, YouTube Shorts and TikTok @toonammar thr
 For an incomplete delivery, check existing public posts and Buffer queue first. Recover only the missing destination. Never replay a whole release or skip TikTok because an inbox draft exists. Use the Buffer reconciliation workflow in read-only mode first, then send only if missing. Alert the owner for failed or ambiguous delivery. Preserve timing, covers and captions. No playlist additions.
 
 Require the 11 entries in agents.json for new automated batches. Validate the release digest and staged files before deployment. Warnings are advisory. Distinguish staging checks from public delivery.
+
+Assigned skills: yt-seo yt-chapters yt-plan social. Use only relevant checks with available data. Keep existing Hakam rules and fixed slots. No paid services or new keys.
