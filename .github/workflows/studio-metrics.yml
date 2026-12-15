@@ -1,6 +1,11 @@
 name: Ammar Studio metrics
 on:
   workflow_dispatch:
+    inputs:
+      tiktok:
+        type: boolean
+        default: false
+        description: Read shared TikTok metrics
 permissions:
   contents: read
 concurrency:
@@ -19,6 +24,7 @@ jobs:
       - run: python3 scripts/studio_metrics.py
         env:
           PYTHONPATH: src
+          BUFFER_API_KEY: ${{ inputs.tiktok && secrets.BUFFER_API_KEY || '' }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_API_VERSION: ${{ vars.IG_API_VERSION }}

@@ -57,6 +57,24 @@ def ig(k):
             result[name+'N']=len(vals)
         return result
 
+def tiktok():
+    from buffer_tiktok import connection,graphql
+    org,ch=connection()
+    query="""{posts(first:25,input:{organizationId:%s filter:{channelIds:[%s] status:[sent]}}){
+      edges{node{text dueAt metrics{type value} metricsUpdatedAt}}}}"""%(json.dumps(org),json.dumps(ch))
+    try:
+        rows=graphql(query)['posts']['edges']
+    except RuntimeError:
+        rows=graphql(query.replace('metrics{type value} metricsUpdatedAt',''))['posts']['edges']
+    items=[]
+    for row in rows:
+        node=row['node']
+        values={x['type']:x['value'] for x in node.get('metrics') or []}
+        items.append(dict(title=(node.get('text') or '').split('\n')[0][:100],at=node.get('dueAt'),
+                          updated=node.get('metricsUpdatedAt'),views=values.get('views'),likes=values.get('reactions',values.get('likes')),
+                          comments=values.get('comments'),shares=values.get('shares')))
+    return dict(updated=now(),recent=items)
+
 def fetch(pair):
     k,platform=pair
     try:return (yt if platform=='yt' else ig)(k)
@@ -74,5 +92,8 @@ if __name__=='__main__':
         left,right=[result[k].get(platform,{}) for k in result]
         if left and right and left['name']==right['name'] and left.get('id')==right.get('id'):
             raise RuntimeError('Duplicate linked account')
+    if os.getenv('BUFFER_API_KEY'):
+        try:result['tt']=tiktok()
+        except Exception as exc:print('TikTok unavailable',type(exc).__name__)
     raw=SealedBox(PublicKey(bytes.fromhex(KEY))).encrypt(json.dumps(result,ensure_ascii=False).encode())
     for i in range(0,len(raw),1400):print('STUDIOSEALED',i,base64.b64encode(raw[i:i+1400]).decode())
