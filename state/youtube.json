@@ -1,14 +1,131 @@
 {
- "updated": "2026-12-15T12:15:53+00:00",
+ "updated": "2026-12-15T21:22:48+00:00",
  "channel": "حكاوي عمار | Ammar's Tales",
- "subscribers": 13,
- "views": 12990,
- "videos": 16,
+ "subscribers": 14,
+ "views": 15507,
+ "videos": 20,
  "playlists": [
   {
    "title": "حكم القهاوي",
-   "videos": 2,
+   "videos": 5,
    "id": "PLR4PTSwtz50A"
   }
- ]
+ ],
+ "metrics": {
+  "F_DbTliFv_A": {
+   "viewCount": 108,
+   "likeCount": 1,
+   "commentCount": 0
+  },
+  "qjQK5i5UUL4": {
+   "viewCount": 581,
+   "likeCount": 3,
+   "commentCount": 0
+  },
+  "TWqoLijCq0A": {
+   "viewCount": 818,
+   "likeCount": 4,
+   "commentCount": 1
+  },
+  "v6ggoQxPppk": {
+   "viewCount": 776,
+   "likeCount": 1,
+   "commentCount": 1
+  },
+  "2ddK08JE72Q": {
+   "viewCount": 1,
+   "likeCount": 0,
+   "commentCount": 0
+  },
+  "430w1HNv6BU": {
+   "viewCount": 1045,
+   "likeCount": 8,
+   "commentCount": 0
+  },
+  "sepw_qmdPXA": {
+   "viewCount": 990,
+   "likeCount": 4,
+   "commentCount": 0
+  },
+  "VrXf1DVuEf0": {
+   "viewCount": 127,
+   "likeCount": 3,
+   "commentCount": 0
+  },
+  "o44SxQOxLHA": {
+   "viewCount": 1106,
+   "likeCount": 3,
+   "commentCount": 0
+  },
+  "YTuUESCgT1U": {
+   "viewCount": 4,
+   "likeCount": 2,
+   "commentCount": 0
+  },
+  "9x6x_7Mx6Rs": {
+   "viewCount": 907,
+   "likeCount": 3,
+   "commentCount": 1
+  },
+  "dONkEVV8YUE": {
+   "viewCount": 1755,
+   "likeCount": 6,
+   "commentCount": 0
+  },
+  "in9MYp73Wjc": {
+   "viewCount": 1413,
+   "likeCount": 8,
+   "commentCount": 0
+  },
+  "PxP-ZC9fgUA": {
+   "viewCount": 1075,
+   "likeCount": 2,
+   "commentCount": 0
+  },
+  "di75UJ0Ga4A": {
+   "viewCount": 700,
+   "likeCount": 5,
+   "commentCount": 0
+  },
+  "Ra2c72mTEUM": {
+   "viewCount": 1214,
+   "likeCount": 6,
+   "commentCount": 5
+  },
+  "m6-Ill1O-CA": {
+   "viewCount": 884,
+   "likeCount": 8,
+   "commentCount": 0
+  },
+  "l9STvrqnJNs": {
+   "viewCount": 15,
+   "likeCount": 1,
+   "commentCount": 0
+  },
+  "7-TD_QSmBNw": {
+   "viewCount": 559,
+   "likeCount": 22,
+   "commentCount": 0
+  },
+  "gMfhD0VuWg0": {
+   "viewCount": 450,
+   "likeCount": 3,
+   "commentCount": 0
+  },
+  "OYf9zEBLKt4": {
+   "viewCount": 879,
+   "likeCount": 3,
+   "commentCount": 0
+  },
+  "4hN_FUC6pSI": {
+   "viewCount": 74,
+   "likeCount": 2,
+   "commentCount": 1
+  },
+  "3YTMBND_U3U": {
+   "viewCount": 26,
+   "likeCount": 2,
+   "commentCount": 0
+  }
+ }
 }
