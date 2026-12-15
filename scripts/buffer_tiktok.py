@@ -91,7 +91,7 @@ def deliver(video, caption, offset):
     }}""" % (json.dumps(channel), json.dumps(caption,ensure_ascii=False),json.dumps(asset["id"]),frame)
     result = graphql(mutation)["createPost"]
     if not result.get("post"):
-        raise RuntimeError("Buffer did not accept the video. Check the channel before retrying.")
+        raise RuntimeError(str(result.get("message","Review Buffer before retrying"))[:200])
     print("Buffer submission",result["post"]["id"],result["post"]["status"])
     return result["post"]
 
