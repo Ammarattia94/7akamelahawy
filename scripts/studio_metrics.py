@@ -56,15 +56,19 @@ def ig(k):
             result[name]=sum(vals) if vals else None
             result[name+'N']=len(vals)
         result['recent']=[]
+        insights=True
         for item in items:
             if item.get('media_type')!='VIDEO':continue
             row=dict(at=item.get('timestamp'),title=(item.get('caption') or 'Reel').splitlines()[0][:135],url=item.get('permalink'),likes=item.get('like_count'))
             result['recent'].append(row)
+            if len(result['recent'])>5:
+                result['recent'].pop()
+                break
+            if not insights:continue
             try:
                 info=c.get(url.rsplit('/',1)[0]+'/'+item['id']+'/insights',params=dict(access_token=tok,metric='views')).raise_for_status().json()
                 row['views']=info['data'][0]['values'][0]['value']
-            except Exception:break
-            if len(result['recent'])>=5:break
+            except Exception:insights=False
         return result
 
 def tiktok():
