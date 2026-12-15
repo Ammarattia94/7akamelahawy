@@ -1,0 +1,75 @@
+{
+ "id": "tm160438",
+ "tm_id": 160438,
+ "name_en": "Mohamed Elneny",
+ "club_en": "Levadiakos",
+ "club_id": 2672,
+ "joined": "2026-09-29",
+ "position_en": "Defensive Midfield",
+ "position_ar": "وسط دفاعي",
+ "nation_en": "Egypt",
+ "flag": "flag.png",
+ "market_value": "€800.0K",
+ "market_value_ar": "٨٠٠ ألف يورو",
+ "peak_value_eur": 8000000.0,
+ "difficulty": "easy",
+ "career": [
+  {
+   "club_id": 3369,
+   "club": "El Mokawloon",
+   "year": 2008,
+   "loan": false,
+   "crest": "assets/crests/3369.png"
+  },
+  {
+   "club_id": 26,
+   "club": "Basel",
+   "year": 2013,
+   "loan": false,
+   "crest": "assets/crests/26.png"
+  },
+  {
+   "club_id": 11,
+   "club": "Arsenal",
+   "year": 2016,
+   "loan": false,
+   "crest": "assets/crests/11.png"
+  },
+  {
+   "club_id": 114,
+   "club": "Beşiktaş",
+   "year": 2019,
+   "loan": true,
+   "crest": "assets/crests/114.png"
+  },
+  {
+   "club_id": 2524,
+   "club": "Al-Jazira",
+   "year": 2024,
+   "loan": false,
+   "crest": "assets/crests/2524.png"
+  },
+  {
+   "club_id": 2672,
+   "club": "Levadiakos",
+   "year": 2026,
+   "loan": false,
+   "crest": "assets/crests/2672.png"
+  }
+ ],
+ "photo": "photo.jpg",
+ "photo_uploaded": "2023-04-28T13:22:43+00:00",
+ "photo_verified": false,
+ "last_move": {
+  "date": "29/09/2026",
+  "fee": "-",
+  "from": "Without Club",
+  "to": "Levadiakos"
+ },
+ "source": "https://www.transfermarkt.com/x/profil/spieler/160438",
+ "prepared_at": "2026-12-15T08:05:21+00:00",
+ "name_ar": "محمد النني",
+ "club_ar": "ليفادياكوس",
+ "caption": "ده لاعب المفروض كل محبّ كورة مصري يعرفه 🤔\nمشواره فيه نادي من أكبر أندية العالم وكمان رحلات مش متوقعة!\nشايف الأندية دي؟ قولنا مين هو في الكومنتس قبل ما تشوف الكشف 👇",
+ "used_ai": true
+}
