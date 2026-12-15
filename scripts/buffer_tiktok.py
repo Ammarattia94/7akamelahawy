@@ -51,5 +51,94 @@ def connection():
     return org, matches[0]["id"]
 
 
-if __name__ == "__main__":
-    connection()
+import base64
+import hashlib
+import sys
+from pathlib import Path
+
+
+def new_post(before, after, brand):
+    seen = {p["id"] for p in before}
+    rows = [p for p in after if p["id"] not in seen and p.get("media_id")
+            and not p.get("unconfirmed") and
+            ((brand == "hakam" and p.get("game") == "cafe" and p.get("part", "").startswith("Short-"))
+             or (brand == "toon" and p.get("kind") == "film"))]
+    if len(rows) > 1:
+        raise RuntimeError("Multiple new posts. Check the queue before sending.")
+    return rows[0] if rows else None
+
+
+def deliver(video, caption, offset):
+    if not caption.strip() or len(caption)>2200 or not 0 < len(video) <= 100*1024*1024:
+        raise ValueError("Review caption or video size before TikTok delivery")
+    if offset is not None and offset < 0:
+        raise ValueError("Invalid cover time")
+    org, channel = connection()
+    def enc(value):
+        return base64.b64encode(value.encode()).decode()
+    asset = request("https://uploads.buffer.com/uploads", video, {
+        "Tus-Resumable":"1.0.0", "Content-Type":"application/offset+octet-stream",
+        "Upload-Length":str(len(video)),
+        "Upload-Metadata":f"filename {enc('quiz-or-film.mp4')},organizationId {enc(org)}"})
+    if asset.get("status") != "ready" or asset.get("type") != "video":
+        raise RuntimeError("Buffer video not ready")
+    frame = "" if offset is None else "metadata:{thumbnailOffset:%d}" % offset
+    mutation = """mutation {createPost(input:{
+        channelId:%s text:%s schedulingType:automatic mode:shareNow
+        assets:[{video:{id:%s %s}}]}) {
+        ... on PostActionSuccess {post {id status}}
+        ... on MutationError {message}
+    }}""" % (json.dumps(channel), json.dumps(caption,ensure_ascii=False),json.dumps(asset["id"]),frame)
+    result = graphql(mutation)["createPost"]
+    if not result.get("post"):
+        raise RuntimeError("Buffer did not accept the video. Check the channel before retrying.")
+    print("Buffer submission",result["post"]["id"],result["post"]["status"])
+    return result["post"]
+
+
+def read(path):
+    return Path(path).read_text(encoding="utf-8-sig")
+
+
+def forward(brand):
+    if brand not in ("hakam","toon"):
+        raise ValueError("Unknown publisher")
+    root = Path("toon" if brand=="toon" else ".")
+    before = json.loads(read(Path(os.environ["RUNNER_TEMP"])/"before-tiktok.json"))["posts"]
+    row = new_post(before,json.loads(read(root/"state/posted.json"))["posts"],brand)
+    if not row:
+        print("No new eligible Short or film")
+        return
+    if brand=="hakam":
+        m = json.loads(read("out/manifest.json"))
+        if row["id"]!=m["id"] or row["part"]!=m["part"]:
+            raise ValueError("Release mismatch")
+        item = m["assets"]
+        video = (Path("site")/m["video"]).read_bytes()
+        if hashlib.sha256(video).hexdigest()!=row["video_hash"] or row["video_hash"]!=item["mp4"]:
+            raise ValueError("Video hash mismatch")
+        return deliver(video,item.get("tiktok_caption") or item["caption"],item["video_cover_timestamp_ms"])
+    slug = row["id"]
+    if not re.fullmatch("[A-Za-z0-9_-]+",slug):
+        raise ValueError("Unexpected film ID")
+    folder = root/"posts"/slug
+    caption = read(folder/("tiktok.txt" if (folder/"tiktok.txt").exists() else "instagram.txt")).strip()
+    metadata = json.loads(read(folder/"youtube.json"))
+    offset = round(float(metadata["cover_t"])*1000) if "cover_t" in metadata else None
+    with urlopen("https://api.github.com/repos/Ammarattia94/toonammar/releases/tags/"+slug,timeout=30) as response:
+        release = json.load(response)
+    asset = next(a for a in release["assets"] if a["name"].endswith(".mp4"))
+    if asset["size"] > 100*1024*1024:
+        raise ValueError("Large film requires resumable upload")
+    with urlopen(asset["browser_download_url"],timeout=90) as response:
+        video = response.read(100*1024*1024+1)
+    if len(video)!=asset["size"]:
+        raise RuntimeError("Incomplete film download")
+    return deliver(video,caption,offset)
+
+
+if __name__=="__main__":
+    if len(sys.argv)==1:
+        connection()
+    else:
+        forward(sys.argv[1])

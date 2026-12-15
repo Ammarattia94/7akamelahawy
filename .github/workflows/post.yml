@@ -202,6 +202,8 @@ jobs:
       # This step is never repeated inside a run. scripts/publish_guard.py runs the bot's publish command and
       # watches its calls to Instagram: if the run fails after Instagram was asked to publish, the reel is written
       # to state/posted.json at once, so no retry and no scheduled run can send it a second time.
+      - name: Remember existing posts to prevent TikTok backfill
+        run: cp state/posted.json "$RUNNER_TEMP/before-tiktok.json"
       - name: Publish to Instagram
         id: publish
         env:
@@ -217,6 +219,16 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: python scripts/publish_guard.py --manifest out/manifest.json --base-url "${{ needs.deploy.outputs.page_url }}" --site site
+      - name: Forward only the newly published video to 7akawy Ammar TikTok
+        if: success() && github.ref == 'refs/heads/main' && github.run_attempt == '1'
+        continue-on-error: true
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          if ! python scripts/buffer_tiktok.py hakam; then
+            echo "::warning::TikTok delivery unconfirmed. Check Buffer before retrying."
+            exit 1
+          fi
       - name: Posted after earlier failures? Say so and forget them
         env:
           NEEDS: ${{ toJSON(needs) }}

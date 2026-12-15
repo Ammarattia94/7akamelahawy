@@ -51,6 +51,8 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
+      - name: Remember existing posts to prevent TikTok backfill
+        run: cp toon/state/posted.json "$RUNNER_TEMP/before-tiktok.json"
       - name: Post
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
@@ -79,3 +81,13 @@ jobs:
           curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
             --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
             --data-urlencode "text=⚠️ Toon Ammar daily post failed. The watcher tries again in about 30 minutes (a film is never posted twice). ${URL}" >/dev/null || true
+      - name: Forward only the newly published video to 7akawy Ammar TikTok
+        if: success() && github.ref == 'refs/heads/main' && github.run_attempt == '1'
+        continue-on-error: true
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          if ! python scripts/buffer_tiktok.py toon; then
+            echo "::warning::TikTok delivery unconfirmed. Check Buffer before retrying."
+            exit 1
+          fi
