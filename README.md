@@ -1,6 +1,12 @@
-# حكم القهاوي bot
+# حكم القهاوي
+Read DESIGN.md for the daily episode and category Shorts. The rules below document existing jobs and their limits.
 
-Posts a football quiz reel to Instagram and YouTube Shorts five times a day, a different game in each slot (Cairo time), fully automatically and for free:
+## Current scheduled jobs
+
+The daily café release is selected from `cafe/YYYY-MM-DD/release.json` using Cairo time. The 13:00 full episode is YouTube only. The 15:00, 17:00, 19:00 and 22:00 challenges go to Instagram and YouTube. On 15 December 2026 only, allow one extra Short for the earlier player post. A missing date skips publication. Check the rendered media and quiz, then package the next date with a unique episode ID and SHA-256 hashes. Never retry an unconfirmed upload without checking the channel.
+
+## Legacy player reference (inactive)
+The original Instagram queue has five Cairo slots. YouTube takes up to four Shorts per day, or one on Fridays after weekly priority clears. The configured grace period is two hours and minimum separation is 90 minutes. These limits do not establish a schedule for the new format.
 
 | slot | game | file |
 |---|---|---|
@@ -14,15 +20,10 @@ The line-up is `schedule.games` in `config.yaml`. The other games use players al
 
 **Two halves**, because Transfermarkt answers home connections but blocks GitHub's servers:
 - **This PC** (Windows scheduled task `hakam-bot queue`, every 6 hours and at logon) fetches players from Transfermarkt, writes the text, and pushes ready episodes to `queue/`. It keeps 20 ready.
-- **GitHub Actions** renders the next queued episode and posts it at each slot. A watcher workflow (`watch.yml`) stays awake and starts the post run on time, because GitHub's own schedule often runs hours late. A slot missed by more than 3 hours is skipped. If the queue runs out, you get one Telegram message every 12 hours instead of failures.
+- **GitHub Actions** renders the next queued episode and posts it at each slot. A watcher workflow (`watch.yml`) stays awake and starts the post run on time, because GitHub's own schedule often runs hours late. A slot missed by more than 2 hours is skipped. If the queue runs out, you get one Telegram message every 12 hours instead of failures.
 
-For each reel:
-1. a player is picked from `players.yaml`, rotating سهل / متوسط / صعب and never repeating one. When fewer than 30 are left, the pool refills itself from Transfermarkt squads (Egyptian, Saudi and the big European leagues);
-2. pulls his whole career from **Transfermarkt**: clubs, join years, loans, crests, photo, position, flag and market value;
-3. has Claude (on your subscription) write his Arabic name and an Egyptian-dialect caption that never gives the answer away;
-4. renders a 22–28 s 1080×1920 reel in the حكم القهاوي look: logo, «جاهز؟», clubs drop in one every 0.5 s, a 15 s counter with tiers, a hint halfway, then the reveal. Sound is café sounds made in code (dominoes, cards, tea glasses, a referee whistle), no music;
-5. posts it as a Reel through the official Instagram API and sends it to your Telegram.
-
+The original games use Transfermarkt data and Egyptian Arabic captions. Their player filters and photo requirements apply only to that pipeline. The current category quiz follows DESIGN.md. The preparation scripts still have a Claude integration for names and captions. This is an implementation detail.
+ 
 Rendering and posting run on GitHub Actions, with the video served from GitHub Pages, as in AKHBAR. Repo: Ammarattia94/7akamelahawy.
 
 ```
@@ -41,9 +42,9 @@ state/           what was posted, skipped players, Arabic name cache (committed 
 library/         players already revealed, material for the other games (committed by the bot)
 ```
 
-## Rules the bot keeps
-- **Everything on screen comes from Transfermarkt.** Claude only writes the Arabic spelling and the caption.
-- **Photo rule (as in AKHBAR):** the photo is the player's own Transfermarkt portrait. The reveal always shows it. A player with no photo is skipped and the next one is used straight away. `photo.allow_older_photo: false` in `config.yaml` also skips players whose photo is older than their current club.
+## Transfermarkt player game only
+- **Everything on screen comes from Transfermarkt.** The writer handles Arabic spelling and the caption.
+- **Existing player renderer:** the photo is the player's own Transfermarkt portrait. The reveal always shows it. A player with no photo is skipped and the next one is used straight away. `photo.allow_older_photo: false` in `config.yaml` also skips players whose photo is older than their current club.
 - **Quality gates:** no retired or club-less players, 2 to 12 clubs, and the path must end at his current club. A player who fails is skipped for 30 days.
 - **Difficulty for an Egyptian audience:** based on peak market value, but Egyptian players are always سهل and other Arab players one level easier.
 
@@ -54,10 +55,10 @@ python -m hakam preview 503743 445939        render reels for these Transfermark
 python -m hakam preview 503743 --cover-only  just the cover image
 python -m hakam pool-add "Omar Marmoush"     add players to the pool
 python -m hakam build                        what the daily run does (without posting)
-python -m hakam prepare --count 7            prepare a week ahead into queue/ (see SETUP: if Transfermarkt blocks the cloud)
+python -m hakam prepare --count 7            prepare seven entries into queue/ (see SETUP: if Transfermarkt blocks the cloud)
 python -m pytest
 ```
-Set `HAKAM_NO_AI=1` to skip Claude.
+Set `HAKAM_NO_AI=1` to skip the external caption writer.
 
 Setup: [docs/SETUP.md](docs/SETUP.md).
 

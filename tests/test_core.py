@@ -160,7 +160,7 @@ def test_real_config_posts_five_a_day():
             state["posts"].append({"tm_id": len(state["posts"]), "at": t.isoformat()})
         t += timedelta(minutes=2)
     cairo = [datetime.fromisoformat(p["at"]).astimezone(ZoneInfo("Africa/Cairo")).strftime("%H:%M") for p in state["posts"]]
-    assert cairo == cfg["schedule"]["slots"] == ["10:00", "13:00", "16:00", "19:00", "22:00"]
+    assert cairo == cfg["schedule"]["slots"] == ["13:00", "15:00", "17:00", "19:00", "22:00"]
 
 
 # ---- layout ---------------------------------------------------------------------------------------
@@ -232,6 +232,8 @@ def test_slot_picks_its_game():
     from hakam.games import game_for
     cfg = yaml.safe_load(Path(__file__).resolve().parents[1].joinpath("config.yaml").read_text(encoding="utf-8"))
     cairo = ZoneInfo("Africa/Cairo")
+    assert list(cfg["schedule"]["games"].values()) == ["full", "short1", "short2", "short3", "short4"]
+    cfg["schedule"]["games"] = dict(zip(("10:00","13:00","16:00","19:00","22:00"), ("who","duel","odd","club","tf")))
     got = [game_for(cfg, datetime(2026, 12, 12, int(h), 0, tzinfo=cairo)) for h in (10, 13, 16, 19, 22)]
     assert got == ["who", "duel", "odd", "club", "tf"] and game_for(cfg, None) == "who"
 

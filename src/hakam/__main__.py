@@ -185,7 +185,11 @@ def make_episode(state: dict, cfg: dict, now: datetime, tm: Transfermarkt, playe
 # ---- commands ------------------------------------------------------------------------------------
 def cmd_check(args) -> int:
     cfg, state = load_config(), st.load()
-    due = args.force or is_due(state, cfg, datetime.now(timezone.utc))
+    now = datetime.now(timezone.utc)
+    due = args.force or is_due(state, cfg, now)
+    if cfg["schedule"].get("format") == "cafe" and not args.force:
+        from .cafe import select
+        due = due and bool(select(open_slot(cfg, now), state))
     gh_output(run=due)
     return 0
 
@@ -266,6 +270,19 @@ def cmd_build(args) -> int:
     cfg, state = load_config(), st.load()
     now = datetime.now(timezone.utc)
     OUT_DIR.mkdir(exist_ok=True)
+    if cfg["schedule"].get("format") == "cafe":
+        from .cafe import select, stage
+        slot = open_slot(cfg, now)
+        if os.getenv("CAFE_PREVIEW") == "true":
+            slot = now.astimezone(ZoneInfo("Africa/Cairo")).replace(hour=13, minute=0)
+        manifest = select(slot, state)
+        if not manifest or (not is_due(state, cfg, now) and os.getenv("CAFE_PREVIEW") != "true"):
+            gh_output(skip=True, state_changed=False)
+            return 0
+        stage(manifest, SITE_DIR)
+        (OUT_DIR / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False), encoding="utf-8")
+        gh_output(skip=False, state_changed=False)
+        return 0
     from .games import game_for
     from agency_strategy import rotate
     slot = open_slot(cfg,now) if not args.player and not args.game else None
@@ -326,6 +343,14 @@ def cmd_publish(args) -> int:
     from .publish.instagram import Instagram
     cfg, state = load_config(), st.load()
     m = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
+    if cfg["schedule"].get("format") == "cafe":
+        from .cafe import select, publish_full
+        now = datetime.now(timezone.utc)
+        if not is_due(state, cfg, now) or select(open_slot(cfg, now), state) != m:
+            log.warning("No matching open café slot. Skipping stale or duplicate upload.")
+            return 0
+        if m["part"] == "Full":
+            return publish_full(m, Path(args.site), state, PLAYLIST)
     if st.already_posted(state, m):
         log.warning("%s was already posted; not posting again", m["name_en"])
         return 0
@@ -341,7 +366,9 @@ def cmd_publish(args) -> int:
     video = Path(args.site) / m["video"]
     level = {"easy": "سهل", "medium": "متوسط", "hard": "صعب"}.get(m["difficulty"], "")
     yt_line = youtube_upload(m, video, level, state)
-    if m.get("game"):
+    if m.get("game") == "cafe":
+        head = f"✅ {m['name_ar']}"
+    elif m.get("game"):
         from .games import GAMES
         head = f"✅ {GAMES[m['game']]['title']} posted: {m['name_ar']}"
     else:
@@ -381,12 +408,15 @@ def youtube_upload(m: dict, video: Path, level: str, state: dict, post: dict | N
     tz = ZoneInfo(cfg["schedule"]["timezone"])
     today = datetime.now(tz).date()
     from .publish.priority import weekly_pending
-    if weekly_pending():
+    cafe = m.get("game") == "cafe"
+    if not cafe and weekly_pending():
         return "YouTube reserved for both weekly videos. This reel is on Instagram only."
     cap = int(yc.get("max_per_day", 4))
-    if today.weekday() == 4:                         # Friday: the two weekly long videos need the room
+    if cafe and today.isoformat() == yc.get("extra_short_date"):
+        cap += 1
+    if not cafe and today.weekday() == 4:
         cap = int(yc.get("max_per_day_friday", cap))
-    on_yt = sum(1 for p in state.get("posts", []) if p.get("youtube") and p.get("at")
+    on_yt = sum(1 for p in state.get("posts", []) if p.get("youtube") and p.get("at") and p.get("part") != "Full"
                 and datetime.fromisoformat(p["at"]).astimezone(tz).date() == today)
     if on_yt >= cap:                                 # the channel's daily upload limit (see config.yaml)
         return f"ℹ️ YouTube: today's {cap} Shorts are up; this one is on Instagram only"
@@ -396,8 +426,11 @@ def youtube_upload(m: dict, video: Path, level: str, state: dict, post: dict | N
     title = g["yt"] + (f" | المستوى: {level}" if level and not m.get("game") else "") + " #shorts"
     desc = f"{m['caption']}\n\n#shorts #كورة #حكم_القهاوي"
     tags = ["كورة", "كرة القدم", "football quiz", "shorts", *g["tags"]]
+    if cafe:
+        title = m["name_ar"] + " #shorts"
+        tags = tags[:4]
     yt = YouTube(os.environ["YT_CLIENT_ID"], os.environ["YT_CLIENT_SECRET"], os.environ["YT_REFRESH_TOKEN"])
-    for attempt in (1, 2):
+    for attempt in ((1,) if cafe else (1, 2)):
         try:
             vid = yt.upload_short(video, title, desc, tags)
             (post or state["posts"][-1])["youtube"] = vid

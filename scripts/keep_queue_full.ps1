@@ -13,6 +13,10 @@ Write-Log "start"
 if ((Test-Path .git/rebase-merge) -or (Test-Path .git/rebase-apply)) { git rebase --abort 2>&1 | Out-Null; Write-Log "undid a stuck rebase" }
 git pull --rebase --autostash --quiet 2>&1 | ForEach-Object { Write-Log "git: $_" }
 $env:PYTHONPATH = "src"
+if (Select-String -LiteralPath 'config.yaml' -Pattern '^  format: cafe' -Quiet) {
+    Write-Log "Cafe schedule active. Legacy player refill skipped."
+    exit 0
+}
 $env:PYTHONIOENCODING = "utf-8"
 python -m hakam prepare --count 20 2>&1 | ForEach-Object { Write-Log "$_" }
 git add queue state players.yaml assets/crests 2>&1 | Out-Null

@@ -34,7 +34,8 @@ concurrency:
 
 jobs:
   hakam:
-    if: github.event_name == 'schedule' || inputs.which != 'toon'
+    # Daily café episodes replace the Hakam compilation. Retain manual previews only.
+    if: github.event_name == 'workflow_dispatch' && inputs.dry_run && inputs.which != 'toon'
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
