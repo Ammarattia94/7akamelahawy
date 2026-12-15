@@ -93,14 +93,14 @@ for ri,block in enumerate(data):
   m=bg.copy();header(m,cat)
   txt(m,640,206,mode+'   •   '+('سؤال '+ar(num) if num<=20 else 'التحدي الأخير'),36,mint)
   hints=tm.player_hints(mode)
-  if hints:tm.numbered_hint(m,0,question,cream)
+  if hints:tm.player_hint_line(m,0,question,cream)
   else:txt(m,640,302,question,54,cream,1090)
   fx(snd.card_slap())
   seconds=sum(tm.HINT_SECONDS) if hints else SECONDS
   if hints and len(opts)!=2:raise ValueError("Expected three player hints")
   def add_card(k,v):
    if hints:
-    tm.numbered_hint(m,k+1,v,cream)
+    tm.player_hint_line(m,k+1,v,cream)
     fx(snd.domino(.88+.1*k),.3)
     return
    multi=len(opts)==4

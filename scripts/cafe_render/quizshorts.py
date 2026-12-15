@@ -3,7 +3,7 @@ from hakam.render.foley import SR
 from PIL import ImageFilter
 folder=WORK
 from hakam.render.pieces import board
-from hakam.render.topic_menu import social_cover, player_hints, HINT_SECONDS, hint_marks, numbered_hint
+from hakam.render.topic_menu import social_cover, player_hints, HINT_SECONDS, hint_marks, player_hint_line
 bg=board().convert('RGB').resize((720,1280),R)
 green='#042e22';gold='#ffce68';white='#fff2ca'
 from hakam.render.topic_menu import safe_text
@@ -21,7 +21,7 @@ for n,(ri,qi) in enumerate(choices,1):
  txt(m,360,385,mode,38,white,600)
  rect(m,(83,434,637,437),gold)
  hints=player_hints(mode)
- if hints:numbered_hint(m,0,q,white)
+ if hints:player_hint_line(m,0,q,white)
  else:txt(m,360,498,q,47,white,548)
  fx=Foley(28)
  fx.put(fx.domino(),0)
@@ -36,7 +36,7 @@ for n,(ri,qi) in enumerate(choices,1):
  hold(cover,cover_frames)
  def add_card(i,op,at):
   if hints:
-   numbered_hint(m,i+1,op,white)
+   player_hint_line(m,i+1,op,white)
    fx.put(fx.card_slap(),at,.36)
    return
   y=599+i*(92 if len(opts)==4 else 130)
