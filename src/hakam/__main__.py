@@ -281,6 +281,8 @@ def cmd_build(args) -> int:
         if not manifest or (not is_due(state, cfg, now) and os.getenv("CAFE_PREVIEW") != "true"):
             gh_output(skip=True, state_changed=False)
             return 0
+        from .publishing_manager import verify_release
+        verify_release(manifest)
         stage(manifest, SITE_DIR)
         (OUT_DIR / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False), encoding="utf-8")
         gh_output(skip=False, state_changed=False)
@@ -351,6 +353,8 @@ def cmd_publish(args) -> int:
         if not is_due(state, cfg, now) or select(open_slot(cfg, now), state) != m:
             log.warning("No matching open café slot. Skipping stale or duplicate upload.")
             return 0
+        from .publishing_manager import verify_release
+        verify_release(m)
         if m["part"] == "Full":
             return publish_full(m, Path(args.site), state, PLAYLIST)
     if st.already_posted(state, m):

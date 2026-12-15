@@ -83,7 +83,7 @@ def landscape_board():
 
 
 def player_hints(mode):
-    return mode.replace("ّ","").strip()=="خمن اللاعب"
+    return mode.replace("ّ","").strip() in ("خمن اللاعب","خمن النادي")
 
 
 HINT_SECONDS = (5,5,10)

@@ -120,6 +120,8 @@ def package(folder, episode, questions, title, caption):
         if item["mp4"] in prior:
             raise ValueError("Reused video " + part)
         prior.add(item["mp4"])
+        from hakam.publishing_manager import template_id
+        item["template_id"]=template_id(part)
         result["items"][part]=item
     return result
 
