@@ -5,9 +5,8 @@ from hakam.render.foley import Foley
 from PIL import Image
 root=Path(__file__).resolve().parents[1]
 import os
-local=root.parents[1]/'Toons ammar/output/StudioRevision/hakam'
-src=Path(os.environ.get('HAKAM_WORK',local if local.exists() else root/'scripts/cafe_render/hakam')).resolve()
-out=root/'out/category-shorts'
+src=Path(os.environ.get('HAKAM_WORK',root/'scripts/cafe_render/hakam')).resolve()
+out=Path(os.environ.get('HAKAM_SHORTS',root/'out/category-shorts')).resolve()
 out.mkdir(exist_ok=True,parents=True)
 sys.path.insert(0,str(root/"scripts/cafe_render"))
 from quiz_history import checked

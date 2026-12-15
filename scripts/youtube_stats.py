@@ -42,6 +42,7 @@ def main() -> int:
         # YouTube's channel total lags by days (and can leave Shorts out), so add up every upload's own views too
         # and show the larger: 1 unit per 50 videos
         summed, page = 0, None
+        metrics = {}
         try:
             r = yt.http.get("https://www.googleapis.com/youtube/v3/channels", params={"part": "contentDetails", "mine": "true"},
                             headers=yt._auth())
@@ -53,6 +54,10 @@ def main() -> int:
                 if ids:
                     v = yt.http.get("https://www.googleapis.com/youtube/v3/videos", params={"part": "statistics", "id": ",".join(ids)},
                                     headers=yt._auth()).raise_for_status().json()
+                    for video in v.get("items", []):
+                        if len(metrics) < 100:
+                            metrics[video["id"]] = {key: int(val) for key,val in video["statistics"].items()
+                                                    if key in ("viewCount","likeCount","commentCount")}
                     summed += sum(int(x["statistics"].get("viewCount", 0)) for x in v.get("items", []))
                 page = b.get("nextPageToken")
                 if not page:
@@ -61,14 +66,14 @@ def main() -> int:
             print("could not add up the videos' views:", str(exc)[:200])
         out = {"updated": now, "channel": ch["snippet"]["title"],
                "subscribers": None if st.get("hiddenSubscriberCount") else int(st.get("subscriberCount", 0)),
-               "views": max(int(st.get("viewCount", 0)), summed), "videos": int(st.get("videoCount", 0)), "playlists": pls}
+               "views": max(int(st.get("viewCount", 0)), summed), "videos": int(st.get("videoCount", 0)), "playlists": pls, "metrics": metrics}
     except Exception as exc:  # noqa: BLE001 - e.g. the upload-only login (403 insufficient scopes)
         out = {**old, "updated": now, "error": "needs the new YouTube sign-in (scripts/youtube_login.py)"
                if "403" in str(exc) or "insufficient" in str(exc).lower() else str(exc)[:200]}
     else:
         out.pop("error", None)
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(json.dumps({k: v for k, v in out.items() if k != "playlists"}, ensure_ascii=False))
+    print(json.dumps({k: v for k, v in out.items() if k not in ("playlists","metrics")}, ensure_ascii=False))
     return 0
 
 

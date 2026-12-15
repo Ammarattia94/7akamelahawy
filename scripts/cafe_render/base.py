@@ -4,8 +4,7 @@ from PIL import Image,ImageDraw,ImageFont,ImageOps
 import numpy as np
 D=Path(__file__).resolve().parent
 ROOT=D.parents[1]
-local=ROOT.parents[1]/'Toons ammar/output/StudioRevision/hakam'
-WORK=Path(os.environ.get('HAKAM_WORK',local if local.exists() else D/'hakam')).resolve()
+WORK=Path(os.environ.get('HAKAM_WORK',D/'hakam')).resolve()
 AS=ROOT/'assets'
 sys.path.insert(0,str(ROOT/'src'))
 from hakam.render.foley import Foley

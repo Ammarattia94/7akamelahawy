@@ -37,7 +37,9 @@ def checked(folder):
     data=[b.splitlines() for b in (folder/'quiz.txt').read_text(encoding='utf-8-sig').strip().split('\n\n')]
     episode=(folder/'episode-id.txt').read_text().strip()
     picks=((0,1),(1,0),(5,0),(3,0))
-    if episode!='hakam-pilot-01':
+    if (folder/'shorts.json').exists():
+        picks=tuple(divmod(n-1,4) for n in json.loads((folder/'shorts.json').read_text()))
+    elif episode!='hakam-pilot-01':
         import random
         rng=random.Random(episode)
         picks=tuple((r,rng.randrange(len(data[r])-1)) for r in rng.sample(range(len(data)),4))
