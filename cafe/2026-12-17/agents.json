@@ -1,0 +1,345 @@
+{
+  "performance-analyst": {
+    "status": "warning",
+    "checked": {
+      "source": "Hakam café Shorts only",
+      "baselines": [],
+      "missing": [
+        "retention",
+        "CTR",
+        "shares",
+        "TikTok",
+        "duration-matched cohorts"
+      ],
+      "direction": "Insufficient comparable data. Keep a balanced mix."
+    },
+    "corrected": []
+  },
+  "researcher": {
+    "status": "pass",
+    "checked": {
+      "sources": "SOURCES.md",
+      "questions": 21,
+      "reserve_round": 3
+    },
+    "corrected": []
+  },
+  "question-writer": {
+    "status": "warning",
+    "checked": {
+      "advice": [
+        4,
+        5,
+        6,
+        13,
+        14,
+        16,
+        19
+      ],
+      "packaging": "Keep the episode and Shorts 3, 5, 11 and 15. No blocking slots or replacements. Estimated main-batch distribution is 5 easy, 8 medium, 5 hard, 2 very hard and 1 impossible. The title, headline and subhead accurately describe Ricardo’s glove removal without revealing whether he saved the kick. The title and headline repeat the glove detail. Optional complementary cover copy is «ركلة الترجيح» with «صدها ولا لأ؟». Preserve the 5/5/10 clue timing and existing slots. Reserve 22 remains available. Duplicate review covers the supplied batch only. No media or historical archive review was performed. No files were changed."
+    },
+    "corrected": [
+      6,
+      18,
+      19
+    ]
+  },
+  "memory-manager": {
+    "status": "pass",
+    "checked": {
+      "history": "dated Hakam releases and posted cooldown",
+      "shorts": [
+        3,
+        5,
+        11,
+        15
+      ]
+    },
+    "corrected": []
+  },
+  "fact-checker": {
+    "status": "pass",
+    "checked": {
+      "evidence": [
+        {
+          "number": 1,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "UEFA records Barcelona’s 3–1 win over Manchester United, with Pedro, Messi and Villa scoring. Xavi did not score.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0250-0c50f8161545-f1d22c5e52ca-1000--barcelona-crowned-as-messi-and-villa-see-off-united/",
+          "note": "Unique answer and natural Arabic. Keep."
+        },
+        {
+          "number": 2,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "UEFA lists Marseille as 1993 winners and 1991 runners-up, Saint-Étienne as 1976 runners-up and Monaco as 2004 runners-up. Lyon is absent from the complete French finalists list.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0299-1dcd426d9fc3-5f0f52b2c478-1000--champions-league-final-paris-saint-germain-vs-inter-facts/",
+          "note": "The historical European Cup scope correctly includes 1976."
+        },
+        {
+          "number": 3,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "UEFA lists final braces for Massaro in 1994, Milito in 2010 and Bale in 2018. Eto’o’s two final goals came separately in [2006 and 2009](https://www.uefa.com/uefachampionsleague/news/01e5-0e74a1d3af4d-bfe1c185cd9c-1000--eto-o-in-thrall-to-the-power-of-three/).",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0252-0e98c715bb79-dea77f56e2bd-1000--champions-league-final-records-and-statistics/",
+          "note": "Strong distinction between career total and a single final. Suitable Short."
+        },
+        {
+          "number": 4,
+          "difficulty": "very_hard",
+          "issue": "advice",
+          "evidence": "UEFA records seven lost finals for Juventus, five each for Bayern and Benfica, and four for Milan. Milan is the sole qualifying answer.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0252-0e98c715bb79-dea77f56e2bd-1000--champions-league-final-records-and-statistics/",
+          "note": "Simplify the negative threshold to «مين خسر أقل من ٥ نهائيات لحد ٢٠٢٤؟»."
+        },
+        {
+          "number": 5,
+          "difficulty": "easy",
+          "issue": "advice",
+          "evidence": "Mané spent two Southampton seasons and scored the record 2:56 hat-trick against Aston Villa. He scored three league goals against Liverpool overall, including two in the March 2016 comeback before joining them.",
+          "url": "https://www.premierleague.com/en/news/1157009/mane-referee-told-me-i-scored-fastest-pl-treble",
+          "note": "Clarify the intended brace with «سجّلت هدفين في ماتش واحد ضد ليفربول قبل ما أنضم له». The final clue is decisive."
+        },
+        {
+          "number": 6,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "The Premier League confirms five goals against Blackburn in United’s 7–1 win on 27 November 2010. Its retirement article incorrectly says ten seasons. Its [career retrospective](https://www.premierleague.com/ar/news/4324097) establishes the 2006 Spurs arrival and UEFA confirms his [January 2014 departure from Fulham](https://www.uefa.com/news-media/news/0215-0e8adb5c281c-047833196f9d-1000--berbatov-staying-at-monaco/), spanning eight distinct campaigns.",
+          "url": "https://www.premierleague.com/en/news/1349828",
+          "note": "Keep eight seasons. Document the source discrepancy. The Blackburn clue uniquely identifies Berbatov."
+        },
+        {
+          "number": 7,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "The Premier League credits Owen with two Golden Boots, his 100th league goal at 23 years 133 days and a Sheffield Wednesday hat-trick at 18 years 62 days in February 1998.",
+          "url": "https://www.premierleague.com/en/events/hall-of-fame/nominees/michael-owen",
+          "note": "Accurate progression from a shared award to a distinctive teenage achievement."
+        },
+        {
+          "number": 8,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "The Premier League confirms Vidić’s five titles, Manchester United centre-back role, 2008/09 and 2010/11 Player of the Season awards and five league goals in 2010/11.",
+          "url": "https://www.premierleague.com/en/events/hall-of-fame/nominees/nemanja-vidic",
+          "note": "The two award years distinguish him from other United defenders. Clear wording."
+        },
+        {
+          "number": 9,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "UEFA records Shaw scoring in minute two and Bonucci equalising in minute 67. Italy subsequently won the shootout after a 1–1 draw.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0259-0e5e039dd8b6-ac24fc62a240-1000/",
+          "note": "True. Correct tournament edition and scoring sequence."
+        },
+        {
+          "number": 10,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA records Delvecchio opening for Italy, Wiltord equalising at the end of normal time and Trezeguet scoring France’s golden goal in minute 103.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0259-0e5e039dd8b6-ac24fc62a240-1000/",
+          "note": "False. The explanation clearly separates the equaliser from the winner."
+        },
+        {
+          "number": 11,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Ricardo’s UEFA interview confirms he removed his gloves, saved Darius Vassell’s shootout kick and converted the winning penalty against England in 2004.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0254-0d7b443c3c72-434bcf43a91e-1000--ricardo-reveals-winning-ploy/",
+          "note": "True. The packaging reveals the glove removal while leaving the save unanswered. Suitable Short."
+        },
+        {
+          "number": 12,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "UEFA lists Bierhoff replacing Scholl in minute 69 and scoring Germany’s equaliser in minute 73 and golden goal in minute 95 against the Czech Republic.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0259-0e5e039dd8b6-ac24fc62a240-1000/",
+          "note": "False. The substitution record directly settles the starting-lineup question."
+        },
+        {
+          "number": 13,
+          "difficulty": "easy",
+          "issue": "advice",
+          "evidence": "West Ham beat Fiorentina 2–1 in the 2023 Conference League final. Benrahma opened from the penalty spot and Paquetá supplied Bowen’s 90th-minute winner.",
+          "url": "https://www.uefa.com/uefaconferenceleague/news/0282-1833ad184f9c-3bd42a7f4d8e-1000--fiorentina-1-2-west-ham-bowen-arrows-hammers-to-europa-conf/",
+          "note": "Valid easy question. The Fiorentina penalty already narrows the field sharply. Bowen confirms it."
+        },
+        {
+          "number": 14,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "Frankfurt eliminated Betis 3–2 on aggregate and Barcelona 4–3, including a 3–2 away win. The 2022 final ended 1–1 after extra time before Frankfurt beat Rangers 5–4 on penalties.",
+          "url": "https://www.uefa.com/uefaeuropaleague/news/026c-131b16c067be-8b3b21567575-1000--all-the-2021-22-europa-league-results/",
+          "note": "Use «كسبت برشلونة ٣–٢ في ملعب برشلونة» to remove any pronoun uncertainty. The final clue is decisive."
+        },
+        {
+          "number": 15,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "Parma won the Italian Cup and UEFA Cup in 1998/99, beat Bordeaux 6–0 in the quarter-final return leg and defeated Marseille 3–0 through Crespo, Vanoli and Chiesa in that order.",
+          "url": "https://www.uefa.com/uefaeuropaleague/news/0162-0e6a26246bfc-f7b6f7a9f9ec-1000--1998-99-crespo-wins-prize-for-parma/",
+          "note": "Excellent historical challenge. «بنص دستة» is natural Egyptian football language. Keep the Short."
+        },
+        {
+          "number": 16,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "UEFA confirms Lucescu succeeded Terim following the UEFA Cup triumph. Jardel scored both goals, including the extra-time golden goal, in Galatasaray’s 2–1 victory over Real Madrid in 2000.",
+          "url": "https://www.uefa.com/uefasupercup/news/0250-0c50f17834ea-0281ce4ac370-1000--2000-super-cup-jardel-doubles-up-for-galatasaray/",
+          "note": "The golden-goal clue is already highly distinctive. Keep the valid key and use the corrected official URL."
+        },
+        {
+          "number": 17,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "CAF confirms Cameroon won five AFCON titles through the 2023 edition, in 1984, 1988, 2000, 2002 and 2017. Ghana won four, in 1963, 1965, 1978 and 1982.",
+          "url": "https://www.cafonline.com/caf-africa-cup-of-nations/news/before-morocco-2025-the-champions-who-built-afcon-s-legacy/",
+          "note": "Clear comparison with an explicit edition cutoff. Keep."
+        },
+        {
+          "number": 18,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Chelsea’s official honours comparison lists eight FA Cup wins through 2018 and seven Manchester City wins through 2023. Neither added a title in 2024.",
+          "url": "https://www.chelseafc.com/en/news/article/chelsea-vs-man-city-key-fa-cup-final-statistics-and-facts",
+          "note": "Chelsea is correct through the stated cutoff. Use this readable official replacement for the supplied FA link."
+        },
+        {
+          "number": 19,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "CAF’s historical winners list credits Mazembe with 1967, 1968, 2009, 2010 and 2015, and Wydad with 1992, 2017 and 2022. The all-time comparison is 5–3.",
+          "url": "https://www.cafonline.com/caf-champions-league/news/all-you-need-to-know-about-past-winners-of-the-caf-champions-league/",
+          "note": "Add «من بداية البطولة» to clarify inclusion of the predecessor competition. The key remains correct."
+        },
+        {
+          "number": 20,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA lists Milan victories in 1989, 1990, 1994, 2003 and 2007. Madrid won in 2002, 2014, 2016 and 2017, then lost the 2018 edition to Atlético.",
+          "url": "https://www.uefa.com/uefasupercup/news/0250-0c50f3ffee57-f213f5abbd58-1000--uefa-super-cup-history-club-competition-winners-do-battle/",
+          "note": "The historical cutoff makes Milan the unique correct answer."
+        },
+        {
+          "number": 21,
+          "difficulty": "impossible",
+          "issue": "ok",
+          "evidence": "UEFA records Jordi Cruyff’s late equaliser for 4–4 and Delfí Geli heading Gary McAllister’s free-kick into his own net for Liverpool’s 5–4 golden-goal victory over Alavés in 2001.",
+          "url": "https://www.uefa.com/news-media/news/01d9-0e7232d327d9-d0421ac286cc-1000--six-of-the-best-uefa-cup-finals/",
+          "note": "Strong rare bonus. Both contextual clues are accurate and distinguish the free-kick taker from the own-goal scorer."
+        },
+        {
+          "number": 22,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA’s EURO 2020 results show Slovakia 0–5 Spain in the final group match, followed immediately by Croatia 3–5 Spain after extra time in the round of 16.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0254-0d41684d1216-06773df7faed-1000--euro-2020-all-the-fixtures/",
+          "note": "True. Verified, unused round-three reserve. No duplicate within the supplied batch."
+        }
+      ],
+      "reserve": "ok"
+    },
+    "corrected": []
+  },
+  "difficulty-inspector": {
+    "status": "pass",
+    "checked": {
+      "estimates": {
+        "easy": 5,
+        "hard": 5,
+        "very_hard": 2,
+        "medium": 8,
+        "impossible": 1
+      },
+      "target": {
+        "easy": 5,
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      }
+    },
+    "corrected": []
+  },
+  "creative-director": {
+    "status": "pass",
+    "checked": {
+      "lines": [
+        "من غير جوانتي",
+        "صدها ولا لأ؟"
+      ],
+      "icon": 0,
+      "shorts": [
+        3,
+        5,
+        11,
+        15
+      ]
+    },
+    "corrected": []
+  },
+  "rendering-engineer": {
+    "status": "pass",
+    "checked": {
+      "exports": [
+        "Full.mp4",
+        "Short-1.mp4",
+        "Short-2.mp4",
+        "Short-3.mp4",
+        "Short-4.mp4"
+      ]
+    },
+    "corrected": []
+  },
+  "visual-audio-inspector": {
+    "status": "pass",
+    "checked": "Cover sizes, centered social crops, intro frame comparison, 21 timer lengths",
+    "corrected": []
+  },
+  "playback-inspector": {
+    "status": "pass",
+    "checked": {
+      "full_decode": {
+        "Full.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-1.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-2.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-3.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-4.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        }
+      },
+      "timers": 21,
+      "checks": "Audio peak, black frames, orientation, duration, 4 sampled social frames. No full visual review."
+    },
+    "corrected": []
+  },
+  "22-publishing-manager": {
+    "status": "pass",
+    "checked": {
+      "scope": "Staging only. Live IDs tracked separately.",
+      "slots": {
+        "13:00": "Full",
+        "15:00": "Short-1",
+        "17:00": "Short-2",
+        "19:00": "Short-3",
+        "22:00": "Short-4"
+      },
+      "release": "711f2b67492358d1be6f49e564b6eb176caa12294f2dbd450e9d653b9b45af34"
+    },
+    "corrected": []
+  }
+}
