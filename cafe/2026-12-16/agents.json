@@ -1,0 +1,340 @@
+{
+  "performance-analyst": {
+    "status": "warning",
+    "checked": {
+      "source": "Hakam café Shorts only",
+      "baselines": [],
+      "missing": [
+        "retention",
+        "CTR",
+        "shares",
+        "TikTok",
+        "duration-matched cohorts"
+      ],
+      "direction": "Insufficient comparable data. Keep a balanced mix."
+    },
+    "corrected": []
+  },
+  "researcher": {
+    "status": "pass",
+    "checked": {
+      "sources": "SOURCES.md",
+      "questions": 21,
+      "reserve_round": 3
+    },
+    "corrected": []
+  },
+  "question-writer": {
+    "status": "warning",
+    "checked": {
+      "advice": [
+        4,
+        6,
+        8,
+        10,
+        12,
+        16
+      ],
+      "packaging": "PASS with editorial advice. All 21 keys and the reserve are supported. The estimated main-batch distribution is 5 easy, 8 medium, 5 hard, 2 very hard and 1 impossible. No substantive duplicate or literal spoiler was found in the reviewed batch or accessible history. Historical coverage is limited to available local records. Shorts 3, 5, 14 and 21 represent four distinct rounds. The title, headline and subhead accurately reference Ricken's 16-second goal without revealing Chapuisat. Optional headline improvement: «جول بعد ١٦ ثانية من نزوله» clarifies when the clock starts. The Instagram insight is a proposed experiment, not a verified performance finding. No files were edited."
+    },
+    "corrected": []
+  },
+  "memory-manager": {
+    "status": "pass",
+    "checked": {
+      "history": "dated Hakam releases and posted cooldown",
+      "shorts": [
+        3,
+        5,
+        14,
+        21
+      ]
+    },
+    "corrected": []
+  },
+  "fact-checker": {
+    "status": "pass",
+    "checked": {
+      "evidence": [
+        {
+          "number": 1,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "Bayern won the 1974 replay 4–0 after a 1–1 draw. The 1984, 1986 and 1988 finals all went to penalties.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0252-0e98c715bb79-dea77f56e2bd-1000--final-records-and-statistics/",
+          "note": "Unique answer. Requires unusually detailed historical recall."
+        },
+        {
+          "number": 2,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Benfica reached three consecutive finals in 1961–63, Ajax in 1971–73 and Juventus in 1996–98. Liverpool never reached three consecutively.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0252-0e98c715bb79-dea77f56e2bd-1000--final-records-and-statistics/",
+          "note": "Valid across the complete European Cup history."
+        },
+        {
+          "number": 3,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Heynckes won with Madrid and Bayern, Hitzfeld with Dortmund and Bayern, Guardiola with Barcelona and City. Klopp lost with Dortmund in 2013 and won with Liverpool in 2019.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0252-0e98c715bb79-dea77f56e2bd-1000--final-records-and-statistics/",
+          "note": "Accessible and suitable for the selected Short."
+        },
+        {
+          "number": 4,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "Frankfurt lost 7–3 in 1960, Steaua 4–0 in 1989 and Barcelona 4–0 in 1994. Inter lost 5–0 in 2025 and has no four-goal final defeat.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0252-0e98c715bb79-dea77f56e2bd-1000--final-records-and-statistics/",
+          "note": "Add «بالظبط» after «٤ أهداف» to emphasize the exact margin."
+        },
+        {
+          "number": 5,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Touré won three Premier League titles, played centrally and scored 20 league goals for City in 2013/14. His totals were 62 goals and 32 assists.",
+          "url": "https://www.premierleague.com/en/events/hall-of-fame/nominees/yaya-toure",
+          "note": "Shared opening clues lead to a decisive season. Lampard's comparable season was 2009/10."
+        },
+        {
+          "number": 6,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "Čech won four league titles with Chelsea, subsequently played for Arsenal and recorded 24 clean sheets in his debut Premier League season. He finished with 202 in 443 appearances.",
+          "url": "https://www.premierleague.com/en/events/hall-of-fame/inductees/petr-cech",
+          "note": "The London clue narrows quickly. Specify «في أول موسم ليا في البريميرليج» for precision."
+        },
+        {
+          "number": 7,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Rooney was Premier League Player of the Season in 2009/10 and won five titles with United. His first league goal was Everton's winner against Arsenal in October 2002, aged 16.",
+          "url": "https://www.premierleague.com/en/news/2543827",
+          "note": "The famous Arsenal goal makes a fair decisive clue."
+        },
+        {
+          "number": 8,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "Henry won two Premier League Player of the Season awards and four Golden Boots. Wenger converted him from winger to striker. He supplied 20 assists in 2002/03.",
+          "url": "https://www.premierleague.com/en/events/hall-of-fame/inductees/thierry-henry",
+          "note": "Use «لاعب الموسم في البريميرليج» to distinguish the league award from other English awards."
+        },
+        {
+          "number": 9,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Portugal drew all three Group F matches, qualified in third place and subsequently won EURO 2016.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0253-0d81d1ac80d7-5cb91578ee1d-1000--portugal-break-third-place-precedent/",
+          "note": "False is correct. Familiar tournament story and clear Arabic."
+        },
+        {
+          "number": 10,
+          "difficulty": "very_hard",
+          "issue": "advice",
+          "evidence": "UEFA records Mata replacing Iniesta in minute 87 and scoring Spain's fourth in minute 88. These minute labels establish consecutive match minutes, without establishing exactly 60 seconds.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0259-0e5e039dd8b6-ac24fc62a240-1000--all-the-euro-finals-scorers-line-ups-venues/",
+          "note": "Use «ماتا سجل في الدقيقة اللي بعد نزوله في نهائي ٢٠١٢» to remove the stopwatch interpretation while preserving the true key."
+        },
+        {
+          "number": 11,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Dellas headed Greece's silver goal in added time at the end of the first extra-time period against the Czech Republic in the 2004 semifinal.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0253-0d7b43e4d6d3-1e43d840c0a8-1000/",
+          "note": "Accurate distinction between silver and golden goals."
+        },
+        {
+          "number": 12,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "Italy and Yugoslavia drew 1–1 in the original 1968 final. Italy won the replay 2–0. The coin toss belonged to Italy's semifinal.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0259-0e5e039dd8b6-ac24fc62a240-1000--all-the-euro-finals-scorers-line-ups-venues/",
+          "note": "Make the winner explicit with «اتعاد النهائي وإيطاليا كسبت يوغوسلافيا ٢–٠»."
+        },
+        {
+          "number": 13,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Porto beat Celtic 3–2 after extra time in 2003. Larsson equalised twice, at 47 and 57 minutes, before Derlei's winner in minute 115.",
+          "url": "https://www.uefa.com/uefaeuropaleague/news/025f-1004c48b18f8-68f76643e84f-1000--five-great-europa-league-and-uefa-cup-finals/",
+          "note": "Good progression from a shared outcome to a unique match detail."
+        },
+        {
+          "number": 14,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Atlético beat fellow Spanish club Athletic Bilbao 3–0 in Bucharest in 2012, securing their second Europa League title in three years. Falcao scored twice and Diego added the third.",
+          "url": "https://www.uefa.com/uefaeuropaleague/news/0250-0c50fb7a9e5f-dc5a349f670c-1000/",
+          "note": "The final clue distinguishes Atlético from Falcao's earlier winner Porto. Good Short."
+        },
+        {
+          "number": 15,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Villarreal won their first major European final in 2021. Cavani equalised after half-time. Rulli converted his penalty and saved De Gea's to settle the shootout 11–10 after a 1–1 draw.",
+          "url": "https://www.uefa.com/uefaeuropaleague/news/0269-125f1aaaeb0d-c59e8a06ac14-1000--highlights-2021-final/",
+          "note": "Keep «كبير» because Villarreal previously contested Intertoto finals. The goalkeeper clue is decisive."
+        },
+        {
+          "number": 16,
+          "difficulty": "easy",
+          "issue": "advice",
+          "evidence": "Atalanta won 3–0 in Dublin in 2024 through Lookman's hat-trick, ending Leverkusen's 51-match unbeaten run. Gasperini earned his first major trophy aged 66.",
+          "url": "https://www.uefa.com/uefaeuropaleague/news/028d-1af3bf5e7e68-7d9202792002-1000/",
+          "note": "The coach's age may identify Atalanta early. The unbeaten run is an iconic but valid final clue."
+        },
+        {
+          "number": 17,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Through 2024, Ajax had four European Cup/Champions League titles and Inter three.",
+          "url": "https://www.uefa.com/news/0275-1541637ad1db-88aeeefefefd-1000--all-time-honours-board/",
+          "note": "Correct combined historical totals. The Champions League era alone would produce a tie."
+        },
+        {
+          "number": 18,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Liverpool won in 1977, 2001, 2005 and 2019. Atlético won in 2010, 2012 and 2018. The 2024 totals were four and three.",
+          "url": "https://www.uefa.com/uefasupercup/news/0250-0c511a04f303-e09c8992bb78-1000--who-has-most-super-cup-wins/",
+          "note": "Close comparison with a credible alternative."
+        },
+        {
+          "number": 19,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Spain's 2024 victory brought their European Championship total to four. Germany, including West Germany, had three.",
+          "url": "https://www.uefa.com/uefaeuro/history/winners/",
+          "note": "Clear cutoff and a useful accessible question."
+        },
+        {
+          "number": 20,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Juventus won the UEFA Cup three times and Real Madrid twice. Neither added a Europa League title through 2024.",
+          "url": "https://www.uefa.com/uefaeuropaleague/news/0275-152d42886a65-efc6ff0e2d60-1000--europa-league-roll-of-honour/",
+          "note": "Correctly combines both names of the competition. Madrid's European reputation makes a fair distractor."
+        },
+        {
+          "number": 21,
+          "difficulty": "impossible",
+          "issue": "ok",
+          "evidence": "Dortmund led Juventus 2–1 when Ricken replaced Stéphane Chapuisat in the 1997 final. Sixteen seconds later he chipped Peruzzi with his first touch from Möller's through ball.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/01e8-0e6a18185aee-6ef03a8764c4-1000/",
+          "note": "Excellent rare bonus. Knowing the celebrated goal still leaves the substituted player's identity to recall."
+        },
+        {
+          "number": 22,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Bierhoff replaced Mehmet Scholl in minute 69 of the 1996 final, equalised in minute 73 and scored the golden goal in minute 95.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0259-0e5e039dd8b6-ac24fc62a240-1000--all-the-euro-finals-scorers-line-ups-venues/",
+          "note": "Verified round-three reserve. False is correct. No substitution is necessary."
+        }
+      ],
+      "reserve": "ok"
+    },
+    "corrected": []
+  },
+  "difficulty-inspector": {
+    "status": "pass",
+    "checked": {
+      "estimates": {
+        "very_hard": 2,
+        "hard": 5,
+        "easy": 5,
+        "medium": 8,
+        "impossible": 1
+      },
+      "target": {
+        "easy": 5,
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      }
+    },
+    "corrected": []
+  },
+  "creative-director": {
+    "status": "pass",
+    "checked": {
+      "lines": [
+        "جول في ١٦ ثانية",
+        "مين اللي خرج؟"
+      ],
+      "icon": 2,
+      "shorts": [
+        3,
+        5,
+        14,
+        21
+      ]
+    },
+    "corrected": []
+  },
+  "rendering-engineer": {
+    "status": "pass",
+    "checked": {
+      "exports": [
+        "Full.mp4",
+        "Short-1.mp4",
+        "Short-2.mp4",
+        "Short-3.mp4",
+        "Short-4.mp4"
+      ]
+    },
+    "corrected": []
+  },
+  "visual-audio-inspector": {
+    "status": "pass",
+    "checked": "Cover crops, dimensions and timing validated. Manual sample of each question and 4 covers.",
+    "corrected": []
+  },
+  "playback-inspector": {
+    "status": "pass",
+    "checked": {
+      "full_decode": {
+        "Full.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-1.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-2.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-3.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-4.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        }
+      },
+      "timers": 21,
+      "checks": "Audio peak, black frames, orientation, duration, 4 sampled social frames. No full visual review."
+    },
+    "corrected": []
+  },
+  "22-publishing-manager": {
+    "status": "pass",
+    "checked": {
+      "scope": "Staging only. Live IDs tracked separately.",
+      "slots": {
+        "13:00": "Full",
+        "15:00": "Short-1",
+        "17:00": "Short-2",
+        "19:00": "Short-3",
+        "22:00": "Short-4"
+      },
+      "release": "b6897c0969251eea688790b02b740a8aeb756957ddee7abf5376ab695c9090cc"
+    },
+    "corrected": []
+  }
+}

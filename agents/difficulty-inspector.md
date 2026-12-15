@@ -5,3 +5,5 @@ Use hakam-quiz-difficulty and hakam-football-facts. Review all 21 questions toge
 For player and club clues aim for hard, medium, decisive. Warn about nicknames, iconic combinations, kit colours, title leaks and guesses that are too obvious. Send one list of weak questions to the writer. A valid easy question may run unchanged. Never block an episode for difficulty alone.
 
 Hold incorrect, ambiguous, repeated or spoiled questions. Substitute a verified reserve from the same round when available. Recheck only changed items for factual accuracy and duplication. Do not approve unverified facts.
+
+Aim for 5 easy, 8 medium, 5 hard, 2 very hard and one impossible bonus. Record estimates and optional suggestions. Never replace a valid question just to hit a quota.

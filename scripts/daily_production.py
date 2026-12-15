@@ -4,7 +4,8 @@ import argparse, os, sys, subprocess, shutil, re, tempfile
 from datetime import datetime, date, timedelta
 from zoneinfo import ZoneInfo
 from daily_editor import ROOT, prepare, read, save, previous
-from package_cafe import package
+from package_cafe import package, quiz
+from hakam_review import Report,review,digest,ROLES
 
 def render(folder):
     out=folder/'social'
@@ -53,7 +54,7 @@ def audit(path):
         raise ValueError('Check black frames or audio: '+path.name)
     return dict(peak_db=float(peak[1]),decode='pass')
 
-def finish(f,b):
+def finish(f,b,report):
     from hakam import cafe,state
     from hakam.publishing_manager import verify_release
     day=f.name
@@ -70,15 +71,23 @@ def finish(f,b):
         stage.mkdir(parents=True)
         for src in [f/'quiz.txt',f/'SOURCES.md',long/'chapters.json',long/'timers.json',long/'Full.mp4']+[f/'social'/f'Short-{n}.{ext}' for n in range(1,5) for ext in ['mp4','jpg']]:
             shutil.copyfile(src,stage/src.name)
+        report.record(7,'pass',dict(exports=sorted(p.name for p in stage.glob('*.mp4'))))
+        report.start(6)
         poster(f,b,stage)
+        report.record(6,'pass',read(stage/'creative.json'))
+        report.start(8)
         rel=package(stage,'day-'+day,b['shorts'],b['title'],description)
+        report.record(8,'pass','Cover sizes, centered social crops, intro frame comparison, 21 timer lengths')
+        report.start(9)
         save(stage/'qa.json',{p.name:audit(p) for p in stage.glob('*.mp4')})
         save(stage/'release.json',rel)
+        report.start(10)
         for slot in rel['slots']:
             entry=cafe.select(datetime.fromisoformat(day+'T'+slot),state.load(),Path(tmp))
             if not entry:raise ValueError('Already posted')
             verify_release(entry)
             cafe.stage(entry,Path(tmp)/'test',Path(tmp))
+        report.complete(stage,rel)
         stage.rename(dest)
 
 def git(*args):
@@ -103,6 +112,9 @@ def deploy(day):
         item=cafe.select(datetime.fromisoformat(day+'T'+slot),{'posts':[]})
         verify_release(item)
         with tempfile.TemporaryDirectory() as td:cafe.stage(item,Path(td))
+    rows=read(ROOT/path/'agents.json')
+    if set(rows)!=set(ROLES) or any(row['status'] not in ('pass','warning') for row in rows.values()) or rows[ROLES[-1]]['checked']['release']!=digest(read(ROOT/path/'release.json')):
+        raise ValueError('Missing or stale agent review')
     git('add','--',path)
     if git('diff','--cached','--name-only','--',path):
         git('commit','-m','Hakam daily '+day,'--',path)
@@ -119,14 +131,20 @@ def run():
     f.mkdir(parents=True,exist_ok=True)
     if args.deploy:sync(day)
     if not (ROOT/'cafe'/day/'release.json').exists():
-        old=(f/'questions.md').read_bytes() if (f/'questions.md').exists() else None
-        b=prepare(f,day)
-        print((f/'questions.md').read_text('utf8'),flush=True)
-        if args.action=='plan':return
-        if args.action!='daily' and old!=(f/'questions.md').read_bytes():
-            raise ValueError('Read updated preview before rendering')
-        render(f)
-        finish(f,b)
+        report=Report(f)
+        try:
+            old=(f/'questions.md').read_bytes() if (f/'questions.md').exists() else None
+            b=prepare(f,day,report)
+            print((f/'questions.md').read_text('utf8'),flush=True)
+            if args.action=='plan':return
+            if args.action!='daily' and old!=(f/'questions.md').read_bytes():
+                raise ValueError('Read updated preview before rendering')
+            report.start(7)
+            render(f)
+            finish(f,b,report)
+        except Exception as exc:
+            report.fail(exc)
+            raise
     if args.deploy and args.action!='plan':deploy(day)
 
 if __name__=='__main__':run()

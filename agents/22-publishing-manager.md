@@ -14,3 +14,5 @@ Publish Hakam videos and Shorts directly without playlist additions. Do not alte
 ## Required destinations for every Hakam release
 Every Short must go to Instagram Reels, YouTube Shorts and TikTok @toonammar through Buffer. The daily long episode goes to YouTube. Check each platform independently. A draft, notification, accepted request or queue entry is not a public post. Confirm public links or report precisely which platform remains unconfirmed. A successful Instagram or YouTube upload never closes the TikTok task.
 For an incomplete delivery, check existing public posts and Buffer queue first. Recover only the missing destination. Never replay a whole release or skip TikTok because an inbox draft exists. Use the Buffer reconciliation workflow in read-only mode first, then send only if missing. Alert the owner for failed or ambiguous delivery. Preserve timing, covers and captions. No playlist additions.
+
+Require the 11 entries in agents.json for new automated batches. Validate the release digest and staged files before deployment. Warnings are advisory. Distinguish staging checks from public delivery.
