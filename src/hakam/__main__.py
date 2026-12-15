@@ -189,7 +189,9 @@ def cmd_check(args) -> int:
     due = args.force or is_due(state, cfg, now)
     if cfg["schedule"].get("format") == "cafe" and not args.force:
         from .cafe import select
-        due = due and bool(select(open_slot(cfg, now), state))
+        if due and not select(open_slot(cfg, now), state):
+            print("::warning::No unused café package for this slot. The legacy queue is inactive.")
+            due = False
     gh_output(run=due)
     return 0
 
@@ -468,6 +470,8 @@ def cmd_youtube_latest(args) -> int:
     from .publish.instagram import Instagram
     state = st.load()
     post = state["posts"][-1] if state["posts"] else None
+    if post and post.get("unconfirmed"):
+        raise RuntimeError("Verify the unconfirmed upload on the channel before retrying.")
     if not post or post.get("youtube"):
         print("nothing to do: the latest post is already on YouTube" if post else "no posts yet")
         return 0
@@ -478,7 +482,8 @@ def cmd_youtube_latest(args) -> int:
     ig = Instagram(os.environ["IG_USER_ID"], os.environ["IG_ACCESS_TOKEN"], os.environ.get("IG_API_VERSION", ""))
     caption = ig._call("GET", post["media_id"], fields="caption").get("caption", "")
     level = {"easy": "سهل", "medium": "متوسط", "hard": "صعب"}.get(post.get("difficulty"), "")
-    line = youtube_upload({"caption": caption, "game": post.get("game")}, video, level, state, post)
+    line = youtube_upload({"caption": caption, "game": post.get("game"), "name_ar": post.get("name", "")},
+                          video, level, state, post)
     print(line)
     return 0 if post.get("youtube") else 1
 
