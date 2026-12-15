@@ -1,0 +1,350 @@
+{
+  "performance-analyst": {
+    "status": "warning",
+    "checked": {
+      "source": "Hakam café Shorts only",
+      "baselines": [],
+      "missing": [
+        "retention",
+        "CTR",
+        "shares",
+        "TikTok",
+        "duration-matched cohorts"
+      ],
+      "direction": "Insufficient comparable data. Keep a balanced mix."
+    },
+    "corrected": []
+  },
+  "researcher": {
+    "status": "pass",
+    "checked": {
+      "sources": "SOURCES.md",
+      "questions": 21,
+      "reserve_round": 3
+    },
+    "corrected": []
+  },
+  "question-writer": {
+    "status": "warning",
+    "checked": {
+      "advice": [
+        5,
+        6,
+        7,
+        12,
+        13,
+        15,
+        19
+      ],
+      "packaging": "PASS. No blocking slots or replacements. All 21 main questions and reserve 22 have confirming official records. Estimated mix is 6 easy, 7 medium, 5 hard, 2 very hard and 1 impossible. Keep the existing slots and Shorts 1, 5, 10 and 15. The title accurately describes Sevilla's comeback and the 21-question format. The headline and subhead conceal Immobile. Optional tighter mobile cover wording is كانوا خسرانين بكام؟ with مين صنعها؟ as the subhead, although the existing wording is valid. Preserve the posting times. Duplicate assessment covers the supplied batch only. No files were edited."
+    },
+    "corrected": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      8,
+      17,
+      18
+    ]
+  },
+  "memory-manager": {
+    "status": "pass",
+    "checked": {
+      "history": "dated Hakam releases and posted cooldown",
+      "shorts": [
+        1,
+        5,
+        10,
+        15
+      ]
+    },
+    "corrected": []
+  },
+  "fact-checker": {
+    "status": "pass",
+    "checked": {
+      "evidence": [
+        {
+          "number": 1,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Madrid faced Atlético in 2014 and 2016, Juventus in 2017 and Liverpool in 2018. Bayern are the sole exception.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/028d-1ae0986c81e3-d2926139ffb1-1000/",
+          "note": "Clear elimination question. Keep the inclusive date range."
+        },
+        {
+          "number": 2,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Barcelona beat Juventus 3–1 in Berlin in 2015. UEFA confirms London's Wembley hosted the [2011, 2013 and 2024 finals](https://www.uefa.com/news/0278-15c59d96fb8d-876986ad6544-1000--where-is-the-2024-final/).",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0252-0cd2c6a4864d-8c8d00efd1bd-1000/",
+          "note": "One correct exception. Natural Egyptian wording."
+        },
+        {
+          "number": 3,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Bayern beat Leeds 2–0 in 1975 but lost to Aston Villa 1–0 in 1982, Porto 2–1 in 1987 and Manchester United 2–1 in 1999.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/01e5-0e74903ad234-f85fb970c47d-1000--past-finals-bayern/",
+          "note": "All four alternatives checked. كأس أوروبا correctly includes the earlier competition."
+        },
+        {
+          "number": 4,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "UEFA lists Hamburg with one victory from two finals, Nottingham Forest and Porto with two from two each, and Feyenoord with one from one.",
+          "url": "https://www.uefa.com/news/0275-1541637ad1db-88aeeefefefd-1000--all-time-european-cup-honours-board/",
+          "note": "Unique answer across the competition's full history."
+        },
+        {
+          "number": 5,
+          "difficulty": "easy",
+          "issue": "advice",
+          "evidence": "Salah returned from Roma in 2017 after scoring twice in 13 Premier League appearances for Chelsea. He scored 32 league goals in his first Liverpool season.",
+          "url": "https://www.premierleague.com/en/news/748130",
+          "note": "The Chelsea clue will identify Salah early for many Egyptians. Valid easy Short. Keep it."
+        },
+        {
+          "number": 6,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "Danish goalkeeper Schmeichel won five titles in seven Premier League seasons at Manchester United, recorded 128 career clean sheets in 310 appearances and won Player of the Season in 1995/96.",
+          "url": "https://www.premierleague.com/ar/news/2582028",
+          "note": "Clarify the career scope with حافظت على شباكي في ١٢٨ ماتش في البريميرليج. The exact clean-sheet total narrows the field early."
+        },
+        {
+          "number": 7,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "Gerrard made all 504 Premier League appearances for Liverpool, scoring 120 goals and providing 92 assists as a midfielder.",
+          "url": "https://www.premierleague.com/en/news/2147433",
+          "note": "Use سجلت ١٢٠ جول وأنا لاعب وسط في ليفربول to avoid implying that the goals were shots from midfield. The first two clues also allow Giggs."
+        },
+        {
+          "number": 8,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Wright played for Palace and West Ham and surpassed Bastin on 13 September 1997. The [Premier League Hall of Fame record](https://www.premierleague.com/ar/news/2582028) confirms six consecutive Arsenal scoring leads and Henry's subsequent record.",
+          "url": "https://www.premierleague.com/en/news/2283472",
+          "note": "Good progression from shared clubs to a distinctive scoring record. The six seasons refer to Arsenal's overall scoring lead."
+        },
+        {
+          "number": 9,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Spain defeated Germany 1–0 in the 2008 EURO final. Fernando Torres scored the only goal in the 33rd minute.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0259-0e5e039dd8b6-ac24fc62a240-1000--all-the-euro-finals-scorers-line-ups-venues/",
+          "note": "True. Clear and accessible opener."
+        },
+        {
+          "number": 10,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Portugal's 2016 final lineup records Quaresma replacing Ronaldo in the 25th minute against France.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0259-0e5e039dd8b6-ac24fc62a240-1000--all-the-euro-finals-scorers-line-ups-venues/",
+          "note": "False as keyed. The substitution directly disproves the statement."
+        },
+        {
+          "number": 11,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "France beat Spain 2–0 in 1984. Platini scored in the 57th minute and Bruno Bellone in the 90th.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0259-0e5e039dd8b6-ac24fc62a240-1000--all-the-euro-finals-scorers-line-ups-venues/",
+          "note": "False as keyed. Both scorers and the explanation are accurate."
+        },
+        {
+          "number": 12,
+          "difficulty": "very_hard",
+          "issue": "advice",
+          "evidence": "Czechoslovakia scored in minutes 8 and 25. Dieter Müller and Hölzenbein replied in minutes 28 and 89. It finished 2–2 after extra time, with Czechoslovakia winning the shootout 5–3.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0259-0e5e039dd8b6-ac24fc62a240-1000--all-the-euro-finals-scorers-line-ups-venues/",
+          "note": "True. Use ديتر مولر to distinguish him from Gerd Müller and make the reveal more informative."
+        },
+        {
+          "number": 13,
+          "difficulty": "easy",
+          "issue": "advice",
+          "evidence": "Barcelona beat Porto 2–0 in 2011. Messi scored at 39 minutes and substitute Fàbregas at 89. Porto finished with nine players.",
+          "url": "https://www.uefa.com/uefasupercup/history/2011/",
+          "note": "The opening clue is shared. The final pairing makes Barcelona immediately recognizable, which is acceptable here."
+        },
+        {
+          "number": 14,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Ocampos put Sevilla ahead from a penalty. Neuer denied En-Nesyri in regulation and again in extra time. Substitute Javi Martínez headed Bayern's 104th-minute winner for 2–1 in 2020.",
+          "url": "https://www.uefa.com/uefasupercup/history/2020/",
+          "note": "Correct sequence and distinction between regulation and extra time. Neuer makes the final clue decisive."
+        },
+        {
+          "number": 15,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "Zenit won the [2008 UEFA Cup final against Rangers](https://www.uefa.com/uefaeuropaleague/news/0250-0c50f24900c8-0ce03c73c512-1000--majestic-zenit-triumph-in-manchester/) and beat Manchester United 2–1 in Monaco. Pogrebnyak and debutant Danny scored.",
+          "url": "https://www.uefa.com/uefasupercup/history/2008/",
+          "note": "The Manchester United and Monaco combination is already highly distinctive. The final clue confirms the answer. Valid Short."
+        },
+        {
+          "number": 16,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "Villa lost 1–0 at Barcelona, then won 3–0 after extra time through Shaw, Cowans and McNaught. The latter two scored in extra time. Peter Withe had scored the European Cup winner against Bayern.",
+          "url": "https://www.uefa.com/uefasupercup/history/1982/",
+          "note": "Strong historical puzzle. The 1982 Super Cup was played in January 1983. The draft avoids a date error."
+        },
+        {
+          "number": 17,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "CAF's record covering 1993–2024 gives Al Ahly eight Super Cup titles and Zamalek five.",
+          "url": "https://www.cafonline.com/caf-super-cup/news/totalenergies-caf-super-cup-celebrating-africa-s-champions-past-and-present/",
+          "note": "Correct cutoff and comparison. Suitable for the Egyptian audience."
+        },
+        {
+          "number": 18,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Saudi Arabia won its third Asian Cup in 1996. Japan equalled that total in 2004 and earned its fourth championship in 2011.",
+          "url": "https://www.the-afc.com/en/national/afc_asian_cup/news/japan_v_saudi_history_of_a_continental_rivalry.html",
+          "note": "The specified edition resolves the historical comparison cleanly."
+        },
+        {
+          "number": 19,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "UEFA's combined UEFA Cup and Europa League honours list gives Tottenham three titles and Porto two. The subsequent 2026 winner was Aston Villa, leaving their 2025 totals unchanged.",
+          "url": "https://www.uefa.com/uefaeuropaleague/news/0275-152d42886a65-efc6ff0e2d60-1000--uefa-cup-uefa-europa-league-roll-of-honour/",
+          "note": "Use لحد نسخة ٢٠٢٥ for consistency and an explicit inclusive cutoff."
+        },
+        {
+          "number": 20,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Gladbach won in 1969/70, 1970/71, 1974/75, 1975/76 and 1976/77. Bremen won in 1964/65, 1987/88, 1992/93 and 2003/04. Neither added another through 2024/25.",
+          "url": "https://www.bundesliga.com/en/faq/10-things-on-the-bundesliga/german-champions-in-the-bundesliga-10554",
+          "note": "Correct five-to-four comparison within the Bundesliga era."
+        },
+        {
+          "number": 21,
+          "difficulty": "impossible",
+          "issue": "ok",
+          "evidence": "Barcelona led Sevilla 4–1 in the 2015 Super Cup. Konoplyanka converted fellow debutant Ciro Immobile's cross in minute 81 for 4–4. Barcelona eventually won 5–4 after extra time.",
+          "url": "https://www.uefa.com/uefasupercup/history/2015/",
+          "note": "Excellent rare bonus. The scorer, minute and opponent establish the incident without revealing the provider."
+        },
+        {
+          "number": 22,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Denmark defeated Germany 2–0 in the 1992 EURO final. John Jensen scored in minute 18 and Kim Vilfort in minute 78.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0259-0e5e039dd8b6-ac24fc62a240-1000--all-the-euro-finals-scorers-line-ups-venues/",
+          "note": "True. Verified unused round-three reserve. No matching question appears in the main batch."
+        }
+      ],
+      "reserve": "ok"
+    },
+    "corrected": []
+  },
+  "difficulty-inspector": {
+    "status": "warning",
+    "checked": {
+      "estimates": {
+        "easy": 6,
+        "medium": 7,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      },
+      "target": {
+        "easy": 5,
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      }
+    },
+    "corrected": []
+  },
+  "creative-director": {
+    "status": "pass",
+    "checked": {
+      "lines": [
+        "كانوا خسرانين",
+        "مين صنعها؟"
+      ],
+      "icon": 2,
+      "shorts": [
+        1,
+        5,
+        10,
+        15
+      ]
+    },
+    "corrected": []
+  },
+  "rendering-engineer": {
+    "status": "pass",
+    "checked": {
+      "exports": [
+        "Full.mp4",
+        "Short-1.mp4",
+        "Short-2.mp4",
+        "Short-3.mp4",
+        "Short-4.mp4"
+      ]
+    },
+    "corrected": []
+  },
+  "visual-audio-inspector": {
+    "status": "pass",
+    "checked": "Cover sizes, centered social crops, intro frame comparison, 21 timer lengths",
+    "corrected": []
+  },
+  "playback-inspector": {
+    "status": "pass",
+    "checked": {
+      "full_decode": {
+        "Full.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-1.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-2.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-3.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-4.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        }
+      },
+      "timers": 21,
+      "checks": "Audio peak, black frames, orientation, duration, 4 sampled social frames. No full visual review."
+    },
+    "corrected": []
+  },
+  "22-publishing-manager": {
+    "status": "pass",
+    "checked": {
+      "scope": "Staging only. Live IDs tracked separately.",
+      "slots": {
+        "13:00": "Full",
+        "15:00": "Short-1",
+        "17:00": "Short-2",
+        "19:00": "Short-3",
+        "22:00": "Short-4"
+      },
+      "release": "824bc0f90e98b150cc2e7ce43e60e68b914faca6d58d8c7f220ce9f35b6070f9"
+    },
+    "corrected": []
+  }
+}
