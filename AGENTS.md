@@ -2,7 +2,16 @@
 
 Before work, read DESIGN.md, README.md and config.yaml. Apply the mandatory daily café quiz and category Shorts section of DESIGN.md to that format. Verify the current posting workflow separately from the preview scripts. Preserve existing branding unless the owner requests a change.
 
-## Visual QA and publishing for Hakam Ahawy and Toon Ammar
+## Hakam daily batch
+
+Read the relevant files under agents/ for each production decision. Keep Hakam roles separate from Toons. Process the 21 questions as one batch, with one targeted improvement pass and verified reserves. Role files describe responsibilities, not separate AI sessions.
+
+1. researcher.md, question-writer.md, difficulty-inspector.md, fact-checker.md and memory-manager.md prepare verified material.
+2. creative-director.md and rendering-engineer.md create the episode, four Shorts and distinct covers.
+3. visual-audio-inspector.md and playback-inspector.md review the outputs.
+4. 22-publishing-manager.md verifies and delivers the current release. performance-analyst.md feeds results into the next batch.
+
+## Visual QA and publishing for Hakam Ahawy
 
 - Visual & Audio Inspector (19) owns text safety. Check every distinct title, Arabic mark, subtitle, name, option, timer, answer, logo and end card at phone size. Check the longest lines and motion extremes. Flag overlap, tiny type, missing glyphs, truncation, player controls or hidden text by time and field.
 - Rendering Engineer (20) wraps or repositions text within its panel before reducing type. Never crop words. Keep portrait essentials within x 90–950 and y 220–1540 at 1080×1920, scaled proportionally. Keep landscape text inside the frame and clear of controls.
