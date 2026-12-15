@@ -1,0 +1,342 @@
+{
+  "performance-analyst": {
+    "status": "warning",
+    "checked": {
+      "source": "Hakam café Shorts only",
+      "baselines": [],
+      "missing": [
+        "retention",
+        "CTR",
+        "shares",
+        "TikTok",
+        "duration-matched cohorts"
+      ],
+      "direction": "Insufficient comparable data. Keep a balanced mix."
+    },
+    "corrected": []
+  },
+  "researcher": {
+    "status": "pass",
+    "checked": {
+      "sources": "SOURCES.md",
+      "questions": 21,
+      "reserve_round": 3
+    },
+    "corrected": []
+  },
+  "question-writer": {
+    "status": "warning",
+    "checked": {
+      "advice": [
+        3,
+        5,
+        8,
+        11,
+        14,
+        15
+      ],
+      "packaging": "Keep the episode. No blocking slots or replacements. The estimated main-batch distribution is 5 easy, 8 medium, 5 hard, 2 very hard and 1 impossible. The title accurately describes Puskás’s losing hat-trick without revealing 1962. The headline and subhead are spoiler-free. Optional smoother mobile wording is «هاتريك وخسر!» with «فاكر السنة؟». Shorts 4, 8, 10 and 16 represent four distinct rounds. Reserve 22 remains available. Duplicate assessment covers the supplied batch only. No files were changed."
+    },
+    "corrected": [
+      17
+    ]
+  },
+  "memory-manager": {
+    "status": "pass",
+    "checked": {
+      "history": "dated Hakam releases and posted cooldown",
+      "shorts": [
+        4,
+        8,
+        10,
+        16
+      ]
+    },
+    "corrected": []
+  },
+  "fact-checker": {
+    "status": "pass",
+    "checked": {
+      "evidence": [
+        {
+          "number": 1,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Benzema and Mané scored before Bale replaced Isco and scored twice in Madrid’s 3–1 victory.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/028d-1ae0986c81e3-d2926139ffb1-1000--past-finals-dortmund-and-madrid/",
+          "note": "Isco is the only non-scorer among the four. Clear opening question."
+        },
+        {
+          "number": 2,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Liverpool won in 1977, 1978 and 1981. Juventus won 1–0 in 1985 through Platini’s penalty.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0275-15201acb75e7-c57250f46a12-1000--liverpool-and-real-madrid-s-finals/",
+          "note": "Only 1985 fits. The explanation correctly identifies the winning goal."
+        },
+        {
+          "number": 3,
+          "difficulty": "easy",
+          "issue": "advice",
+          "evidence": "UEFA distinguishes the 1992/93 relaunch. Celtic have one European Cup and zero Champions League titles. Milan have 7/3, United 3/2 and Ajax 4/1 overall and since the relaunch respectively.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0275-1541637ad1db-88aeeefefefd-1000--all-time-european-cup-honours-board/",
+          "note": "Celtic is uniquely correct. For smoother Arabic use «مين كسب الكأس قبل تغيير اسمها بس؟»."
+        },
+        {
+          "number": 4,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Benfica beat Madrid 5–3 in 1962 despite Puskás’s hat-trick. Madrid won 4–3 in 1956, 3–2 after extra time in 1958 and 7–3 in 1960.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/028d-1ae0986c81e3-d2926139ffb1-1000--past-finals-dortmund-and-madrid/",
+          "note": "Unique losing final. The title teases the event without revealing the year."
+        },
+        {
+          "number": 5,
+          "difficulty": "easy",
+          "issue": "advice",
+          "evidence": "Agüero played ten Premier League years, earned seven monthly awards, scored twice in both his first and last appearances and amassed 184 goals for City.",
+          "url": "https://www.premierleague.com/en/events/hall-of-fame/inductees/sergio-aguero",
+          "note": "Valid progression. Use «سجّلت هدفين في كل واحد من أول وآخر ماتش ليا» to make the two separate braces explicit."
+        },
+        {
+          "number": 6,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Beckham won six titles with United. UEFA’s English league counterpart records his right-footed crossing, halfway-line goal at Wimbledon in 1996 and 18 free-kick goals.",
+          "url": "https://www.premierleague.com/en/events/hall-of-fame/inductees/david-beckham",
+          "note": "The crossing clue is recognizable and the Wimbledon goal decisive. Keep this accessible question."
+        },
+        {
+          "number": 7,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Scholes recorded 107 goals, 55 assists and 499 Premier League appearances for Manchester United, winning 11 titles.",
+          "url": "https://www.premierleague.com/en/events/hall-of-fame/inductees/paul-scholes",
+          "note": "The opening allows other prolific midfielders. The appearance total settles it."
+        },
+        {
+          "number": 8,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "Cole won the Treble and Golden Boot, scored 187 Premier League goals including one penalty, and scored 34 for Newcastle in 1993/94.",
+          "url": "https://www.premierleague.com/en/events/hall-of-fame/inductees/andrew-cole",
+          "note": "Correct. The first two clues together narrow the field very sharply. The Newcastle season confirms the answer."
+        },
+        {
+          "number": 9,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Spain beat Croatia 3–0, Italy 1–0 and Albania 1–0 in the EURO 2024 group stage.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0268-121557ce4e1b-c19f2f977441-1000--spain-euro-records-and-stats/",
+          "note": "False is correct. All three group opponents and clean sheets are verified."
+        },
+        {
+          "number": 10,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "The Netherlands lost 0–1 to Denmark, 1–2 to Germany and 1–2 to Portugal at EURO 2012, exiting in the group stage.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0269-1237d682ebdb-455145537227-1000--netherlands-all-their-euro-records-and-stats/",
+          "note": "True is correct. Clear standalone Short."
+        },
+        {
+          "number": 11,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "Croatia beat Denmark 3–0 on 16 June 1996 and lost 0–3 to Portugal on 19 June, both in the group stage.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0269-1237d91a3ec7-71f37a05ae76-1000--croatia-all-their-euro-records-and-stats/",
+          "note": "True is correct. Replace «بنفسها» with «بنفس النتيجة» for natural Egyptian phrasing."
+        },
+        {
+          "number": 12,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "The Netherlands beat Yugoslavia 6–1 in the quarter-final. Their semi-final against Italy ended 0–0 after extra time, with Italy winning the shootout 3–1.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0269-1237d682ebdb-455145537227-1000--netherlands-all-their-euro-records-and-stats/",
+          "note": "False is correct. The explanation distinguishes the rounds accurately."
+        },
+        {
+          "number": 13,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Wolfsburg won their first Bundesliga in 2008/09 under Felix Magath with 69 points against Bayern’s 67. Grafite scored 28 league goals.",
+          "url": "https://www.bundesliga.com/en/faq/10-things-on-the-bundesliga/german-champions-in-the-bundesliga-10554",
+          "note": "Good progression. Kaiserslautern also finished two points above Bayern in 1997/98, keeping the second clue open."
+        },
+        {
+          "number": 14,
+          "difficulty": "very_hard",
+          "issue": "advice",
+          "evidence": "PSG overturned a 1–0 first-leg loss to Parma, beat Deportivo 1–0 in both semi-final legs and defeated Rapid Wien 1–0 through Bruno N’Gotty’s deflected strike in 1996.",
+          "url": "https://www.uefa.com/news-media/news/013e-0f8432a7e585-e3736b56faed-1000--1995-96-european-first-for-paris-saint-germain/",
+          "note": "Correct. Use «برونو نجوتي» for recognition. The Deportivo double is already highly distinctive."
+        },
+        {
+          "number": 15,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "Sammer’s Dortmund won the 2001/02 Bundesliga with 70 points to Leverkusen’s 69. Amoroso and Martin Max shared the scoring lead with 18 each.",
+          "url": "https://www.bundesliga.com/en/faq/10-things-on-the-bundesliga/german-champions-in-the-bundesliga-10554",
+          "note": "Correct. The one-point margin and Leverkusen combination already identifies the season. Consider saving Leverkusen for the last clue."
+        },
+        {
+          "number": 16,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Zaragoza beat Chelsea 3–0 at home and lost 3–1 away, advancing 4–3 overall. Nayim’s 40-metre lob over Seaman beat Arsenal in the final minute of extra time in 1995.",
+          "url": "https://www.uefa.com/news-media/news/0132-0f8432a55213-3f0cc719dda3-1000--1994-95-nayim-s-bolt-from-the-blue-sinks-arsenal/",
+          "note": "Both London opponents and the qualifying defeat are verified. The final clue is decisive."
+        },
+        {
+          "number": 17,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Within 1997–2025 inclusive, Espérance won in 2011, 2018 and 2019. Raja won in 1997 and 1999. Raja’s 1989 title falls outside the interval.",
+          "url": "https://www.cafonline.com/caf-champions-league/news/all-you-need-to-know-about-past-winners-of-the-caf-champions-league/",
+          "note": "Correct 3–2 comparison. The starting year is important and clearly stated."
+        },
+        {
+          "number": 18,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA’s Champions League-era table gives Barcelona four titles and Bayern three. Paris won in both 2025 and 2026, so the 2025 cutoff preserves those totals.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0275-1541637ad1db-88aeeefefefd-1000--all-time-european-cup-honours-board/",
+          "note": "Barcelona is correct. The interval excludes Barcelona’s 1992 European Cup."
+        },
+        {
+          "number": 19,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Stuttgart won in 1983/84, 1991/92 and 2006/07. Cologne won in 1963/64 and 1977/78. The totals through 2019/20 are three and two.",
+          "url": "https://www.bundesliga.com/en/faq/10-things-on-the-bundesliga/german-champions-in-the-bundesliga-10554",
+          "note": "Correct Bundesliga-only comparison. Earlier national championships are excluded appropriately."
+        },
+        {
+          "number": 20,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "UEFA credits Anderlecht with the 1976 and 1978 Super Cups and Nottingham Forest with the 1979 edition alone.",
+          "url": "https://www.uefa.com/uefasupercup/news/0250-0c511a04f303-e09c8992bb78-1000--uefa-super-cup-roll-of-honour-real-madrid-out-on-their-ow/",
+          "note": "Correct 2–1 comparison using official edition years. Appropriate late-round challenge."
+        },
+        {
+          "number": 21,
+          "difficulty": "impossible",
+          "issue": "ok",
+          "evidence": "Barcelona and Fortuna Düsseldorf were level 2–2 after regulation. Sánchez and Asensi scored Barcelona’s first two goals, Rexach scored after 104 minutes and Krankl added the fourth in a 4–3 extra-time victory.",
+          "url": "https://www.uefa.com/news-media/news/0072-0e6a0937f8ad-038ab86b6054-1000--1978-79-barcelona-win-seven-goal-thriller/",
+          "note": "Rexach is uniquely correct. Both contextual clues support a genuinely obscure bonus without exposing the scorer."
+        },
+        {
+          "number": 22,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Spain beat Russia 4–1 in the EURO 2008 group stage on 10 June and 3–0 in the semi-final on 26 June.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0268-121557ce4e1b-c19f2f977441-1000--spain-euro-records-and-stats/",
+          "note": "True is correct. Unused Round 3 reserve. Its match facts differ from every main question."
+        }
+      ],
+      "reserve": "ok"
+    },
+    "corrected": []
+  },
+  "difficulty-inspector": {
+    "status": "pass",
+    "checked": {
+      "estimates": {
+        "easy": 5,
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      },
+      "target": {
+        "easy": 5,
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      }
+    },
+    "corrected": []
+  },
+  "creative-director": {
+    "status": "pass",
+    "checked": {
+      "lines": [
+        "هاتريك وضاع",
+        "الكأس إزاي؟"
+      ],
+      "icon": 2,
+      "shorts": [
+        4,
+        8,
+        10,
+        16
+      ]
+    },
+    "corrected": []
+  },
+  "rendering-engineer": {
+    "status": "pass",
+    "checked": {
+      "exports": [
+        "Full.mp4",
+        "Short-1.mp4",
+        "Short-2.mp4",
+        "Short-3.mp4",
+        "Short-4.mp4"
+      ]
+    },
+    "corrected": []
+  },
+  "visual-audio-inspector": {
+    "status": "pass",
+    "checked": "Cover sizes, centered social crops, intro frame comparison, 21 timer lengths",
+    "corrected": []
+  },
+  "playback-inspector": {
+    "status": "pass",
+    "checked": {
+      "full_decode": {
+        "Full.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-1.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-2.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-3.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-4.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        }
+      },
+      "timers": 21,
+      "checks": "Audio peak, black frames, orientation, duration, 4 sampled social frames. No full visual review."
+    },
+    "corrected": []
+  },
+  "22-publishing-manager": {
+    "status": "pass",
+    "checked": {
+      "scope": "Staging only. Live IDs tracked separately.",
+      "slots": {
+        "13:00": "Full",
+        "15:00": "Short-1",
+        "17:00": "Short-2",
+        "19:00": "Short-3",
+        "22:00": "Short-4"
+      },
+      "release": "2270c9385a3a44e4c5d49b61b711336130c0c99f1ce2ab10c8e386d8d3011e56"
+    },
+    "corrected": []
+  }
+}
