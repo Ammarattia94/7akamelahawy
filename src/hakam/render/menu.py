@@ -25,14 +25,14 @@ def row(i):
     return 589 + 142 * i
 
 
-@lru_cache(1)
-def sign():
+@lru_cache(2)
+def sign(logo_path=LOGO):
     im = board().copy()
     d = ImageDraw.Draw(im)
     lettering(im, "حكم القهاوي", 939, 323, 132, CREAM, 582, True, True)
     lettering(im, "خناقات الكورة بتتقفل هنا", 933, 436, 35, BRASS, 575, right=True)
-    if LOGO.exists():
-        with Image.open(LOGO) as src:
+    if logo_path.exists():
+        with Image.open(logo_path) as src:
             logo = src.convert("RGBA").resize((144, 144), Image.Resampling.LANCZOS)
         mask = Image.new("L", logo.size)
         ImageDraw.Draw(mask).ellipse((1, 1, 142, 142), fill=255)

@@ -47,12 +47,34 @@ def inspect(path, long):
         cover.verify()
 
 
+def check_social_cover(path, topic, prompt, hints=False):
+    import io
+    from PIL import ImageChops, ImageStat
+    from hakam.render.topic_menu import FRAMES, social_cover
+    ms = round(1000 * FRAMES / 30) + 500
+    ref = social_cover(topic, prompt, hints)
+    frame = subprocess.check_output(["ffmpeg","-v","error","-ss",str(ms/1000),
+        "-i",str(path),"-frames:v","1","-f","image2pipe","-vcodec","png","-"])
+    for source in (path.with_suffix(".jpg"), io.BytesIO(frame)):
+        with Image.open(source) as im:
+            if im.size != ref.size:
+                raise ValueError(f"Wrong social cover size for {path}")
+            for y1,y2 in [(280,600),(600,793),(793,1000)]:
+                box = (80,y1,640,y2)
+                diff = ImageChops.difference(im.convert("RGB").crop(box),ref.crop(box))
+                if max(ImageStat.Stat(diff).mean)>7:
+                    raise ValueError(f"Review centered cover and TikTok frame for {path}")
+    return ms
+
+
 def package(folder, episode, questions, title, caption):
     date.fromisoformat(folder.name)
     if not re.fullmatch(r"[a-zA-Z0-9_-]+", episode):
         raise ValueError("Invalid episode ID")
     data = quiz(folder / "quiz.txt")
     check_release(data, ROOT)
+    from hakam.cafe_check import check_bonus
+    check_bonus(data)
     if not (folder / "SOURCES.md").read_text(encoding="utf8").strip():
         raise ValueError("Missing sources")
     prior = set()
@@ -70,8 +92,11 @@ def package(folder, episode, questions, title, caption):
             raise ValueError("Repeated material " + key)
         seen.add(key)
     timers = json.loads((folder/"timers.json").read_text())
-    if len(timers)!=21 or any(k!=i or b-a!=360 for i,(k,a,b) in enumerate(timers,1)):
-        raise ValueError("Check 21 twelve-second timers")
+    from hakam.render.topic_menu import player_hints, HINT_SECONDS
+    expected = [30*(sum(HINT_SECONDS) if player_hints(block[0].split("|")[1]) else 12)
+                for block in data for _ in block[1:]]
+    if len(timers)!=21 or any(k!=i or b-a!=expected[i-1] for i,(k,a,b) in enumerate(timers,1)):
+        raise ValueError("Check player hint and standard timers")
     if len(questions)!=4 or any(not 1<=q<=21 for q in questions) or len({(q-1)//4 for q in questions})!=4:
         raise ValueError("Choose four questions from separate rounds")
     parts = ["Full", "Short-1", "Short-2", "Short-3", "Short-4"]
@@ -83,10 +108,13 @@ def package(folder, episode, questions, title, caption):
             r,q = divmod(questions[i-1]-1,4)
             topic,mode = data[r][0].split("|")
             prompt = data[r][q+1].split("|")[0]
-            item = dict(title=f"{topic} | {prompt}",caption=f"{mode} ⚽ {prompt}\nمعاك ١٥ ثانية! اكتب إجابتك قبل الصفارة.\n#حكم_القهاوي #كورة")
+            duration = "٢٠" if player_hints(mode) else "١٥"
+            item = dict(title=f"{topic} | {prompt}",caption=f"{mode} ⚽ {prompt}\nمعاك {duration} ثانية! اكتب إجابتك قبل الصفارة.\n#حكم_القهاوي #كورة")
         if not item["title"].strip() or len(item["title"]) > 92 or not item["caption"].strip():
             raise ValueError("Check metadata for " + part)
         inspect(folder / (part+".mp4"), i==0)
+        if i:
+            item["video_cover_timestamp_ms"] = check_social_cover(folder/(part+".mp4"), topic, prompt, player_hints(mode))
         for ext in ("mp4","jpg"):
             item[ext]=hashlib.sha256((folder/f"{part}.{ext}").read_bytes()).hexdigest()
         if item["mp4"] in prior:

@@ -29,3 +29,14 @@ def check_release(data, root: Path):
     if errors:
         raise ValueError("\n".join(errors))
 
+
+
+def check_bonus(data):
+    """Reject repeated clues and answer leaks before release."""
+    prompt, clues, answer, why = data[-1][1].split("|")
+    parts = clues.split("/")
+    if len(parts) != 2 or len(set(map(normalized, parts))) != 2:
+        raise ValueError("Use two distinct contextual clues for the impossible question")
+    key = normalized(answer)
+    if not key or any(key in normalized(x) for x in [prompt, *parts]):
+        raise ValueError("The bonus gives away its answer")

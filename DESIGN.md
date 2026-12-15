@@ -16,3 +16,17 @@ Reference files in the shared workspace are ../hakam-bot/src/hakam/render/topic_
  
 ## Visual details
 Use a fixed enamel board with a brass edge and dark diagonal stripes. Keep the painted texture fixed. Use the original tea-glass movement, slower approach to each selected row, chalk loop, landing tap and glass chime. Use a whistle at timeout. Keep the layout clear of mobile controls. For 1080 × 1920 work keep essential content within x 90–950 and y 220–1540. Scale these margins for the 720 × 1280 category previews. Use the topic and question in the cover without revealing the answer.
+
+## Atal template
+Use published Short dONkEVV8YUE as the reference for the hanging enamel board throughout the game. Keep the two-stage topic then game roulette. Use the same painted surface, brass frame and straps in landscape. Keep café questions and timing. Use the dedicated centered cover 0.5 s after the roulette for TikTok and its matching JPG for Instagram.
+
+For خمّن اللاعب only, override the standard timers in both formats. Show the first hint at 0 seconds, add the second at 5 and the third at 10. Reveal at 20 seconds. Count the cover if it shows the first hint. Keep all earlier hints visible and preserve their original colours.
+
+Hold the completed title and selected roulette board for two seconds each, excluding movement.
+
+## سؤال المستحيل
+Use an obscure, verifiable match detail that a knowledgeable fan is unlikely to recall. Skip famous records, guesses between options, giveaway clues and repeated facts. Give two precise contextual clues. Check whether a fan could guess it from a famous record alone. Verify the answer against a primary match record in SOURCES.md.
+
+The player timer reads right to left with live times to the second hint, third hint and answer. Preserve the cue colours.
+
+The GitHub render scripts are scripts/cafe_render/long_quiz.py and quizshorts.py, followed by scripts/category_shorts.py. Set HAKAM_WORK to the working folder with quiz.txt, episode-id.txt and the existing history database. Set PYTHONPATH to src. Keep the original history across releases. Run the history and cooldown checks before packaging.
