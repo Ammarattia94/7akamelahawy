@@ -49,19 +49,29 @@ def ig(k):
         def get(path,fields,**params):
             return c.get(url+path,params=dict(access_token=tok,fields=fields,**params)).raise_for_status().json()
         info=get('','username,followers_count,media_count')
-        items=get('/media','like_count,comments_count,timestamp',limit=25)['data']
+        items=get('/media','id,media_type,caption,permalink,like_count,comments_count,timestamp',limit=25)['data']
         result=dict(name=info['username'],followers=info.get('followers_count'),posts=info.get('media_count'),sample=len(items),updated=now())
         for name,field in [('likes','like_count'),('comments','comments_count')]:
             vals=[int(x[field]) for x in items if x.get(field)!=None]
             result[name]=sum(vals) if vals else None
             result[name+'N']=len(vals)
+        result['recent']=[]
+        for item in items:
+            if item.get('media_type')!='VIDEO':continue
+            row=dict(at=item.get('timestamp'),title=(item.get('caption') or 'Reel').splitlines()[0][:135],url=item.get('permalink'),likes=item.get('like_count'))
+            result['recent'].append(row)
+            try:
+                info=c.get(url.rsplit('/',1)[0]+'/'+item['id']+'/insights',params=dict(access_token=tok,metric='views')).raise_for_status().json()
+                row['views']=info['data'][0]['values'][0]['value']
+            except Exception:break
+            if len(result['recent'])>=5:break
         return result
 
 def tiktok():
     from buffer_tiktok import connection,graphql
     org,ch=connection()
     query="""{posts(first:25,input:{organizationId:%s filter:{channelIds:[%s] status:[sent]}}){
-      edges{node{text dueAt metrics{type value} metricsUpdatedAt}}}}"""%(json.dumps(org),json.dumps(ch))
+      edges{node{text dueAt externalLink metrics{type value} metricsUpdatedAt}}}}"""%(json.dumps(org),json.dumps(ch))
     try:
         rows=graphql(query)['posts']['edges']
     except RuntimeError:
@@ -70,7 +80,7 @@ def tiktok():
     for row in rows:
         node=row['node']
         values={x['type']:x['value'] for x in node.get('metrics') or []}
-        items.append(dict(title=(node.get('text') or '').split('\n')[0][:100],at=node.get('dueAt'),
+        items.append(dict(url=node.get('externalLink'),title=(node.get('text') or '').split('\n')[0][:100],at=node.get('dueAt'),
                           updated=node.get('metricsUpdatedAt'),views=values.get('views'),likes=values.get('reactions',values.get('likes')),
                           comments=values.get('comments'),shares=values.get('shares')))
     return dict(updated=now(),recent=items)
