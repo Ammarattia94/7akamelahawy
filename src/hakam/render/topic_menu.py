@@ -95,6 +95,8 @@ def social_cover(topic, prompt, hints=False):
     lettering(m,"حكم القهاوي",540,615,116,CREAM,790,True)
     lettering(m,topic,540,802,70,BRASS,790,True)
     chalk(ImageDraw.Draw(m),[(159,899),(921,899)],BRASS,5)
+    if hints:
+        prompt = "١- " + prompt
     words = prompt.split()
     lines = [prompt]
     if len(words)>1 and letters(prompt,76,CREAM,True).width>795:
@@ -136,3 +138,12 @@ def hint_marks(im, x, y, width, remaining):
             mid = x + round(width * at / total)
             end = min(mid + half, x + int(width * remaining / total) - 1)
             draw.line((mid-half, y, end, y), fill="#03271d", width=3)
+
+
+def numbered_hint(im, index, text, color):
+    # Fixed RTL number column, identical ink for all three lines.
+    portrait = im.height > im.width
+    y = (498 + 143*index) if portrait else (302 + 95*index)
+    x, width, size, number_x = (327,508,40,606) if portrait else (610,932,48,1120)
+    safe_text(im,number_x,y,"١٢٣"[index]+"-",size,color,50)
+    safe_text(im,x,y,text,size,color,width)

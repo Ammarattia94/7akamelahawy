@@ -27,6 +27,6 @@ Hold the completed title and selected roulette board for two seconds each, exclu
 ## سؤال المستحيل
 Use an obscure, verifiable match detail that a knowledgeable fan is unlikely to recall. Skip famous records, guesses between options, giveaway clues and repeated facts. Give two precise contextual clues. Check whether a fan could guess it from a famous record alone. Verify the answer against a primary match record in SOURCES.md.
 
-Keep the original single countdown and bar. Add only two small horizontal dashes on the bar for the upcoming hints at 5 and 10 seconds. Preserve the cue colours.
+Keep the original single countdown and bar. Add only two small horizontal dashes on the bar for the upcoming hints at 5 and 10 seconds. Automatically number all three player hints ١، ٢، ٣ in the same light text on the bare board, with no filled cards. Keep other games unchanged.
 
 The GitHub render scripts are scripts/cafe_render/long_quiz.py and quizshorts.py, followed by scripts/category_shorts.py. Set HAKAM_WORK to the working folder with quiz.txt, episode-id.txt and the existing history database. Set PYTHONPATH to src. Keep the original history across releases. Run the history and cooldown checks before packaging.

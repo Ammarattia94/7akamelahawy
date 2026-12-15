@@ -38,7 +38,7 @@ def header(m,cap):
 top=bg.copy()
 stamp(top,640,161,161)
 title(top,640,330,'حكم القهاوي',126,cream,835)
-title(top,640,465,'خناقات الكورة بتتقفل هنا',58,gold,852)
+title(top,640,465,'اللعب على المشاريب',58,gold,852)
 snd.intro(.8)
 for i in range(23):
  m=top.copy();m.paste(door,(0,-int(720*ease(i/23))))
@@ -49,7 +49,7 @@ def draw_round(ri,cat,mode):
  base=bg.convert('RGBA')
  stamp(base,150,108,80)
  title(base,956,99,'حكم القهاوي',49,cream)
- txt(base,956,144,'خناقات الكورة بتتقفل هنا',22,gold)
+ txt(base,956,144,'اللعب على المشاريب',22,gold)
  txt(base,373,102,'الجولة '+ar(ri+1) if ri<5 else 'التحدي الأخير',40,gold)
  d=ImageDraw.Draw(base)
  chalk(d,[(90,165),(1190,165)],tm.BRASS,3)
@@ -92,12 +92,17 @@ for ri,block in enumerate(data):
   num=ri*4+j+1
   m=bg.copy();header(m,cat)
   txt(m,640,206,mode+'   •   '+('سؤال '+ar(num) if num<=20 else 'التحدي الأخير'),36,mint)
-  txt(m,640,302,question,54,cream,1090)
-  fx(snd.card_slap())
   hints=tm.player_hints(mode)
+  if hints:tm.numbered_hint(m,0,question,cream)
+  else:txt(m,640,302,question,54,cream,1090)
+  fx(snd.card_slap())
   seconds=sum(tm.HINT_SECONDS) if hints else SECONDS
   if hints and len(opts)!=2:raise ValueError("Expected three player hints")
   def add_card(k,v):
+   if hints:
+    tm.numbered_hint(m,k+1,v,cream)
+    fx(snd.domino(.88+.1*k),.3)
+    return
    multi=len(opts)==4
    x=640 if not multi else 892-504*(k%2)
    y=404+(k//2 if multi else k)*89
