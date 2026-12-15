@@ -23,3 +23,8 @@
 Round 5, question 3 replaces the João Félix pilot question.
 https://www.itv.com/news/wales/2016-01-21/just-how-much-did-bales-transfer-to-real-madrid-cost
 https://www.theguardian.com/football/2012/aug/27/luka-modric-tottenham-real-madrid
+
+Short-4 revised clues only. The full episode retains the original wording.
+https://www.manutd.com/en/club/history/trophy-room/fa-cup
+https://www.uefa.com/uefachampionsleague/news/0238-0e9696e870d3-7fb4ee71f905-1000--leicester-s-feat-previous-debutant-quarter-finalists/
+https://www.thefa.com/news/2021/may/15/chelsea-leicester-fa-cup-final-20210515

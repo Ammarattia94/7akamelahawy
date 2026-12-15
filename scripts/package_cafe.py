@@ -73,7 +73,8 @@ def package(folder, episode, questions, title, caption):
         raise ValueError("Invalid episode ID")
     data = quiz(folder / "quiz.txt")
     check_release(data, ROOT)
-    from hakam.cafe_check import check_bonus
+    from hakam.cafe_check import check_bonus, inspect_rounds
+    inspect_rounds(data)
     check_bonus(data)
     if not (folder / "SOURCES.md").read_text(encoding="utf8").strip():
         raise ValueError("Missing sources")
@@ -87,6 +88,9 @@ def package(folder, episode, questions, title, caption):
             raise ValueError("Episode already used")
         prior.update(x["mp4"] for x in old["items"].values())
         seen.update(facts(quiz(path.parent / "quiz.txt")))
+        for item in old["items"].values():
+            if item.get("revised_question"):
+                seen.update(facts([["revision", item["revised_question"]]]))
     for key in facts(data):
         if key in seen:
             raise ValueError("Repeated material " + key)

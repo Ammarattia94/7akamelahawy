@@ -40,3 +40,26 @@ def check_bonus(data):
     key = normalized(answer)
     if not key or any(key in normalized(x) for x in [prompt, *parts]):
         raise ValueError("The bonus gives away its answer")
+
+
+def check_hints(line):
+    """Screen for common giveaways. Solvability still needs editorial review."""
+    first, rest, answer, _ = line.split("|")
+    clues = [normalized(x) for x in [first, *rest.split("/")]]
+    if len(clues) != 3 or not all(clues) or len(set(clues)) != 3:
+        raise ValueError("Difficulty Inspector: expected three distinct clues")
+    if any(normalized(answer) in clue for clue in clues):
+        raise ValueError("Difficulty Inspector: answer in clue")
+    giveaways = ("لقبي", "لوني", "قميصي لونه", "ملعبي", "الثعالب", "هايبري", "مين رود", "إيوود بارك")
+    if any(normalized(word) in clues[0] for word in giveaways):
+        raise ValueError("Difficulty Inspector: opening clue gives away identity")
+    if all(normalized(team) in clues[0] for team in ("برشلونة", "ريال مدريد")):
+        raise ValueError("Difficulty Inspector: iconic opening combination")
+
+
+def inspect_rounds(data):
+    from .render.topic_menu import player_hints
+    for block in data:
+        if player_hints(block[0].split("|")[1]):
+            for line in block[1:]:
+                check_hints(line)
