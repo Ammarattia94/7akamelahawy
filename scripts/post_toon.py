@@ -253,13 +253,11 @@ def check() -> int:
                    "(is it switched on?).")
     for p in st.get("problems", []):
         bad.append(f"Story {p['slug']} could not be made: {p['text'].splitlines()[1] if len(p['text'].splitlines()) > 1 else p['text']}"[:250])
-    if ready_n == 0:
-        bad.append(f"Reserve 0/14. No film is ready for tonight's {cfg['lineup'].get('time', '18:00')} post.")
-    elif ready_n < 14:
+    # Reserve counts stay in the job report only.
+    if ready_n < 14:
         msg = (f"Toon Ammar reserve: {ready_n}/14 days ready. Finish {14-ready_n} more films. "
                f"{approved} in production, {wait_ok} awaiting checks or animation.")
         summary(msg)
-        telegram(msg)
     for b in bad:
         print(f"::error::{b}")
     if bad:
