@@ -71,7 +71,7 @@ def new_post(before, after, brand):
 def deliver(video, caption, offset):
     if not caption.strip() or len(caption)>2200 or not 0 < len(video) <= 100*1024*1024:
         raise ValueError("Review caption or video size before TikTok delivery")
-    if offset is not None and offset < 0:
+    if type(offset) is not int or offset <= 0:
         raise ValueError("Invalid cover time")
     org, channel = connection()
     def enc(value):
@@ -82,7 +82,7 @@ def deliver(video, caption, offset):
         "Upload-Metadata":f"filename {enc('quiz-or-film.mp4')},organizationId {enc(org)}"})
     if asset.get("status") != "ready" or asset.get("type") != "video":
         raise RuntimeError("Buffer video not ready")
-    frame = "" if offset is None else "metadata:{thumbnailOffset:%d}" % offset
+    frame = "metadata:{thumbnailOffset:%d}" % offset
     mutation = """mutation {createPost(input:{
         channelId:%s text:%s schedulingType:automatic mode:shareNow
         assets:[{video:{id:%s %s}}]}) {
@@ -98,6 +98,24 @@ def deliver(video, caption, offset):
 
 def read(path):
     return Path(path).read_text(encoding="utf-8-sig")
+
+
+def toon_offset(folder, video):
+    """Select a frame from the exact finished film, including the branded intro."""
+    path = folder / "social.json"
+    if path.is_file():
+        frame = json.loads(read(path))
+        if frame["video_sha256"] != hashlib.sha256(video).hexdigest():
+            raise ValueError("The selected TikTok frame belongs to a different film")
+        ms = frame["video_cover_timestamp_ms"]
+        if type(ms) is not int or ms <= 0 or ms >= frame["duration_ms"]:
+            raise ValueError("TikTok frame outside the film")
+        return ms
+    # Legacy releases may explicitly specify seconds on the final timeline.
+    metadata = json.loads(read(folder / "youtube.json"))
+    if not metadata.get("cover_t") or float(metadata["cover_t"]) <= 0:
+        raise ValueError("Missing reviewed TikTok cover frame")
+    return round(float(metadata["cover_t"]) * 1000)
 
 
 def forward(brand):
@@ -123,8 +141,6 @@ def forward(brand):
         raise ValueError("Unexpected film ID")
     folder = root/"posts"/slug
     caption = read(folder/("tiktok.txt" if (folder/"tiktok.txt").exists() else "instagram.txt")).strip()
-    metadata = json.loads(read(folder/"youtube.json"))
-    offset = round(float(metadata["cover_t"])*1000) if "cover_t" in metadata else None
     with urlopen("https://api.github.com/repos/Ammarattia94/toonammar/releases/tags/"+slug,timeout=30) as response:
         release = json.load(response)
     asset = next(a for a in release["assets"] if a["name"].endswith(".mp4"))
@@ -134,7 +150,7 @@ def forward(brand):
         video = response.read(100*1024*1024+1)
     if len(video)!=asset["size"]:
         raise RuntimeError("Incomplete film download")
-    return deliver(video,caption,offset)
+    return deliver(video,caption,toon_offset(folder,video))
 
 
 if __name__=="__main__":

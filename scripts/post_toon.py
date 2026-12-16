@@ -349,7 +349,8 @@ def main() -> int:
             meta = json.loads((TOON / "posts" / slug / "youtube.json").read_text(encoding="utf-8"))
             caption = (TOON / "posts" / slug / "instagram.txt").read_text(encoding="utf-8").strip()
             caption,variant=film_caption(caption,posted,slug)
-            cover = f"https://raw.githubusercontent.com/{REPO}/main/covers/{slug}.jpg"
+            art = f"posts/{slug}/instagram.jpg" if (TOON / "posts" / slug / "instagram.jpg").is_file() else f"covers/{slug}.jpg"
+            cover = f"https://raw.githubusercontent.com/{REPO}/main/{art}"
             res = on_instagram(caption)                        # already out (an earlier run could not save it)?
             if res:
                 summary("Found today's film already on Instagram; recording it (no second post).")
