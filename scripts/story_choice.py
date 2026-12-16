@@ -30,6 +30,9 @@ def main():
         except (requests.RequestException,ValueError,KeyError):pass
         raise RuntimeError('Telegram failed '+method)
     if call('getChat',chat_id=chat)['type']!='private':raise RuntimeError('Private chat required')
+    if job.get('close_vote'):
+        call('editMessageText',chat_id=chat,message_id=job['mid'],text=job['close_vote'],reply_markup={'inline_keyboard':[]})
+        return
     if job.get('notice'):
         call('sendMessage',chat_id=chat,text=job['notice'])
         return
