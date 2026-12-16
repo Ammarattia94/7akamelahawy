@@ -118,6 +118,40 @@ def toon_offset(folder, video):
     return round(float(metadata["cover_t"]) * 1000)
 
 
+def toon_delivery(folder, video):
+    """Keep the approved film unchanged. Add the selected cover only to its TikTok copy."""
+    offset = toon_offset(folder, video)
+    meta = folder / "social.json"
+    if not meta.exists():
+        return video, offset
+    selection = json.loads(read(meta))
+    cover = selection.get("tiktok_card")
+    if not cover:
+        return video, offset
+    import subprocess
+    import tempfile
+    card = folder / "tiktok-card.mp4"
+    if hashlib.sha256(card.read_bytes()).hexdigest() != cover["sha256"]:
+        raise ValueError("TikTok cover changed after review")
+    if hashlib.sha256((folder / "instagram.jpg").read_bytes()).hexdigest() != cover["art_sha256"]:
+        raise ValueError("Instagram and TikTok covers differ")
+    with tempfile.TemporaryDirectory() as tmp:
+        d = Path(tmp)
+        (d / "story.mp4").write_bytes(video)
+        (d / "card.mp4").write_bytes(card.read_bytes())
+        (d / "parts.txt").write_text("file story.mp4\nfile card.mp4\n",encoding="ascii")
+        subprocess.run(["ffmpeg","-nostdin","-v","error","-f","concat","-safe","1","-i","parts.txt",
+                        "-i","story.mp4","-map","0:v:0","-map","1:a:0","-c","copy","-movflags","+faststart","result.mp4"],
+                       check=True,cwd=d,timeout=100)
+        def duration(f):
+            return round(float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration",
+                "-of","csv=p=0",f],cwd=d,timeout=15))*1000)
+        old, new = duration("story.mp4"), duration("result.mp4")
+        if abs(old-selection["duration_ms"])>50 or not 760<=new-old<=870:
+            raise ValueError("Check TikTok end card timing")
+        return (d/"result.mp4").read_bytes(),old+400
+
+
 def forward(brand):
     if brand not in ("hakam","toon"):
         raise ValueError("Unknown publisher")
@@ -150,7 +184,8 @@ def forward(brand):
         video = response.read(100*1024*1024+1)
     if len(video)!=asset["size"]:
         raise RuntimeError("Incomplete film download")
-    return deliver(video,caption,toon_offset(folder,video))
+    video, offset = toon_delivery(folder, video)
+    return deliver(video,caption,offset)
 
 
 if __name__=="__main__":
