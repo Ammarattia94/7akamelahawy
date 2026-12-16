@@ -152,6 +152,32 @@ def toon_delivery(folder, video):
         return (d/"result.mp4").read_bytes(),old+400
 
 
+def check_toon_post(post_id, *, wait=False):
+    """Read a specific receipt from @toonammar. Never submit or retry a post."""
+    import time
+    if not re.fullmatch(r"[A-Za-z0-9_-]{8,64}", post_id):
+        raise ValueError("Invalid receipt ID")
+    org, channel = connection()
+    query = """{posts(first:50,input:{organizationId:%s filter:{channelIds:[%s]}}){
+        edges{node{id status externalLink}}}}""" % (json.dumps(org), json.dumps(channel))
+    for delay in ([15, 30, 60] if wait else [0]):
+        if delay:
+            time.sleep(delay)
+        for edge in graphql(query)["posts"]["edges"]:
+            post = edge["node"]
+            if post["id"] != post_id:
+                continue
+            print("Toons TikTok status", post["status"], flush=True)
+            if post["status"] == "sent":
+                link = post.get("externalLink") or ""
+                if re.fullmatch(r"https://(?:www\.)?tiktok\.com/@toonammar/video/[0-9]+/?",link):
+                    print("Toons TikTok link",link)
+                return post
+            if post["status"] in ("failed", "error"):
+                raise RuntimeError("Buffer reported failed delivery")
+    raise RuntimeError("TikTok receipt unconfirmed. Check in Buffer before any retry.")
+
+
 def forward(brand):
     if brand not in ("hakam","toon"):
         raise ValueError("Unknown publisher")
@@ -185,11 +211,16 @@ def forward(brand):
     if len(video)!=asset["size"]:
         raise RuntimeError("Incomplete film download")
     video, offset = toon_delivery(folder, video)
-    return deliver(video,caption,offset)
+    posted = deliver(video,caption,offset)
+    return check_toon_post(posted["id"], wait=True)
 
 
 if __name__=="__main__":
     if len(sys.argv)==1:
-        connection()
+        receipt = os.environ.get("TOON_RECEIPT", "").strip()
+        if receipt:
+            check_toon_post(receipt)
+        else:
+            connection()
     else:
         forward(sys.argv[1])

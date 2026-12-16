@@ -56,3 +56,30 @@ def test_no_silent_first_frame(tmp_path):
     assert b.toon_offset(tmp_path, b"film") == 4967
     with pytest.raises(ValueError, match="cover time"):
         b.deliver(b"film", "Test", None)
+
+
+def test_toons_receipt_reads_only_the_selected_post(monkeypatch):
+    import pytest
+    post = dict(id="record-24", status="sent", externalLink="https://www.tiktok.com/@toonammar/video/123")
+    api = Mock(return_value={"posts":{"edges":[{"node":post}]}})
+    sender = Mock()
+    monkeypatch.setattr(b, "graphql", api)
+    monkeypatch.setattr(b, "deliver", sender)
+    monkeypatch.setattr(b, "connection", lambda: ("org", "channel"))
+    assert b.check_toon_post("record-24") == post
+    assert "mutation" not in api.call_args.args[0]
+    with pytest.raises(RuntimeError, match="unconfirmed"):
+        b.check_toon_post("record-25")
+    sender.assert_not_called()
+
+
+def test_toon_delivery_rejects_a_changed_card(tmp_path):
+    import hashlib
+    import json
+    import pytest
+    meta = dict(video_sha256=hashlib.sha256(b"cut").hexdigest(),duration_ms=5000,
+                video_cover_timestamp_ms=4100,tiktok_card={"sha256":"previous"})
+    (tmp_path/"social.json").write_text(json.dumps(meta))
+    (tmp_path/"tiktok-card.mp4").write_bytes(b"changed")
+    with pytest.raises(ValueError, match="cover changed"):
+        b.toon_delivery(tmp_path,b"cut")
