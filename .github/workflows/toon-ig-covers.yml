@@ -30,7 +30,9 @@ jobs:
           if telegram('getChat')['type']!='private':raise SystemExit('Private chat required')
           media=[];files={}
           for i,(slug,digest) in enumerate(approved.items()):
-              img=requests.get(root+slug+'.jpg',timeout=30).raise_for_status().content
+              response=requests.get(root+slug+'.jpg',timeout=30)
+              response.raise_for_status()
+              img=response.content
               assert hashlib.sha256(img).hexdigest()==digest
               field='file'+str(i)
               media.append(dict(type='document',media='attach://'+field))
