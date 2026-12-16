@@ -290,12 +290,32 @@
         "Short-4.mp4"
       ]
     },
-    "corrected": []
+    "corrected": [
+      {
+        "parts": [
+          "Short-1",
+          "Short-2",
+          "Short-3",
+          "Short-4"
+        ],
+        "change": "Centred social board and cover hold. Timing and audio unchanged."
+      }
+    ]
   },
   "visual-audio-inspector": {
     "status": "pass",
     "checked": "Cover sizes, centered social crops, intro frame comparison, 21 timer lengths",
-    "corrected": []
+    "corrected": [
+      {
+        "parts": [
+          "Short-1",
+          "Short-2",
+          "Short-3",
+          "Short-4"
+        ],
+        "checks": "Compared the JPEG and decoded frame at 4967 ms with the centred board including both brass rails."
+      }
+    ]
   },
   "playback-inspector": {
     "status": "pass",
@@ -338,7 +358,7 @@
         "19:00": "Short-3",
         "22:00": "Short-4"
       },
-      "release": "711f2b67492358d1be6f49e564b6eb176caa12294f2dbd450e9d653b9b45af34"
+      "release": "7b3bd190207778bdf89c95d2d12ddb6b61d182cb5de1c18435b0400a7e8c7ed0"
     },
     "corrected": []
   }

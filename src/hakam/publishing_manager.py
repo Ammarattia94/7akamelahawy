@@ -10,7 +10,7 @@ def template_id(part):
     if part == "Full":
         files.append("scripts/cafe_render/long_quiz.py")
     else:
-        files.extend(["scripts/cafe_render/quizshorts.py", "scripts/category_shorts.py"])
+        files.extend(["src/hakam/render/grid_cover.py", "scripts/cafe_render/quizshorts.py", "scripts/category_shorts.py"])
     digest = sha256()
     for name in files:
         digest.update((ROOT / name).read_bytes().replace(b"\r\n", b"\n"))

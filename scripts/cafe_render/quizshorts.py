@@ -3,7 +3,8 @@ from hakam.render.foley import SR
 from PIL import ImageFilter
 folder=WORK
 from hakam.render.pieces import board
-from hakam.render.topic_menu import social_cover, player_hints, HINT_SECONDS, hint_marks, player_hint_line
+from hakam.render.grid_cover import grid_cover
+from hakam.render.topic_menu import player_hints, HINT_SECONDS, hint_marks, player_hint_line
 bg=board().convert('RGB').resize((720,1280),R)
 green='#042e22';gold='#ffce68';white='#fff2ca'
 from hakam.render.topic_menu import safe_text
@@ -30,7 +31,7 @@ for n,(ri,qi) in enumerate(choices,1):
   frame=pic.tobytes()
   for x in range(frames):proc.stdin.write(frame)
  if hints and len(opts)!=2:raise ValueError("Expected three player hints")
- cover=social_cover(cat,q,hints)
+ cover=grid_cover(cat,q,hints)
  cover.save(folder/f'Short-{n}.jpg',quality=96)
  cover_frames=15 if hints else 10
  hold(cover,cover_frames)

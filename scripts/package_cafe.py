@@ -50,17 +50,18 @@ def inspect(path, long):
 def check_social_cover(path, topic, prompt, hints=False):
     import io
     from PIL import ImageChops, ImageStat
-    from hakam.render.topic_menu import FRAMES, social_cover
+    from hakam.render.grid_cover import grid_cover
+    from hakam.render.topic_menu import FRAMES
     ms = round(1000 * FRAMES / 30) + 500
-    ref = social_cover(topic, prompt, hints)
+    ref = grid_cover(topic, prompt, hints)
     frame = subprocess.check_output(["ffmpeg","-v","error","-ss",str(ms/1000),
         "-i",str(path),"-frames:v","1","-f","image2pipe","-vcodec","png","-"])
     for source in (path.with_suffix(".jpg"), io.BytesIO(frame)):
         with Image.open(source) as im:
             if im.size != ref.size:
                 raise ValueError(f"Wrong social cover size for {path}")
-            for y1,y2 in [(280,600),(600,793),(793,1000)]:
-                box = (80,y1,640,y2)
+            for y1,y2 in [(280,340),(340,600),(600,793),(793,940),(940,1000)]:
+                box = (15,y1,705,y2)
                 diff = ImageChops.difference(im.convert("RGB").crop(box),ref.crop(box))
                 if max(ImageStat.Stat(diff).mean)>7:
                     raise ValueError(f"Review centered cover and TikTok frame for {path}")
