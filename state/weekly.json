@@ -17,5 +17,20 @@
     "duel-20261214-1302"
    ]
   }
+ },
+ "toon": {
+  "2026-12-18": {
+   "at": "2026-12-18T19:00:00Z",
+   "scheduled": true,
+   "sha256": "6816c99567d20c5b4cd2455becf8b75955ed95fc4ae028c91ef1652b3ab5433d",
+   "used": [
+    "messi-life",
+    "pele-promise",
+    "salah-nagrig",
+    "garrincha",
+    "maradona-1986",
+    "cristiano-life"
+   ]
+  }
  }
 }
