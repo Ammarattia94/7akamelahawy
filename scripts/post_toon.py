@@ -186,7 +186,7 @@ def youtube(entry: dict, posted: dict) -> bool:
         summary("Daily film queued for YouTube until both Friday videos are uploaded.")
         return False
     meta = json.loads((TOON / "posts" / entry["id"] / "youtube.json").read_text(encoding="utf-8"))
-    vid = upload_toon.find_uploaded(meta["title"]) or upload_toon.main(entry["id"])
+    vid = upload_toon.find_uploaded(meta["title"]) or upload_toon.main(entry["id"], set_cover=False)
     entry["youtube"] = vid
     save(posted, f"{entry['title']} on YouTube: {vid}")
     summary(f"YouTube: {entry['title']} https://youtu.be/{vid}")
@@ -194,22 +194,31 @@ def youtube(entry: dict, posted: dict) -> bool:
 
 
 def covers(posted: dict) -> list[str]:
-    """Every film on YouTube gets its own cover (covers/<slug>.jpg) as the video thumbnail, once. Films whose cover
-    could not be set (e.g. before the channel was phone-verified) are retried at every run until it works."""
+    """Submit the portrait once and check actual Shorts tiles on subsequent runs."""
+    from toon_grid import check_cover
     problems, yt = [], None
+
+    def send(vid, art):
+        nonlocal yt
+        yt = yt or upload_toon.login()
+        yt.set_thumbnail(vid, art)
+
     for p in posted["posts"]:
         if not p.get("youtube") or p.get("yt_cover"):
             continue
         jpg = TOON / "covers" / f"{p['id']}.jpg"
-        if not jpg.exists():
+        if not jpg.is_file():
+            problems.append(f"Missing YouTube artwork for {p['id']}")
             continue
         try:
-            yt = yt or upload_toon.login()
-            yt.set_thumbnail(p["youtube"], jpg.read_bytes())
-            p["yt_cover"] = True
-            save(posted, f"{p['title']}: YouTube cover set")
-            summary(f"YouTube cover set: {p['title']} https://youtu.be/{p['youtube']}")
-        except Exception as exc:  # noqa: BLE001 - the film stands without it; tried again next run
+            before = dict(p)
+            message = check_cover(p, jpg.read_bytes(), send)
+            if p != before:
+                save(posted, f"{p['title']}: YouTube thumbnail {message}")
+            summary(f"YouTube thumbnail {message}: {p['title']} https://youtu.be/{p['youtube']}")
+            if not p.get("yt_cover"):
+                print(f"::warning::Shorts grid for {p['id']}: {message}")
+        except Exception as exc:
             problems.append(f"YouTube cover of {p['title']}: {str(exc)[:300]}")
     return problems
 

@@ -62,7 +62,7 @@ def find_uploaded(title: str) -> str | None:
     return None
 
 
-def main(slug: str) -> str:
+def main(slug: str, *, set_cover: bool = True) -> str:
     """Uploads the film; returns the YouTube video id."""
     tok = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
     gh = {"Authorization": f"Bearer {tok}"} if tok else {}
@@ -78,11 +78,12 @@ def main(slug: str) -> str:
     yt = login()
     vid = yt.upload_short(video, meta["title"], meta["description"], meta.get("tags", []), lang="en")
     print(f"UPLOADED {vid} https://youtu.be/{vid}", flush=True)
-    try:
-        yt.set_thumbnail(vid, http.get(f"{RAW}/covers/{slug}.jpg").raise_for_status().content)
-        print("thumbnail set")
-    except Exception as exc:  # noqa: BLE001 - the video stands without it
-        print("::warning::thumbnail:", exc)
+    if set_cover:
+        try:
+            yt.set_thumbnail(vid, http.get(f"{RAW}/covers/{slug}.jpg").raise_for_status().content)
+            print("Thumbnail submitted. Public Shorts grid unverified.")
+        except Exception as exc:  # noqa: BLE001 - the video stands without it
+            print("::warning::thumbnail:", exc)
     out = os.environ.get("GITHUB_STEP_SUMMARY")
     if out:
         with open(out, "a", encoding="utf-8") as f:
