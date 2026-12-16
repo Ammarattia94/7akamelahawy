@@ -10,7 +10,7 @@ def decide(q,chat,ticket,mid):
         or msg.get('chat',{}).get('type')!='private' or msg.get('message_id')!=mid):
         return None
     data=q.get('data','')
-    if data not in [ticket+':'+v for v in ('pick0','pick1','pick2','yes0','yes1','yes2','back','hold')]:
+    if data not in [ticket+':'+v for v in ('pick0','pick1','pick2','yes0','yes1','yes2','back','hold','continue','pause')]:
         return None
     if not any(b.get('callback_data')==data for row in msg.get('reply_markup',{}).get('inline_keyboard',[]) for b in row):
         return None
@@ -39,10 +39,12 @@ def main():
         return
     if call('getWebhookInfo')['url']:raise RuntimeError('Existing webhook, polling disabled')
     if job.get('probe'):return
-    titles=job['titles']
+    usage=job.get('event')=='usage_limit'
+    titles=[] if usage else job['titles']
     def button(label,value):return [dict(text=label,callback_data=ticket+':'+value)]
-    if len(titles) not in (2,3):raise ValueError('Invalid story menu')
-    menu=[button(str(i+1)+' · '+t,'pick'+str(i)) for i,t in enumerate(titles)]+[button('Hold all','hold')]
+    if not usage and len(titles) not in (2,3):raise ValueError('Invalid story menu')
+    menu=([button('Continue until reset','continue'),button('Pause until reset','pause')] if usage else
+          [button(str(i+1)+' · '+t,'pick'+str(i)) for i,t in enumerate(titles)]+[button('Hold all','hold')])
     def show(text,rows,mid=None):
         p=dict(chat_id=chat,text=text,reply_markup={'inline_keyboard':rows})
         if mid is not None:p['message_id']=mid
@@ -64,6 +66,7 @@ def main():
             q=update.get('callback_query',{})
             action=decide(q,chat,ticket,mid)
             if not action or q['id'] in seen:continue
+            if usage != (action in ('continue','pause')):continue
             if action.startswith(('pick','yes')) and int(action[-1])>=len(titles):continue
             if update['update_id']<=last:continue
             last=update['update_id']
@@ -71,6 +74,12 @@ def main():
             seen.add(q['id'])
             try:call('answerCallbackQuery',callback_query_id=q['id'])
             except RuntimeError:pass
+            if usage:
+                if time.time()>=job['reset']:return
+                save(action)
+                try:show(job['text']+'\n\nDecision recorded • '+action+' until reset.',[],mid)
+                except RuntimeError:pass
+                return
             if action.startswith('pick'):
                 i=int(action[-1])
                 selected=i
