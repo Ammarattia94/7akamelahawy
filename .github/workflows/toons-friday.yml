@@ -7,6 +7,7 @@ on:
       asset: {required: true, type: string}
       sha256: {required: true, type: string}
       resume: {required: false, type: string}
+      transfer: {required: false, type: string}
 permissions:
   contents: read
 concurrency:
@@ -37,6 +38,7 @@ jobs:
           ASSET: ${{ inputs.asset }}
           EXPECTED: ${{ inputs.sha256 }}
           RESUME: ${{ inputs.resume }}
+          TRANSFER_LOCATIONS: ${{ inputs.transfer }}
         run: |
           python3 - <<'PY'
           """Run on the dedicated Toons publishing worker. Only authenticated, owner-dispatched Friday cuts."""
@@ -53,10 +55,34 @@ jobs:
           ticket=env['TICKET']
           if not re.fullmatch('[a-f0-9]{24}',ticket):raise SystemExit('Invalid ticket')
           key=AESGCM(bytes.fromhex(env['KEY']))
+          def transfer_locations():
+              import zlib
+              from urllib.parse import urlsplit
+              data=env.get('TRANSFER_LOCATIONS')
+              if not data:return {}
+              body=base64.b64decode(data,validate=True)
+              aad=(ticket+'/'+env['EXPECTED']+'/assets').encode()
+              links=json.loads(zlib.decompress(key.decrypt(body[:12],body[12:],aad)))
+              for asset, url in links.items():
+                  u=urlsplit(url)
+                  if not (asset.isdigit() and u.scheme=='https' and u.netloc=='release-assets.githubusercontent.com'):
+                      raise SystemExit('Invalid transfer location')
+              return links
+          locations=transfer_locations()
           def receive(j,asset):
               if not str(asset).isdigit():raise SystemExit('Invalid asset')
               url='repos/'+env['GITHUB_REPOSITORY']+'/releases/assets/'+str(asset)
               for attempt in range(3):
+                  if locations:
+                      try:
+                          r=requests.get(locations[str(asset)],allow_redirects=False,timeout=90)
+                          if r.status_code==200:
+                              b=r.content
+                              return key.decrypt(b[:12],b[12:],(ticket+'/'+str(j)).encode())
+                      except requests.RequestException:
+                          pass
+                      time.sleep(3)
+                      continue
                   result=subprocess.run(['gh','api',url,'-H','Accept: application/octet-stream'],capture_output=True,timeout=120)
                   if not result.returncode:
                       b=result.stdout
