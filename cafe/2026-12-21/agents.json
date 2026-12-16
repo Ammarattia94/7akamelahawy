@@ -1,0 +1,341 @@
+{
+  "performance-analyst": {
+    "status": "warning",
+    "checked": {
+      "source": "Hakam café Shorts only",
+      "baselines": [],
+      "missing": [
+        "retention",
+        "CTR",
+        "shares",
+        "TikTok",
+        "duration-matched cohorts"
+      ],
+      "direction": "Insufficient comparable data. Keep a balanced mix."
+    },
+    "corrected": []
+  },
+  "researcher": {
+    "status": "pass",
+    "checked": {
+      "sources": "SOURCES.md",
+      "questions": 21,
+      "reserve_round": 3
+    },
+    "corrected": []
+  },
+  "question-writer": {
+    "status": "warning",
+    "checked": {
+      "advice": [
+        8,
+        9,
+        12,
+        15,
+        16
+      ],
+      "packaging": "PASS. All 21 main answers and reserve 22 are supported by opened official records. No failing slots or replacements. Estimated difficulty is 5 easy, 8 medium, 5 hard, 2 very hard and 1 impossible. The title and headline accurately reference Platini’s six goals across two matches three days apart, without naming him or literally revealing the answer. Shorts 1, 8, 11 and 15 represent four distinct rounds. Reserve 22 remains available. Duplicate review covers the supplied batch only. No files were edited."
+    },
+    "corrected": [
+      20
+    ]
+  },
+  "memory-manager": {
+    "status": "pass",
+    "checked": {
+      "history": "dated Hakam releases and posted cooldown",
+      "shorts": [
+        1,
+        8,
+        11,
+        15
+      ]
+    },
+    "corrected": []
+  },
+  "fact-checker": {
+    "status": "pass",
+    "checked": {
+      "evidence": [
+        {
+          "number": 1,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Ronaldo scored twice, Casemiro and Asensio once each. Marcelo supplied Asensio’s fourth in Madrid’s 4–1 victory.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0250-0c5117c008df-de0901ea6dae-1000%E2%80%93majestic-real-madrid-win-champions-league-in-cardiff/",
+          "note": "Marcelo is the only non-scorer. Clear Egyptian Arabic."
+        },
+        {
+          "number": 2,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Juventus lost the 2003 shootout, Chelsea lost in 2008 and Bayern lost in 2012. Madrid won 5–3 against Atlético in 2016 and have no final shootout defeat.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0252-0e98c715bb79-dea77f56e2bd-1000--final-records-and-statistics/",
+          "note": "Unique answer within the round’s Champions League scope."
+        },
+        {
+          "number": 3,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA lists six finals for Ancelotti, three with Milan and three with Madrid. Lippi, Guardiola and Klopp each managed four.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0252-0e98c715bb79-dea77f56e2bd-1000--final-records-and-statistics/",
+          "note": "The word بالظبط makes the numerical distinction clear."
+        },
+        {
+          "number": 4,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "UEFA’s Champions League-era goals-conceded table lists Barcelona, Bayern and Manchester United on seven each, with Milan on six.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0252-0e98c715bb79-dea77f56e2bd-1000--final-records-and-statistics/",
+          "note": "Correct from the 1993 final onward. A genuinely difficult statistical exception."
+        },
+        {
+          "number": 5,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Shearer scored 260 Premier League goals across 14 seasons, including 112 for Blackburn and 148 for Newcastle, and won three Golden Boots.",
+          "url": "https://www.premierleague.com/en/news/2103122",
+          "note": "Good progression. Newcastle makes the final clue accessible and decisive."
+        },
+        {
+          "number": 6,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Van Persie recorded 53 assists and consecutive Golden Boots with 30 Arsenal goals and 26 United goals. His Villa hat-trick sealed the title on 22 April 2013, confirmed by [Manchester United](https://www.manutd.com/en/club/history/history-by-decade/2010-onwards).",
+          "url": "https://www.premierleague.com/en/news/1653907",
+          "note": "The iconic hat-trick works well as the final clue."
+        },
+        {
+          "number": 7,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Ashley Cole played 15 seasons, won league titles with Arsenal and Chelsea, and recorded 385 appearances, 147 clean sheets, 15 goals and 31 assists.",
+          "url": "https://www.premierleague.com/en/news/3936970",
+          "note": "The full-back and two-club combination resolves the earlier statistical clues."
+        },
+        {
+          "number": 8,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "Cantona scored 70 Premier League goals, moved from Leeds to Manchester United in November 1992 and scored the competition’s first hat-trick for Leeds against Tottenham.",
+          "url": "https://www.premierleague.com/en/news/2140246",
+          "note": "Valid. Consider انتقلت من ليدز لمانشستر يونايتد for precision, since both clubs are United."
+        },
+        {
+          "number": 9,
+          "difficulty": "easy",
+          "issue": "advice",
+          "evidence": "France drew 3–3 with Switzerland after extra time and lost the shootout 5–4. Gavranović scored Switzerland’s late equaliser.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/026a-12a17a65fa6e-fa079c658607-1000--france-3-3-switzerland-pens-4-5-sommer-save-seals-nati-s-pro/",
+          "note": "True. Adding في ماتش خروجها would explicitly distinguish the match tally from the tournament total."
+        },
+        {
+          "number": 10,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Denmark lost 0–1 to Finland and 1–2 to Belgium in their opening games, then reached the semi-final and lost 2–1 to England after extra time.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0254-0d41684d1216-06773df7faed-1000--euro-2020-all-the-fixtures/",
+          "note": "False is correct. The explanation captures the unexpected recovery."
+        },
+        {
+          "number": 11,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Platini scored a hat-trick against Belgium on 16 June 1984 and another against Yugoslavia on 19 June 1984, both in the same EURO group stage.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0259-0e7a64659e4b-657d33c0fde2-1000--every-euro-finals-hat-trick/",
+          "note": "True. The packaging hints at the feat without identifying Platini or explicitly confirming the proposition."
+        },
+        {
+          "number": 12,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "Villa scored against Russia in minutes 20, 44 and 75 on 10 June 2008. UEFA identifies all three finishes as right-footed.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0259-0e7a64659e4b-657d33c0fde2-1000--every-euro-finals-hat-trick/",
+          "note": "False is correct. فيا سجل براسه في الهاتريك بتاعه ضد روسيا sounds more natural."
+        },
+        {
+          "number": 13,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Chelsea and London rivals Arsenal were level without goals at half-time in Baku in 2019. Giroud opened the scoring, Pedro added the second and Hazard scored twice.",
+          "url": "https://www.uefa.com/uefaeuropaleague/news/0251-0e9ce2d466b4-6403225af104-1000--chelsea-win-the-2019-uefa-europa-league/",
+          "note": "Strong shared-to-decisive progression. Hazard makes the final clue straightforward."
+        },
+        {
+          "number": 14,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Mourinho’s Roma beat Dutch side Feyenoord 1–0 in Tirana in 2022. Mancini’s long pass created Zaniolo’s 32nd-minute winner, also documented in the [UEFA match report](https://www.uefa.com/news/0275-153b4c3b58ce-9dd2bc95bfd0-1000--highlights-report-roma-win-europa-conference-league/).",
+          "url": "https://www.uefa.com/news/0275-153b6f5f039e-8cb200175b2b-1000--where-the-final-was-won-and-lost/",
+          "note": "Manchester United against Ajax remains a credible intermediate guess. Zaniolo resolves it."
+        },
+        {
+          "number": 15,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "Valencia lost the 2000 and 2001 Champions League finals and won the Spanish league and UEFA Cup in 2003/04. Barthez was dismissed, Vicente converted the penalty and Mista scored the second against Marseille.",
+          "url": "https://www.uefa.com/uefaeuropaleague/news/0250-0c50f17e47bc-7a8a35ada93d-1000/",
+          "note": "Correct. The first two clues together may identify Valencia early for experienced fans. Keep the question."
+        },
+        {
+          "number": 16,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "Serie A runners-up Lazio beat Mallorca 2–1 at Villa Park in Birmingham. Substitute Marcelo Salas scored the 35th-minute winner against Manchester United in Monaco in the 1999 Super Cup.",
+          "url": "https://www.uefa.com/uefasupercup/history/1999/",
+          "note": "Valid. The Mallorca clue is already highly distinctive. خلصت الدوري في المركز التاني is more conversational."
+        },
+        {
+          "number": 17,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Concacaf records Mexico with nine titles and the United States with seven before the 2025 final. Its [2023 final report](https://www.concacaf.com/competitions/gold-cup/news/gimenez-s-late-strike-earns-mexico-ninth-gold-cup-crown) confirms Mexico’s ninth title.",
+          "url": "https://www.concacaf.com/news/usa-mexico-meet-again-in-gold-cup-final",
+          "note": "The inclusive 2023 cutoff is correct and essential."
+        },
+        {
+          "number": 18,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "England won in 1982, 1984, 2023 and 2025. Germany won in 2009, 2017 and 2021. England beat Germany 3–2 after extra time in 2025.",
+          "url": "https://www.uefa.com/under21/news/0267-11d37e00d5fe-1ea1a4467766-1000--under-21-euro-records-facts-and-figures/",
+          "note": "England leads four to three at the stated cutoff."
+        },
+        {
+          "number": 19,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Bremen won in 1964/65, 1987/88, 1992/93 and 2003/04. Dortmund’s three titles by then were 1994/95, 1995/96 and 2001/02.",
+          "url": "https://www.bundesliga.com/en/bundesliga/news/german-champions-in-the-bundesliga-bayern-munich-borussia-dortmund-24221",
+          "note": "Correct Bundesliga-only comparison. Earlier German championships are excluded."
+        },
+        {
+          "number": 20,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "UEFA’s Under-19 winners list records Italy in 2003 and 2023 and Portugal only in 2018 through the 2024 edition.",
+          "url": "https://www.uefa.com/under19/news/0253-0d82a1f34e4c-ff8e28c38120-1000--u19-euro-facts-and-figures/",
+          "note": "Correct for the Under-19 competition. The age category prevents confusion with predecessor tournaments."
+        },
+        {
+          "number": 21,
+          "difficulty": "impossible",
+          "issue": "ok",
+          "evidence": "The FA identifies Diogo Dalot as the player who sent the long ball forward in the 2024 Manchester derby final. Gvardiol headed it over Ortega, allowing Garnacho to score the opener.",
+          "url": "https://www.thefa.com/news/2024/may/25/manchester-united-manchester-city-fa-cup-final-20240525",
+          "note": "Excellent rare bonus. The clues identify the incident without revealing the passer or claiming an official assist."
+        },
+        {
+          "number": 22,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Spain beat Slovakia 5–0 in their final group match and Croatia 5–3 after extra time in the immediately following round of 16, scoring ten across consecutive matches.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0254-0d41684d1216-06773df7faed-1000--euro-2020-all-the-fixtures/",
+          "note": "True. Verified unused round-three reserve. Adding بعد وقت إضافي to the explanation would clarify the Croatia result."
+        }
+      ],
+      "reserve": "ok"
+    },
+    "corrected": []
+  },
+  "difficulty-inspector": {
+    "status": "pass",
+    "checked": {
+      "estimates": {
+        "easy": 5,
+        "medium": 8,
+        "very_hard": 2,
+        "hard": 5,
+        "impossible": 1
+      },
+      "target": {
+        "easy": 5,
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      }
+    },
+    "corrected": []
+  },
+  "creative-director": {
+    "status": "pass",
+    "checked": {
+      "lines": [
+        "٦ أجوان",
+        "في ماتشين؟"
+      ],
+      "icon": 0,
+      "shorts": [
+        1,
+        8,
+        11,
+        15
+      ]
+    },
+    "corrected": []
+  },
+  "rendering-engineer": {
+    "status": "pass",
+    "checked": {
+      "exports": [
+        "Full.mp4",
+        "Short-1.mp4",
+        "Short-2.mp4",
+        "Short-3.mp4",
+        "Short-4.mp4"
+      ]
+    },
+    "corrected": []
+  },
+  "visual-audio-inspector": {
+    "status": "pass",
+    "checked": "Cover sizes, centered social crops, intro frame comparison, 21 timer lengths",
+    "corrected": []
+  },
+  "playback-inspector": {
+    "status": "pass",
+    "checked": {
+      "full_decode": {
+        "Full.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-1.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-2.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-3.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-4.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        }
+      },
+      "timers": 21,
+      "checks": "Audio peak, black frames, orientation, duration, 4 sampled social frames. No full visual review."
+    },
+    "corrected": []
+  },
+  "22-publishing-manager": {
+    "status": "pass",
+    "checked": {
+      "scope": "Staging only. Live IDs tracked separately.",
+      "slots": {
+        "13:00": "Full",
+        "15:00": "Short-1",
+        "17:00": "Short-2",
+        "19:00": "Short-3",
+        "22:00": "Short-4"
+      },
+      "release": "e0f482d775db97b922b624a105d33ecb8ecf1eafd28d3966701207a493a69939"
+    },
+    "corrected": []
+  }
+}
