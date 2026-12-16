@@ -33,8 +33,9 @@ def main():
     if job.get('close_vote'):
         call('editMessageText',chat_id=chat,message_id=job['mid'],text=job['close_vote'],reply_markup={'inline_keyboard':[]})
         return
-    if job.get('notice'):
-        call('sendMessage',chat_id=chat,text=job['notice'])
+    if job.get('notice'):return
+    if job.get('event')=='verified_schedule':
+        call('sendMessage',chat_id=chat,text=job['confirmation'])
         return
     if call('getWebhookInfo')['url']:raise RuntimeError('Existing webhook, polling disabled')
     if job.get('probe'):return
@@ -79,7 +80,7 @@ def main():
                 show(job['text'],menu,mid)
             else:
                 save(action)
-                text='All options held. No production.' if action=='hold' else 'Approved • '+titles[int(action[-1])]+'\nWaiting for the studio PC to confirm. Nothing will be posted.'
+                text='All options held.' if action=='hold' else 'Selected • '+titles[int(action[-1])]
                 try: show(text,[],mid)
                 except RuntimeError: pass
                 return

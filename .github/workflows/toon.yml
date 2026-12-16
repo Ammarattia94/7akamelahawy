@@ -60,8 +60,6 @@ jobs:
           TOONS_YT_REFRESH_TOKEN: ${{ secrets.TOONS_YT_REFRESH_TOKEN }}
           TOON_IG_TOKEN: ${{ secrets.TOON_IG_TOKEN }}
           TOON_IG_USER_ID: ${{ secrets.TOON_IG_USER_ID }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GITHUB_TOKEN: ${{ github.token }}
           SLUG: ${{ inputs.slug }}
           MORNING: ${{ github.event.schedule == '0 7 * * *' }}
@@ -71,16 +69,6 @@ jobs:
           # the morning timer can fire late and lose its name: before noon Cairo a timed run only checks, never posts
           H=$(TZ=Africa/Cairo date +%-H)
           if [ "$MORNING" = "true" ] || { [ -z "$SLUG" ] && [ "$H" -lt 12 ]; }; then python scripts/post_toon.py --check; else python scripts/post_toon.py --slug "$SLUG"; fi
-      - name: Tell Telegram it failed
-        if: failure() && github.event.schedule != '0 7 * * *'
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
-            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
-            --data-urlencode "text=⚠️ Toon Ammar daily post failed. The watcher tries again in about 30 minutes (a film is never posted twice). ${URL}" >/dev/null || true
       - name: Forward only the newly published video to 7akawy Ammar TikTok
         if: success() && github.ref == 'refs/heads/main' && github.run_attempt == '1'
         continue-on-error: true
