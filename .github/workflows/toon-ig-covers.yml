@@ -1,0 +1,41 @@
+name: Toon Ammar private Instagram covers
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    if: github.actor == github.repository_owner && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    timeout-minutes: 5
+    steps:
+      - run: python3 -c 'import requests' || python3 -m pip install requests
+      - name: Send the four reviewed JPEG files to the owner's private chat
+        env:
+          BOT: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python3 - <<'PY'
+          import os,requests,hashlib,json
+          root='https://raw.githubusercontent.com/Ammarattia94/toonammar/df8d8f04b4b763850ae4cb47c9d317627b1be755/covers/'
+          approved={'garrincha': '09b0ee4ed3fa79416c96dc18c9b62b93f943c8d747c9659d123e58d99c953ee5', 'pele-promise': '7e7d8918b5dc14910effc4ff1edec3ed9d544deb5ea995c5a63c0f5fb2c47f71', 'maradona-1986': '2f53a3bd4f4f3f079a63ee59c8b7372a5e471e630680d86e1011f0f8fbd617c2', 'salah-nagrig': 'c3dae4986fb6f425e33ad8969144ffed5a8375ec1a9a3b40d1ce6a92553a5b9f'}
+          def telegram(method,**kw):
+              try:
+                  resp=requests.post('https://api.telegram.org/bot'+os.environ['BOT']+'/'+method,
+                     data={'chat_id':os.environ['CHAT'],**kw.pop('data',{})},timeout=90,**kw)
+                  body=resp.json()
+              except Exception:
+                  raise SystemExit('Check private chat for receipt before retrying')
+              if not body.get('ok'):raise SystemExit('Telegram declined request '+str(resp.status_code))
+              return body['result']
+          if telegram('getChat')['type']!='private':raise SystemExit('Private chat required')
+          media=[];files={}
+          for i,(slug,digest) in enumerate(approved.items()):
+              img=requests.get(root+slug+'.jpg',timeout=30).raise_for_status().content
+              assert hashlib.sha256(img).hexdigest()==digest
+              field='file'+str(i)
+              media.append(dict(type='document',media='attach://'+field))
+              files[field]=(slug+'.jpg',img,'image/jpeg')
+          result=telegram('sendMediaGroup',data={'media':json.dumps(media)},files=files)
+          assert len(result)==4 and all(m.get('message_id') and m.get('document') for m in result)
+          print('Telegram confirmed delivery of all four original JPEG documents')
+          PY
