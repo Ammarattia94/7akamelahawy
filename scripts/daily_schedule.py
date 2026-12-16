@@ -23,6 +23,7 @@ class Row:
     kind: str
     title: str
     status: str = "Planned"
+    cover: Path | None = None
 
 
 def read(path):
@@ -44,7 +45,8 @@ def hakam(day):
             status = "On YouTube"
         elif p.get("media_id"):
             status = "On Instagram"
-        yield Row(slot, "Hakam", kind, item.get("title") or "No release prepared", status)
+        yield Row(slot, "Hakam", kind, item.get("title") or "No release prepared", status,
+                  source.parent / f"{part}.jpg" if part else None)
 
 
 def toons(day):
@@ -56,7 +58,7 @@ def toons(day):
     today = next((p for p in posts if datetime.fromisoformat(p["at"]).astimezone(CAIRO).date() == day), None)
     if today:
         status = "On YouTube" if today.get("youtube") else "On Instagram" if today.get("media_id") else "Check"
-        yield Row(slot, "Toons", "Short", today["title"], status)
+        yield Row(slot, "Toons", "Short", today["title"], status, folder / "covers" / f"{today['id']}.jpg")
     elif str(day) in map(str, lineup.get("skip_dates", [])):
         yield Row(slot, "Toons", "Off", "No film scheduled", "Off")
     else:
@@ -72,7 +74,7 @@ def toons(day):
                     yield Row(slot, "Toons", "Short", film["name"], "Unverified")
                     break
                 if ready:
-                    yield Row(slot, "Toons", "Short", film["name"])
+                    yield Row(slot, "Toons", "Short", film["name"], cover=folder / "covers" / f"{slug}.jpg")
                     break
             else:
                 yield Row(slot, "Toons", "Short", "No film ready", "Missing")
@@ -87,55 +89,63 @@ def font(size, bold=False):
     return ImageFont.truetype("DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf", size)
 
 
-def draw_plan(day, rows, path):
-    # Wrap each title separately so Arabic and English never reorder the time column.
-    titlefont = font(36, True)
-    blocks = []
-    for r in rows:
+def fit_title(title, width, height):
+    # Keep each language's reading order inside its own tile.
+    for size in range(42, 13, -2):
+        face = font(size, True)
         lines = []
-        title = r.title
-        if titlefont.getlength(title) > 684:
-            title = title.replace(" | ", "\n", 1).replace(" — ", "\n", 1)
-        for part in title.splitlines():
+        for part in title.replace(" | ", "\n").replace(" — ", "\n").splitlines():
             line = ""
             for word in part.split():
-                proposed = (line + " " + word).strip()
-                if line and titlefont.getlength(proposed) > 684:
+                candidate = (line + " " + word).strip()
+                if line and face.getlength(candidate) > width:
                     lines.append(line)
                     line = word
                 else:
-                    line = proposed
+                    line = candidate
             lines.append(line)
-        blocks.append((r, lines, max(144, 42 + 54 * len(lines))))
-    height = 330 + sum(b[2] for b in blocks)
-    ink, muted, green, blue, gold = "#F5F8FF", "#AFBFD6", "#64E4AD", "#93B8FF", "#FFD38B"
-    im = Image.new("RGB", (1200, height), "#0C1422")
+        if len(lines) * (size + 13) <= height and all(face.getlength(s) <= width for s in lines):
+            break
+    return lines, size
+
+
+def draw_plan(day, rows, path):
+    ink, muted, green, blue, gold = "#F5F8FF", "#B9C9DB", "#66E8B6", "#93B9FF", "#FFD38B"
+    height = 268 + ((len(rows)+1)//2)*588
+    im = Image.new("RGB", (1440, height), "#0B1321")
     d = ImageDraw.Draw(im)
 
-    def label(x, y, txt, size, color=ink, bold=False, right=False):
-        d.text((x, y), txt, font=font(size, bold), fill=color, anchor="rm" if right else "lm")
+    def label(x, y, txt, size, color=ink, bold=False, anchor="lm"):
+        d.text((x, y), txt, font=font(size, bold), fill=color, anchor=anchor)
 
-    label(52, 51, day.strftime("%A   /   %d %B %Y").upper(), 28, green, True)
-    label(52, 123, "Publishing schedule", 56, ink, True)
-    label(1148, 124, "Cairo time", 32, muted, right=True)
-    for x, txt in [(52, "TIME"), (230, "CHANNEL"), (466, "TITLE")]:
-        label(x, 205, txt, 25, muted, True)
-    y = 239
-    for i, (r, lines, h) in enumerate(blocks):
+    label(42, 52, day.strftime("%A   /   %d %B %Y").upper(), 30, green, True)
+    label(42, 125, "Publishing schedule", 64, ink, True)
+    label(1396, 130, "Cairo time", 37, muted, anchor="rm")
+    for i, r in enumerate(rows):
+        x, y = 32 + i%2*700, 198 + i//2*588
         color = green if r.channel == "Hakam" else blue
-        d.rounded_rectangle((26, y, 1174, y+h-9), 18, fill="#18273C" if i % 2 == 0 else "#132136")
-        mid = y + h // 2 - 5
-        label(52, mid-21, r.time, 40, ink, True)
-        label(52, mid+26, r.kind, 27, muted)
-        label(230, mid-21, r.channel, 38, color, True)
-        label(230, mid+26, r.status, 25, gold if r.status in ("Missing", "Unverified", "Check", "Conditional") else muted)
-        rtl = any("\u0600" <= c <= "\u06ff" for c in r.title)
+        d.rounded_rectangle((x, y, x+676, y+564), 26, fill="#19293E")
+        label(x+25, y+57, r.time, 58, ink, True)
+        label(x+649, y+56, r.channel + "  /  " + r.kind, 35, color, True, "rm")
+        # Use the complete original cover, including the edges of vertical artwork.
+        wide = r.kind == "Video"
+        has_cover = r.cover and r.cover.is_file()
+        if has_cover:
+            with Image.open(r.cover) as cover:
+                cover.thumbnail((624, 264) if wide else (242, 430), Image.Resampling.LANCZOS)
+                cx, cy = (338, 240) if wide else (146, 323)
+                im.paste(cover, (x+cx-cover.width//2, y+cy-cover.height//2))
+        left = 296 if has_cover and not wide else 26
+        center = x + (left + 650)//2
+        top = 382 if wide and has_cover else 115
+        lines, size = fit_title(r.title, 650-left, 482-top)
         for j, line in enumerate(lines):
-            size = min(36, int(36 * 684 / max(1, titlefont.getlength(line))))
-            label(1148 if rtl else 466, mid + (2*j-len(lines)+1)*27, line, size, ink, True, rtl)
-        y += h
-    label(52, y+36, "Shorts   /   YouTube  •  Instagram  •  TikTok", 27, muted)
-    label(1148, y+36, "Videos   /   YouTube", 27, muted, right=True)
+            pos = (top+482+(2*j-len(lines)+1)*(size+13))//2
+            label(center, y+pos, line, size, ink, True, "mm")
+        tone = muted if r.status == "Planned" else green if r.status.startswith("On ") else gold
+        label(center, y+521, r.status, 31, tone, True, "mm")
+    label(42, height-36, "Shorts   /   YouTube  •  Instagram  •  TikTok", 30, muted)
+    label(1396, height-36, "Videos   /   YouTube", 30, muted, anchor="rm")
     im.save(path)
 
 

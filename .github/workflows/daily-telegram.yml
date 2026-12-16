@@ -68,6 +68,7 @@ jobs:
             /config.yaml
             /state/posted.json
             /cafe/${{ steps.plan.outputs.day }}/release.json
+            /cafe/${{ steps.plan.outputs.day }}/*.jpg
             /scripts/
             /src/
       - uses: actions/checkout@v4
@@ -80,9 +81,10 @@ jobs:
             covers
             posts
             state
-      - name: Deliver one table to the configured Telegram chat
+      - name: Deliver one media grid to the configured Telegram chat
         if: steps.plan.outputs.day
         env:
+          GH_TOKEN: ${{ github.token }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DAY: ${{ steps.plan.outputs.day }}

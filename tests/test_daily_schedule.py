@@ -53,3 +53,17 @@ def test_telegram_requires_confirmation(store, monkeypatch):
     with pytest.raises(SystemExit):
         schedule.send(store / "config.yaml", date(2026,12,16))
     assert response.call_count == 1
+
+
+def test_media_grid_shows_both_covers_and_handles_missing_one(store):
+    from PIL import Image
+    tall, wide = store / "film.jpg", store / "quiz.jpg"
+    Image.new("RGB", (720,1280), "red").save(tall)
+    Image.new("RGB", (1280,720), "blue").save(wide)
+    rows = [schedule.Row("13:00", "Hakam", "Video", "تحدي الكورة", cover=wide),
+            schedule.Row("18:00", "Toons", "Short", "Film", cover=tall),
+            schedule.Row("19:00", "Hakam", "Short", "No release", "Missing")]
+    schedule.draw_plan(date(2026,12,16), rows, store / "grid.png")
+    with Image.open(store / "grid.png") as grid:
+        assert grid.getpixel((370,438))[2] > 240
+        assert grid.getpixel((878,521))[0] > 240
