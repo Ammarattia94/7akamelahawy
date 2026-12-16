@@ -48,6 +48,33 @@ jobs:
           plain=AESGCM(bytes.fromhex(env['KEY'])).decrypt(payload[:12],payload[12:],env['TICKET'].encode())
           info,video=plain.split(b'\n',1)
           meta=json.loads(info)
+          if meta.get('type')=='artwork':
+              import hashlib
+              images=meta['images']
+              if not 2<=len(images)<=6 or len(video)>40000000:
+                  raise SystemExit('Invalid image group')
+              offset=0
+              media=[]
+              files={}
+              for i,item in enumerate(images):
+                  size=int(item['size'])
+                  name=item['name']
+                  if not 0<size<10000000 or not re.fullmatch(r'[a-zA-Z0-9 -]{1,80}\.png',name):
+                      raise SystemExit('Invalid artwork')
+                  image=video[offset:offset+size]
+                  offset+=size
+                  if not image.startswith(b'\x89PNG\r\n\x1a\n') or hashlib.sha256(image).hexdigest()!=item['sha256']:
+                      raise SystemExit('Image verification failed')
+                  field='picture'+str(i)
+                  files[field]=(name,image,'image/png')
+                  media.append(dict(type='document',media='attach://'+field,caption=name[:-4]))
+              if offset!=len(video):
+                  raise SystemExit('Unexpected content')
+              docs=telegram('sendMediaGroup',data={'media':json.dumps(media)},files=files)
+              if len(docs)!=len(media) or not all(doc.get('message_id') and doc.get('document',{}).get('file_size')==item['size'] for doc,item in zip(docs,images)):
+                  raise SystemExit('Check private chat before retrying')
+              print('Telegram confirmed',len(docs),'original PNG documents')
+              raise SystemExit(0)
           assert len(video)<49000000 and video[4:8]==b'ftyp'
           result=telegram('sendVideo',data={'caption':meta['caption'][:1000],'supports_streaming':'true'},
              files={'video':('review.mp4',video,'video/mp4')})
