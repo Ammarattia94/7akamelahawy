@@ -1,0 +1,343 @@
+{
+  "performance-analyst": {
+    "status": "warning",
+    "checked": {
+      "source": "Hakam café Shorts only",
+      "baselines": [],
+      "missing": [
+        "retention",
+        "CTR",
+        "shares",
+        "TikTok",
+        "duration-matched cohorts"
+      ],
+      "direction": "Insufficient comparable data. Keep a balanced mix."
+    },
+    "corrected": []
+  },
+  "researcher": {
+    "status": "pass",
+    "checked": {
+      "sources": "SOURCES.md",
+      "questions": 21,
+      "reserve_round": 3
+    },
+    "corrected": []
+  },
+  "question-writer": {
+    "status": "warning",
+    "checked": {
+      "advice": [
+        2,
+        5,
+        6,
+        8,
+        12,
+        14,
+        19
+      ],
+      "packaging": "PASS. All 21 main keys and reserve 22 are supported by opened official records. No replacement slots or within-batch duplicates. Estimated distribution is 5 easy, 8 medium, 5 hard, 2 very hard and 1 impossible. The title and headline accurately describe Volkan’s dismissal without naming Tuncay. «مين لبس ده؟» works with a visible goalkeeper glove. Without that visual, use «مين لبس الجوانتي؟». Shorts 5, 1, 14 and 10 represent four distinct rounds. Optional wording or clue refinements concern 2, 5, 6, 8, 12, 14 and 19. Review covers supplied text and official records only. Historical reuse, rendered artwork and playback were outside the supplied material. No files changed."
+    },
+    "corrected": [
+      17
+    ]
+  },
+  "memory-manager": {
+    "status": "pass",
+    "checked": {
+      "history": "dated Hakam releases and posted cooldown",
+      "shorts": [
+        5,
+        1,
+        14,
+        10
+      ]
+    },
+    "corrected": []
+  },
+  "fact-checker": {
+    "status": "pass",
+    "checked": {
+      "evidence": [
+        {
+          "number": 1,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "UEFA confirms Paris beat Inter 5–0. Hakimi, Doué twice, Kvaratskhelia and Mayulu scored. Dembélé supplied two assists.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0299-1de417608530-15b01ff7b150-1000--paris-win-champions-league-desire-doue-double-helps-secure/",
+          "note": "Dembélé is the only non-scorer among the four. Clear opening question."
+        },
+        {
+          "number": 2,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "UEFA lists three distinct champions each for Italy, Germany and the Netherlands. Spain has only Barcelona and Real Madrid.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0252-0e98c715bb79-dea77f56e2bd-1000/",
+          "note": "Spain is correct. Smoother Egyptian wording would be «أنهي دولة ما طلعش منها ٣ أندية كسبت كأس أوروبا؟»."
+        },
+        {
+          "number": 3,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "UEFA records Juventus–Milan in 2003 as 0–0 before Milan won the shootout 3–2. The 1996, 2001 and 2008 finals all finished 1–1 before penalties.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0252-0e98c715bb79-dea77f56e2bd-1000/",
+          "note": "Unique answer. The explanation correctly separates extra time from penalties."
+        },
+        {
+          "number": 4,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "UEFA counts two European Cup finals for Stade de Reims and one each for Sampdoria, Panathinaikos and Club Brugge. The 2026 final involved none of them.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0252-0e98c715bb79-dea77f56e2bd-1000/",
+          "note": "Reims is uniquely correct through 2025. Strong historical challenge."
+        },
+        {
+          "number": 5,
+          "difficulty": "easy",
+          "issue": "advice",
+          "evidence": "Bundesliga confirms Lewandowski came off Bayern’s bench against Wolfsburg on 22 September 2015, completed a hat-trick in 3 minutes 22 seconds and scored five in 8 minutes 59 seconds.",
+          "url": "https://www.bundesliga.com/en/bundesliga/news/robert-lewandowski-five-goal-record-bayern-munich-wolfsburg-guardiola-24145",
+          "note": "The Bayern–Wolfsburg combination gives him away early. Consider «نزلت بين الشوطين وفريقي كان متأخر» for clue two, subject to separate verification. Keep the original if unchanged."
+        },
+        {
+          "number": 6,
+          "difficulty": "easy",
+          "issue": "advice",
+          "evidence": "The Premier League confirms the Ivorian scored 104 league goals, won two Golden Boots and four league titles across two Chelsea spells.",
+          "url": "https://www.premierleague.com/en/events/hall-of-fame/inductees/didier-drogba",
+          "note": "Drogba is unique. Two Chelsea Golden Boots make clue two nearly decisive. The opening clue works well."
+        },
+        {
+          "number": 7,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "The Premier League confirms Vieira was a French central midfielder with 31 goals and three titles. He captained unbeaten Arsenal in 2003/04 and scored the decisive final-day goal against Leicester.",
+          "url": "https://www.premierleague.com/en/events/hall-of-fame/inductees/patrick-vieira",
+          "note": "Good progression. The 2004 captaincy resolves the identity. The [final-day account](https://www.premierleague.com/en/news/4316018) corroborates the explanation."
+        },
+        {
+          "number": 8,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "The Premier League confirms Ferdinand debuted for West Ham at 17, became the world’s costliest defender at Leeds and won six titles in 12 Manchester United seasons. He made 504 league appearances.",
+          "url": "https://www.premierleague.com/en/events/hall-of-fame/inductees/rio-ferdinand",
+          "note": "The Leeds transfer record is already highly distinctive. For precision, say «قلب الدفاع لعب ٥٠٤ ماتش في البريميرليج»."
+        },
+        {
+          "number": 9,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "UEFA records Rooney’s fourth-minute penalty and subsequent goals by Ragnar Sigurdsson and Kolbeinn Sigthórsson in Iceland’s 2–1 round-of-16 victory.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0253-0d8193ba70fb-40c2e7602d67-1000--iceland-into-euro-2016-quarter-finals-after-stunning-england/",
+          "note": "True. Familiar upset with a concise, accurate explanation."
+        },
+        {
+          "number": 10,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA records Hungary scoring first through Gera and twice more through Dzsudzsák. Nani and Ronaldo twice equalised for Portugal in the 3–3 draw.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0253-0d81851979f9-f68c5be222b7-1000/",
+          "note": "False. Portugal never led. Good distinction between equalising and taking the lead."
+        },
+        {
+          "number": 11,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA places Wirtz’s equaliser in minute 89 and Merino’s winning header in minute 119 of Spain’s 2–1 quarter-final victory.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/028f-1b4c0eace715-d70920033715-1000--spain-2-1-germany-after-extra-time-late-merino-header-sends-/",
+          "note": "False. Germany equalised in regulation time. The Arabic distinction is clear."
+        },
+        {
+          "number": 12,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "UEFA confirms Torbinski and Arshavin scored in the final eight minutes of extra time after the Netherlands had equalised in regulation. Russia won 3–1.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0254-0d7bf384e993-4895045e7f8b-1000--classy-russia-squeeze-out-oranje/",
+          "note": "True. «روسيا سجّلت هدفين في الوقت الإضافي قدام هولندا سنة ٢٠٠٨» reads more naturally."
+        },
+        {
+          "number": 13,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA confirms Manchester United won every away match en route to the 1991 final, including visits to Montpellier and Legia Warsaw. Hughes scored twice against Barcelona and Koeman replied from a free kick.",
+          "url": "https://www.uefa.com/news/0102-0e6a0d4669b8-c6b9c39187e5-1000--1990-91-united-put-england-back-on-the-map/",
+          "note": "Strong progression from an obscure campaign statistic to a decisive final performance."
+        },
+        {
+          "number": 14,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "UEFA identifies Everton as an 1888 Football League founder. Dixie Dean scored 60 league goals in 1927/28. Everton left Anfield in 1892, prompting Liverpool’s formation, and won the Cup Winners’ Cup in 1985.",
+          "url": "https://www.uefa.com/uefaeuropaleague/news/021c-0e8e8b2c183e-8d7a1a21cb93-1000--ten-claims-to-fame-everton/",
+          "note": "All clues are accurate. Dean’s record is distinctive, but the Anfield clue gives Egyptian viewers an accessible final route."
+        },
+        {
+          "number": 15,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "UEFA confirms Aberdeen drew 0–0 in Munich, overturned a 2–1 deficit to beat Bayern 3–2 and defeated Real Madrid under Ferguson in 1983. Substitute John Hewitt headed the extra-time winner.",
+          "url": "https://www.uefa.com/news/00a2-0e6a0ad99727-28cbd1787c32-1000--1982-83-aberdeen-sing-in-the-rain/",
+          "note": "Well-ordered clues. The manager, opponent and year establish a unique answer."
+        },
+        {
+          "number": 16,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "UEFA identifies Georgian club Dinamo Tbilisi as the Soviet representative that beat Carl Zeiss Jena 2–1 in Düsseldorf in the 1981 Cup Winners’ Cup final.",
+          "url": "https://www.uefa.com/uefaeuropaleague/news/019f-0e6af1ba48f1-364ded28fc6e-1000--dinamo-go-back-to-the-future/",
+          "note": "The Soviet clue leaves plausible alternatives until Georgia and the 1981 opponent settle it."
+        },
+        {
+          "number": 17,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "CAF records Nigeria’s titles in 1980, 1994 and 2013. Côte d’Ivoire won in 1992 and 2015 before securing its third title in the 2023 edition, played in 2024.",
+          "url": "https://www.cafonline.com/afcon2025/news/before-morocco-2025-the-champions-who-built-afcon-s-legacy/",
+          "note": "Nigeria leads 3–2 at the specified 2021 cutoff. Keep the edition wording."
+        },
+        {
+          "number": 18,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "The Premier League lists Arsenal as champions in 1997/98, 2001/02 and 2003/04, and Liverpool in 2019/20 and 2024/25. Arsenal’s subsequent 2025/26 title falls outside the cutoff.",
+          "url": "https://www.premierleague.com/en/premier-league-explained",
+          "note": "Arsenal leads 3–2. The competition and season boundaries are precise."
+        },
+        {
+          "number": 19,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "UEFA’s combined UEFA Cup and Europa League honours table, updated after the 2026 final, credits IFK Göteborg with two titles and Napoli with one.",
+          "url": "https://www.uefa.com/uefaeuropaleague/news/0275-152d42886a65-efc6ff0e2d60-1000--uefa-cup-uefa-europa-league-roll-of-honour/",
+          "note": "Göteborg is correct. «مين كسب كأس يويفا والدوري الأوروبي أكتر لحد ٢٠٢٦؟» makes the comparison explicit."
+        },
+        {
+          "number": 20,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "UEFA records Valencia winning in 1980 against Nottingham Forest on away goals and in 2004 against Porto, 2–1. Porto’s sole victory through 2004 came against Ajax in 1987.",
+          "url": "https://www.uefa.com/uefasupercup/history/",
+          "note": "Valencia leads 2–1. The inclusive cutoff and explanation are accurate."
+        },
+        {
+          "number": 21,
+          "difficulty": "impossible",
+          "issue": "ok",
+          "evidence": "UEFA confirms Turkey recovered from 2–0 down to beat the Czech Republic 3–2 in EURO 2008 Group A. Volkan Demirel was dismissed for pushing Jan Koller and Tuncay Şanlı took over in goal.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0253-0d7bf52c9015-f3a007532903-1000--czechs-floored-by-turkey-turnaround-in-euro-2008-group-a/",
+          "note": "Excellent rare bonus. Both contextual clues identify the incident without revealing the emergency goalkeeper."
+        },
+        {
+          "number": 22,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA’s EURO 2020 round-of-16 results record Croatia 3–5 Spain after extra time in Copenhagen.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0254-0d41684d1216-06773df7faed-1000--euro-2020-all-the-fixtures/",
+          "note": "True. Verified, unused round-three reserve. No matching question appears in the main batch."
+        }
+      ],
+      "reserve": "ok"
+    },
+    "corrected": []
+  },
+  "difficulty-inspector": {
+    "status": "pass",
+    "checked": {
+      "estimates": {
+        "easy": 5,
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      },
+      "target": {
+        "easy": 5,
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      }
+    },
+    "corrected": []
+  },
+  "creative-director": {
+    "status": "pass",
+    "checked": {
+      "lines": [
+        "الحارس اتطرد",
+        "مين لبس ده؟"
+      ],
+      "icon": 2,
+      "shorts": [
+        5,
+        1,
+        14,
+        10
+      ]
+    },
+    "corrected": []
+  },
+  "rendering-engineer": {
+    "status": "pass",
+    "checked": {
+      "exports": [
+        "Full.mp4",
+        "Short-1.mp4",
+        "Short-2.mp4",
+        "Short-3.mp4",
+        "Short-4.mp4"
+      ]
+    },
+    "corrected": []
+  },
+  "visual-audio-inspector": {
+    "status": "pass",
+    "checked": "Cover sizes, centered social crops, intro frame comparison, 21 timer lengths",
+    "corrected": []
+  },
+  "playback-inspector": {
+    "status": "pass",
+    "checked": {
+      "full_decode": {
+        "Full.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-1.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-2.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-3.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-4.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        }
+      },
+      "timers": 21,
+      "checks": "Audio peak, black frames, orientation, duration, 4 sampled social frames. No full visual review."
+    },
+    "corrected": []
+  },
+  "22-publishing-manager": {
+    "status": "pass",
+    "checked": {
+      "scope": "Staging only. Live IDs tracked separately.",
+      "slots": {
+        "13:00": "Full",
+        "15:00": "Short-1",
+        "17:00": "Short-2",
+        "19:00": "Short-3",
+        "22:00": "Short-4"
+      },
+      "release": "9a5bcfa6d14369140e4ee93da158b00883e8e3fc8781b181b59c5cd5fefa5bfc"
+    },
+    "corrected": []
+  }
+}
