@@ -44,6 +44,11 @@ jobs:
         run: |
           end=$(( $(date +%s) + 5*3600 + 40*60 ))
           while [ "$(date +%s)" -lt "$end" ]; do
+            # Start the independent schedule job early so it can wait for 10:00 Cairo.
+            local_time=$(TZ=Africa/Cairo date +%H%M)
+            if [[ "$local_time" > "0949" && "$local_time" < "1030" && -z "${brief_started:-}" ]]; then
+              gh workflow run daily-telegram.yml && brief_started=1 || true
+            fi
             git pull -q --ff-only || true                       # latest state/posted.json
             if GITHUB_OUTPUT=/dev/null python -m hakam check 2>/dev/null | grep -q '^run=true'; then
               busy=$(gh run list -w post.yml -L 10 --json status -q '[.[] | select(.status != "completed")] | length' || echo 1)

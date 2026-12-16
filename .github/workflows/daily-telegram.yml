@@ -1,0 +1,100 @@
+name: Telegram daily schedule
+on:
+  workflow_dispatch:
+    inputs:
+      catch_up:
+        description: "Deliver today's missing table after the morning window"
+        type: boolean
+        default: false
+  schedule:
+    # Backup to watch.yml. Cairo is UTC+2 or UTC+3.
+    - cron: "48 6,7 * * *"
+    - cron: "12 8 * * *"
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: cairo-telegram-schedule
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    env:
+      TZ: Africa/Cairo
+    steps:
+      - name: Check Cairo time and today's delivery receipt
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CATCH_UP: ${{ inputs.catch_up }}
+        run: |
+          day=$(date +%F)
+          target=$(date -d "$day 10:00" +%s)
+          now=$(date +%s)
+          if (( now < target - 900 )) || { (( now >= target + 7200 )) && [[ "$CATCH_UP" != true ]]; }; then
+            echo "Outside the morning window"
+            exit 0
+          fi
+          count=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=cairo-schedule-$day" --jq '.total_count')
+          if [[ "$count" != 0 ]]; then
+            echo "Already delivered for $day"
+            exit 0
+          fi
+          echo "day=$day" >> "$GITHUB_OUTPUT"
+          echo "target=$target" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        if: steps.plan.outputs.day
+        with:
+          python-version: "3.12"
+      - name: Prepare the renderer
+        if: steps.plan.outputs.day
+        run: |
+          pip install httpx pyyaml 'pillow>=11'
+          python -c "from PIL import features; assert features.check('raqm')"
+          # Refresh both queues shortly before dispatch.
+          pause=$(( ${{ steps.plan.outputs.target }} - $(date +%s) - 40 ))
+          if (( pause > 0 )); then sleep "$pause"; fi
+      - uses: actions/checkout@v4
+        if: steps.plan.outputs.day
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /config.yaml
+            /state/posted.json
+            /cafe/${{ steps.plan.outputs.day }}/release.json
+            /scripts/
+            /src/
+      - uses: actions/checkout@v4
+        if: steps.plan.outputs.day
+        with:
+          repository: Ammarattia94/toonammar
+          path: toon
+          persist-credentials: false
+          sparse-checkout: |
+            covers
+            posts
+            state
+      - name: Deliver one table to the configured Telegram chat
+        if: steps.plan.outputs.day
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DAY: ${{ steps.plan.outputs.day }}
+        run: |
+          pause=$(( ${{ steps.plan.outputs.target }} - $(date +%s) ))
+          if (( pause > 0 )); then sleep "$pause"; fi
+          python -m scripts.daily_schedule --send-for "$DAY"
+          echo "$DAY" > receipt.txt
+      - uses: actions/upload-artifact@v4
+        if: steps.plan.outputs.day
+        with:
+          name: cairo-schedule-${{ steps.plan.outputs.day }}
+          path: receipt.txt
+          retention-days: 3
+          if-no-files-found: error
