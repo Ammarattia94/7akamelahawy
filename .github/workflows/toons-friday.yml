@@ -110,7 +110,12 @@ jobs:
               assert m['digest']==env['EXPECTED'] and len(m['parts'])<=100
               day=local.date().isoformat()
               old=json.loads(Path('state/weekly.json').read_text()).get('toon',{}).get(day)
-              assert not old or old.get('sha256')==m['digest']
+              prior=m.get('replaces')
+              if prior:
+                  assert re.fullmatch(r'[A-Za-z0-9_-]{11}',prior)
+                  assert re.fullmatch('[a-f0-9]{64}',m['prior_digest']) and m['prior_digest']!=m['digest']
+              if old and old.get('sha256')!=m['digest']:
+                  assert prior and old==dict(at=m['target'],scheduled=True,sha256=m['prior_digest'],used=m['players'])
               client=requests.Session()
               auth=login()._auth()
               client.headers.update(auth)
@@ -120,9 +125,16 @@ jobs:
                   return ensure(client.get(read+kind,params=params,timeout=60),kind).json()['items']
               ch,=get('channels',part='contentDetails',mine='true')
               assert ch['id']==TOONS_CHANNEL
+              if prior:
+                  if get('videos',part='id,status',id=prior):
+                      raise SystemExit('Previous upload still present. Hold the replacement.')
+                  print('Authenticated channel confirms previous upload absent.',flush=True)
+                  if old and old.get('sha256')==m['prior_digest']:old=None
               feed=ch['contentDetails']['relatedPlaylists']['uploads']
               # Read-only duplicate guard. Never change any playlist.
               feeditems=get('playlistItems',part='snippet',playlistId=feed,maxResults=50)
+              if prior and any(s['snippet']['resourceId']['videoId']==prior for s in feeditems):
+                  raise SystemExit('Previous upload still listed. Hold the replacement.')
               twins=[s['snippet']['resourceId']['videoId'] for s in feeditems if s['snippet']['title'].strip()==m['title'].strip()]
               if twins and not env.get('RESUME'):raise SystemExit('Title already present. Check the existing private cut.')
               if env.get('RESUME'):
@@ -149,6 +161,7 @@ jobs:
               def inspect():
                   v,=get('videos',part='snippet,status,processingDetails',id=vid)
                   assert v['snippet']['channelId']==TOONS_CHANNEL and v['snippet']['title']==m['title']
+                  assert v['snippet']['description'].strip()==m['description'].strip() and vid!=prior
                   assert v['status']['privacyStatus']=='private'
                   if v['status']['uploadStatus'] in ('rejected','deleted','failed'):raise SystemExit('YouTube rejected the upload')
                   return v
@@ -161,12 +174,16 @@ jobs:
                   report(video=vid,phase='cover-set',cover=m['thumb'])
                   assert at>datetime.now(timezone.utc)+timedelta(minutes=10)
                   ensure(client.put(read+'videos',params={'part':'status'},json={'id':vid,'status':{'privacyStatus':'private','publishAt':m['target'],'selfDeclaredMadeForKids':False,'embeddable':True}},timeout=60),'schedule')
+              done=False
               for i in range(72):
                   v=inspect()
+                  if not v['status'].get('publishAt'):
+                      time.sleep(5)
+                      continue
                   assert when(v['status']['publishAt'])==at
                   process=v.get('processingDetails',{}).get('processingStatus')
                   done=process=='succeeded' or v['status']['uploadStatus']=='processed'
-                  if i==0 or done:report(video=vid,phase='scheduled',processed=done,channel=TOONS_CHANNEL,stamp=v['status']['publishAt'],privacy=v['status']['privacyStatus'],digest=m['digest'],cover=m['thumb'])
+                  if i==0 or done:report(video=vid,phase='scheduled',processed=done,channel=TOONS_CHANNEL,stamp=v['status']['publishAt'],privacy=v['status']['privacyStatus'],digest=m['digest'],cover=m['thumb'],removed=prior,title=v['snippet']['title'],description_checked=True)
                   if done:break
                   time.sleep(10)
               if not done:raise SystemExit('Scheduled. Processing has not yet completed.')
