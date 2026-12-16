@@ -1,0 +1,37 @@
+name: Private story ballot
+run-name: Story ballot ${{ inputs.ticket }}
+on:
+  workflow_dispatch:
+    inputs:
+      ticket:
+        required: true
+        type: string
+      packet:
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  review:
+    if: github.actor == github.repository_owner && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts
+      - run: python3 -c 'import cryptography,requests' || python3 -m pip install cryptography requests
+      - run: python3 scripts/story_choice.py
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+          KEY: ${{ secrets.TOON_REVIEW_AES_V1 }}
+          TICKET: ${{ inputs.ticket }}
+          PACKET: ${{ inputs.packet }}
+      - if: hashFiles('choice.bin') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: result
+          path: choice.bin
+          retention-days: 7
