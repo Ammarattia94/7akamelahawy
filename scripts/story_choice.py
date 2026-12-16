@@ -10,7 +10,7 @@ def decide(q,chat,ticket,mid):
         or msg.get('chat',{}).get('type')!='private' or msg.get('message_id')!=mid):
         return None
     data=q.get('data','')
-    if data not in [ticket+':'+v for v in ('pick0','pick1','yes0','yes1','back','hold')]:
+    if data not in [ticket+':'+v for v in ('pick0','pick1','pick2','yes0','yes1','yes2','back','hold')]:
         return None
     if not any(b.get('callback_data')==data for row in msg.get('reply_markup',{}).get('inline_keyboard',[]) for b in row):
         return None
@@ -37,12 +37,15 @@ def main():
     if job.get('probe'):return
     titles=job['titles']
     def button(label,value):return [dict(text=label,callback_data=ticket+':'+value)]
-    menu=[button(str(i+1)+' · '+t,'pick'+str(i)) for i,t in enumerate(titles)]+[button('Hold both','hold')]
+    if len(titles) not in (2,3):raise ValueError('Invalid story menu')
+    menu=[button(str(i+1)+' · '+t,'pick'+str(i)) for i,t in enumerate(titles)]+[button('Hold all','hold')]
     def show(text,rows,mid=None):
         p=dict(chat_id=chat,text=text,reply_markup={'inline_keyboard':rows})
         if mid is not None:p['message_id']=mid
         return call('editMessageText' if mid else 'sendMessage',**p)['message_id']
     mid=job.get('mid') or show(job['text'],menu)
+    if job.get('refresh') and job.get('mid') and job.get('selected') is None:
+        show(job['text'],menu,mid)
     last=job.get('last',-1)
     selected=job.get('selected')
     def save(v):
@@ -57,6 +60,7 @@ def main():
             q=update.get('callback_query',{})
             action=decide(q,chat,ticket,mid)
             if not action or q['id'] in seen:continue
+            if action.startswith(('pick','yes')) and int(action[-1])>=len(titles):continue
             if update['update_id']<=last:continue
             last=update['update_id']
             if action.startswith('yes') and selected!=int(action[-1]):continue
@@ -72,7 +76,7 @@ def main():
                 show(job['text'],menu,mid)
             else:
                 save(action)
-                text='Both stories held. No production.' if action=='hold' else 'Approved • '+titles[int(action[-1])]+'\nWaiting for the studio PC to confirm. Nothing will be posted.'
+                text='All options held. No production.' if action=='hold' else 'Approved • '+titles[int(action[-1])]+'\nWaiting for the studio PC to confirm. Nothing will be posted.'
                 try: show(text,[],mid)
                 except RuntimeError: pass
                 return
