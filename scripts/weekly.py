@@ -43,8 +43,6 @@ TOON_REPO = "Ammarattia94/toonammar"
 TOON = Path(os.environ.get("TOON_DIR", ROOT / "toon"))
 STATE = ROOT / "state" / "weekly.json"
 OUT = ROOT / "out" / "weekly"
-HAKAM_PLAYLIST = "حكم القهاوي"
-TOON_PLAYLIST = "Toons Ammar | Football Stories"
 
 
 def say(text: str) -> None:
@@ -195,7 +193,7 @@ def thumbnail(img, path: Path) -> bytes:
     return path.read_bytes()
 
 
-def post(kind: str, video: Path, cover: bytes, title: str, desc: str, tags: list[str], lang: str, playlist: str,
+def post(kind: str, video: Path, cover: bytes, title: str, desc: str, tags: list[str], lang: str,
          key: str, used: list[str]) -> str:
     if kind == "toon":
         from upload_toon import login
@@ -219,14 +217,10 @@ def post(kind: str, video: Path, cover: bytes, title: str, desc: str, tags: list
         raise RuntimeError(err)
     save_state(kind, key, {"youtube": vid, "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                            "title": title, "used": used})
-    actions = [("cover", lambda: yt.set_thumbnail(vid, cover))]
-    if kind == "hakam":
-        actions.append(("playlist", lambda: yt.add_to_playlist(vid, yt.playlist(playlist))))
-    for what, call in actions:
-        try:
-            call()
-        except Exception as exc:                     # noqa: BLE001 - never undoes the post
-            say(f"⚠️ YouTube {what}: {exc}")
+    try:
+        yt.set_thumbnail(vid, cover)
+    except Exception as exc:  # The video is already uploaded.
+        say(f"⚠️ YouTube cover: {exc}")
     return vid
 
 
@@ -261,7 +255,7 @@ def main() -> int:
             return 0 if a.dry_run else 1
         show = Quiz(qs, friday, work / "parts", a.preset)
         used = [q.id for q in qs]
-        tags, lang, playlist, label = ["كورة", "كرة القدم", "football quiz", "اختبار كورة", "حكم القهاوي"], "ar", HAKAM_PLAYLIST, "اختبار الأسبوع"
+        tags, lang, label = ["كورة", "كرة القدم", "football quiz", "اختبار كورة", "حكم القهاوي"], "ar", "اختبار الأسبوع"
     else:
         stories = toon_stories(since, work, a.limit)
         if len(stories) < 2:
@@ -269,8 +263,8 @@ def main() -> int:
             return 0 if a.dry_run else 1
         show = Legends(stories, work / "parts", a.preset)
         used = [s.slug for s in stories]
-        tags, lang, playlist, label = (["football stories", "football legends", "animation", "cartoon", "Toon Ammar",
-                                        *[s.name for s in stories]], "en", TOON_PLAYLIST, "this week's legends")
+        tags, lang, label = (["football stories", "football legends", "animation", "cartoon", "Toon Ammar",
+                                        *[s.name for s in stories]], "en", "this week's legends")
     t0 = time.time()
     video, cover_img = show.build(work / f"{a.kind}-{key}.mp4", log=lambda s: print(s, flush=True))
     cover = thumbnail(cover_img, work / f"{a.kind}-{key}.jpg")
@@ -282,7 +276,7 @@ def main() -> int:
     if a.dry_run:
         say("Dry run: nothing posted.")
         return 0
-    vid = post(a.kind, video, cover, title, desc, tags, lang, playlist, key, used)
+    vid = post(a.kind, video, cover, title, desc, tags, lang, key, used)
     link = f"https://youtu.be/{vid}"
     say(f"Posted: {link}")
     telegram(f"🎬 Weekly video posted ({label}): {title}\n{link}")

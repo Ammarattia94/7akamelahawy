@@ -21,8 +21,6 @@ from hakam.publish.youtube import YouTube  # noqa: E402
 
 REPO = "Ammarattia94/toonammar"
 RAW = f"https://raw.githubusercontent.com/{REPO}/main"
-PLAYLIST = "Toons Ammar | Football Stories"
-PLAYLIST_ABOUT = "Football legends, told as cartoons. Every story fact-checked. Grab your coffee and hear the story ☕⚽"
 
 
 TOONS_CHANNEL = "UC30IQmuflnkrB5jSV-jGbug"

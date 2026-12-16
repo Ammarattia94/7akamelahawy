@@ -2,8 +2,7 @@
 
 A vertical video under 3 minutes is filed as a Short by YouTube itself. Login is OAuth: a refresh
 token made once by scripts/youtube_login.py and stored as a GitHub secret (YT_REFRESH_TOKEN, with
-YT_CLIENT_ID and YT_CLIENT_SECRET). Scope: "youtube" since 12 Dec 2026 (upload + playlists; the older
-upload-only login still uploads, it just cannot file the video in the playlist).
+YT_CLIENT_ID and YT_CLIENT_SECRET). Uploads and thumbnails never change playlist membership.
 """
 from __future__ import annotations
 
@@ -17,8 +16,6 @@ log = logging.getLogger(__name__)
 
 TOKEN_URL = "https://oauth2.googleapis.com/token"
 UPLOAD_URL = "https://www.googleapis.com/upload/youtube/v3/videos"
-PLAYLISTS_URL = "https://www.googleapis.com/youtube/v3/playlists"
-ITEMS_URL = "https://www.googleapis.com/youtube/v3/playlistItems"
 CHANNELS_URL = "https://www.googleapis.com/youtube/v3/channels"
 SPORTS = "17"
 
@@ -95,49 +92,6 @@ class YouTube:
             raise YouTubeError(f"YouTube channel ({r.status_code}): {r.text[:300]}")
         items = r.json().get("items") or [{}]
         return items[0].get("snippet", {}).get("title", "")
-
-    def playlist(self, title: str, description: str = "") -> str:
-        """The id of the channel's playlist with this title; made (public) if it is not there yet."""
-        page = None
-        while True:
-            q = {"part": "snippet", "mine": "true", "maxResults": 50, **({"pageToken": page} if page else {})}
-            r = self.http.get(PLAYLISTS_URL, params=q, headers=self._auth())
-            if r.status_code != 200:
-                raise YouTubeError(f"YouTube playlists ({r.status_code}): {r.text[:300]}")
-            body = r.json()
-            for it in body.get("items", []):
-                if it["snippet"]["title"].strip() == title.strip():
-                    return it["id"]
-            page = body.get("nextPageToken")
-            if not page:
-                break
-        r = self.http.post(PLAYLISTS_URL, params={"part": "snippet,status"}, headers=self._auth(),
-                           json={"snippet": {"title": title, "description": description},
-                                 "status": {"privacyStatus": "public"}})
-        if r.status_code not in (200, 201):
-            raise YouTubeError(f"YouTube could not make the playlist ({r.status_code}): {r.text[:300]}")
-        log.info("made YouTube playlist %s", title)
-        return r.json()["id"]
-
-    def add_to_playlist(self, video_id: str, playlist_id: str) -> None:
-        """Files a video in a playlist; a video that is in it already (filed by hand, say) is left alone."""
-        page = ""
-        while True:
-            have = self.http.get(ITEMS_URL, params={"part": "contentDetails", "playlistId": playlist_id, "maxResults": 50,
-                                                    **({"pageToken": page} if page else {})}, headers=self._auth())
-            if have.status_code != 200:
-                break
-            data = have.json()
-            if any(i["contentDetails"]["videoId"] == video_id for i in data.get("items", [])):
-                return
-            page = data.get("nextPageToken", "")
-            if not page:
-                break
-        r = self.http.post(ITEMS_URL, params={"part": "snippet"}, headers=self._auth(),
-                           json={"snippet": {"playlistId": playlist_id,
-                                             "resourceId": {"kind": "youtube#video", "videoId": video_id}}})
-        if r.status_code not in (200, 201):
-            raise YouTubeError(f"YouTube playlist add ({r.status_code}): {r.text[:300]}")
 
     def check(self, full: bool = False) -> None:
         """Confirms the login (costs no API quota). full=True also opens an upload session, the exact

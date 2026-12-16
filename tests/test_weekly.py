@@ -32,3 +32,24 @@ def test_chapters_only_when_youtube_shows_them(tmp_path):
     assert c.chapters("") == ""                       # YouTube needs three or more
     c.parts = [(tmp_path / "a", 5.0, "Intro"), (tmp_path / "b", 8.0, "Short"), (tmp_path / "c", 60.0, "Long")]
     assert c.chapters("") == ""                       # each at least 10 seconds
+
+
+def test_weekly_upload_only_sets_thumbnail(monkeypatch):
+    from unittest.mock import Mock, call
+    import upload_toon
+
+    save = Mock()
+    monkeypatch.setattr(weekly, "save_state", save)
+    for key in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"):
+        monkeypatch.setenv(key, "test")
+    for kind in ("hakam", "toon"):
+        client = Mock()
+        client.upload_short.return_value = "new-video"
+        monkeypatch.setattr(weekly, "YouTube", Mock(return_value=client))
+        monkeypatch.setattr(upload_toon, "login", Mock(return_value=client))
+        assert weekly.post(kind, Path("film.mp4"), b"jpg", "title", "desc", [], "en", "key", []) == "new-video"
+        assert client.mock_calls == [
+            call.upload_short(Path("film.mp4"), "title", "desc", [], lang="en"),
+            call.set_thumbnail("new-video", b"jpg"),
+        ]
+    assert save.call_count == 2

@@ -7,8 +7,7 @@ on a local port, and stores YT_CLIENT_ID, YT_CLIENT_SECRET and YT_REFRESH_TOKEN 
 secrets with the GitHub CLI, plus a copy in toonammar/.env (git-ignored) for the Toon Ammar
 publisher on the same channel. Nothing secret is printed.
 
-Scope "youtube" (upload + playlists). After the login it files every hakam video already posted in the
-«حكم القهاوي» playlist and every Toon Ammar film in «حكاوي عمار» (each made if missing).
+Signing in never creates playlists or changes previously uploaded videos.
 """
 from __future__ import annotations
 
@@ -103,32 +102,6 @@ def main() -> int:
         else:
             print(f"Could not reach GitHub for {name}. The login is kept on this PC; tell Claude to finish it.")
             return 1
-    # file everything hakam already posted on YouTube in its playlist
-    from hakam.__main__ import PLAYLIST, PLAYLIST_ABOUT
-    subprocess.run(["git", "-C", str(ROOT), "pull", "-q"], check=False)
-    posts = json.loads((ROOT / "state" / "posted.json").read_text(encoding="utf-8")).get("posts", [])
-    vids = [p["youtube"] for p in posts if p.get("youtube")]
-    pl = yt.playlist(PLAYLIST, PLAYLIST_ABOUT)
-    done = 0
-    for v in vids:
-        try:
-            yt.add_to_playlist(v, pl); done += 1
-        except Exception as exc:                       # noqa: BLE001 - a deleted video, say
-            print("  skipped", v, str(exc)[:120])
-    print(f"Playlist «{PLAYLIST}»: {done} of {len(vids)} videos filed. New ones are added automatically.")
-    # and the Toon Ammar films (their history is in the public toonammar repo)
-    sys.path.insert(0, str(ROOT / "scripts"))
-    from upload_toon import PLAYLIST as TOON, PLAYLIST_ABOUT as TOON_ABOUT, RAW
-    toon = httpx.get(f"{RAW}/state/posted.json", timeout=60).json().get("posts", [])
-    tvids = [p["youtube"] for p in toon if p.get("youtube")]
-    tpl = yt.playlist(TOON, TOON_ABOUT)
-    tdone = 0
-    for v in tvids:
-        try:
-            yt.add_to_playlist(v, tpl); tdone += 1
-        except Exception as exc:                       # noqa: BLE001
-            print("  skipped", v, str(exc)[:120])
-    print(f"Playlist «{TOON}»: {tdone} of {len(tvids)} films filed.")
     print("Done.")
     return 0
 
