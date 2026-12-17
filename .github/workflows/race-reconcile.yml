@@ -1,0 +1,24 @@
+name: Verify or recover Egypt race on TikTok
+on:
+  workflow_dispatch:
+    inputs:
+      send:
+        type: boolean
+        default: false
+        description: Send a confirmed missing Short
+concurrency: buffer-hakam-recovery
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reconcile
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          SEND: ${{ inputs.send }}
+        run: python3 -u scripts/race_delivery.py
