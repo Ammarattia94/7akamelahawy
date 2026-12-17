@@ -4,14 +4,14 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: egypt-domino-20261218
+  group: egypt-domino-time-check
   cancel-in-progress: false
 jobs:
   race:
     strategy:
       fail-fast: false
       matrix:
-        platform: [youtube, instagram]
+        platform: [youtube]
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

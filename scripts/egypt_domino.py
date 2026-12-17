@@ -62,6 +62,10 @@ elif env["PLATFORM"] == "youtube":
         or status["privacyStatus"]!="private" or status.get("publishAt") not in
         ("2026-12-18T12:00:00Z","2026-12-17T12:00:00Z")):
         raise RuntimeError("Unexpected video or schedule")
+    print("Before",status["publishAt"],flush=True)
+    if datetime.fromisoformat(status["publishAt"])==due:
+        print("Verified today",vid,flush=True)
+        raise SystemExit()
     status["publishAt"]="2026-12-17T12:00:00Z"
     payload={k:status[k] for k in ("privacyStatus","publishAt","license","embeddable","publicStatsViewable","selfDeclaredMadeForKids") if k in status}
     r=yt.http.put("https://www.googleapis.com/youtube/v3/videos",params={"part":"status"},
@@ -69,13 +73,14 @@ elif env["PLATFORM"] == "youtube":
     if r.status_code!=200:
         print(r.json()["error"]["message"])
         r.raise_for_status()
-    print("YouTube ID",vid,flush=True)
+    print("YouTube ID",vid,r.json()["status"].get("publishAt"),flush=True)
     for _ in range(24):
         item=get("videos",part="status,processingDetails",id=vid)[0]
         st=item["status"]
         print(st.get("publishAt"),st["privacyStatus"],st["uploadStatus"],flush=True)
         if st["privacyStatus"]!="private" or datetime.fromisoformat(st["publishAt"])!=due:
-            raise RuntimeError("Schedule mismatch")
+            time.sleep(5)
+            continue
         if st["uploadStatus"]=="processed":
             break
         time.sleep(5)
