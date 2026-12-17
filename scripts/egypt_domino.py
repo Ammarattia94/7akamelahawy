@@ -70,10 +70,15 @@ elif env["GITHUB_EVENT_NAME"] == "workflow_dispatch":
     vid=r.json()["id"]
     print("YouTube ID",vid,flush=True)
     for _ in range(45):
-        item=get("videos",part="status,processingDetails,contentDetails",id=vid)[0]
+        items=get("videos",part="status,processingDetails,contentDetails",id=vid)
+        if not items:
+            time.sleep(5)
+            continue
+        item=items[0]
         st=item["status"]
         print(st.get("publishAt"),st["privacyStatus"],st["uploadStatus"],flush=True)
-        if st["privacyStatus"]!="private" or datetime.fromisoformat(st["publishAt"])!=due:
+        live = st["privacyStatus"]=="public" and time.time()>=due.timestamp()
+        if not live and (st["privacyStatus"]!="private" or datetime.fromisoformat(st["publishAt"])!=due):
             raise RuntimeError("Schedule mismatch")
         print("Definition",item["contentDetails"]["definition"],flush=True)
         if st["uploadStatus"]=="processed" and item["contentDetails"]["definition"]=="hd":
