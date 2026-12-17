@@ -16,6 +16,7 @@ jobs:
           PYTHONPATH: scripts:src
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           TOONS_YT_REFRESH_TOKEN: ${{ secrets.TOONS_YT_REFRESH_TOKEN }}
           TOON_IG_TOKEN: ${{ secrets.TOON_IG_TOKEN }}
           TOON_IG_USER_ID: ${{ secrets.TOON_IG_USER_ID }}
@@ -33,10 +34,15 @@ jobs:
               return r.raise_for_status().json()['items']
           ch=get('channels',mine='true',part='contentDetails,snippet')[0]
           print('YT verified',ch['snippet']['title'])
-          playlist=ch['contentDetails']['relatedPlaylists']['uploads']
-          ids=[v['contentDetails']['videoId'] for v in get('playlistItems',playlistId=playlist,part='contentDetails',maxResults=30)]
-          for v in get('videos',id=','.join(ids),part='status,snippet'):
-              s=v['status']
-              if s.get('publishAt') or v['id']=='Wg3r2RfiKwk':
-                  print('Slot verified',v['id'],s.get('publishAt'),s['privacyStatus'],s['uploadStatus'],v['snippet']['title'][:55])
+          from hakam.publish.youtube import YouTube
+          for label in ('Toons','Hakam'):
+              if label=='Hakam':
+                  yt=YouTube(e['YT_CLIENT_ID'],e['YT_CLIENT_SECRET'],e['YT_REFRESH_TOKEN'])
+                  ch=get('channels',mine='true',part='contentDetails,snippet')[0]
+                  assert ch['id']=='UCXu26K2glngpy6YsAj8m18g'
+              playlist=ch['contentDetails']['relatedPlaylists']['uploads']
+              ids=[v['contentDetails']['videoId'] for v in get('playlistItems',playlistId=playlist,part='contentDetails',maxResults=6)]
+              for v in get('videos',id=','.join(ids),part='status,contentDetails,fileDetails,processingDetails'):
+                  streams=v.get('fileDetails',{}).get('videoStreams',[{}])
+                  print('Quality',label,v['id'],v['contentDetails']['definition'],v['status'].get('publishAt'),v.get('processingDetails',{}).get('processingStatus'),[(x.get('widthPixels'),x.get('heightPixels')) for x in streams])
           PY
