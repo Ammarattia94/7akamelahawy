@@ -1,0 +1,42 @@
+name: Read Toons platform slots
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: pip install -q httpx
+      - name: Read channel schedule
+        env:
+          PYTHONPATH: scripts:src
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          TOONS_YT_REFRESH_TOKEN: ${{ secrets.TOONS_YT_REFRESH_TOKEN }}
+          TOON_IG_TOKEN: ${{ secrets.TOON_IG_TOKEN }}
+          TOON_IG_USER_ID: ${{ secrets.TOON_IG_USER_ID }}
+        run: |
+          python - <<'PY'
+          import os,httpx
+          from upload_toon import login
+          from hakam.publish.instagram import Instagram
+          e=os.environ
+          ig=Instagram(e['TOON_IG_USER_ID'],e['TOON_IG_TOKEN'],'v21.0','https://graph.facebook.com')
+          print('IG verified',ig.check()['username'])
+          yt=login()
+          def get(resource,**kw):
+              r=yt.http.get('https://www.googleapis.com/youtube/v3/'+resource,params=kw,headers=yt._auth())
+              return r.raise_for_status().json()['items']
+          ch=get('channels',mine='true',part='contentDetails,snippet')[0]
+          print('YT verified',ch['snippet']['title'])
+          playlist=ch['contentDetails']['relatedPlaylists']['uploads']
+          ids=[v['contentDetails']['videoId'] for v in get('playlistItems',playlistId=playlist,part='contentDetails',maxResults=30)]
+          for v in get('videos',id=','.join(ids),part='status,snippet'):
+              s=v['status']
+              if s.get('publishAt') or v['id']=='Wg3r2RfiKwk':
+                  print('Slot verified',v['id'],s.get('publishAt'),s['privacyStatus'],s['uploadStatus'],v['snippet']['title'][:55])
+          PY
