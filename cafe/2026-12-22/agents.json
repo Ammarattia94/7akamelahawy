@@ -1,0 +1,346 @@
+{
+  "performance-analyst": {
+    "status": "warning",
+    "checked": {
+      "source": "Hakam café Shorts only",
+      "baselines": [],
+      "missing": [
+        "retention",
+        "CTR",
+        "shares",
+        "TikTok",
+        "duration-matched cohorts"
+      ],
+      "direction": "Insufficient comparable data. Keep a balanced mix."
+    },
+    "corrected": []
+  },
+  "researcher": {
+    "status": "pass",
+    "checked": {
+      "sources": "SOURCES.md",
+      "questions": 21,
+      "reserve_round": 3
+    },
+    "corrected": []
+  },
+  "question-writer": {
+    "status": "warning",
+    "checked": {
+      "advice": [
+        1,
+        5,
+        6,
+        7,
+        11,
+        12,
+        13
+      ],
+      "packaging": "No factual or literal spoiler error in the title, headline or subhead. UEFA confirms the simultaneous three-goal deficit and one-player disadvantage in question 11. The title leaves the outcome open. Optional mobile refinement: خسرانين ٣–٠.. لحقوا الماتش؟ Keep ناقصين لاعب | و٣ أجوان! The 21-question count includes the bonus. No factual replacement slots. Estimated distribution is 5 easy, 9 medium, 4 hard, 2 very hard and 1 impossible. Preserve the questions without forcing the target. Separate production concern for a new daily batch: the supplied rounds lack the required four-question كورة عربية Egyptian football round. Shorts 6 and 16 also repeat the guessing mechanic, although their subjects differ. Preserve existing releases and fixed slots. No files changed."
+    },
+    "corrected": [
+      4,
+      16,
+      17
+    ]
+  },
+  "memory-manager": {
+    "status": "pass",
+    "checked": {
+      "history": "dated Hakam releases and posted cooldown",
+      "shorts": [
+        1,
+        6,
+        11,
+        16
+      ]
+    },
+    "corrected": []
+  },
+  "fact-checker": {
+    "status": "pass",
+    "checked": {
+      "evidence": [
+        {
+          "number": 1,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "UEFA records Morientes 39', McManaman 67' and Raúl 75' in Madrid's 3–0 victory over Valencia. Anelka did not score.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0250-0c50f0fdc7d5-05a4f8a460bd-1000--1999-2000-madrid-on-top-of-spain-and-europe/",
+          "note": "Unique answer. Prefer تلاتية الريال في فالنسيا for a clearer reveal."
+        },
+        {
+          "number": 2,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "UEFA lists Liverpool 2–0 Tottenham in 2019. Chelsea in 2021, Real Madrid in 2022 and Manchester City in 2023 each won 1–0.",
+          "url": "https://www.uefa.com/uefachampionsleague/history/",
+          "note": "Clear comparison with one exception. Keep unchanged."
+        },
+        {
+          "number": 3,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "The official final sheet lists Giuly in Barcelona's starting XI. Iniesta entered at 46', Larsson at 61' and Belletti at 71'.",
+          "url": "https://www.uefa.com/newsfiles/UCL/2005/1108503_FR.pdf#page=1",
+          "note": "All four options are credible. The substitution distinction is exact."
+        },
+        {
+          "number": 4,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA lists Milan–Juventus in 2003, Bayern–Dortmund in 2013 and Real Madrid–Atlético in 2014. Inter beat Bayern 2–0 in 2010.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/022b-0e9384721498-fd9604fe8931-1000--highlights-of-previous-champions-league-finals/",
+          "note": "Only 2010 involved clubs from different countries."
+        },
+        {
+          "number": 5,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "Van Nistelrooy recorded separate eight-game and ten-game scoring runs for Manchester United. The latter ended in August 2003 and stood for 12 years until Vardy reached 11 in 2015.",
+          "url": "https://www.premierleague.com/en/news/4520409/",
+          "note": "The opening clue is shared. The second already identifies him to record specialists and repeats the same statistic. Use a different middle fact if available."
+        },
+        {
+          "number": 6,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "Hazard joined Chelsea from Lille, recorded 54 assists and 85 goals in 245 Premier League appearances across seven seasons, and started his solo Arsenal goal inside his own half. The official February 2017 match report confirms the run.",
+          "url": "https://www.premierleague.com/en/news/4450045/eden-hazard-inducted-into-premier-league-hall-of-fame",
+          "note": "Specify league assists with صنعت ٥٤ جول في البريميرليج مع تشيلسي. The exact statistic narrows early. Additional record: https://www.premierleague.com/en/news/322542/match-summary"
+        },
+        {
+          "number": 7,
+          "difficulty": "easy",
+          "issue": "advice",
+          "evidence": "The Premier League credits Terry with 41 goals as a defender, five titles as Chelsea captain and appearances in all five championship seasons.",
+          "url": "https://www.premierleague.com/en/events/hall-of-fame/inductees/john-terry",
+          "note": "The final clue is decisive. Improve the reveal to سجّل ٤١ جول ولعب مواسم تتويج تشيلسي الخمسة."
+        },
+        {
+          "number": 8,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Defoe began his Premier League career at West Ham and scored five against Wigan during his second Tottenham spell. His first came after 51 minutes and his fifth with three minutes remaining.",
+          "url": "https://www.premierleague.com/en/news/2289724",
+          "note": "Good progression from career history to a unique five-goal half."
+        },
+        {
+          "number": 9,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "UEFA gives Williams 47', Palmer 73' and Oyarzabal 86' in Spain's 2–1 victory over England. All three goals followed half-time.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0259-0e5e039dd8b6-ac24fc62a240-1000/",
+          "note": "True. Clear wording and an appropriate easy question."
+        },
+        {
+          "number": 10,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "France led Iceland 4–0 at half-time in the EURO 2016 quarter-final and won 5–2. Their fifth goal came after the break.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0253-0d7dced885bc-ff00888ef27e-1000--highest-scoring-games-in-euro-history/",
+          "note": "False is uniquely correct. The half-time distinction is clear."
+        },
+        {
+          "number": 11,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "Slovenia led 3–0 when Mihajlović was dismissed around the hour. Ten-man Yugoslavia scored in minutes 67, 70 and 73 to draw 3–3.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0253-0d7dced885bc-ff00888ef27e-1000--highest-scoring-games-in-euro-history/",
+          "note": "True. Prefer يوغوسلافيا عوّضت ٣–٠ بعشرة لعيبة في يورو ٢٠٠٠ for immediate clarity."
+        },
+        {
+          "number": 12,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "UEFA identifies the inaugural finals opener as the 1960 semi-final in which Yugoslavia overturned France's 4–2 lead to win 5–4.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0253-0d7dced885bc-ff00888ef27e-1000--highest-scoring-games-in-euro-history/",
+          "note": "False is correct. Use أول ماتش في نهائيات اليورو to distinguish the finals from earlier qualifying matches."
+        },
+        {
+          "number": 13,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "Olympiacos defeated Fiorentina 1–0 after extra time in Athens in 2024. The score remained 0–0 through regulation before El Kaabi scored in the 116th minute.",
+          "url": "https://www.uefa.com/uefaconferenceleague/news/028d-1b01e5ec31a5-144c1f00e4f3-1000--highlights-report-olympiacos-triumph/",
+          "note": "Valid intersection. Athens and an Italian opponent narrow the field sharply before the decisive clue."
+        },
+        {
+          "number": 14,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Deportivo lost 4–1 away to defending champions Milan, scored three before half-time in the return leg and won 4–0. Fran scored the fourth for a 5–4 aggregate victory.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/01ff-0e7e5f778cb0-e96c6ae96575-1000--2003-04-rc-deportivo-la-coruna-4-0-ac-milan-report/",
+          "note": "Strong progression. The first-leg margin, half-time score and aggregate are correctly distinguished."
+        },
+        {
+          "number": 15,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "Leverkusen lost once during their 1987/88 UEFA Cup campaign, won 1–0 at Barcelona in the quarter-finals and overturned Espanyol's 3–0 first-leg lead with three goals in 24 minutes. They won the shootout 3–2 after extra time.",
+          "url": "https://www.uefa.com/uefaeuropaleague/news/00de-0e6a0c95c12a-5fc02c04cbf5-1000--1987-88-resurgent-leverkusen-hold-their-nerve/",
+          "note": "Excellent difficult question. Distinct clues and an accurate shootout explanation."
+        },
+        {
+          "number": 16,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Basel won 2–1 at Stamford Bridge on 18 September 2013. Salah equalised in the 71st minute before Streller headed the winner from Delgado's corner.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/020d-0e863beb7e01-0e02f2835791-1000--basel-come-from-behind-to-defeat-chelsea/",
+          "note": "Good shared opening clues followed by a familiar decisive Salah connection for Egyptian viewers."
+        },
+        {
+          "number": 17,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "CAF's winners table records Zamalek in 2019 and 2024 and USM Alger in 2023. The comparison through 2024 is 2–1.",
+          "url": "https://www.cafonline.com/caf-confederation-cup/news/all-you-need-to-know-about-the-totalenergies-caf-confederation-cup-final/",
+          "note": "Correct inclusive cutoff. The Arabic is natural and direct."
+        },
+        {
+          "number": 18,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA's roll of honour lists Portugal as champions in 2019 and 2025 and France in 2021. Spain won the remaining 2023 edition.",
+          "url": "https://www.uefa.com/uefanationsleague/news/026e-1372acedf4a0-4cf2bf8d3c1b-1000--nations-league-roll-of-honour/",
+          "note": "Portugal leads 2–1 through 2025. No competing answer."
+        },
+        {
+          "number": 19,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "CAF's official title table lists Nigeria's three wins in 1980, 1994 and 2013 and Algeria's two in 1990 and 2019.",
+          "url": "https://www.cafonline.com/media/05ebfeih/ultimate-media-guide-afcon25.pdf#page=22",
+          "note": "Nigeria is correct. The explanation accurately identifies Algeria's second championship."
+        },
+        {
+          "number": 20,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "UEFA's complete 1972–2009 winning-team table records IFK Göteborg in 1982 and 1987 and Ajax in 1992 only through the 2008 cutoff.",
+          "url": "https://www.uefa.com/MultimediaFiles/Download/competitions/Statistics/01/85/99/82/1859982_DOWNLOAD.pdf#page=67",
+          "note": "Correct 2–1 comparison. An obscure but fair historical question. The alternative official record confirms the key."
+        },
+        {
+          "number": 21,
+          "difficulty": "impossible",
+          "issue": "ok",
+          "evidence": "UEFA reports that Basel goalkeeper Zuberbühler parried Fábio Rochemback's shot before Maccarone converted the rebound from an acute angle. Middlesbrough advanced 4–3 on aggregate in the 2006 UEFA Cup quarter-final.",
+          "url": "https://www.uefa.com/uefaeuropaleague/news/01b4-0e6d7c2bf3ca-ec278c32ab6d-1000--middlesbrough-savour-late-drama/",
+          "note": "Excellent rare bonus. The rebound and qualification context uniquely distinguish Rochemback from the other shooters."
+        },
+        {
+          "number": 22,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Croatia recovered from 3–1 down through Oršić and Pašalić to force extra time at 3–3. Morata and Oyarzabal then secured Spain's 5–3 victory in the EURO 2020 round of 16.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0253-0d7dced885bc-ff00888ef27e-1000--highest-scoring-games-in-euro-history/",
+          "note": "False is correct. This reserve is unused and distinct from all 21 main questions."
+        }
+      ],
+      "reserve": "ok"
+    },
+    "corrected": []
+  },
+  "difficulty-inspector": {
+    "status": "warning",
+    "checked": {
+      "estimates": {
+        "medium": 9,
+        "easy": 5,
+        "hard": 4,
+        "very_hard": 2,
+        "impossible": 1
+      },
+      "target": {
+        "easy": 5,
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      }
+    },
+    "corrected": []
+  },
+  "creative-director": {
+    "status": "pass",
+    "checked": {
+      "lines": [
+        "ناقصين لاعب",
+        "و٣ أجوان!"
+      ],
+      "icon": 1,
+      "shorts": [
+        1,
+        6,
+        11,
+        16
+      ],
+      "template": "brass-cafe-v1"
+    },
+    "corrected": []
+  },
+  "rendering-engineer": {
+    "status": "pass",
+    "checked": {
+      "exports": [
+        "Full.mp4",
+        "Short-1.mp4",
+        "Short-2.mp4",
+        "Short-3.mp4",
+        "Short-4.mp4"
+      ]
+    },
+    "corrected": []
+  },
+  "visual-audio-inspector": {
+    "status": "pass",
+    "checked": "Cover sizes, centered social crops, intro frame comparison, 21 timer lengths",
+    "corrected": []
+  },
+  "playback-inspector": {
+    "status": "pass",
+    "checked": {
+      "full_decode": {
+        "Full.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-1.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-2.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-3.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-4.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        }
+      },
+      "timers": 21,
+      "checks": "Audio peak, black frames, orientation, duration, 4 sampled social frames. No full visual review."
+    },
+    "corrected": []
+  },
+  "22-publishing-manager": {
+    "status": "pass",
+    "checked": {
+      "scope": "Staging only. Live IDs tracked separately.",
+      "slots": {
+        "13:00": "Full",
+        "15:00": "Short-1",
+        "17:00": "Short-2",
+        "19:00": "Short-3",
+        "22:00": "Short-4"
+      },
+      "release": "aa0b84d29f8851e4623aac3e91c6b98e8ba7d4e571ece4fd5517dd09b41c9f93"
+    },
+    "corrected": []
+  }
+}
