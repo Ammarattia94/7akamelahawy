@@ -25,7 +25,7 @@ jobs:
           from upload_toon import login
           from hakam.publish.instagram import Instagram
           e=os.environ
-          ig=Instagram(e['TOON_IG_USER_ID'],e['TOON_IG_TOKEN'],'v21.0','https://graph.facebook.com')
+          ig=Instagram(e['TOON_IG_USER_ID'],e['TOON_IG_TOKEN'],'v21.0','graph.facebook.com')
           print('IG verified',ig.check()['username'])
           yt=login()
           def get(resource,**kw):
