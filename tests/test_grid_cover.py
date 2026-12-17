@@ -18,3 +18,12 @@ def test_short_cover_inside_centered_grid(hints):
     top, bottom = min(rows), max(rows)
     assert 280 < top < 330 and 950 < bottom < 1000
     assert abs((top + bottom) / 2 - 640) <= 4
+
+@pytest.mark.parametrize("team", ["مصر", "الأهلي", "الزمالك"])
+def test_race_grid_frame(team):
+    from hakam.render.grid_cover import race_cover
+    im = race_cover(team, 1920, 2026)
+    rails = [y for y in range(im.height)
+             if ImageStat.Stat(im.crop((70,y,650,y+1))).mean[0] > 95]
+    assert min(rails) > 280 and max(rails) < 1000
+    assert abs((min(rails)+max(rails))/2 - 640) <= 4

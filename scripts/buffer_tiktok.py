@@ -61,7 +61,7 @@ def new_post(before, after, brand):
     seen = {p["id"] for p in before}
     rows = [p for p in after if p["id"] not in seen and p.get("media_id")
             and not p.get("unconfirmed") and
-            ((brand == "hakam" and p.get("game") == "cafe" and p.get("part", "").startswith("Short-"))
+            ((brand == "hakam" and (p.get("kind") == "short" or p.get("career_slot") or p.get("part", "").startswith(("Short-", "Race-"))))
              or (brand == "toon" and p.get("kind") == "film"))]
     if len(rows) > 1:
         raise RuntimeError("Multiple new posts. Check the queue before sending.")
@@ -189,7 +189,9 @@ def forward(brand):
         return
     if brand=="hakam":
         m = json.loads(read("out/manifest.json"))
-        if row["id"]!=m["id"] or row["part"]!=m["part"]:
+        if not m.get("assets", {}).get("video_cover_timestamp_ms"):
+            raise ValueError("Short delivery incomplete: missing approved TikTok cover timestamp")
+        if row["id"]!=m["id"] or row.get("part")!=m.get("part"):
             raise ValueError("Release mismatch")
         item = m["assets"]
         video = (Path("site")/m["video"]).read_bytes()

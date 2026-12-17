@@ -83,3 +83,9 @@ def test_toon_delivery_rejects_a_changed_card(tmp_path):
     (tmp_path/"tiktok-card.mp4").write_bytes(b"changed")
     with pytest.raises(ValueError, match="cover changed"):
         b.toon_delivery(tmp_path,b"cut")
+
+def test_all_hakam_short_types_are_tracked():
+    for fields in [dict(part="Race-Egypt"), dict(career_slot="2026-12-17T10:00"), dict(kind="short")]:
+        row = dict(id="short", media_id="123", **fields)
+        assert b.new_post([], [row], "hakam") == row
+        assert b.new_post([row], [row], "hakam") is None
