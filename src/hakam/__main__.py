@@ -90,6 +90,14 @@ def is_due(state: dict, cfg: dict, now: datetime) -> bool:
         slot = open_slot(cfg, now)
         if slot is None:
             return False
+        # Keep morning games inside their own half-hour. A noon post
+        # must never consume or delay the separate YouTube full episode.
+        if career_slot(cfg, slot):
+            return (now < slot + timedelta(minutes=30)
+                    and (last is None or last < slot - timedelta(minutes=30)))
+        if cfg["schedule"].get("games", {}).get(slot.strftime("%H:%M")) == "full":
+            last = max((datetime.fromisoformat(p["at"]) for p in state["posts"]
+                        if not p.get("career_slot")), default=None)
         min_gap = float(cfg["schedule"].get("min_gap_hours", 2)) * 3600
         # 30 minutes early counts for the slot (a manual post just before it, say)
         return last is None or (last < slot - timedelta(minutes=30) and (now - last).total_seconds() >= min_gap)
@@ -183,13 +191,29 @@ def make_episode(state: dict, cfg: dict, now: datetime, tm: Transfermarkt, playe
 
 
 # ---- commands ------------------------------------------------------------------------------------
+def career_slot(cfg, slot):
+    return slot is not None and cfg["schedule"].get("games", {}).get(slot.strftime("%H:%M")) == "who"
+
+
+def career_pick(cfg, state):
+    from .games import crest_path
+    for folder in queued(state, cfg):
+        ep = load_episode(folder)
+        if (2 <= len(ep["career"]) <= 12 and ep["id"] == folder.name
+                and all(crest_path(c["club_id"]) for c in ep["career"])):
+            return folder, ep
+    return None
+
+
 def cmd_check(args) -> int:
     cfg, state = load_config(), st.load()
     now = datetime.now(timezone.utc)
     due = args.force or is_due(state, cfg, now)
     if cfg["schedule"].get("format") == "cafe" and not args.force:
         from .cafe import select
-        if due and not select(open_slot(cfg, now), state):
+        if due and career_slot(cfg, open_slot(cfg, now)):
+            due = bool(career_pick(cfg, state))
+        elif due and not select(open_slot(cfg, now), state):
             print("::warning::No unused café package for this slot. The legacy queue is inactive.")
             due = False
     gh_output(run=due)
@@ -218,6 +242,16 @@ def cmd_build(args) -> int:
         slot = open_slot(cfg, now)
         if os.getenv("CAFE_PREVIEW") == "true":
             slot = now.astimezone(ZoneInfo("Africa/Cairo")).replace(hour=13, minute=0)
+        if career_slot(cfg, slot):
+            from .career_slot import build
+            pick = career_pick(cfg, state) if is_due(state, cfg, now) else None
+            if not pick:
+                gh_output(skip=True, state_changed=False)
+                return 0
+            manifest = build(*pick, slot, SITE_DIR)
+            (OUT_DIR / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False), encoding="utf-8")
+            gh_output(skip=False, state_changed=False)
+            return 0
         manifest = select(slot, state)
         if not manifest or (not is_due(state, cfg, now) and os.getenv("CAFE_PREVIEW") != "true"):
             gh_output(skip=True, state_changed=False)
@@ -240,13 +274,23 @@ def cmd_publish(args) -> int:
     else:
         from .cafe import select, publish_full
         now = datetime.now(timezone.utc)
-        if not is_due(state, cfg, now) or select(open_slot(cfg, now), state) != m:
+        slot = open_slot(cfg, now)
+        if not is_due(state, cfg, now):
+            return 0
+        if career_slot(cfg, slot):
+            from .career_slot import verify
+            pick = career_pick(cfg, state)
+            if not pick or not verify(m, *pick, slot, Path(args.site)):
+                log.warning("Wrong player, changed file or stale career slot")
+                return 0
+        elif select(slot, state) != m:
             log.warning("No matching open café slot. Skipping stale or duplicate upload.")
             return 0
-        from .publishing_manager import verify_release
-        verify_release(m)
-        if m["part"] == "Full":
-            return publish_full(m, Path(args.site), state)
+        else:
+            from .publishing_manager import verify_release
+            verify_release(m)
+            if m["part"] == "Full":
+                return publish_full(m, Path(args.site), state)
     if st.already_posted(state, m):
         log.warning("%s was already posted; not posting again", m["name_en"])
         return 0
@@ -305,12 +349,14 @@ def youtube_upload(m: dict, video: Path, level: str, state: dict, post: dict | N
     today = datetime.now(tz).date()
     from .publish.priority import weekly_pending
     cafe = m.get("game") == "cafe"
-    if not cafe and weekly_pending():
+    if not cafe and not m.get("career_slot") and weekly_pending():
         return "YouTube reserved for both weekly videos. This reel is on Instagram only."
     cap = int(yc.get("max_per_day", 4))
+    if cafe or m.get("career_slot"):
+        cap += int(yc.get("career_extra_shorts", 0))
     if cafe and today.isoformat() == yc.get("extra_short_date"):
         cap += 1
-    if not cafe and today.weekday() == 4:
+    if not cafe and not m.get("career_slot") and today.weekday() == 4:
         cap = int(yc.get("max_per_day_friday", cap))
     on_yt = sum(1 for p in state.get("posts", []) if p.get("youtube") and p.get("at") and p.get("part") != "Full"
                 and datetime.fromisoformat(p["at"]).astimezone(tz).date() == today)
@@ -326,7 +372,7 @@ def youtube_upload(m: dict, video: Path, level: str, state: dict, post: dict | N
         title = m["name_ar"] + " #shorts"
         tags = tags[:4]
     yt = YouTube(os.environ["YT_CLIENT_ID"], os.environ["YT_CLIENT_SECRET"], os.environ["YT_REFRESH_TOKEN"])
-    for attempt in ((1,) if cafe else (1, 2)):
+    for attempt in ((1,) if cafe or m.get("career_slot") else (1, 2)):
         try:
             vid = yt.upload_short(video, title, desc, tags)
             (post or state["posts"][-1])["youtube"] = vid

@@ -13,7 +13,11 @@ def at(hour,day=15):
 def test_cafe_day(tmp_path):
     cfg=load_config()
     history={"posts":[dict(at=at(10).isoformat(),id="tm462250")]}
-    assert open_slot(cfg,at(10)) is None
+    assert open_slot(cfg,at(10)) == at(10)
+    assert not is_due(history,cfg,at(10))
+    assert is_due(history,cfg,at(12))
+    assert not is_due(history,cfg,at(12).replace(minute=30))
+    history["posts"].append(dict(at=at(12).replace(minute=25).isoformat(),id="tm-test",career_slot=at(12).isoformat()))
     for hour,part in zip((13,15,17,19,22),("Full","Short-1","Short-2","Short-3","Short-4")):
         assert is_due(history,cfg,at(hour))
         slot=open_slot(cfg,at(hour))

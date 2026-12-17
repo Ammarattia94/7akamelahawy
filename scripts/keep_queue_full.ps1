@@ -13,7 +13,8 @@ Write-Log "start"
 if ((Test-Path .git/rebase-merge) -or (Test-Path .git/rebase-apply)) { git rebase --abort 2>&1 | Out-Null; Write-Log "undid a stuck rebase" }
 git pull --rebase --autostash --quiet 2>&1 | ForEach-Object { Write-Log "git: $_" }
 $env:PYTHONPATH = "src"
-if (Select-String -LiteralPath 'config.yaml' -Pattern '^  format: cafe' -Quiet) {
+if ((Select-String -LiteralPath 'config.yaml' -Pattern '^  format: cafe' -Quiet) -and
+    !(Select-String -LiteralPath 'config.yaml' -Pattern '^  games:.*"who"' -Quiet)) {
     Write-Log "Cafe schedule active. Legacy player refill skipped."
     exit 0
 }

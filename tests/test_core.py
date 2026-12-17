@@ -148,8 +148,8 @@ def test_fixed_slots():
     assert is_due(state, SLOTS, utc(10, 1, day=11))       # 12:01: two hours since, slot still open
 
 
-def test_real_config_posts_five_a_day():
-    """A watcher checking every 2 minutes, with config.yaml as it is, posts exactly at the 5 slots."""
+def test_real_config_posts_seven_a_day():
+    """Two career games followed by five café slots, each exactly once."""
     from datetime import timedelta
     from zoneinfo import ZoneInfo
     from hakam.config import load_config
@@ -157,10 +157,13 @@ def test_real_config_posts_five_a_day():
     state, t = {"posts": []}, utc(0, day=10)
     while t < utc(0, day=11):
         if is_due(state, cfg, t):
-            state["posts"].append({"tm_id": len(state["posts"]), "at": t.isoformat()})
+            from hakam.__main__ import career_slot, open_slot
+            slot = open_slot(cfg, t)
+            state["posts"].append({"tm_id": len(state["posts"]), "at": t.isoformat(),
+                                   "career_slot": slot.isoformat() if career_slot(cfg, slot) else None})
         t += timedelta(minutes=2)
     cairo = [datetime.fromisoformat(p["at"]).astimezone(ZoneInfo("Africa/Cairo")).strftime("%H:%M") for p in state["posts"]]
-    assert cairo == cfg["schedule"]["slots"] == ["13:00", "15:00", "17:00", "19:00", "22:00"]
+    assert cairo == cfg["schedule"]["slots"] == ["10:00", "12:00", "13:00", "15:00", "17:00", "19:00", "22:00"]
 
 
 # ---- layout ---------------------------------------------------------------------------------------
@@ -232,7 +235,7 @@ def test_slot_picks_its_game():
     from hakam.games import game_for
     cfg = yaml.safe_load(Path(__file__).resolve().parents[1].joinpath("config.yaml").read_text(encoding="utf-8"))
     cairo = ZoneInfo("Africa/Cairo")
-    assert list(cfg["schedule"]["games"].values()) == ["full", "short1", "short2", "short3", "short4"]
+    assert list(cfg["schedule"]["games"].values()) == ["who", "who", "full", "short1", "short2", "short3", "short4"]
     cfg["schedule"]["games"] = dict(zip(("10:00","13:00","16:00","19:00","22:00"), ("who","duel","odd","club","tf")))
     got = [game_for(cfg, datetime(2026, 12, 12, int(h), 0, tzinfo=cairo)) for h in (10, 13, 16, 19, 22)]
     assert got == ["who", "duel", "odd", "club", "tf"] and game_for(cfg, None) == "who"
