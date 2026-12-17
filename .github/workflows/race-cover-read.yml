@@ -1,0 +1,35 @@
+name: Inspect published Hakam race cover
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: pip install -q httpx
+      - env:
+          PYTHONPATH: src
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_API_VERSION: ${{ vars.IG_API_VERSION }}
+        run: |
+          python - <<'PY'
+          import os,httpx,pathlib
+          from hakam.publish.instagram import Instagram
+          e=os.environ
+          ig=Instagram(e['IG_USER_ID'],e['IG_ACCESS_TOKEN'],e.get('IG_API_VERSION',''))
+          m=ig._call('GET','18289832404290103',fields='thumbnail_url,permalink,username')
+          assert m['username']=='7akamelahawy'
+          print('Reel link',m['permalink'])
+          data=httpx.get(m['thumbnail_url'],timeout=30)
+          assert data.status_code==200 and data.headers['content-type'].startswith('image/')
+          pathlib.Path('posted.jpg').write_bytes(data.content)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: race-thumbnail
+          path: posted.jpg
+          retention-days: 1
