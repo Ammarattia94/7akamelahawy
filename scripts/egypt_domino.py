@@ -53,7 +53,7 @@ elif env["GITHUB_EVENT_NAME"] == "workflow_dispatch":
         return r.json()["items"]
     channel=get("channels",**{"part":"snippet,contentDetails","mine":"true"})[0]
     print("Channel",channel["snippet"]["title"],flush=True)
-    if "حكم" not in channel["snippet"]["title"] or time.time()>=due.timestamp():
+    if channel["id"] != "UCXu26K2glngpy6YsAj8m18g" or time.time()>=due.timestamp():
         raise RuntimeError("Check channel or time")
     playlist=channel["contentDetails"]["relatedPlaylists"]["uploads"]
     recent=get("playlistItems",part="snippet",playlistId=playlist,maxResults=50)
