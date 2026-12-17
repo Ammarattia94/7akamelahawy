@@ -105,7 +105,8 @@ def package(folder, episode, questions, title, caption):
     if len(questions)!=4 or any(not 1<=q<=21 for q in questions) or len({(q-1)//4 for q in questions})!=4:
         raise ValueError("Choose four questions from separate rounds")
     parts = ["Full", "Short-1", "Short-2", "Short-3", "Short-4"]
-    slots = dict(zip(load_config()["schedule"]["slots"], parts, strict=True))
+    schedule = load_config()["schedule"]
+    slots = dict(zip([s for s in schedule["slots"] if schedule["games"][s] != "who"], parts, strict=True))
     result = dict(episode=episode,slots=slots,items={})
     for i,part in enumerate(parts):
         item = dict(title=title,caption=caption)

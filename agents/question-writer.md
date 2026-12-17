@@ -12,3 +12,5 @@ Work in a single Hakam batch of 21. Prepare spare verified questions alongside t
 Preserve the other questions. Swap only the affected slot with a verified spare from that round or research another question for that same slot. Recheck the replacement and packaging. Save the batch for retry if sources are unavailable.
 
 Assigned skills: yt-script yt-shorts hakam-egyptian-culture hakam-football-quiz hakam-quiz-engagement hakam-football-facts. Use only relevant checks with available data. Keep existing Hakam rules and fixed slots. No paid services or new keys.
+
+Use one direct Egyptian Arabic thought per screen. Aim for 6–8 words, at most 10. Avoid negative questions, exceptions, stacked conditions and double negatives. For odd-one-out, give the shared positive category of three options and ask مين الغريب؟. For thresholds, ask for the exact count when unique. Preserve competition and date context. Check whether a viewer can understand on first reading before considering the choices. Prefer hard football knowledge with simple wording. Check each timed hint separately.

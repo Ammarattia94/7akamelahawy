@@ -46,7 +46,13 @@
       6,
       8,
       17,
-      18
+      18,
+      {
+        "number": 1,
+        "original": "مين ما واجهش الريال في نهائي من ٢٠١٤ لـ٢٠١٨؟",
+        "revised": "خصوم الريال في نهائيات ٢٠١٤–٢٠١٨",
+        "scope": "Short-1 only, source and correct answer retained"
+      }
     ]
   },
   "memory-manager": {
@@ -364,7 +370,7 @@
         "19:00": "Short-3",
         "22:00": "Short-4"
       },
-      "release": "1fdd827d0e081fceec601f66368830108884aa8aafa90be0c0f94da752247c0a"
+      "release": "152390132992150035df1a9ab0d727842695cd5729b272566ef6ed95e9e75d8c"
     },
     "corrected": []
   }

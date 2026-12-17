@@ -38,7 +38,13 @@
       "packaging": "Keep the episode. No blocking slots or replacements. The estimated main-batch distribution is 5 easy, 8 medium, 5 hard, 2 very hard and 1 impossible. The title accurately describes Puskás’s losing hat-trick without revealing 1962. The headline and subhead are spoiler-free. Optional smoother mobile wording is «هاتريك وخسر!» with «فاكر السنة؟». Shorts 4, 8, 10 and 16 represent four distinct rounds. Reserve 22 remains available. Duplicate assessment covers the supplied batch only. No files were changed."
     },
     "corrected": [
-      17
+      17,
+      {
+        "number": 4,
+        "original": "أنهي نهائي ما كسبوش الريال رغم تسجيله ٣؟",
+        "revised": "الريال خسر ٥–٣ في أنهي نهائي؟",
+        "scope": "Short-1 only, source and correct answer retained"
+      }
     ]
   },
   "memory-manager": {
@@ -356,7 +362,7 @@
         "19:00": "Short-3",
         "22:00": "Short-4"
       },
-      "release": "043d1e8189d118e686a853901dd28e94fe8c87d0268a4a1e2a1c9cac0d110df1"
+      "release": "36bae835508e2751e86d4ff16a7431ebc3c48c456d37c414b0325efd1d1ed13b"
     },
     "corrected": []
   }

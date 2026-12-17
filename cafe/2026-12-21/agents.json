@@ -37,7 +37,13 @@
       "packaging": "PASS. All 21 main answers and reserve 22 are supported by opened official records. No failing slots or replacements. Estimated difficulty is 5 easy, 8 medium, 5 hard, 2 very hard and 1 impossible. The title and headline accurately reference Platini’s six goals across two matches three days apart, without naming him or literally revealing the answer. Shorts 1, 8, 11 and 15 represent four distinct rounds. Reserve 22 remains available. Duplicate review covers the supplied batch only. No files were edited."
     },
     "corrected": [
-      20
+      20,
+      {
+        "number": 1,
+        "original": "مين ما سجلش للريال في نهائي ٢٠١٧؟",
+        "revised": "٣ سجّلوا للريال في نهائي ٢٠١٧",
+        "scope": "Short-1 only, source and correct answer retained"
+      }
     ]
   },
   "memory-manager": {
@@ -355,7 +361,7 @@
         "19:00": "Short-3",
         "22:00": "Short-4"
       },
-      "release": "8a187755c681f66e0d7f3bdd3861664fd97f0353545a96352021507e0f556a99"
+      "release": "14027ff78b457a5a6af7c665d96415ad41a0effb07e665fdd75343e8f0a2e25b"
     },
     "corrected": []
   }

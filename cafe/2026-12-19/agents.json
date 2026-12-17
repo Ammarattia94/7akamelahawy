@@ -42,7 +42,13 @@
       1,
       2,
       17,
-      19
+      19,
+      {
+        "number": 3,
+        "original": "مين ما سجّلش لبورتو في نهائي ٢٠٠٤؟",
+        "revised": "٣ سجّلوا لبورتو في نهائي ٢٠٠٤",
+        "scope": "Short-1 only, source and correct answer retained"
+      }
     ]
   },
   "memory-manager": {
@@ -360,7 +366,7 @@
         "19:00": "Short-3",
         "22:00": "Short-4"
       },
-      "release": "ae90481ddcfbd38d4f4138d699b1e78cb081c10b9992c50df595507941b77e32"
+      "release": "1c91d35377310f888f135601b16e3c7534d4178a8b9fcb7e906722e4d6bde68a"
     },
     "corrected": []
   }

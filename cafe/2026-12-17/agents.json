@@ -41,7 +41,13 @@
     "corrected": [
       6,
       18,
-      19
+      19,
+      {
+        "number": 3,
+        "original": "مين ما سجّلش هدفين في نهائي واحد؟",
+        "revised": "٣ جابوا جولين في نهائي واحد",
+        "scope": "Short-1 only, source and correct answer retained"
+      }
     ]
   },
   "memory-manager": {
@@ -358,7 +364,7 @@
         "19:00": "Short-3",
         "22:00": "Short-4"
       },
-      "release": "7b3bd190207778bdf89c95d2d12ddb6b61d182cb5de1c18435b0400a7e8c7ed0"
+      "release": "ab6d63b9fff46717dce5dbaf7bd0d5b67cc65d80430cf662334c3ed1df1d83e0"
     },
     "corrected": []
   }
