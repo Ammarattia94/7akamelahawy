@@ -9,15 +9,26 @@ import os,json,time
 def main():
     day=date.fromisoformat(os.environ["DAY"]).isoformat()
     part=os.environ["PART"]
-    if part not in {"Short-1","Short-2","Short-3","Short-4"}:
-        raise ValueError("Unknown release")
-    folder=Path("cafe")/day
-    release=json.loads(read(folder/"release.json"))
-    item=release["items"][part]
-    key="cafe-"+release["episode"]+"-"+part
-    rows=json.loads(read("state/posted.json"))["posts"]
-    if not any(r["id"]==key and r.get("video_hash")==item["mp4"] and r.get("media_id") and not r.get("unconfirmed") for r in rows):
-        raise ValueError("Unconfirmed source")
+    import re
+    if re.fullmatch(r"Race-[a-zA-Z0-9-]+",part):
+        folder=Path("races")/day
+        release=json.loads(read(folder/"release.json"))
+        item=release["items"][part]
+        if (release["day"]!=day or not item.get("media_id") or item.get("unconfirmed")
+                or item.get("template")!="domino-hd-grid-v1"
+                or item.get("tiktok_approved") is not True or item.get("tiktok_privacy")!="public"
+                or sha256((folder/(part+".jpg")).read_bytes()).hexdigest()!=item["jpg"]):
+            raise ValueError("Unverified race delivery or cover")
+    else:
+        if part not in {"Short-1","Short-2","Short-3","Short-4"}:
+            raise ValueError("Unknown release")
+        folder=Path("cafe")/day
+        release=json.loads(read(folder/"release.json"))
+        item=release["items"][part]
+        key="cafe-"+release["episode"]+"-"+part
+        rows=json.loads(read("state/posted.json"))["posts"]
+        if not any(r["id"]==key and r.get("video_hash")==item["mp4"] and r.get("media_id") and not r.get("unconfirmed") for r in rows):
+            raise ValueError("Unconfirmed source")
     video=(folder/(part+".mp4")).read_bytes()
     if sha256(video).hexdigest()!=item["mp4"]:
         raise ValueError("Changed asset")
@@ -26,12 +37,12 @@ def main():
     prompt=item["title"].split(" | ")[-1]
     def matches():
         query="""{posts(first:50,input:{organizationId:%s filter:{channelIds:[%s]}}){
-        edges{node{id status text}}}}""" % (json.dumps(org),json.dumps(ch))
+        edges{node{id status text externalLink}}}}""" % (json.dumps(org),json.dumps(ch))
         posts=[e["node"] for e in graphql(query)["posts"]["edges"]]
         return [p for p in posts if p["text"]==caption or prompt in p["text"]]
     found=matches()
     if found:
-        print("Existing delivery. No upload.",[(r["id"],r["status"]) for r in found])
+        print("Existing delivery. No upload.",[(r["id"],r["status"],r.get("externalLink")) for r in found])
         return
     print("No matching TikTok post found")
     if os.environ.get("SEND")!="true":
@@ -42,7 +53,8 @@ def main():
         for row in matches():
             if row["id"]==result["id"]:
                 print("Buffer status",row["status"],flush=True)
-                if row["status"]=="sent":
+                if row["status"]=="sent" and row.get("externalLink"):
+                    print("Public link",row["externalLink"])
                     return
                 if row["status"] in ("error","failed"):
                     raise RuntimeError("Buffer reported a failed post")

@@ -1,0 +1,18 @@
+{
+  "day": "2026-12-17",
+  "items": {
+    "Race-Egypt": {
+      "title": "سباق هدافي مصر",
+      "caption": "سباق هدافي مصر\nأبرز هدافي منتخب مصر من ١٩٢٠ لحد نوفمبر ٢٠٢٦ حسب الأهداف الموثقة المتاحة. بعض سجلات البدايات غير مكتملة. #حكم_القهاوي #منتخب_مصر",
+      "video_cover_timestamp_ms": 34800,
+      "mp4": "e1a6edf5452071dc1567dd8d2c965e24bf430fa8cd5fc5978bd5b0f92f6a597a",
+      "jpg": "75b51b5f0e32e66aac4f34d44168b4479f074e74ced843f4441e10cda27a523e",
+      "template": "domino-hd-grid-v1",
+      "media_id": "18289832404290103",
+      "youtube": "crV9gxOrXAA",
+      "source_sha256": "6ae06eff5189fd284729b7e53dd97f585a5f2ce5bdc97e667d164a60cd7ba1e6",
+      "tiktok_privacy": "public",
+      "tiktok_approved": true
+    }
+  }
+}
