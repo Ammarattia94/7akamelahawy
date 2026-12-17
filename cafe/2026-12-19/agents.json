@@ -270,13 +270,14 @@
         "١٨ ركلة؟",
         "مين صمد؟"
       ],
-      "icon": 0,
+      "icon": 1,
       "shorts": [
         3,
         7,
         12,
         14
-      ]
+      ],
+      "template": "brass-cafe-v1"
     },
     "corrected": []
   },
@@ -359,7 +360,7 @@
         "19:00": "Short-3",
         "22:00": "Short-4"
       },
-      "release": "3e2525685df3b619d64fc9690f33e0a7291c1c14d8ed9ad6aff6aa1053c7e4a8"
+      "release": "ae90481ddcfbd38d4f4138d699b1e78cb081c10b9992c50df595507941b77e32"
     },
     "corrected": []
   }

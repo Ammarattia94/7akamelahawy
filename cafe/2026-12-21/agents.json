@@ -265,13 +265,14 @@
         "٦ أجوان",
         "في ماتشين؟"
       ],
-      "icon": 0,
+      "icon": 1,
       "shorts": [
         1,
         8,
         11,
         15
-      ]
+      ],
+      "template": "brass-cafe-v1"
     },
     "corrected": []
   },
@@ -354,7 +355,7 @@
         "19:00": "Short-3",
         "22:00": "Short-4"
       },
-      "release": "f0eae4ab187a872f3451285bcc5638085b88cb97993dd1c410f957a8dd9804bb"
+      "release": "8a187755c681f66e0d7f3bdd3861664fd97f0353545a96352021507e0f556a99"
     },
     "corrected": []
   }

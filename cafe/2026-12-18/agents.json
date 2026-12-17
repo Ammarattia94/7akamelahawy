@@ -274,13 +274,14 @@
         "كانوا خسرانين",
         "مين صنعها؟"
       ],
-      "icon": 2,
+      "icon": 0,
       "shorts": [
         1,
         5,
         10,
         15
-      ]
+      ],
+      "template": "brass-cafe-v1"
     },
     "corrected": []
   },
@@ -363,7 +364,7 @@
         "19:00": "Short-3",
         "22:00": "Short-4"
       },
-      "release": "60e96ecd96116f37803249b4820ca723926b8a5b44b22004a03ad73ca86511bb"
+      "release": "1fdd827d0e081fceec601f66368830108884aa8aafa90be0c0f94da752247c0a"
     },
     "corrected": []
   }

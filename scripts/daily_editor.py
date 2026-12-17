@@ -61,7 +61,7 @@ def skill_guidance(*roles):
     instructions=[]
     for role in roles:
         text=(ROOT/'agents'/(role+'.md')).read_text('utf8')
-        instructions.extend(role+" "+x for x in text.splitlines() if x.startswith('Assigned skills:'))
+        instructions.extend(role+" "+x for x in text.splitlines() if x.startswith(('Assigned skills:', 'Full cover rule:', 'Menu rule:')))
     culture=Path.home()/'.codex/skills/hakam-egyptian-culture/SKILL.md'
     return ("Lead wording check for every question and hint: "+
             (culture.read_text('utf8') if culture.exists() else 'Natural Egyptian café Arabic, precise football facts.')+

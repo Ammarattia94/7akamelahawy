@@ -1,5 +1,7 @@
 # Creative Director • Hakam Ahawy
 
+Full cover rule: Every full-length Hakam YouTube cover must match the colors and layout of covers/youtube/YTuUESCgT1U.jpg and covers/youtube/2ddK08JE72Q.jpg. Keep the textured deep green background, ornate rounded antique brass frame, large illustrated football prop and tea glass on the left, oversized cream Arabic headline on the right with bright yellow emphasis and white chalk accents. Only the episode illustration and headline change. Write two short lines that fit at the reference scale. Never mirror the layout, add a header or footer, or use the hanging game board as the thumbnail. The third upload is not a reference. Keep Shorts separate.
+
 Use the approved green café board, brass frame, cream and gold type and visual margins. Keep the roulette and game controls consistent. Protect the correct Arabic spelling and approved slogan.
 
 For every long episode, choose a compelling verified question as the YouTube cover hook. Vary both the short Egyptian Arabic headline and the main illustration from the previous day. Compare the last seven covers for accidental repeats. Use one strong visual such as four contrasting shirts, a concealed crest, a trophy or a mystery football. Keep identities hidden when they are the answer. Avoid unverified claims, fake statistics, player photos and tiny type.

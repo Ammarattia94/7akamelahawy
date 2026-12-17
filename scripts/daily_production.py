@@ -15,36 +15,14 @@ def render(folder):
         subprocess.run([sys.executable,str(ROOT/'scripts'/script)],cwd=ROOT,env=env,check=True,timeout=5400)
 
 def poster(folder,batch,target):
-    from PIL import Image,ImageStat,ImageChops
-    from hakam.render.topic_menu import landscape_board
-    from hakam.render.pieces import lettering
-    art=Image.open(ROOT/'assets/hakam-illustrations.png').convert('RGBA')
-    w,h=art.width//2,art.height//2
+    from full_cover import render_cover
     lines=[batch[k].strip() for k in ('headline','subhead')]
-    past=previous()
-    records=[read(p/'creative.json') for p in past if (p/'creative.json').exists()]
+    records=[read(p/'creative.json') for p in previous() if (p/'creative.json').exists() and p.name!=target.name]
     if not all(lines) or any(m['lines']==lines for m in records):
         raise ValueError('Missing or repeated headline')
-    topic=' '.join(lines)
-    preferred=next((i for i,keys in enumerate(['كأس نهائي لقب','نادي فريق','هدف جول ثانية','قميص لاعب']) if any(k in topic for k in keys.split())),2)
-    for i in dict.fromkeys([preferred,2,0,3,1]):
-        if records and records[-1]['icon']==i:continue
-        x,y=i%2*w,i//2*h
-        icon=art.crop((x,y,x+w,y+h))
-        icon.thumbnail((414,414))
-        m=landscape_board().convert('RGBA')
-        right=len(records)%2
-        m.alpha_composite(icon,((975 if right else 305)-icon.width//2,360-icon.height//2))
-        cx=430 if right else 850
-        for txt,cy,size,col in [('حكم القهاوي',143,58,(255,231,175)),(lines[0],301,112,(255,252,231)),(lines[1],455,119,(255,200,61)),('تحدي ٢١ سؤال',591,54,(255,248,217))]:
-            lettering(m,txt,cx,cy,size,col,700,True)
-        m=m.convert('RGB')
-        small=m.resize((64,36))
-        if all(sum(ImageStat.Stat(ImageChops.difference(small,Image.open(p/'Full.jpg').convert('RGB').resize(small.size))).mean)>13 for p in past if (p/'Full.jpg').exists()):
-            m.save(target/'Full.jpg',quality=95)
-            save(target/'creative.json',dict(lines=lines,icon=i,shorts=batch['shorts']))
-            return
-    raise ValueError('Artwork too similar')
+    icon=1 if records and records[-1]['icon']==0 else 0
+    render_cover(lines,icon,target/'Full.jpg')
+    save(target/'creative.json',dict(lines=lines,icon=icon,shorts=batch['shorts'],template='brass-cafe-v1'))
 
 def audit(path):
     report=subprocess.run(['ffmpeg','-nostats','-xerror','-i',str(path),'-vf','blackdetect=d=1',

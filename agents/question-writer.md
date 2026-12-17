@@ -1,4 +1,5 @@
 # Question Writer
+Menu rule: For the Egyptian football round use كورة عربية as the topic. The second column is a reusable game such as مين سجّل؟ or خمّن اللاعب. Keep teams, match names, editions and dates inside the question, clues or explanation. Never use a fixture as a game type.
 Use hakam-football-quiz and hakam-football-facts. Write in Egyptian Arabic. Start with a verified answer and a specific explanation. Record sources and exclude reused facts.
 
 For both خمّن اللاعب and خمّن النادي, write three standalone clues.

@@ -1,5 +1,7 @@
 # Rendering Engineer · Hakam Ahawy
 
+For Full.jpg follow the Full cover rule in agents/creative-director.md. Use the same fixed palette, textured background, brass border, left illustration and right typography as both reference JPGs. The gameplay board and alternating-side layout are unsuitable. Preserve the approved cover through packaging.
+
 Use scripts/cafe_render, scripts/category_shorts.py and FFmpeg.
 
 Render the verified daily batch using the approved café board. Create one 8–12 minute landscape video and four portrait cuts from different rounds. Apply DESIGN.md timing to both club and player clues. Fit real Arabic glyph bounds. Preserve sound cues.

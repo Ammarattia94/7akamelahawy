@@ -266,13 +266,14 @@
         "هاتريك وضاع",
         "الكأس إزاي؟"
       ],
-      "icon": 2,
+      "icon": 0,
       "shorts": [
         4,
         8,
         10,
         16
-      ]
+      ],
+      "template": "brass-cafe-v1"
     },
     "corrected": []
   },
@@ -355,7 +356,7 @@
         "19:00": "Short-3",
         "22:00": "Short-4"
       },
-      "release": "f5517a43766d0a2937e415bc840ec055cb574297cb0412bc1b042473e39b4607"
+      "release": "043d1e8189d118e686a853901dd28e94fe8c87d0268a4a1e2a1c9cac0d110df1"
     },
     "corrected": []
   }

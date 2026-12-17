@@ -1,5 +1,7 @@
 # حكم القهاوي • منيو القهوة
 
+For full-length YouTube covers apply the mandatory Full cover rule in agents/creative-director.md. The two reference JPGs in covers/youtube define the fixed template and colors. Gameplay and vertical Shorts have separate layouts.
+
 ## Daily café quiz and category Shorts • 15 December 2026
 
 These are mandatory production instructions for the two-column quiz. Read this file, README.md and config.yaml before editing, rendering or scheduling. Follow the owner's latest directions. Preserve the existing design and show any proposed redesign before changing it.

@@ -267,13 +267,14 @@
         "الحارس اتطرد",
         "مين لبس ده؟"
       ],
-      "icon": 2,
+      "icon": 0,
       "shorts": [
         5,
         1,
         14,
         10
-      ]
+      ],
+      "template": "brass-cafe-v1"
     },
     "corrected": []
   },
@@ -336,7 +337,7 @@
         "19:00": "Short-3",
         "22:00": "Short-4"
       },
-      "release": "9a5bcfa6d14369140e4ee93da158b00883e8e3fc8781b181b59c5cd5fefa5bfc"
+      "release": "e8a46cae34895ef00f087ea74c55e9823949c81386fba3a8230c01f7319a94ea"
     },
     "corrected": []
   }

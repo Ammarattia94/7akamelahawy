@@ -1,5 +1,7 @@
 # Hakam Ahawy production
 
+For new daily batches reserve one full four-question round for Egyptian football and select one of its questions for one of the four Shorts. Rotate the league, Egypt national team, Egyptian clubs in Africa and Egyptians abroad. Include clubs beyond the Cairo derby. A passing mention or a distractor does not count. Keep the other three Shorts varied. Do not alter existing releases automatically.
+
 Before work, read DESIGN.md, README.md and config.yaml. Apply the mandatory daily café quiz and category Shorts section of DESIGN.md to that format. Verify the current posting workflow separately from the preview scripts. Preserve existing branding unless the owner requests a change.
 
 ## Hakam daily batch
