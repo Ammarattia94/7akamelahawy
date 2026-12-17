@@ -15,7 +15,7 @@ title = "سباق هدافي مصر"
 caption = "أبرز هدافي منتخب مصر من ١٩٢٠ لحد نوفمبر ٢٠٢٦ حسب الأهداف الموثقة المتاحة. بعض سجلات البدايات غير مكتملة. #حكم_القهاوي #منتخب_مصر"
 video = folder / "egypt.mp4"
 cover = folder / "egypt.jpg"
-for path, digest in [(video,"17b9901c55d78f8f1ed838c01446013fd85e5c1ac002056effd9f4bf9ee64e99"),
+for path, digest in [(video,"6ae06eff5189fd284729b7e53dd97f585a5f2ce5bdc97e667d164a60cd7ba1e6"),
                      (cover,"b2c8bd2934b95313fe7c3501aa75bc446a573e747792a316646c9265686c74b1")]:
     if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
         raise RuntimeError("Unapproved race asset")
@@ -44,7 +44,7 @@ if env["PLATFORM"] == "instagram":
     time.sleep(max(0,due.timestamp()-time.time()))
     if not duplicate() and time.time()<due.timestamp()+1800:
         print("Instagram ID",ig._call("POST",ig.user+"/media_publish",creation_id=cid)["id"])
-elif env["PLATFORM"] == "youtube":
+elif env["GITHUB_EVENT_NAME"] == "workflow_dispatch":
     yt = YouTube(env["YT_CLIENT_ID"],env["YT_CLIENT_SECRET"],env["YT_REFRESH_TOKEN"])
     headers = yt._auth()
     def get(endpoint, **params):
@@ -53,35 +53,30 @@ elif env["PLATFORM"] == "youtube":
         return r.json()["items"]
     channel=get("channels",**{"part":"snippet,contentDetails","mine":"true"})[0]
     print("Channel",channel["snippet"]["title"],flush=True)
-    if channel["id"] != "UCXu26K2glngpy6YsAj8m18g" or time.time()>=due.timestamp():
+    if channel["id"]!="UCXu26K2glngpy6YsAj8m18g" or time.time()>=due.timestamp():
         raise RuntimeError("Check channel or time")
-    vid="ZvErlO9_U74"
-    item=get("videos",part="snippet,status",id=vid)[0]
-    status=item["status"]
-    if (item["snippet"]["channelId"]!=channel["id"] or item["snippet"]["title"]!=title
-        or status["privacyStatus"]!="private" or status.get("publishAt") not in
-        ("2026-12-18T12:00:00Z","2026-12-17T12:00:00Z")):
-        raise RuntimeError("Unexpected video or schedule")
-    print("Before",status["publishAt"],flush=True)
-    if datetime.fromisoformat(status["publishAt"])==due:
-        print("Verified today",vid,flush=True)
-        raise SystemExit()
-    status["publishAt"]="2026-12-17T12:00:00Z"
-    payload={k:status[k] for k in ("privacyStatus","publishAt","license","embeddable","publicStatsViewable","selfDeclaredMadeForKids") if k in status}
-    r=yt.http.put("https://www.googleapis.com/youtube/v3/videos",params={"part":"status"},
-                  headers=headers,json={"id":vid,"status":payload})
-    if r.status_code!=200:
-        print(r.json()["error"]["message"])
-        r.raise_for_status()
-    print("YouTube ID",vid,r.json()["status"].get("publishAt"),flush=True)
-    for _ in range(24):
-        item=get("videos",part="status,processingDetails",id=vid)[0]
+    playlist=channel["contentDetails"]["relatedPlaylists"]["uploads"]
+    recent=get("playlistItems",part="snippet",playlistId=playlist,maxResults=50)
+    if any(title in x["snippet"]["title"] for x in recent):
+        raise RuntimeError("Potential duplicate")
+    status={"privacyStatus":"private","publishAt":"2026-12-17T12:00:00Z","selfDeclaredMadeForKids":False}
+    snippet={"title":title,"description":caption,"defaultLanguage":"ar","categoryId":"17"}
+    r=yt.http.post(UPLOAD_URL,params={"part":"snippet,status","uploadType":"resumable"},
+        headers={**headers,"X-Upload-Content-Type":"video/mp4","X-Upload-Content-Length":str(video.stat().st_size)},
+        json={"snippet":snippet,"status":status})
+    r.raise_for_status()
+    r=yt.http.put(r.headers["location"],headers={**headers,"Content-Type":"video/mp4"},content=video.read_bytes())
+    r.raise_for_status()
+    vid=r.json()["id"]
+    print("YouTube ID",vid,flush=True)
+    for _ in range(45):
+        item=get("videos",part="status,processingDetails,contentDetails",id=vid)[0]
         st=item["status"]
         print(st.get("publishAt"),st["privacyStatus"],st["uploadStatus"],flush=True)
         if st["privacyStatus"]!="private" or datetime.fromisoformat(st["publishAt"])!=due:
-            time.sleep(5)
-            continue
-        if st["uploadStatus"]=="processed":
+            raise RuntimeError("Schedule mismatch")
+        print("Definition",item["contentDetails"]["definition"],flush=True)
+        if st["uploadStatus"]=="processed" and item["contentDetails"]["definition"]=="hd":
             break
         time.sleep(5)
     else:
