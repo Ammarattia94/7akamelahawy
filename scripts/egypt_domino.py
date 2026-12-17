@@ -9,7 +9,7 @@ from hakam.publish.instagram import Instagram
 from hakam.publish.youtube import YouTube, UPLOAD_URL
 
 env = os.environ
-due = datetime(2026, 12, 18, 12, tzinfo=timezone.utc)
+due = datetime(2026, 12, 17, 12, tzinfo=timezone.utc)
 folder = Path("races/2026-12-18")
 title = "سباق هدافي مصر"
 caption = "أبرز هدافي منتخب مصر من ١٩٢٠ لحد نوفمبر ٢٠٢٦ حسب الأهداف الموثقة المتاحة. بعض سجلات البدايات غير مكتملة. #حكم_القهاوي #منتخب_مصر"
@@ -28,7 +28,7 @@ for path in (video, cover):
     if httpx.get(root+path.as_posix(),timeout=60).content != path.read_bytes():
         raise RuntimeError("Remote asset mismatch")
 print("Instagram verified @7akamelahawy",flush=True)
-if env["GITHUB_EVENT_NAME"] == "schedule":
+if env["PLATFORM"] == "instagram":
     remaining = due.timestamp()-time.time()
     if not -1800 < remaining < 3600:
         raise SystemExit()
@@ -44,7 +44,7 @@ if env["GITHUB_EVENT_NAME"] == "schedule":
     time.sleep(max(0,due.timestamp()-time.time()))
     if not duplicate() and time.time()<due.timestamp()+1800:
         print("Instagram ID",ig._call("POST",ig.user+"/media_publish",creation_id=cid)["id"])
-elif env["GITHUB_EVENT_NAME"] == "workflow_dispatch":
+elif env["PLATFORM"] == "youtube":
     yt = YouTube(env["YT_CLIENT_ID"],env["YT_CLIENT_SECRET"],env["YT_REFRESH_TOKEN"])
     headers = yt._auth()
     def get(endpoint, **params):
@@ -55,19 +55,20 @@ elif env["GITHUB_EVENT_NAME"] == "workflow_dispatch":
     print("Channel",channel["snippet"]["title"],flush=True)
     if channel["id"] != "UCXu26K2glngpy6YsAj8m18g" or time.time()>=due.timestamp():
         raise RuntimeError("Check channel or time")
-    playlist=channel["contentDetails"]["relatedPlaylists"]["uploads"]
-    recent=get("playlistItems",part="snippet",playlistId=playlist,maxResults=50)
-    if any(title in x["snippet"]["title"] for x in recent):
-        raise RuntimeError("Potential duplicate")
-    status={"privacyStatus":"private","publishAt":"2026-12-18T12:00:00Z","selfDeclaredMadeForKids":False}
-    snippet={"title":title,"description":caption,"defaultLanguage":"ar","categoryId":"17"}
-    r=yt.http.post(UPLOAD_URL,params={"part":"snippet,status","uploadType":"resumable"},
-        headers={**headers,"X-Upload-Content-Type":"video/mp4","X-Upload-Content-Length":str(video.stat().st_size)},
-        json={"snippet":snippet,"status":status})
-    r.raise_for_status()
-    r=yt.http.put(r.headers["location"],headers={**headers,"Content-Type":"video/mp4"},content=video.read_bytes())
-    r.raise_for_status()
-    vid=r.json()["id"]
+    vid="ZvErlO9_U74"
+    item=get("videos",part="snippet,status",id=vid)[0]
+    status=item["status"]
+    if (item["snippet"]["channelId"]!=channel["id"] or item["snippet"]["title"]!=title
+        or status["privacyStatus"]!="private" or status.get("publishAt") not in
+        ("2026-12-18T12:00:00Z","2026-12-17T12:00:00Z")):
+        raise RuntimeError("Unexpected video or schedule")
+    status["publishAt"]="2026-12-17T12:00:00Z"
+    payload={k:status[k] for k in ("privacyStatus","publishAt","license","embeddable","publicStatsViewable","selfDeclaredMadeForKids") if k in status}
+    r=yt.http.put("https://www.googleapis.com/youtube/v3/videos",params={"part":"status"},
+                  headers=headers,json={"id":vid,"status":payload})
+    if r.status_code!=200:
+        print(r.json()["error"]["message"])
+        r.raise_for_status()
     print("YouTube ID",vid,flush=True)
     for _ in range(24):
         item=get("videos",part="status,processingDetails",id=vid)[0]

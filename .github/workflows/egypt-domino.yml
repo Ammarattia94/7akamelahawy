@@ -1,9 +1,6 @@
 name: Egypt domino race
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '25 11 18 12 *'
-    - cron: '5 12 18 12 *'
 permissions:
   contents: read
 concurrency:
@@ -11,6 +8,10 @@ concurrency:
   cancel-in-progress: false
 jobs:
   race:
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [youtube, instagram]
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -21,6 +22,7 @@ jobs:
       - run: pip install -q httpx
       - name: Verify approved race and release slot
         env:
+          PLATFORM: ${{ matrix.platform }}
           PYTHONPATH: src
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
