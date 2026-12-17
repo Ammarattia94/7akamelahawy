@@ -40,11 +40,20 @@ def youtube():
         selected={c['id']:c for c in channels['items']}
         for key,identity in YOUTUBE.items():
             try:
-                profile=snapshot(get,key,selected[identity],False)
+                channel=selected[identity]
+                try:
+                    profile=snapshot(get,key,channel,False)
+                except httpx.HTTPStatusError as exc:
+                    # YouTube can omit the public uploads playlist for an empty channel.
+                    if (exc.response.status_code!=404 or channel['statistics'].get('videoCount')!='0'
+                            or not exc.request.url.path.endswith('/playlistItems')):
+                        raise
+                    profile=snapshot(lambda *a,**kw:{'items':[]},key,channel,False)
                 if not profile['recent'] and profile['videos']:
                     continue
                 result[key]=youtube_metrics(profile)
-            except (KeyError,TypeError,ValueError,httpx.HTTPError):
+            except (KeyError,TypeError,ValueError,httpx.HTTPError) as exc:
+                print('Public channel unavailable',type(exc).__name__,getattr(getattr(exc,'response',None),'status_code',''))
                 continue
     return result
 
@@ -56,13 +65,32 @@ def instagram(key):
         if profile['name'].lower()!=INSTAGRAM[key]:
             raise ValueError('Wrong profile')
         return profile
-    # Masri Made It's protected sign-in stays on the Windows PC.
+    # The owner's sign-in stays on the desktop. Read only public account totals.
     name=INSTAGRAM[key]
-    page=html.unescape(httpx.get('https://www.instagram.com/'+name+'/',timeout=12).raise_for_status().text)
+    # Business Discovery is available only for eligible accounts and connections.
+    for prefix in ('','TOON_'):
+        token=os.getenv(prefix+'IG_ACCESS_TOKEN' if not prefix else 'TOON_IG_TOKEN')
+        uid=os.getenv(prefix+'IG_USER_ID')
+        if not token or not uid:
+            continue
+        try:
+            host='graph.instagram.com' if token.startswith('IG') else 'graph.facebook.com'
+            ver='v21.0' if prefix else os.getenv('IG_API_VERSION','').strip('/')
+            url='https://'+host+'/'+(ver+'/' if ver else '')+uid
+            fields='business_discovery.username('+name+'){username,followers_count,media_count,media.limit(25){like_count,comments_count}}'
+            info=httpx.get(url,params={'fields':fields,'access_token':token},timeout=9).raise_for_status().json()['business_discovery']
+            if info['username'].lower()!=name:
+                continue
+            rows=[dict(likes=r.get('like_count'),comments=r.get('comments_count')) for r in info.get('media',{}).get('data',[])]
+            return instagram_metrics(dict(name=name,followers=info['followers_count'],posts=info['media_count'],updated=now()),rows)
+        except (httpx.HTTPError,KeyError,ValueError,TypeError):
+            continue
+    response=httpx.get('https://www.instagram.com/'+name+'/',timeout=12,headers={'Accept-Language':'en-US,en;q=0.9'})
+    page=html.unescape(response.raise_for_status().text)
     meta=re.search(r'<meta property="og:description" content="([^"]+)',page)
     if not meta or '(@'+name+')' not in meta[1].lower():
         raise ValueError('No verified public profile')
-    fields=re.match(r'([\d,]+) Followers, [\d,]+ Following, ([\d,]+) Posts\b',meta[1])
+    fields=re.match(r'([\d,]+) Followers?, [\d,]+ Following, ([\d,]+) Posts?\b',meta[1])
     if not fields:
         raise ValueError('No exact counters')
     followers,posts=[int(x.replace(',','')) for x in fields.groups()]
@@ -113,7 +141,8 @@ def collect(previous):
                         current.setdefault(name,{})['yt']=profile
                 else:
                     current.setdefault(k,{})[platform]=readings
-            except Exception:
+            except Exception as exc:
+                print('Retaining previous',platform,type(exc).__name__,getattr(getattr(exc,'response',None),'status_code',''))
                 # Never print remote exceptions, response bodies or URLs containing credentials.
                 continue
     if not current:
