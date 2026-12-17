@@ -102,13 +102,11 @@ jobs:
           def main():
               body,jpg=receive(0,env['ASSET']).split(b'\n',1)
               m=json.loads(body)
-              assert {'2026-12-22T16:00:00Z': 'f3583dfce0c62c086646b78b6c3377e7a8dca5cc9ba7c316f914fff2dd563adc', '2026-12-19T16:00:00Z': '3908d6d6a281d6866f28d9af8adef6399099901e1bb7bbf18e7afab06ca988cb', '2026-12-20T16:00:00Z': 'd211a80406454cd37f1f1488a46232d54440a3d853b476679f3eb3f69719716e', '2026-12-21T16:00:00Z': '99c8f52a15a90a174938531d84e41f0585040afea98a9e60581d9b88bd72e2b0', '2026-12-18T19:00:00Z': '380e9807d994f8cda2ce38ff60ebf3b5dd1019b133cb32aadc1eba6d5ac4afa8'}.get(m['target'])==m['digest']
-              daily=m['kind']=='DailyToons-v1'
-              assert (daily or m['kind']=='FridayToons-v1') and m['channel']==TOONS_CHANNEL
+              assert m['kind']=='FridayToons-v1' and m['channel']==TOONS_CHANNEL
               assert len(jpg)<2000000 and jpg[:2]==b'\xff\xd8' and hashlib.sha256(jpg).hexdigest()==m['thumb']
               at=when(m['target'])
               local=at.astimezone(ZoneInfo('Africa/Cairo'))
-              assert daily==(local.weekday()!=4) and at>datetime.now(timezone.utc)+timedelta(minutes=15)
+              assert local.weekday()==4 and at>datetime.now(timezone.utc)+timedelta(minutes=15)
               assert m['digest']==env['EXPECTED'] and len(m['parts'])<=100
               day=local.date().isoformat()
               old=json.loads(Path('state/weekly.json').read_text()).get('toon',{}).get(day)
@@ -127,21 +125,16 @@ jobs:
                   return ensure(client.get(read+kind,params=params,timeout=60),kind).json()['items']
               ch,=get('channels',part='contentDetails',mine='true')
               assert ch['id']==TOONS_CHANNEL
-              def check_previous():
-                  orig,=get('videos',part='snippet,status',id=prior)
-                  assert orig['snippet']['channelId']==TOONS_CHANNEL and orig['snippet']['title']==m['title']
-                  assert orig['status']['privacyStatus']=='private'
-                  if orig['status'].get('publishAt'):assert when(orig['status']['publishAt'])==at
-                  return orig['status']
-              if not daily:
-                  assert prior=='wzNINcH3Pts'
-                  check_previous()
+              if prior:
+                  if get('videos',part='id,status',id=prior):
+                      raise SystemExit('Previous upload still present. Hold the replacement.')
+                  print('Authenticated channel confirms previous upload absent.',flush=True)
                   if old and old.get('sha256')==m['prior_digest']:old=None
-              else:assert not prior
               feed=ch['contentDetails']['relatedPlaylists']['uploads']
               # Read-only duplicate guard. Never change any playlist.
               feeditems=get('playlistItems',part='snippet',playlistId=feed,maxResults=50)
-              feeditems=[s for s in feeditems if s['snippet']['resourceId']['videoId']!=prior]
+              if prior and any(s['snippet']['resourceId']['videoId']==prior for s in feeditems):
+                  raise SystemExit('Previous upload still listed. Hold the replacement.')
               twins=[s['snippet']['resourceId']['videoId'] for s in feeditems if s['snippet']['title'].strip()==m['title'].strip()]
               if twins and not env.get('RESUME'):raise SystemExit('Title already present. Check the existing private cut.')
               if env.get('RESUME'):
@@ -190,19 +183,10 @@ jobs:
                   assert when(v['status']['publishAt'])==at
                   process=v.get('processingDetails',{}).get('processingStatus')
                   done=process=='succeeded' or v['status']['uploadStatus']=='processed'
-                  if i==0 or done:report(video=vid,phase='scheduled',processed=done,channel=TOONS_CHANNEL,stamp=v['status']['publishAt'],privacy=v['status']['privacyStatus'],digest=m['digest'],cover=m['thumb'],prior=prior,title=v['snippet']['title'],description_checked=True)
+                  if i==0 or done:report(video=vid,phase='scheduled',processed=done,channel=TOONS_CHANNEL,stamp=v['status']['publishAt'],privacy=v['status']['privacyStatus'],digest=m['digest'],cover=m['thumb'],removed=prior,title=v['snippet']['title'],description_checked=True)
                   if done:break
                   time.sleep(10)
               if not done:raise SystemExit('Scheduled. Processing has not yet completed.')
-              if prior:
-                  if check_previous().get('publishAt'):
-                      ensure(client.put(read+'videos',params={'part':'status'},json={'id':prior,'status':{'privacyStatus':'private','selfDeclaredMadeForKids':False,'embeddable':True}},timeout=60),'retire old schedule')
-                  for j in range(18):
-                      if not check_previous().get('publishAt'):break
-                      time.sleep(4)
-                  assert not check_previous().get('publishAt'), 'Original schedule still active'
-                  assert when(inspect()['status']['publishAt'])==at
-                  report(video=vid,phase='scheduled',processed=True,channel=TOONS_CHANNEL,stamp=m['target'],privacy='private',digest=m['digest'],cover=m['thumb'],archived=prior,title=m['title'],description_checked=True)
               print('YouTube confirmed schedule, thumbnail and processing.',flush=True)
           if __name__=='__main__':
               try:main()
