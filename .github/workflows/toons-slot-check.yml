@@ -44,5 +44,5 @@ jobs:
               ids=[v['contentDetails']['videoId'] for v in get('playlistItems',playlistId=playlist,part='contentDetails',maxResults=6)]
               for v in get('videos',id=','.join(ids),part='status,contentDetails,fileDetails,processingDetails'):
                   streams=v.get('fileDetails',{}).get('videoStreams',[{}])
-                  print('Quality',label,v['id'],v['contentDetails']['definition'],v['status'].get('publishAt'),v.get('processingDetails',{}).get('processingStatus'),[(x.get('widthPixels'),x.get('heightPixels')) for x in streams])
+                  print('Quality',label,v['id'],v['contentDetails']['definition'],v['status']['privacyStatus'],v['status'].get('publishAt'),v.get('processingDetails',{}).get('processingStatus'),[(x.get('widthPixels'),x.get('heightPixels')) for x in streams])
           PY
