@@ -198,7 +198,35 @@ def forward(brand):
         if hashlib.sha256(video).hexdigest()!=row["video_hash"] or row["video_hash"]!=item["mp4"]:
             raise ValueError("Video hash mismatch")
         return deliver(video,item.get("tiktok_caption") or item["caption"],item["video_cover_timestamp_ms"])
-    slug = row["id"]
+    return send_film(root,row["id"])
+
+
+def fit_delivery(video,offset):
+    if len(video)<=100*1024*1024:
+        return video
+    import tempfile,subprocess
+    with tempfile.TemporaryDirectory() as tmp:
+        src=Path(tmp)/"source.mp4"
+        dst=Path(tmp)/"delivery.mp4"
+        src.write_bytes(video)
+        def probe(file):
+            meta=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json",str(file)]))
+            v=next(x for x in meta["streams"] if x["codec_type"]=="video")
+            if not any(x["codec_type"]=="audio" for x in meta["streams"]):
+                raise ValueError("Audio missing")
+            return float(meta["format"]["duration"]),v["width"],v["height"]
+        duration,w,h=probe(src)
+        budget=int(92*1024*1024*8/duration)-256000
+        if budget<3000000 or not 0<offset<duration*1000:
+            raise ValueError("Review TikTok copy quality or cover offset")
+        subprocess.run(["ffmpeg","-nostdin","-v","error","-i",str(src),"-c:v","libx264","-preset","veryfast","-crf","18","-maxrate",str(budget),"-bufsize",str(budget),"-c:a","copy","-movflags","+faststart",str(dst)],check=True)
+        length,x,y=probe(dst)
+        if (x,y)!=(w,h) or abs(length-duration)>.08 or offset>=length*1000 or dst.stat().st_size>100*1024*1024:
+            raise ValueError("TikTok copy failed verification")
+        return dst.read_bytes()
+
+
+def send_film(root,slug):
     if not re.fullmatch("[A-Za-z0-9_-]+",slug):
         raise ValueError("Unexpected film ID")
     folder = root/"posts"/slug
@@ -206,13 +234,22 @@ def forward(brand):
     with urlopen("https://api.github.com/repos/Ammarattia94/toonammar/releases/tags/"+slug,timeout=30) as response:
         release = json.load(response)
     asset = next(a for a in release["assets"] if a["name"].endswith(".mp4"))
-    if asset["size"] > 100*1024*1024:
+    if asset["size"] > 350*1024*1024:
         raise ValueError("Large film requires resumable upload")
     with urlopen(asset["browser_download_url"],timeout=90) as response:
-        video = response.read(100*1024*1024+1)
+        video = response.read(asset["size"]+1)
     if len(video)!=asset["size"]:
         raise RuntimeError("Incomplete film download")
     video, offset = toon_delivery(folder, video)
+    video=fit_delivery(video,offset)
+    org,ch=connection()
+    query="""{posts(first:50,input:{organizationId:%s filter:{channelIds:[%s]}}){
+    edges{node{id status text externalLink}}}}""" % (json.dumps(org),json.dumps(ch))
+    for edge in graphql(query)["posts"]["edges"]:
+        entry=edge["node"]
+        if " ".join(entry["text"].split())==" ".join(caption.split()):
+            print("Existing delivery",entry["id"],entry["status"])
+            return check_toon_post(entry["id"])
     posted = deliver(video,caption,offset)
     return check_toon_post(posted["id"], wait=True)
 
