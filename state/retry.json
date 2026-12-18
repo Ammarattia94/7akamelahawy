@@ -1,9 +1,0 @@
-{
- "post": "reel",
- "label": "Reel (the next one in the queue)",
- "attempts": 1,
- "last_failure": "2026-12-18T20:10:03Z",
- "why": "The step “Run actions/checkout@v4” stopped with an error the bot has no plain explanation for (the error line is below).",
- "run": "https://github.com/Ammarattia94/7akamelahawy/actions/runs/50378572860",
- "hold_until": ""
-}
