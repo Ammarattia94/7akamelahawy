@@ -1,6 +1,11 @@
 name: Studio phone readings
 on:
   workflow_dispatch:
+    inputs:
+      supplemental:
+        description: Optional encrypted account counters from the desktop
+        type: string
+        required: false
   schedule:
     - cron: '7,22,37,52 * * * *'
   workflow_run:
@@ -39,6 +44,7 @@ jobs:
       - name: Read and encrypt public channel statistics
         env:
           PYTHONPATH: src:scripts
+          SUPPLEMENTAL: ${{ inputs.supplemental }}
           STUDIO_PHONE_KEY: ${{ secrets.STUDIO_PHONE_KEY }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}

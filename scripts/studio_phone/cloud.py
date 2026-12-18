@@ -9,7 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 import httpx
 
 from snapshot import mobile_snapshot, seal, unseal, NAMES, ROSTER
-from channel_metrics import (INSTAGRAM, TIKTOK, YOUTUBE, instagram_metrics, now,
+from channel_metrics import (count, INSTAGRAM, TIKTOK, YOUTUBE, instagram_metrics, now,
                              timestamp, youtube_metrics)
 
 
@@ -69,7 +69,7 @@ def instagram(key):
     name=INSTAGRAM[key]
     # Business Discovery is available only for eligible accounts and connections.
     for prefix in ('','TOON_'):
-        token=os.getenv(prefix+'IG_ACCESS_TOKEN' if not prefix else 'TOON_IG_TOKEN')
+        token=os.getenv('IG_ACCESS_TOKEN' if not prefix else 'TOON_IG_TOKEN')
         uid=os.getenv(prefix+'IG_USER_ID')
         if not token or not uid:
             continue
@@ -85,7 +85,7 @@ def instagram(key):
             return instagram_metrics(dict(name=name,followers=info['followers_count'],posts=info['media_count'],updated=now()),rows)
         except (httpx.HTTPError,KeyError,ValueError,TypeError):
             continue
-    response=httpx.get('https://www.instagram.com/'+name+'/',timeout=12,headers={'Accept-Language':'en-US,en;q=0.9'})
+    response=httpx.get('https://www.instagram.com/'+name+'/',timeout=12,headers={'Accept-Language':'en-US,en;q=0.9'},follow_redirects=True)
     page=html.unescape(response.raise_for_status().text)
     meta=re.search(r'<meta property="og:description" content="([^"]+)',page)
     if not meta or '(@'+name+')' not in meta[1].lower():
@@ -127,11 +127,30 @@ def tiktok(key,previous):
     return tt_counts.combine(handle,profile,history)
 
 
-def collect(previous):
+def supplemental(previous,key):
+    raw=os.getenv('SUPPLEMENTAL','')
+    if not raw:
+        return None
+    value=unseal(raw,key)
+    if value.get('kind')!='profile-ig-v1':
+        raise ValueError('Wrong type of reading')
+    recorded=value['updated']
+    last=next(item for item in previous['ig'] if item['key']=='mmi')
+    if not (timestamp(last['updated'])<timestamp(recorded)<=time.time()+60):
+        return None
+    metrics={f:count(value.get(f)) for f in ('followers','posts','sample','likes','comments','likesN','commentsN')}
+    if metrics['followers'] is None or metrics['posts'] is None:
+        raise ValueError('Incomplete profile')
+    return dict(name=INSTAGRAM['mmi'],updated=recorded,**metrics)
+
+
+def collect(previous,extra=None):
     current={}
     with ThreadPoolExecutor(5) as pool:
         jobs={('yt','all'):pool.submit(youtube)}
-        jobs.update({('ig',k):pool.submit(instagram,k) for k in INSTAGRAM})
+        jobs.update({('ig',k):pool.submit(instagram,k) for k in INSTAGRAM if not (extra and k=='mmi')})
+        if extra:
+            current['mmi']={'ig':extra}
         jobs.update({('tt',k):pool.submit(tiktok,k,previous) for k in TIKTOK})
         for (platform,k),job in jobs.items():
             try:
@@ -157,7 +176,7 @@ if __name__=='__main__':
         raise ValueError('Invalid dashboard encryption key')
     previous=unseal(product.read_text(),key)
     configure(previous)
-    output=collect(previous)
+    output=collect(previous,supplemental(previous,key))
     encrypted=seal(output,key)
     if unseal(encrypted,key)!=output:
         raise RuntimeError('Snapshot verification failed')
