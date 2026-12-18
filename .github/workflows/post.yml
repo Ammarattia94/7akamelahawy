@@ -36,6 +36,12 @@ permissions:
   pages: write
   id-token: write
 
+# Avoid intermittent HTTP/2 stream resets when fetching the media repository.
+env:
+  GIT_CONFIG_COUNT: "1"
+  GIT_CONFIG_KEY_0: http.version
+  GIT_CONFIG_VALUE_0: HTTP/1.1
+
 concurrency:
   group: hakam
   cancel-in-progress: false
@@ -50,6 +56,17 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.ref_name }}
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /config.yaml
+            /requirements.txt
+            /src/
+            /scripts/
+            /state/
+            /assets/Logo-Grass.png
+            /morning/
+            /cafe/*/*.json
+            /cafe/*/*.txt
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -269,6 +286,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.ref_name }}
+          sparse-checkout: |
+            scripts
+            state
+            src
       - name: Explain the failure on Telegram, then retry or hold
         env:
           GITHUB_TOKEN: ${{ github.token }}
