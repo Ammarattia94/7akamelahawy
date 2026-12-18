@@ -192,17 +192,12 @@ def make_episode(state: dict, cfg: dict, now: datetime, tm: Transfermarkt, playe
 
 # ---- commands ------------------------------------------------------------------------------------
 def career_slot(cfg, slot):
-    return slot is not None and cfg["schedule"].get("games", {}).get(slot.strftime("%H:%M")) == "who"
+    return slot is not None and cfg["schedule"].get("games", {}).get(slot.strftime("%H:%M")) == "crests"
 
 
 def career_pick(cfg, state):
-    from .games import crest_path
-    for folder in queued(state, cfg):
-        ep = load_episode(folder)
-        if (2 <= len(ep["career"]) <= 12 and ep["id"] == folder.name
-                and all(crest_path(c["club_id"]) for c in ep["career"])):
-            return folder, ep
-    return None
+    from .career_slot import pick
+    return pick(state)
 
 
 def cmd_check(args) -> int:
@@ -313,7 +308,7 @@ def cmd_publish(args) -> int:
         head = f"✅ {GAMES[m['game']]['title']} posted: {m['name_ar']}"
     else:
         head = f"✅ Reel posted: {m['name_en']} ({m['name_ar']}) · {level} · {m['clubs']} clubs"
-    if not m.get("photo_verified"):
+    if not m.get("photo_verified") and not m.get("career_slot"):
         head += "\nℹ️ his photo is older than his current club (he may be in an old shirt)"
     text = f"{head}\n{link}" + (f"\n{yt_line}" if yt_line else "")
     notify.send_video(video, text) if video.exists() else notify.send_text(text)
@@ -368,6 +363,8 @@ def youtube_upload(m: dict, video: Path, level: str, state: dict, post: dict | N
     title = g["yt"] + (f" | المستوى: {level}" if level and not m.get("game") else "") + " #shorts"
     desc = f"{m['caption']}\n\n#shorts #كورة #حكم_القهاوي"
     tags = ["كورة", "كرة القدم", "football quiz", "shorts", *g["tags"]]
+    if m.get("career_slot"):
+        title = m["assets"]["title"] + " #shorts"
     if cafe:
         title = m["name_ar"] + " #shorts"
         tags = tags[:4]

@@ -36,11 +36,11 @@ def hakam(day):
     release = read(source) if source.exists() else {}
     posted = {p["id"]: p for p in read(ROOT / "state/posted.json")["posts"]}
     for slot in plan["slots"]:
-        if plan["games"][slot] == "who":
+        if plan["games"][slot] == "crests":
             key = day.isoformat() + "T" + slot
             p = next((r for r in posted.values() if r.get("career_slot", "").startswith(key)), {})
             status = "On YouTube" if p.get("youtube") else "On Instagram" if p.get("media_id") else "Planned"
-            yield Row(slot, "Hakam", "Short", "خمّن اللاعب من مسيرته", status)
+            yield Row(slot, "Hakam", "Short", "خمّن اللاعب من الشعارات", status)
             continue
         part = release.get("slots", {}).get(slot)
         item = release.get("items", {}).get(part, {})

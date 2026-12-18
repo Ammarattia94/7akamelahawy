@@ -46,7 +46,8 @@ def post_entry(m: dict) -> dict:
     if m.get("game"):
         e.update(game=m["game"], keys=m.get("keys", []), players=m.get("players", []))
     if m.get("career_slot"):
-        e.update(career_slot=m["career_slot"], video_hash=m["video_hash"])
+        e.update(career_slot=m["career_slot"], video_hash=m["video_hash"], name_ar=m.get("name_ar", ""),
+                 template_id=m.get("assets", {}).get("template_id", ""))
     if m.get("game") == "cafe":
         e.update(part=m["part"], video_hash=m["video_hash"])
     return e

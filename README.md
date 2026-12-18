@@ -3,7 +3,9 @@ Read DESIGN.md for the daily episode and category Shorts. The rules below docume
 
 ## Current scheduled jobs
 
-At 10:00 and 12:00 Cairo the player career quiz uses the João Félix layout (430w1HNv6BU). Only these two slots draw from the prepared player queue. Each closes after 30 minutes. A missed morning game never replaces a café item. The noon game does not delay the full episode. Morning posts require a complete crest path and an unused player. The PC queue task replenishes material.
+At 10:00 and 12:00 Cairo only reviewed morning/ packages run. The two-column café menu leads to three club crests at 0, 5 and 10 seconds, with the answer at 20. The first 1.5 seconds hold the centered cover. Slots close after 30 minutes. Never use the old player queue, previous solo answers, group appearances or reserved café identities. A missing or changed package cannot fall back to the old renderer. The full episode is independent.
+
+Add sourced player records in morning/players.json in release order. With PYTHONPATH=src run scripts/package_crests.py render with numeric player IDs. Inspect the MP4 with sound, frames.jpg and crops.jpg, then run the approve action with reviewed IDs. Commit the player file with the MP4, cover.jpg and review.json. The publisher rechecks identity, template and both files.
 
 The daily café release is selected from `cafe/YYYY-MM-DD/release.json` using Cairo time. The 13:00 full episode is YouTube only. The 15:00, 17:00, 19:00 and 22:00 challenges go to Instagram and YouTube. On 15 December 2026 only, allow one extra Short for the earlier player post. A missing date skips publication. Check the rendered media and quiz, then package the next date with a unique episode ID and SHA-256 hashes. Never retry an unconfirmed upload without checking the channel.
 

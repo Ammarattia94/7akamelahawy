@@ -106,7 +106,7 @@ def package(folder, episode, questions, title, caption):
         raise ValueError("Choose four questions from separate rounds")
     parts = ["Full", "Short-1", "Short-2", "Short-3", "Short-4"]
     schedule = load_config()["schedule"]
-    slots = dict(zip([s for s in schedule["slots"] if schedule["games"][s] != "who"], parts, strict=True))
+    slots = dict(zip([s for s in schedule["slots"] if schedule["games"][s] not in ("who", "crests")], parts, strict=True))
     result = dict(episode=episode,slots=slots,items={})
     for i,part in enumerate(parts):
         item = dict(title=title,caption=caption)
