@@ -78,9 +78,16 @@ def move_booking(yt, query, cfg, history, video_id):
             if response.status_code != 200:
                 print("YouTube response", response.status_code, response.json()["error"].get("message","")[:160])
                 response.raise_for_status()
-        updated, = query("videos", part="snippet,status", id=video_id)
-        if updated["id"] != video_id:
-            raise ValueError("Mismatched receipt")
+        # The list endpoint can briefly retain the old time after a successful PUT.
+        # Poll the same ID without submitting another update.
+        for delay in (0, 2, 4, 8, 15, 20):
+            time.sleep(delay)
+            updated, = query("videos", part="snippet,status", id=video_id)
+            if updated["id"] != video_id:
+                raise ValueError("Mismatched receipt")
+            print("Schedule readback", video_id, updated["status"].get("publishAt"), flush=True)
+            if updated["status"].get("publishAt") and datetime.fromisoformat(updated["status"]["publishAt"]) == target:
+                break
         verify(updated, target, title)
         if old != target:
             record(key, dict(entry, at=target.isoformat()), entry)

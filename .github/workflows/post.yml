@@ -248,6 +248,21 @@ jobs:
       # This step is never repeated inside a run. scripts/publish_guard.py runs the bot's publish command and
       # watches its calls to Instagram: if the run fails after Instagram was asked to publish, the reel is written
       # to state/posted.json at once, so no retry and no scheduled run can send it a second time.
+      - name: Hold prepared recoveries until the approved Cairo release time
+        run: |
+          python - <<'PY'
+          import json, time
+          from datetime import datetime
+          from pathlib import Path
+          stamp = json.loads(Path("out/manifest.json").read_bytes()).get("recovery_at")
+          if stamp:
+              delay = datetime.fromisoformat(stamp).timestamp() - time.time()
+              if delay > 305:
+                  raise ValueError("Outside approved staging window")
+              print("Release time", stamp, "seconds remaining", max(0, round(delay)), flush=True)
+              if delay > 0:
+                  time.sleep(delay + 0.25)
+          PY
       - name: Remember existing posts to prevent TikTok backfill
         run: cp state/posted.json "$RUNNER_TEMP/before-tiktok.json"
       - name: Publish to Instagram

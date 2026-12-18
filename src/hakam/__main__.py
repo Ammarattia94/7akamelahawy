@@ -215,7 +215,7 @@ def career_pick(cfg, state):
 
 def cmd_check(args) -> int:
     cfg, state = load_config(), st.load()
-    now = datetime.now(timezone.utc)
+    now = recovery.staging_time(cfg, datetime.now(timezone.utc), os.getenv("HAKAM_EXPECTED_SLOT"))
     due = args.force or is_due(state, cfg, now)
     if cfg["schedule"].get("format") == "cafe" and not args.force:
         if due and career_slot(cfg, open_slot(cfg, now)):
@@ -240,7 +240,7 @@ def warn_queue_empty(state: dict, now: datetime, reason: str) -> None:
 
 def cmd_build(args) -> int:
     cfg, state = load_config(), st.load()
-    now = datetime.now(timezone.utc)
+    now = recovery.staging_time(cfg, datetime.now(timezone.utc), os.getenv("HAKAM_EXPECTED_SLOT"))
     OUT_DIR.mkdir(exist_ok=True)
     if cfg["schedule"].get("format") != "cafe":
         raise ValueError("Hakam only supports the current café release")

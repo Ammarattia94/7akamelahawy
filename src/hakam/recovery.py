@@ -24,6 +24,15 @@ def current(cfg, now):
                  if target <= now < target + timedelta(minutes=60)), None)
 
 
+def staging_time(cfg, now, expected):
+    """Prepare an explicitly requested dated Short up to five minutes early."""
+    for target, _, _ in windows(cfg):
+        if (expected == target.strftime("%Y-%m-%dT%H:%M")
+                and now < target <= now + timedelta(minutes=5)):
+            return target
+    return now
+
+
 def release(cfg, slot, history, root=ROOT):
     for target, source, plan in windows(cfg):
         if target != slot:

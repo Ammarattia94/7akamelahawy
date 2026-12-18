@@ -73,6 +73,18 @@ def test_late_source_spacing_and_expiry(monkeypatch):
     assert open_slot(cfg, NOW) is None
 
 
+def test_staging_cannot_release_early(monkeypatch):
+    cfg = load_config()
+    target, _, plan = next(recovery.windows(cfg))
+    before = target - timedelta(minutes=4)
+    assert recovery.staging_time(cfg, before, None) == before
+    assert recovery.staging_time(cfg, before, plan["at"]) == target
+    monkeypatch.setenv("HAKAM_EXPECTED_SLOT", plan["at"])
+    assert open_slot(cfg, before) is None
+    assert not is_due({"posts":[]}, cfg, before)
+    assert open_slot(cfg, target) == target
+
+
 def test_no_repeat_youtube_without_receipt(tmp_path, monkeypatch):
     monkeypatch.setenv("YT_REFRESH_TOKEN", "test")
     monkeypatch.setattr("hakam.__main__.ROOT", tmp_path)
