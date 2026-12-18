@@ -40,6 +40,8 @@ jobs:
       - name: Watch for the next slot
         env:
           GH_TOKEN: ${{ github.token }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           PYTHONPATH: src
         run: |
           end=$(( $(date +%s) + 5*3600 + 40*60 ))
@@ -49,15 +51,10 @@ jobs:
             if [[ "$local_time" > "0949" && "$local_time" < "1030" && -z "${brief_started:-}" ]]; then
               gh workflow run daily-telegram.yml && brief_started=1 || true
             fi
-            git pull -q --ff-only || true                       # latest state/posted.json
-            if GITHUB_OUTPUT=/dev/null python -m hakam check 2>/dev/null | grep -q '^run=true'; then
-              busy=$(gh run list -w post.yml -L 10 --json status -q '[.[] | select(.status != "completed")] | length' || echo 1)
-              if [ "$busy" = "0" ]; then
-                echo "$(TZ=Africa/Cairo date '+%H:%M') Cairo: a slot is open, starting Post reel"
-                gh workflow run post.yml -f dry_run=false -f force=false -f player= -f attempt=1 || true
-                sleep 900                                       # give it time to post and commit
-                continue
-              fi
+            if git pull -q --ff-only; then
+              python scripts/post_watchdog.py || echo "::warning::Hakam clock will check again on the next tick"
+            else
+              echo "::warning::Cannot refresh posting history. Skipping this tick."
             fi
             # Toon Ammar: from 18:00 Cairo until today's film is posted, start "Toon Ammar daily" every 30 minutes
             hour=$(TZ=Africa/Cairo date +%H); today=$(TZ=Africa/Cairo date +%F)

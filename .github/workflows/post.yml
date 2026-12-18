@@ -10,6 +10,10 @@ on:
     - cron: "*/20 8-22 * * *"
   workflow_dispatch:
     inputs:
+      expected_slot:
+        description: "Optional Cairo slot YYYY-MM-DDTHH:MM. Skip if it has changed."
+        type: string
+        default: ""
       dry_run:
         description: "Dry run: build the reel but do not post (download it from the run's artifacts)"
         type: boolean
@@ -38,6 +42,7 @@ permissions:
 
 # Avoid intermittent HTTP/2 stream resets when fetching the media repository.
 env:
+  HAKAM_EXPECTED_SLOT: ${{ inputs.expected_slot }}
   GIT_CONFIG_COUNT: "1"
   GIT_CONFIG_KEY_0: http.version
   GIT_CONFIG_VALUE_0: HTTP/1.1
@@ -93,7 +98,7 @@ jobs:
       - name: On hold after failed posts?
         id: gate
         env:
-          MANUAL: ${{ github.event_name == 'workflow_dispatch' && github.actor != 'github-actions[bot]' }}
+          MANUAL: ${{ github.event_name == 'workflow_dispatch' && github.actor != 'github-actions[bot]' && !inputs.expected_slot }}
         run: python scripts/failure_alert.py gate || echo "hold=false" >> "$GITHUB_OUTPUT"   # a broken gate never blocks posting
       - name: Install the packages (three tries)
         if: steps.gate.outputs.hold != 'true'

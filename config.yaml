@@ -18,6 +18,10 @@ schedule:
   games: {"10:00": "crests", "12:00": "crests", "13:00": "full", "15:00": "short1", "17:00": "short2", "19:00": "short3", "22:00": "short4"}
   grace_hours: 2
   min_gap_hours: 1.5             # never two reels closer than this
+  # One-time, owner-approved late releases. No recurring change to the daily slots.
+  recoveries:
+    - {at: "2026-12-18T23:55", source: "2026-12-18T17:00", part: Short-2, digest: "152390132992150035df1a9ab0d727842695cd5729b272566ef6ed95e9e75d8c"}
+    - {at: "2026-12-19T01:40", source: "2026-12-18T19:00", part: Short-3, digest: "152390132992150035df1a9ab0d727842695cd5729b272566ef6ed95e9e75d8c"}
   # used only if slots is removed: a reel every interval_hours inside the active hours
   interval_hours: 5
   active_from: "11:00"

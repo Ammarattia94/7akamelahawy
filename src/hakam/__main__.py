@@ -27,6 +27,7 @@ from zoneinfo import ZoneInfo
 import yaml
 
 from . import state as st
+from . import recovery
 from .config import ROOT, OUT_DIR, POOL_PATH, QUEUE_DIR, SITE_DIR, load_config, load_pool
 from .episode import EpisodeError, load as load_episode, prepare
 from .pool import refill
@@ -79,7 +80,11 @@ def open_slot(cfg: dict, now: datetime) -> datetime | None:
             at = datetime(day.year, day.month, day.day, h, m, tzinfo=tz)
             if 0 <= (local - at).total_seconds() < grace and (best is None or at > best):
                 best = at
-    return best
+    slot = recovery.current(cfg, now) or best
+    expected = os.environ.get("HAKAM_EXPECTED_SLOT")
+    if expected and (not slot or expected != slot.strftime("%Y-%m-%dT%H:%M")):
+        return None
+    return slot
 
 
 def is_due(state: dict, cfg: dict, now: datetime) -> bool:
@@ -205,10 +210,9 @@ def cmd_check(args) -> int:
     now = datetime.now(timezone.utc)
     due = args.force or is_due(state, cfg, now)
     if cfg["schedule"].get("format") == "cafe" and not args.force:
-        from .cafe import select
         if due and career_slot(cfg, open_slot(cfg, now)):
             due = bool(career_pick(cfg, state))
-        elif due and not select(open_slot(cfg, now), state):
+        elif due and not recovery.release(cfg, open_slot(cfg, now), state):
             print("::warning::No unused café package for this slot. The legacy queue is inactive.")
             due = False
     gh_output(run=due)
@@ -233,7 +237,7 @@ def cmd_build(args) -> int:
     if cfg["schedule"].get("format") != "cafe":
         raise ValueError("Hakam only supports the current café release")
     else:
-        from .cafe import select, stage
+        from .cafe import stage
         slot = open_slot(cfg, now)
         if os.getenv("CAFE_PREVIEW") == "true":
             slot = now.astimezone(ZoneInfo("Africa/Cairo")).replace(hour=13, minute=0)
@@ -247,7 +251,7 @@ def cmd_build(args) -> int:
             (OUT_DIR / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False), encoding="utf-8")
             gh_output(skip=False, state_changed=False)
             return 0
-        manifest = select(slot, state)
+        manifest = recovery.release(cfg, slot, state)
         if not manifest or (not is_due(state, cfg, now) and os.getenv("CAFE_PREVIEW") != "true"):
             gh_output(skip=True, state_changed=False)
             return 0
@@ -267,7 +271,7 @@ def cmd_publish(args) -> int:
     if cfg["schedule"].get("format") != "cafe":
         raise ValueError("Hakam only supports the current café release")
     else:
-        from .cafe import select, publish_full
+        from .cafe import publish_full
         now = datetime.now(timezone.utc)
         slot = open_slot(cfg, now)
         if not is_due(state, cfg, now):
@@ -278,7 +282,7 @@ def cmd_publish(args) -> int:
             if not pick or not verify(m, *pick, slot, Path(args.site)):
                 log.warning("Wrong player, changed file or stale career slot")
                 return 0
-        elif select(slot, state) != m:
+        elif recovery.release(cfg, slot, state) != m:
             log.warning("No matching open café slot. Skipping stale or duplicate upload.")
             return 0
         else:
@@ -340,6 +344,17 @@ def youtube_upload(m: dict, video: Path, level: str, state: dict, post: dict | N
         return "⚠️ YouTube: the video file was missing, not uploaded"
     cfg = load_config()
     yc = cfg.get("youtube") or {}
+    if m.get("recovery_at"):
+        # These releases use separate, advance YouTube bookings. Never upload twice,
+        # including when the booking exists on YouTube but its receipt was lost.
+        book = ROOT / "state" / "advance.json"
+        entry = json.loads(book.read_bytes()).get(m["id"], {}) if book.exists() else {}
+        if (entry.get("sha256") != m["video_hash"] or entry.get("at") != m["recovery_at"]
+                or not entry.get("video")):
+            return "⚠️ Check the advance YouTube booking. No second upload attempted."
+        (post or state["posts"][-1]).update(youtube=entry["video"], youtube_uploaded=entry["uploaded"])
+        st.save(state)
+        return "▶️ YouTube booking: https://youtu.be/" + entry["video"]
     tz = ZoneInfo(cfg["schedule"]["timezone"])
     today = datetime.now(tz).date()
     from .publish.priority import weekly_pending
@@ -354,7 +369,7 @@ def youtube_upload(m: dict, video: Path, level: str, state: dict, post: dict | N
     if not cafe and not m.get("career_slot") and today.weekday() == 4:
         cap = int(yc.get("max_per_day_friday", cap))
     on_yt = sum(1 for p in state.get("posts", []) if p.get("youtube") and p.get("at") and p.get("part") != "Full"
-                and datetime.fromisoformat(p["at"]).astimezone(tz).date() == today)
+                and datetime.fromisoformat(p.get("youtube_uploaded") or p["at"]).astimezone(tz).date() == today)
     if on_yt >= cap:                                 # the channel's daily upload limit (see config.yaml)
         return f"ℹ️ YouTube: today's {cap} Shorts are up; this one is on Instagram only"
     from .publish.youtube import YouTube

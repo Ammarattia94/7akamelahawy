@@ -197,7 +197,27 @@ def forward(brand):
         video = (Path("site")/m["video"]).read_bytes()
         if hashlib.sha256(video).hexdigest()!=row["video_hash"] or row["video_hash"]!=item["mp4"]:
             raise ValueError("Video hash mismatch")
-        return deliver(video,item.get("tiktok_caption") or item["caption"],item["video_cover_timestamp_ms"])
+        caption = item.get("tiktok_caption") or item["caption"]
+        org, channel = connection()
+        query = """{posts(first:50,input:{organizationId:%s filter:{channelIds:[%s]}}){
+            edges{node{id status text externalLink}}}}""" % (json.dumps(org), json.dumps(channel))
+        existing = [e["node"] for e in graphql(query)["posts"]["edges"]
+                    if e["node"]["text"].strip() == caption.strip()]
+        if len(existing) > 1:
+            raise RuntimeError("Multiple matches in Buffer. Do not resend.")
+        post = existing[0] if existing else deliver(video,caption,item["video_cover_timestamp_ms"])
+        row["buffer_id"] = post["id"]
+        def remember():
+            path = root/"state/posted.json"
+            data = json.loads(read(path))
+            found = next(p for p in data["posts"] if p["id"] == row["id"])
+            found.update(row)
+            path.write_text(json.dumps(data, ensure_ascii=False, indent=1)+"\n",encoding="utf-8")
+        remember()
+        confirmed = check_toon_post(post["id"], wait=True)
+        row["tiktok"] = confirmed["externalLink"]
+        remember()
+        return confirmed
     return send_film(root,row["id"])
 
 

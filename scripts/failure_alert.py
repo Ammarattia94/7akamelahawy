@@ -40,6 +40,8 @@ LABELS = {"reel": "Reel"}
 # A retry always starts the workflow in its automatic mode: the bot then checks state/posted.json (is a reel
 # due, was this player posted already) before it builds, which is what keeps a reel from going out twice.
 RETRY_INPUTS = {"dry_run": "false", "player": "", "force": "false"}
+if os.environ.get("HAKAM_EXPECTED_SLOT"):
+    RETRY_INPUTS["expected_slot"] = os.environ["HAKAM_EXPECTED_SLOT"]
 # what the owner can do when a reel was recorded as "maybe posted" and turns out to be missing
 IF_MISSING = 'take its entry (marked "unconfirmed") out of state/posted.json: the bot then posts the reel at its next slot.'
 

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import logging
+from datetime import datetime, timezone
 from pathlib import Path
 
 import httpx
@@ -38,7 +39,7 @@ class YouTube:
         return r.json()["access_token"]
 
     def upload_short(self, video: Path, title: str, description: str, tags: list[str] | None = None,
-                     lang: str = "ar") -> str:
+                     lang: str = "ar", *, publish_at: datetime | None = None) -> str:
         """Resumable upload (two requests: open a session, then send the bytes). Returns the video id."""
         import agency_gate
         title = agency_gate.normalize(title)[:100]
@@ -51,6 +52,11 @@ class YouTube:
                         "categoryId": SPORTS, "defaultLanguage": lang, "defaultAudioLanguage": lang},
             "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False, "embeddable": True},
         }
+        if publish_at is not None:
+            if not publish_at.tzinfo or publish_at <= datetime.now(timezone.utc):
+                raise ValueError("Scheduled publication must be in the future")
+            meta["status"].update(privacyStatus="private",
+                                  publishAt=publish_at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
         r = self.http.post(UPLOAD_URL, params={"uploadType": "resumable", "part": "snippet,status"},
                            headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json; charset=UTF-8",
                                     "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(size)},
@@ -70,7 +76,7 @@ class YouTube:
         body = r.json()
         vid = body["id"]
         privacy = body.get("status", {}).get("privacyStatus")
-        if privacy and privacy != "public":
+        if privacy and privacy != ("private" if publish_at else "public"):
             log.warning("YouTube kept video %s %s (not public)", vid, privacy)
         return vid
 

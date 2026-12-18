@@ -1,0 +1,44 @@
+name: Hakam approved YouTube recoveries
+on:
+  workflow_dispatch:
+    inputs:
+      book:
+        description: Book the approved dated recoveries after checking the upload history
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: hakam-recovery-bookings
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        id: source
+        continue-on-error: true
+        with:
+          persist-credentials: false
+      - if: steps.source.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/tarball/$GITHUB_SHA" | tar xz --strip-components=1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Check channel, exact cut, receipt and release time
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          PYTHONPATH: src
+          BOOK: ${{ inputs.book }}
+        run: python -u scripts/book_recoveries.py
