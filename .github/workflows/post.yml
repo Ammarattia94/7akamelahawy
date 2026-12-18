@@ -54,6 +54,8 @@ jobs:
       run: ${{ steps.check.outputs.run }}
     steps:
       - uses: actions/checkout@v4
+        id: checkout
+        continue-on-error: true
         with:
           ref: ${{ github.ref_name }}
           sparse-checkout-cone-mode: false
@@ -67,6 +69,22 @@ jobs:
             /morning/
             /cafe/*/*.json
             /cafe/*/*.txt
+      - &archive
+        name: Fetch a clean snapshot if Git transport is unavailable
+        if: steps.checkout.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/main
+          for n in 1 2 3; do
+            if gh api "repos/$GITHUB_REPOSITORY/tarball/main" > "$RUNNER_TEMP/source.tgz" && tar -tzf "$RUNNER_TEMP/source.tgz" > /dev/null; then
+              tar xzf "$RUNNER_TEMP/source.tgz" --strip-components=1
+              test -s state/posted.json && test -s config.yaml && exit 0
+            fi
+            sleep $((n*5))
+          done
+          exit 1
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -105,8 +123,11 @@ jobs:
       post_id: ${{ steps.describe.outputs.post_id }}
     steps:
       - uses: actions/checkout@v4
+        id: checkout
+        continue-on-error: true
         with:
           ref: ${{ github.ref_name }}
+      - *archive
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -143,7 +164,7 @@ jobs:
         run: python scripts/failure_alert.py nothing-left || true
 
       - name: Save what the bot learned (names, skipped players, new pool players, crests)
-        if: always() && !(github.event_name == 'workflow_dispatch' && inputs.dry_run)
+        if: steps.build.outputs.state_changed == 'true' && !(github.event_name == 'workflow_dispatch' && inputs.dry_run)
         run: |
           git config user.name "hakam-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -197,8 +218,11 @@ jobs:
       verdict: ${{ steps.publish.outputs.verdict }}
     steps:
       - uses: actions/checkout@v4
+        id: checkout
+        continue-on-error: true
         with:
           ref: ${{ github.ref_name }}
+      - *archive
       - name: Install subscription reviewer if available
         run: npm install -g @anthropic-ai/claude-code --fetch-retries=1 || echo "Use the hosted open reviewer"
       - name: Check editorial media tools
@@ -253,10 +277,15 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python scripts/failure_alert.py posted || true
       - name: Save posted memory
-        if: always()
+        if: always() && steps.publish.outcome != 'skipped'
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          CHECKOUT: ${{ steps.checkout.outcome }}
         run: |
+          if [ "$CHECKOUT" != success ]; then
+            python scripts/save_receipt.py
+            exit 0
+          fi
           git config user.name "hakam-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A state/ queue/ library/
@@ -267,7 +296,7 @@ jobs:
             sleep $((i * 10))
           done
           echo "::warning::git push failed five times: saving state/posted.json through the GitHub API instead"
-          python scripts/failure_alert.py force-save state/posted.json && exit 0
+          python scripts/save_receipt.py && exit 0
           echo "::error::could not save state/posted.json: the next run may repeat this reel"; exit 1
 
   alert:
@@ -284,12 +313,15 @@ jobs:
       contents: write   # save the failure count in state/retry.json
     steps:
       - uses: actions/checkout@v4
+        id: checkout
+        continue-on-error: true
         with:
           ref: ${{ github.ref_name }}
           sparse-checkout: |
             scripts
             state
             src
+      - *archive
       - name: Explain the failure on Telegram, then retry or hold
         env:
           GITHUB_TOKEN: ${{ github.token }}
