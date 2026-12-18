@@ -275,6 +275,20 @@ jobs:
             echo "::warning::TikTok delivery unconfirmed. Check Buffer before retrying."
             exit 1
           fi
+      - name: Check public receipts without repeating any upload
+        if: always() && steps.publish.outcome == 'success'
+        continue-on-error: true
+        env:
+          PYTHONPATH: src
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_API_VERSION: ${{ vars.IG_API_VERSION }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python scripts/check_receipts.py
       - name: Posted after earlier failures? Say so and forget them
         env:
           NEEDS: ${{ toJSON(needs) }}

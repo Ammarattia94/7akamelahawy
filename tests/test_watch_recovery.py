@@ -85,6 +85,13 @@ def test_no_repeat_youtube_without_receipt(tmp_path, monkeypatch):
     history = {"posts": [{}]}
     assert "No second upload" in youtube_upload(item, path, "", history)
     yt.assert_not_called()
+    row = dict(at=target.isoformat(), video="booked", uploaded=NOW.isoformat(), sha256=item["video_hash"])
+    (tmp_path / "state").mkdir()
+    (tmp_path / "state" / "advance.json").write_text(json.dumps({item["id"]: row}))
+    monkeypatch.setattr("hakam.__main__.st.save", Mock())
+    assert "booked" in youtube_upload(item, path, "", history)
+    assert history["posts"][-1]["youtube"] == "booked"
+    yt.assert_not_called()
 
 
 def test_booking_requires_correct_owner_and_time():
@@ -96,3 +103,21 @@ def test_booking_requires_correct_owner_and_time():
     data["snippet"]["channelId"] = "other"
     with pytest.raises(ValueError):
         book.verify(data, NOW, "title")
+
+
+def test_receipt_check_never_uploads(monkeypatch):
+    import check_receipts as verify
+    for name in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN", "IG_USER_ID", "IG_ACCESS_TOKEN"):
+        monkeypatch.setenv(name, "test")
+    yt, ig = Mock(), Mock()
+    monkeypatch.setattr(verify, "YouTube", Mock(return_value=yt))
+    monkeypatch.setattr(verify, "Instagram", Mock(return_value=ig))
+    yt.http.get.return_value.raise_for_status.return_value.json.return_value = {
+        "items": [{"id": "video", "snippet": {"channelId": book.CHANNEL}, "status": {"privacyStatus": "public"}}]}
+    ig._call.return_value = {"id": "media", "username": "7akamelahawy", "permalink": "link"}
+    row = dict(youtube="video", media_id="media")
+    assert verify.confirm(row) == ["TikTok"]
+    row["tiktok"] = "https://www.tiktok.com/@toonammar/video/123"
+    assert verify.confirm(row) == []
+    yt.upload_short.assert_not_called()
+    ig.post_reel.assert_not_called()

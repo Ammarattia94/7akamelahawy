@@ -29,8 +29,22 @@ jobs:
       - name: Queue the next watcher behind this one
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run watch.yml -R "$GITHUB_REPOSITORY" || true
+        run: |
+          for n in 1 2 3; do
+            gh workflow run watch.yml -R "$GITHUB_REPOSITORY" && exit 0
+            sleep $((n*10))
+          done
+          echo "::warning::Could not queue a successor. Hourly schedule and PC backup remain available."
       - uses: actions/checkout@v4
+        id: checkout
+        continue-on-error: true
+      - name: Retrieve a clean snapshot when Git is down
+        if: steps.checkout.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/tarball/main" | tar xz --strip-components=1
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -43,6 +57,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           PYTHONPATH: src
+          HAS_GIT: ${{ steps.checkout.outcome }}
         run: |
           end=$(( $(date +%s) + 5*3600 + 40*60 ))
           while [ "$(date +%s)" -lt "$end" ]; do
@@ -51,10 +66,11 @@ jobs:
             if [[ "$local_time" > "0949" && "$local_time" < "1030" && -z "${brief_started:-}" ]]; then
               gh workflow run daily-telegram.yml && brief_started=1 || true
             fi
-            if git pull -q --ff-only; then
+            if [[ "$HAS_GIT" == success ]] && timeout 45 git pull -q --ff-only; then
               python scripts/post_watchdog.py || echo "::warning::Hakam clock will check again on the next tick"
             else
-              echo "::warning::Cannot refresh posting history. Skipping this tick."
+              echo "::warning::Git unavailable. Checking posting history through the API."
+              python scripts/post_watchdog.py --live-history || echo "::warning::Will retry next tick"
             fi
             # Toon Ammar: from 18:00 Cairo until today's film is posted, start "Toon Ammar daily" every 30 minutes
             hour=$(TZ=Africa/Cairo date +%H); today=$(TZ=Africa/Cairo date +%F)

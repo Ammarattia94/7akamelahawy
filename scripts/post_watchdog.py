@@ -10,6 +10,8 @@ from pathlib import Path
 import subprocess
 import sys
 import time
+from functools import lru_cache
+import httpx
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
@@ -23,11 +25,45 @@ REPO = "Ammarattia94/7akamelahawy"
 TTL = 300
 
 
+@lru_cache(maxsize=1)
+def local_client():
+    token = subprocess.check_output(["gh", "auth", "token", "--hostname", "github.com"],
+                                    timeout=10, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    return httpx.Client(base_url="https://api.github.com/repos/" + REPO + "/",
+                        headers={"Authorization": "Bearer " + token.decode().strip()},
+                        timeout=httpx.Timeout(15, connect=4))
+
+
 def gh(*args):
-    res = subprocess.run(["gh", *args], capture_output=True, timeout=45)
-    if res.returncode:
+    # Retry only reads. If dispatch times out its result is unknown.
+    reads = args[0] == "api"
+    if os.name == "nt" and reads:
+        prefix = "repos/" + REPO + "/"
+        assert args[1].startswith(prefix)
+        headers = {"Accept": "application/vnd.github.raw+json"} if "-H" in args else {}
+        for attempt in range(5):
+            try:
+                response = local_client().get(args[1][len(prefix):], headers=headers)
+                response.raise_for_status()
+                return response.text
+            except httpx.HTTPError:
+                if attempt == 4:
+                    raise
+                time.sleep(1)
+    for attempt in range(3 if reads else 1):
+        try:
+            res = subprocess.run(["gh", *args], capture_output=True, timeout=12 if reads else 35,
+                                 creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        except subprocess.TimeoutExpired:
+            if reads and attempt < 2:
+                continue
+            raise
+        if not res.returncode:
+            return res.stdout.decode("utf-8").strip()
+        if reads and attempt < 2:
+            time.sleep(2)
+            continue
         raise RuntimeError(res.stderr.decode("utf-8", "replace")[:350])
-    return res.stdout.decode("utf-8").strip()
 
 
 def api(path):
@@ -51,12 +87,19 @@ def blocking(runs, now, fetch=api):
 
 
 def dispatch(slot):
+    if os.name == "nt":
+        inputs = {"dry_run": "false", "force": "false", "attempt": "1",
+                  "expected_slot": slot.strftime("%Y-%m-%dT%H:%M")}
+        r = local_client().post("actions/workflows/post.yml/dispatches",
+                               json={"ref": "main", "inputs": inputs, "return_run_details": True})
+        r.raise_for_status()
+        return "Dispatch acknowledged: " + str(r.status_code)
     return gh("workflow", "run", "post.yml", "-R", REPO, "--ref", "main",
               "-f", "dry_run=false", "-f", "force=false", "-f", "attempt=1",
               "-f", "expected_slot=" + slot.strftime("%Y-%m-%dT%H:%M"))
 
 
-def check(now, backup, dry, ledger, fetch=api, start=dispatch):
+def check(now, backup, dry, ledger, fetch=api, start=dispatch, live_history=False):
     cfg = load_config()
     slot = open_slot(cfg, now)
     if not slot:
@@ -66,7 +109,7 @@ def check(now, backup, dry, ledger, fetch=api, start=dispatch):
         return "primary grace period"
     # Read fresh GitHub history on the PC, never the PC's stale copy.
     history = json.loads(gh("api", "repos/" + REPO + "/contents/state/posted.json?ref=main",
-                             "-H", "Accept: application/vnd.github.raw+json")) if backup else json.loads(
+                             "-H", "Accept: application/vnd.github.raw+json")) if backup or live_history else json.loads(
                                  (ROOT / "state/posted.json").read_bytes())
     if not is_due(history, cfg, now):
         return "served or outside window"
@@ -99,12 +142,13 @@ def check(now, backup, dry, ledger, fetch=api, start=dispatch):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--backup", action="store_true")
+    parser.add_argument("--live-history", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
     now = datetime.now(timezone.utc)
     ledger = ROOT / "out" / "watchdog" / ("backup.json" if args.backup else "primary.json")
     try:
-        result = check(now, args.backup, args.dry_run, ledger)
+        result = check(now, args.backup, args.dry_run, ledger, live_history=args.live_history)
     except Exception as exc:
         result = f"::error::Posting check failed: {exc}"
     print(now.isoformat(), result, flush=True)

@@ -215,7 +215,10 @@ def forward(brand):
             path.write_text(json.dumps(data, ensure_ascii=False, indent=1)+"\n",encoding="utf-8")
         remember()
         confirmed = check_toon_post(post["id"], wait=True)
-        row["tiktok"] = confirmed["externalLink"]
+        link = confirmed.get("externalLink") or ""
+        if not re.fullmatch(r"https://(?:www\.)?tiktok\.com/@toonammar/video/[0-9]+/?",link):
+            raise RuntimeError("Missing public @toonammar link. Check the Buffer receipt before retrying.")
+        row["tiktok"] = link
         remember()
         return confirmed
     return send_film(root,row["id"])
