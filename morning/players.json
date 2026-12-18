@@ -26,5 +26,595 @@
       "https://www.uefa.com/uefachampionsleague/news/0254-0d7bab7a7dcb-3d2b2ab36a21-1000--robben-and-heinze-set-for-madrid/",
       "https://www.uefa.com/uefachampionsleague/news/01dc-0e72b86ae652-87d56fdcf27f-1000--robben-wings-his-way-to-bayern/"
     ]
+  },
+  {
+    "tm_id": 45320,
+    "name_en": "Ángel Di María",
+    "name_ar": "أنخيل دي ماريا",
+    "clue": "الجناح الأرجنتيني",
+    "clubs": [
+      [
+        294,
+        "بنفيكا",
+        2007
+      ],
+      [
+        418,
+        "ريال مدريد",
+        2010
+      ],
+      [
+        985,
+        "مانشستر يونايتد",
+        2014
+      ]
+    ],
+    "sources": [
+      "https://www.uefa.com/uefachampionsleague/news/01e6-0e74c829b698-6b17412fb85f-1000--di-maria-becomes-mourinho-s-first-addition/",
+      "https://www.manutd.com/en/mutv/videos/detail/burnley-0-man-utd-0-extended-highlights-premier-league-2014-15"
+    ],
+    "aliases": [
+      "دي ماريا"
+    ]
+  },
+  {
+    "tm_id": 4329,
+    "name_en": "Ahmed Hossam Mido",
+    "name_ar": "أحمد حسام ميدو",
+    "clue": "مهاجم منتخب مصر",
+    "clubs": [
+      [
+        244,
+        "مارسيليا",
+        2003
+      ],
+      [
+        12,
+        "روما",
+        2004
+      ],
+      [
+        148,
+        "توتنهام",
+        2005
+      ]
+    ],
+    "sources": [
+      "https://www.uefa.com/uefachampionsleague/news/025a-0eaaa8a6f52c-c6fdd7aa7701-1000--roma-move-for-mido/",
+      "https://www.uefa.com/news-media/news/01a5-0f845e730aed-454dbeed3673-1000--tottenham-take-mido-on-loan/"
+    ],
+    "aliases": [
+      "ميدو",
+      "أحمد حسام",
+      "Mido"
+    ]
+  },
+  {
+    "tm_id": 44162,
+    "name_en": "Miralem Pjanić",
+    "name_ar": "ميراليم بيانيتش",
+    "clue": "لاعب الوسط البوسني",
+    "clubs": [
+      [
+        1041,
+        "ليون",
+        2008
+      ],
+      [
+        12,
+        "روما",
+        2011
+      ],
+      [
+        506,
+        "يوفنتوس",
+        2016
+      ]
+    ],
+    "sources": [
+      "https://players.fcbarcelona.com/en/player/2772-pjanic-miralem-pjanic"
+    ],
+    "aliases": [
+      "بيانيتش"
+    ]
+  },
+  {
+    "tm_id": 3455,
+    "name_en": "Zlatan Ibrahimović",
+    "name_ar": "زلاتان إبراهيموفيتش",
+    "clue": "المهاجم السويدي",
+    "clubs": [
+      [
+        46,
+        "إنتر",
+        2006
+      ],
+      [
+        131,
+        "برشلونة",
+        2009
+      ],
+      [
+        5,
+        "ميلان",
+        2010
+      ]
+    ],
+    "sources": [
+      "https://www.uefa.com/news-media/news/022d-0e944f5dfe86-7860acc1ae49-1000--ibrahimovic-leaves-paris-what-s-his-medal-count/"
+    ],
+    "aliases": [
+      "زلاتان",
+      "إبراهيموفيتش"
+    ]
+  },
+  {
+    "tm_id": 19085,
+    "name_en": "Marouane Chamakh",
+    "name_ar": "مروان الشماخ",
+    "clue": "مهاجم منتخب المغرب",
+    "clubs": [
+      [
+        40,
+        "بوردو",
+        2009
+      ],
+      [
+        11,
+        "أرسنال",
+        2010
+      ],
+      [
+        873,
+        "كريستال بالاس",
+        2014
+      ]
+    ],
+    "sources": [
+      "https://ar.uefa.com/news-media/news/0254-0d7cbae36af5-d8849cf2a198-1000--wenger-thrilled-with-chamakh-acquisition/",
+      "https://www.cpfc.co.uk/news/match-reports/report-fulham-2-2-crystal-palace/"
+    ],
+    "aliases": [
+      "الشماخ",
+      "مروان شماخ"
+    ]
+  },
+  {
+    "tm_id": 35664,
+    "name_en": "Mesut Özil",
+    "name_ar": "مسعود أوزيل",
+    "clue": "صانع الألعاب الألماني",
+    "clubs": [
+      [
+        86,
+        "فيردر بريمن",
+        2008
+      ],
+      [
+        418,
+        "ريال مدريد",
+        2010
+      ],
+      [
+        11,
+        "أرسنال",
+        2013
+      ]
+    ],
+    "sources": [
+      "https://www.uefa.com/uefachampionsleague/news/01e8-0e7522754f78-56035ba16382-1000--madrid-sign-ozil-from-bremen/",
+      "https://www.uefa.com/uefachampionsleague/news/020d-0e85f8932501-1b949d602154-1000--arsenal-smash-club-record-for-madrid-s-ozil/"
+    ],
+    "aliases": [
+      "أوزيل"
+    ]
+  },
+  {
+    "tm_id": 37666,
+    "name_en": "Arturo Vidal",
+    "name_ar": "أرتورو فيدال",
+    "clue": "لاعب الوسط التشيلي",
+    "clubs": [
+      [
+        506,
+        "يوفنتوس",
+        2011
+      ],
+      [
+        27,
+        "بايرن ميونخ",
+        2015
+      ],
+      [
+        46,
+        "إنتر",
+        2020
+      ]
+    ],
+    "sources": [
+      "https://players.fcbarcelona.com/en/player/2723-arturo-vidal-arturo-vidal"
+    ],
+    "aliases": [
+      "فيدال"
+    ]
+  },
+  {
+    "tm_id": 125781,
+    "name_en": "Antoine Griezmann",
+    "name_ar": "أنطوان جريزمان",
+    "clue": "المهاجم الفرنسي",
+    "clubs": [
+      [
+        681,
+        "ريال سوسيداد",
+        2011
+      ],
+      [
+        13,
+        "أتلتيكو مدريد",
+        2014
+      ],
+      [
+        131,
+        "برشلونة",
+        2019
+      ]
+    ],
+    "sources": [
+      "https://players.fcbarcelona.com/en/player/2742-griezmann-antoine-griezmann"
+    ],
+    "aliases": [
+      "جريزمان",
+      "غريزمان"
+    ]
+  },
+  {
+    "tm_id": 58864,
+    "name_en": "Pierre-Emerick Aubameyang",
+    "name_ar": "أوباميانج",
+    "clue": "مهاجم الجابون",
+    "clubs": [
+      [
+        16,
+        "دورتموند",
+        2013
+      ],
+      [
+        11,
+        "أرسنال",
+        2018
+      ],
+      [
+        131,
+        "برشلونة",
+        2022
+      ]
+    ],
+    "sources": [
+      "https://players.fcbarcelona.com/en/player/2896-aubameyang-pierre-emerick-emiliano-francois-aubameyang"
+    ],
+    "aliases": [
+      "أوباميانغ"
+    ]
+  },
+  {
+    "tm_id": 119296,
+    "name_en": "Emre Can",
+    "name_ar": "إيمري تشان",
+    "clue": "لاعب الوسط الألماني",
+    "clubs": [
+      [
+        31,
+        "ليفربول",
+        2014
+      ],
+      [
+        506,
+        "يوفنتوس",
+        2018
+      ],
+      [
+        16,
+        "دورتموند",
+        2020
+      ]
+    ],
+    "sources": [
+      "https://www.bvb.de/de/en/teams/football/player/emre-can.html"
+    ],
+    "aliases": [
+      "إيمري جان",
+      "إيمره جان"
+    ]
+  },
+  {
+    "tm_id": 5486,
+    "name_en": "Seydou Keita",
+    "name_ar": "سيدو كيتا",
+    "clue": "لاعب وسط منتخب مالي",
+    "clubs": [
+      [
+        368,
+        "إشبيلية",
+        2007
+      ],
+      [
+        1049,
+        "فالنسيا",
+        2014
+      ],
+      [
+        12,
+        "روما",
+        2015
+      ]
+    ],
+    "sources": [
+      "https://players.fcbarcelona.com/en/player/443-keita-seydou-keita"
+    ],
+    "aliases": []
+  },
+  {
+    "tm_id": 44352,
+    "name_en": "Luis Suárez",
+    "name_ar": "لويس سواريز",
+    "clue": "مهاجم أوروجواي",
+    "clubs": [
+      [
+        202,
+        "جرونينجن",
+        2006
+      ],
+      [
+        31,
+        "ليفربول",
+        2011
+      ],
+      [
+        13,
+        "أتلتيكو مدريد",
+        2020
+      ]
+    ],
+    "sources": [
+      "https://players.fcbarcelona.com/en/player/855-suarez-luis-alberto-suarez-diaz"
+    ],
+    "aliases": [
+      "سواريز"
+    ]
+  },
+  {
+    "tm_id": 362842,
+    "name_en": "Arthur Melo",
+    "name_ar": "آرثر ميلو",
+    "clue": "لاعب الوسط البرازيلي",
+    "clubs": [
+      [
+        506,
+        "يوفنتوس",
+        2020
+      ],
+      [
+        31,
+        "ليفربول",
+        2022
+      ],
+      [
+        430,
+        "فيورنتينا",
+        2023
+      ]
+    ],
+    "sources": [
+      "https://players.fcbarcelona.com/en/player/2722-arthur-arthur-henrique-ramos-oliveira-melo"
+    ],
+    "aliases": [
+      "أرتور ميلو"
+    ]
+  },
+  {
+    "tm_id": 15951,
+    "name_en": "Dani Alves",
+    "name_ar": "داني ألفيس",
+    "clue": "الظهير البرازيلي",
+    "clubs": [
+      [
+        368,
+        "إشبيلية",
+        2006
+      ],
+      [
+        131,
+        "برشلونة",
+        2008
+      ],
+      [
+        506,
+        "يوفنتوس",
+        2016
+      ]
+    ],
+    "sources": [
+      "https://www.uefa.com/uefaeuropaleague/news/01bc-0e6dcb2b0648-db8c897ed4e8-1000--sevilla-keep-hold-of-alves/",
+      "https://www.fcbarcelona.com/en/news/2349770/agreement-in-principle-to-sign-dani-alves/amp"
+    ],
+    "aliases": [
+      "داني ألفيش"
+    ]
+  },
+  {
+    "tm_id": 221025,
+    "name_en": "André Gomes",
+    "name_ar": "أندريه جوميز",
+    "clue": "لاعب الوسط البرتغالي",
+    "clubs": [
+      [
+        294,
+        "بنفيكا",
+        2013
+      ],
+      [
+        1049,
+        "فالنسيا",
+        2015
+      ],
+      [
+        29,
+        "إيفرتون",
+        2019
+      ]
+    ],
+    "sources": [
+      "https://players.fcbarcelona.com/es/jugador/2426-andre-gomes-andre-filipe-tavares-gomes"
+    ],
+    "aliases": [
+      "أندريه غوميش"
+    ]
+  },
+  {
+    "tm_id": 48280,
+    "name_en": "Edinson Cavani",
+    "name_ar": "إدينسون كافاني",
+    "clue": "مهاجم أوروجواي",
+    "clubs": [
+      [
+        6195,
+        "نابولي",
+        2010
+      ],
+      [
+        583,
+        "باريس سان جيرمان",
+        2013
+      ],
+      [
+        985,
+        "مانشستر يونايتد",
+        2020
+      ]
+    ],
+    "sources": [
+      "https://www.uefa.com/uefachampionsleague/news/024a-0e992c221443-a04b53b4b9fd-1000--napoli-v-paris-facts/",
+      "https://www.premierleague.com/en/news/1880439"
+    ],
+    "aliases": [
+      "كافاني"
+    ]
+  },
+  {
+    "tm_id": 15760,
+    "name_en": "Ibrahim Afellay",
+    "name_ar": "إبراهيم أفيلاي",
+    "clue": "الجناح الهولندي",
+    "clubs": [
+      [
+        383,
+        "آيندهوفن",
+        2009
+      ],
+      [
+        131,
+        "برشلونة",
+        2011
+      ],
+      [
+        33,
+        "شالكه",
+        2012
+      ]
+    ],
+    "sources": [
+      "https://players.fcbarcelona.com/en/player/9-afellay-ibrahim-afellay"
+    ],
+    "aliases": [
+      "أفيلاي"
+    ]
+  },
+  {
+    "tm_id": 60444,
+    "name_en": "Thiago Alcântara",
+    "name_ar": "تياجو ألكانتارا",
+    "clue": "لاعب الوسط الإسباني",
+    "clubs": [
+      [
+        131,
+        "برشلونة",
+        2012
+      ],
+      [
+        27,
+        "بايرن ميونخ",
+        2013
+      ],
+      [
+        31,
+        "ليفربول",
+        2020
+      ]
+    ],
+    "sources": [
+      "https://players.fcbarcelona.com/en/player/873-thiago-thiago-alcantara-nascimento"
+    ],
+    "aliases": [
+      "تياغو ألكانتارا"
+    ]
+  },
+  {
+    "tm_id": 27394,
+    "name_en": "Alex Song",
+    "name_ar": "أليكس سونج",
+    "clue": "لاعب الوسط الكاميروني",
+    "clubs": [
+      [
+        11,
+        "أرسنال",
+        2010
+      ],
+      [
+        131,
+        "برشلونة",
+        2012
+      ],
+      [
+        379,
+        "وست هام",
+        2014
+      ]
+    ],
+    "sources": [
+      "https://players.fcbarcelona.com/en/player/845-song-alexandre-dimitri-song-billong"
+    ],
+    "aliases": [
+      "أليكس سونغ"
+    ]
+  },
+  {
+    "tm_id": 5757,
+    "name_en": "Gianluca Zambrotta",
+    "name_ar": "جيانلوكا زامبروتا",
+    "clue": "الظهير الإيطالي",
+    "clubs": [
+      [
+        506,
+        "يوفنتوس",
+        1999
+      ],
+      [
+        131,
+        "برشلونة",
+        2006
+      ],
+      [
+        5,
+        "ميلان",
+        2008
+      ]
+    ],
+    "sources": [
+      "https://players.fcbarcelona.com/ca/jugador/957-zambrotta-gianluca-zambrotta"
+    ],
+    "aliases": [
+      "زامبروتا"
+    ]
   }
 ]

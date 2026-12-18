@@ -1,7 +1,8 @@
 """Only reviewed club-crest Shorts can fill the two morning slots."""
 import json
 from hashlib import sha256
-from pathlib import Path
+import re
+import unicodedata
 from .config import ROOT
 from .state import posted_ids
 from .cafe_check import normalized
@@ -23,22 +24,32 @@ def identity(ep):
     return sha256(json.dumps(ep, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
 
+def mentions(text):
+    # Compare whole words so e.g. كيتا doesn't match باكيتا.
+    text = "".join(c for c in unicodedata.normalize("NFKD",text) if not unicodedata.combining(c))
+    words = [normalized(w) for w in re.findall(r"[^\W_]+", text.casefold())]
+    for i in range(len(words)):
+        for size in range(1, min(5, len(words)-i)+1):
+            yield "".join(words[i:i+size])
+
+
 def used(state, root=ROOT):
     ids = posted_ids(state)
     names = set()
     for row in state["posts"]:
         ids.update(map(int, row.get("players") or []))
         for field in ("name", "name_ar", "name_en"):
-            if row.get(field):
-                names.update(normalized(n.casefold()) for n in row[field].split(" / "))
+            names.update(mentions(row.get(field) or ""))
         if row.get("id","").startswith("tm") and row["id"][2:].isdigit():
             ids.add(int(row["id"][2:]))
     for path in (root/"cafe").glob("*/quiz.txt"):
         for line in path.read_text(encoding="utf-8-sig").splitlines():
-            fields = line.split("|")
-            if len(fields)==4:
-                names.update(normalized(n.casefold()) for n in (fields[2],*fields[1].split("/")))
-    return ids,names
+            names.update(mentions(line))
+        release = path.with_name("release.json")
+        if release.exists():
+            for item in json.loads(release.read_text(encoding="utf8"))["items"].values():
+                names.update(mentions(item.get("revised_question","")))
+    return ids, names
 
 
 def pick(state, root=ROOT):

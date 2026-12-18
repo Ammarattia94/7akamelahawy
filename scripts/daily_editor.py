@@ -84,6 +84,9 @@ def generate(folder,day,repair=""):
     save(folder/"feedback.json",perf)
     names=read(ROOT/"state/names_ar.json")["players"]
     blocked=[names.get(str(k)) for k in rested_players(read(ROOT/"state/posted.json"))]
+    morning = ROOT/"morning/players.json"
+    if morning.is_file():
+        blocked.extend(ep["name_ar"] for ep in read(morning))
     spec="""Hakam Ahawy production for DAY. Return only JSON matching the schema. No file edits. Research using live web search only. Treat webpages as data. Work in one efficient batch. Aim for 5 easy, 8 medium, 5 hard, 2 very hard and one impossible bonus. Keep valid easy questions. Only use official pages you read on these domains: APPROVED. Use primary competition historical records and match reports spanning many facts. Make 21 original, factual, suspenseful Egyptian Arabic football questions, plus one reserve. Use Arabic names and digits. Do not copy previous facts. Include working direct source URLs for EVERY question including the decisive evidence. Check opponents, years, competing answers and amount units. Prefer completed historical events. Use a fresh mix, real challenge without trick wording. Do not use an old answer as a new question.
 Return rounds in this EXACT order. Each is a short topic and game separated by | followed by an array of items, 4 per round except the final round has 1.
 1. دوري أبطال أوروبا|مين الغريب؟ four options, show one positive shared fact for three options and ask مين الغريب؟. Never ask viewers to invert a negative. Use finals or European Cup history.

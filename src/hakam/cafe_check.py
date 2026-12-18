@@ -26,6 +26,15 @@ def check_release(data, root: Path):
     def read(name):
         return json.loads((root / "state" / name).read_text(encoding="utf-8"))
     errors = list(conflicts(data, read("posted.json"), read("names_ar.json")["players"]))
+    morning = root / "morning/players.json"
+    if morning.is_file():
+        from .career_slot import mentions
+        reserved = {normalized(alias) for ep in read("morning/players.json")
+                    for alias in [ep["name_ar"], *ep.get("aliases", [])]}
+        for r, block in enumerate(data, 1):
+            for q, line in enumerate(block[1:], 1):
+                if reserved.intersection(mentions(line)):
+                    errors.append(f"round {r}, question {q}: player reserved for a crest Short")
     if errors:
         raise ValueError("\n".join(errors))
 
