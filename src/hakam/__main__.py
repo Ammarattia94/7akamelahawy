@@ -95,6 +95,14 @@ def is_due(state: dict, cfg: dict, now: datetime) -> bool:
         slot = open_slot(cfg, now)
         if slot is None:
             return False
+        # Only the explicitly paired predecessor may use a dated spacing exception.
+        # The exact release ID and video hash are still checked in all three stages.
+        if last is not None and recovery.current(cfg, now) == slot:
+            for target, _, plan in recovery.windows(cfg):
+                if target == slot and plan.get("after") and last < slot:
+                    if all(p.get("id") == plan["after"] for p in state["posts"]
+                           if datetime.fromisoformat(p["at"]) == last):
+                        return now - last >= timedelta(minutes=plan["gap_minutes"])
         # Keep morning games inside their own half-hour. A noon post
         # must never consume or delay the separate YouTube full episode.
         if career_slot(cfg, slot):

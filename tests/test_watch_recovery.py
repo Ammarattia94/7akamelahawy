@@ -56,11 +56,12 @@ def test_dispatch_500_does_not_block_later_slots(monkeypatch, tmp_path):
 
 def test_late_source_spacing_and_expiry(monkeypatch):
     cfg = load_config()
-    hist = {"posts": [{"at": NOW.replace(hour=22, minute=16).isoformat(), "id": "four"}]}
+    hist = {"posts": [{"at": NOW.replace(hour=22, minute=15).isoformat(), "id": "cafe-day-2026-12-18-Short-4"}]}
     for target, _, plan in recovery.windows(cfg):
         assert open_slot(cfg, target) == target
         assert is_due(hist, cfg, target)
-        assert not is_due({"posts": [{"at": (target - timedelta(minutes=89)).isoformat()}]}, cfg, target)
+        assert not is_due({"posts": [{"at": (target - timedelta(minutes=89)).isoformat(), "id":"unrelated"}]}, cfg, target)
+        assert not is_due({"posts": [{"at": (target - timedelta(minutes=5)).isoformat(), "id":plan["after"]}]}, cfg, target)
         item = recovery.release(cfg, target, hist)
         assert item["id"] == "cafe-day-2026-12-18-" + plan["part"]
         assert item["day"] == "2026-12-18"

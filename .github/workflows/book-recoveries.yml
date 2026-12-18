@@ -2,6 +2,10 @@ name: Hakam approved YouTube recoveries
 on:
   workflow_dispatch:
     inputs:
+      move_video:
+        description: "Move only this existing private YouTube ID to its approved time. No uploads."
+        type: string
+        default: ""
       book:
         description: Book the approved dated recoveries after checking the upload history
         type: boolean
@@ -41,4 +45,5 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           PYTHONPATH: src
           BOOK: ${{ inputs.book }}
+          MOVE_VIDEO: ${{ inputs.move_video }}
         run: python -u scripts/book_recoveries.py

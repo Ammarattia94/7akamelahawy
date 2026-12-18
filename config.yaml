@@ -20,8 +20,8 @@ schedule:
   min_gap_hours: 1.5             # never two reels closer than this
   # One-time, owner-approved late releases. No recurring change to the daily slots.
   recoveries:
-    - {at: "2026-12-18T23:55", source: "2026-12-18T17:00", part: Short-2, digest: "152390132992150035df1a9ab0d727842695cd5729b272566ef6ed95e9e75d8c"}
-    - {at: "2026-12-19T01:40", source: "2026-12-18T19:00", part: Short-3, digest: "152390132992150035df1a9ab0d727842695cd5729b272566ef6ed95e9e75d8c"}
+    - {at: "2026-12-18T22:30", source: "2026-12-18T19:00", part: Short-3, after: "cafe-day-2026-12-18-Short-4", gap_minutes: 10, digest: "152390132992150035df1a9ab0d727842695cd5729b272566ef6ed95e9e75d8c"}
+    - {at: "2026-12-18T23:55", source: "2026-12-18T17:00", part: Short-2, after: "cafe-day-2026-12-18-Short-3", gap_minutes: 75, digest: "152390132992150035df1a9ab0d727842695cd5729b272566ef6ed95e9e75d8c"}
   # used only if slots is removed: a reel every interval_hours inside the active hours
   interval_hours: 5
   active_from: "11:00"

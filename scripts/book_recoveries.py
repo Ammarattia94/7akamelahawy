@@ -48,6 +48,47 @@ def verify(row, target, title):
         raise ValueError("YouTube booking not confirmed, check the existing upload before any retry")
 
 
+def move_booking(yt, query, cfg, history, video_id):
+    data, _ = ledger()
+    keys = [key for key, value in data.items() if value.get("video") == video_id]
+    if len(keys) != 1:
+        raise ValueError("Expected one existing Hakam booking")
+    key = keys[0]
+    entry = data[key]
+    for target, _, _ in recovery.windows(cfg):
+        m = recovery.release(cfg, target, history)
+        if not m or m["id"] != key:
+            continue
+        verify_release(m)
+        if entry["sha256"] != m["video_hash"] or target <= datetime.now(timezone.utc):
+            raise ValueError("Changed cut or time already passed")
+        title = normalize(m["name_ar"] + " #shorts")[:100]
+        row, = query("videos", part="snippet,status", id=video_id)
+        if row["id"] != video_id or row["status"].get("uploadStatus") != "processed":
+            raise ValueError("Unexpected video or unfinished processing")
+        old = datetime.fromisoformat(entry["at"])
+        if datetime.fromisoformat(row["status"]["publishAt"]) != target:
+            verify(row, old, title)
+            keep = ("embeddable", "publicStatsViewable", "license", "selfDeclaredMadeForKids", "containsSyntheticMedia")
+            status = {k: row["status"][k] for k in keep if k in row["status"]}
+            status.update(privacyStatus="private", publishAt=target.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+            print("Moving existing video", video_id, "from", old.isoformat(), "to", target.isoformat(), flush=True)
+            response = yt.http.put("https://www.googleapis.com/youtube/v3/videos", params={"part":"status"},
+                                   headers=yt._auth(), json={"id": video_id, "status": status}, timeout=25)
+            if response.status_code != 200:
+                print("YouTube response", response.status_code, response.json()["error"].get("message","")[:160])
+                response.raise_for_status()
+        updated, = query("videos", part="snippet,status", id=video_id)
+        if updated["id"] != video_id:
+            raise ValueError("Mismatched receipt")
+        verify(updated, target, title)
+        if old != target:
+            record(key, dict(entry, at=target.isoformat()), entry)
+        print("Verified scheduled", key, video_id, target.isoformat())
+        return
+    raise ValueError("No pending approved release for this booking")
+
+
 def main():
     cfg, history = load_config(), state.load()
     send = os.getenv("BOOK") == "true"
@@ -61,6 +102,8 @@ def main():
     channels = query("channels", part="contentDetails", mine="true")
     if [c["id"] for c in channels] != [CHANNEL]:
         raise ValueError("Wrong authenticated Hakam channel")
+    if os.getenv("MOVE_VIDEO"):
+        return move_booking(yt, query, cfg, history, os.environ["MOVE_VIDEO"])
     uploads = channels[0]["contentDetails"]["relatedPlaylists"]["uploads"]
     recent = query("playlistItems", part="contentDetails", playlistId=uploads, maxResults=50)
     ids = ",".join(r["contentDetails"]["videoId"] for r in recent)
