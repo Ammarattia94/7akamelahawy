@@ -19,5 +19,11 @@
     "video": "kzLRAir0VkM",
     "verified": true,
     "cover": true
+  },
+  "cafe-day-2026-12-24-Full": {
+    "batch": "dec-2026",
+    "at": "2026-12-24T13:00:00+02:00",
+    "uploaded": "2026-12-19T16:10:01.297624+00:00",
+    "sha256": "8e07932c10256b7f91a70cff040aba56bed739398e613c315754d660ccc2e25c"
   }
 }
