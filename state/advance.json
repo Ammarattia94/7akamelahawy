@@ -124,6 +124,8 @@
     "at": "2026-12-24T15:00:00+02:00",
     "uploaded": "2026-12-19T16:11:58.306449+00:00",
     "sha256": "dc5581f84d927b23b8190a71ab80b8fe725621bd5439cb3a399b7a10ef710aaa",
-    "video": "fP6C1cRu3L0"
+    "video": "fP6C1cRu3L0",
+    "verified": true,
+    "cover": true
   }
 }
