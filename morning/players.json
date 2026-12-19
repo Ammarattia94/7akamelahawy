@@ -616,5 +616,193 @@
     "aliases": [
       "زامبروتا"
     ]
+  },
+  {
+    "tm_id": 34572,
+    "name_en": "Mario Mandžukić",
+    "name_ar": "ماريو ماندزوكيتش",
+    "clue": "المهاجم الكرواتي",
+    "clubs": [
+      [
+        27,
+        "بايرن ميونخ",
+        2012
+      ],
+      [
+        13,
+        "أتلتيكو مدريد",
+        2014
+      ],
+      [
+        506,
+        "يوفنتوس",
+        2015
+      ]
+    ],
+    "sources": [
+      "https://www.juventus.com/en/news/articles/mandzukic-joins-juventus",
+      "https://www.uefa.com/uefachampionsleague/news/0253-0d7f6cb78a1e-d1e0767ae8c9-1000--mandzukic-departs-bayern-for-atletico/"
+    ],
+    "aliases": [
+      "ماندزوكيتش",
+      "مانزوكيتش",
+      "ماندجوكيتش",
+      "Mandzukic"
+    ]
+  },
+  {
+    "tm_id": 325443,
+    "name_en": "Viktor Gyökeres",
+    "name_ar": "فيكتور جيوكيريس",
+    "clue": "المهاجم السويدي",
+    "clubs": [
+      [
+        1237,
+        "برايتون",
+        2018
+      ],
+      [
+        336,
+        "سبورتنج لشبونة",
+        2023
+      ],
+      [
+        11,
+        "أرسنال",
+        2025
+      ]
+    ],
+    "sources": [
+      "https://www.arsenal.com/news/viktor-gyokeres-signs-for-arsenal-aABJy8l8ZQSE",
+      "https://www.uefa.com/uefachampionsleague/news/02a3-203da0d8c613-d31ce23fd88c-1000--champions-league-quarter-final-first-leg-sporting-cp-vs-ars/"
+    ],
+    "aliases": [
+      "جيوكيريس",
+      "جيوكيريش",
+      "جيوكيرس",
+      "Gyokeres"
+    ]
+  },
+  {
+    "tm_id": 40423,
+    "name_en": "Claudio Bravo",
+    "name_ar": "كلاوديو برافو",
+    "clue": "الحارس التشيلي",
+    "clubs": [
+      [
+        681,
+        "ريال سوسيداد",
+        2006
+      ],
+      [
+        131,
+        "برشلونة",
+        2014
+      ],
+      [
+        281,
+        "مانشستر سيتي",
+        2016
+      ]
+    ],
+    "sources": [
+      "https://www.fcbarcelona.com/en/football/barca-legends/players/4503244/bravo"
+    ],
+    "aliases": [
+      "برافو"
+    ]
+  },
+  {
+    "tm_id": 3515,
+    "name_en": "Mark van Bommel",
+    "name_ar": "مارك فان بوميل",
+    "clue": "لاعب الوسط الهولندي",
+    "clubs": [
+      [
+        131,
+        "برشلونة",
+        2005
+      ],
+      [
+        27,
+        "بايرن ميونخ",
+        2006
+      ],
+      [
+        5,
+        "ميلان",
+        2011
+      ]
+    ],
+    "sources": [
+      "https://www.uefa.com/uefachampionsleague/news/01b8-0e6da1373531-f773b58d5b14-1000--van-bommel-bound-for-bayern/",
+      "https://www.uefa.com/uefachampionsleague/news/01ed-0e76ed49b6a2-644d15799787-1000--bayern-let-van-bommel-join-milan/"
+    ],
+    "aliases": [
+      "فان بوميل",
+      "فان بومل"
+    ]
+  },
+  {
+    "tm_id": 160438,
+    "name_en": "Mohamed Elneny",
+    "name_ar": "محمد النني",
+    "clue": "لاعب الوسط المصري",
+    "clubs": [
+      [
+        26,
+        "بازل",
+        2013
+      ],
+      [
+        11,
+        "أرسنال",
+        2016
+      ],
+      [
+        114,
+        "بشكتاش",
+        2019
+      ]
+    ],
+    "sources": [
+      "https://images.bjk.com.tr/media/besiktas-dergi/besiktas-dergi-213-kasim-2019-11.pdf#page=63",
+      "https://bjk.com.tr/tr/haber/77092/mohamed-elneny-besiktasta.html",
+      "https://www.arsenal.com/news/this-is-an-indescribable-feeling-a7Wrj0B5myc1"
+    ],
+    "aliases": [
+      "النني",
+      "محمد الننى",
+      "Elneny"
+    ]
+  },
+  {
+    "tm_id": 81789,
+    "name_en": "Maya Yoshida",
+    "name_ar": "مايا يوشيدا",
+    "clue": "المدافع الياباني",
+    "clubs": [
+      [
+        180,
+        "ساوثهامبتون",
+        2012
+      ],
+      [
+        1038,
+        "سامبدوريا",
+        2020
+      ],
+      [
+        33,
+        "شالكه",
+        2022
+      ]
+    ],
+    "sources": [
+      "https://www.lagalaxy.com/news/la-galaxy-sign-japanese-national-team-defender-maya-yoshida"
+    ],
+    "aliases": [
+      "يوشيدا"
+    ]
   }
 ]
