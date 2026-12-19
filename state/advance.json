@@ -160,6 +160,8 @@
     "at": "2026-12-25T10:00:00+02:00",
     "uploaded": "2026-12-19T16:12:41.129565+00:00",
     "sha256": "c9687bb603aea6d8e828a5ab2507b556f08b439677d1058ee4267019fba028f3",
-    "video": "SSYNI28Um1s"
+    "video": "SSYNI28Um1s",
+    "verified": true,
+    "cover": true
   }
 }
