@@ -46,5 +46,11 @@
     "video": "eKg2FqnhYws",
     "verified": true,
     "cover": true
+  },
+  "tm58864": {
+    "batch": "dec-2026",
+    "at": "2026-12-23T10:00:00+02:00",
+    "uploaded": "2026-12-19T16:10:33.364757+00:00",
+    "sha256": "c466b8abd3b55ea2fe902f941f8d7a5a0311c893fc9131ac71e338f45698f9d4"
   }
 }
