@@ -61,6 +61,8 @@
     "at": "2026-12-23T12:00:00+02:00",
     "uploaded": "2026-12-19T16:10:43.092071+00:00",
     "sha256": "fa3ca4e5bf4b79d42dd383347bab585eec0624f253652011a7134d0bc409c50d",
-    "video": "799gyCrO2Mw"
+    "video": "799gyCrO2Mw",
+    "verified": true,
+    "cover": true
   }
 }
