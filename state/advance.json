@@ -109,5 +109,11 @@
     "video": "klAX91aGB4k",
     "verified": true,
     "cover": true
+  },
+  "tm44352": {
+    "batch": "dec-2026",
+    "at": "2026-12-24T12:00:00+02:00",
+    "uploaded": "2026-12-19T16:11:50.077927+00:00",
+    "sha256": "2e6a4cca35cdfd93cd3f3d8c44e7cb50298b8839aaa2d77f53919744048c88fb"
   }
 }
