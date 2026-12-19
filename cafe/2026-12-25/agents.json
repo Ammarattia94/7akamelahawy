@@ -1,0 +1,347 @@
+{
+  "performance-analyst": {
+    "status": "warning",
+    "checked": {
+      "source": "Hakam café Shorts only",
+      "baselines": [],
+      "missing": [
+        "retention",
+        "CTR",
+        "shares",
+        "TikTok",
+        "duration-matched cohorts"
+      ],
+      "direction": "Insufficient comparable data. Keep a balanced mix."
+    },
+    "corrected": []
+  },
+  "researcher": {
+    "status": "pass",
+    "checked": {
+      "sources": "SOURCES.md",
+      "questions": 21,
+      "reserve_round": 1
+    },
+    "corrected": []
+  },
+  "question-writer": {
+    "status": "warning",
+    "checked": {
+      "advice": [
+        1,
+        4,
+        6,
+        10,
+        11,
+        15,
+        20
+      ],
+      "packaging": "PASS. No failing slots or replacements required. Estimated distribution matches the target of 5 easy, 8 medium, 5 hard, 2 very hard and 1 impossible. UEFA confirms Neuer's clearance and Stanković's halfway-line volley. The title, «نوير برّه!» and «جول من النص» reveal no club answer. Preserve Shorts 1, 5, 10 and 16. The Egyptian round and menu comply. No repeated underlying question found against the supplied history. Archive coverage is limited to the supplied records because this was a read-only review. The performance figures were not independently verified."
+    },
+    "corrected": [
+      1,
+      6,
+      15,
+      18
+    ]
+  },
+  "memory-manager": {
+    "status": "pass",
+    "checked": {
+      "history": "dated releases, revised Shorts, queued drafts and posted cooldown",
+      "shorts": [
+        1,
+        5,
+        10,
+        16
+      ]
+    },
+    "corrected": []
+  },
+  "fact-checker": {
+    "status": "pass",
+    "checked": {
+      "evidence": [
+        {
+          "number": 1,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "UEFA records Atlético, Dortmund and Paris with three finals each through 2026. Manchester City reached two, in 2021 and 2023.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0252-0e98c715bb79-dea77f56e2bd-1000/",
+          "note": "Correct. Adding «بالظبط» would reinforce the exact count."
+        },
+        {
+          "number": 2,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Steaua won the 1986 shootout 2–0, PSV won 6–5 in 1988 and Red Star won 5–3 in 1991. Valencia lost 5–4 to Bayern in 2001.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0252-0e98c715bb79-dea77f56e2bd-1000/",
+          "note": "Unique exception. Clear distinction between winning and losing a shootout."
+        },
+        {
+          "number": 3,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "UEFA lists 1968, 1970 and 1992 as extra-time victories. Red Star and Marseille finished 0–0 in 1991 before Red Star won 5–3 on penalties.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0252-0e98c715bb79-dea77f56e2bd-1000/",
+          "note": "Correct. «اتحسمت» properly distinguishes extra-time winners from shootouts."
+        },
+        {
+          "number": 4,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "UEFA's cumulative European Cup final scoring table gives Eusébio, Gerd Müller and Sandro Mazzola three goals each, and Alfredo Di Stéfano seven.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0252-0e98c715bb79-dea77f56e2bd-1000/",
+          "note": "Correct. «ساندرو مازولا» would identify the intended player more precisely."
+        },
+        {
+          "number": 5,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Bale started at left-back, became a winger, won three Premier League monthly awards and returned from Madrid on loan in 2020/21. He scored nine league goals from outside the box in 2012/13.",
+          "url": "https://www.premierleague.com/en/news/3014385",
+          "note": "Good progression. The position change makes this accessible before the decisive loan clue."
+        },
+        {
+          "number": 6,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "Crouch represented seven Premier League clubs and scored 108 goals, including 53 headers. His 100th came for Stoke against Everton aged 36 years and two days.",
+          "url": "https://www.premierleague.com/en/news/1277864",
+          "note": "The Stoke milestone may identify him before the final clue. All three clues are accurate."
+        },
+        {
+          "number": 7,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Manchester United right-back Gary Neville played in the 1998/99 treble campaign. His Premier League record was 400 appearances, 35 assists, five goals and over 100 clean sheets.",
+          "url": "https://www.premierleague.com/en/events/hall-of-fame/inductees/gary-neville",
+          "note": "Strong progression from a shared statistic to a decisive position and appearance count."
+        },
+        {
+          "number": 8,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Le Tissier played 270 Premier League matches, converted 25 of 26 penalties and became the first midfielder to reach 100 goals. All 100 were for Southampton.",
+          "url": "https://www.premierleague.com/es/news/1653009",
+          "note": "Accurate within the Premier League round. The penalty statistic rewards specialist knowledge."
+        },
+        {
+          "number": 9,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "CAF's match report records Kudus scoring at 45+3 and 71 minutes, Marmoush at 69 and Mostafa Mohamed at 74. Egypt equalised twice in the 2–2 draw.",
+          "url": "https://www.cafonline.com/media/u31bvrz3/m15-egy-v-gha-post-match-report.pdf#page=2",
+          "note": "Correct. The 2023 edition designation is valid despite the January 2024 match date."
+        },
+        {
+          "number": 10,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "Abou Gabal saved Moukoudi's and Lea-Siliki's shootout attempts. Clinton Njie shot wide. Egypt's goalkeeper therefore made two saves.",
+          "url": "https://www.cafonline.com/caf-africa-cup-of-nations/news/egypt-beat-cameroon-on-penalties-to-reach-final/",
+          "note": "Correct false key. Use «أبو جبل صد ٣ ركلات ترجيح ضد الكاميرون بأمم ٢٠٢١» for precision."
+        },
+        {
+          "number": 11,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "In the 2025 CAF Champions League final second leg, Mayele scored with a low shot in the 23rd minute and Ahmed Samy headed the second in the 56th.",
+          "url": "https://www.cafonline.com/caf-champions-league/news/pyramids-beat-sundowns-to-win-first-ever-totalenergies-caf-champions-league-title/",
+          "note": "Correct false key. Prefer «بيراميدز سجّل هدفي إياب نهائي أبطال أفريقيا ٢٠٢٥ بالرأس»."
+        },
+        {
+          "number": 12,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "CAF confirms Mostafa Mohamed converted Egypt's equalising penalty against DR Congo and subsequently missed his shootout kick in the AFCON 2023 round of 16.",
+          "url": "https://www.cafonline.com/afcon2025/news/dr-congo-advances-to-the-quarter-finals-after-dramatic-penalty-shootout/",
+          "note": "Correct true key. The wording clearly separates a match penalty from a shootout kick."
+        },
+        {
+          "number": 13,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Liverpool were missing Salah and Firmino, overturned a 3–0 first-leg defeat with a 4–0 semifinal victory over Barcelona, and reached the 2019 final. Origi and Wijnaldum scored twice each.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/026f-13d651b2ebbc-1bb832e7401c-1000--the-best-comebacks-in-uefa-champions-league-history/",
+          "note": "Valid easy question. The opening clue is shared and the final pairing is decisive."
+        },
+        {
+          "number": 14,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Tottenham lost 1–0 at home to Ajax and trailed 2–0 at halftime in Amsterdam. Lucas Moura completed his hat-trick in added time to secure their first European Cup final.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0251-0e9ce1f530f2-d243cb498094-1000/",
+          "note": "Clear progression and correct distinction between the second-leg and aggregate deficits."
+        },
+        {
+          "number": 15,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "Fulham lost the first leg 3–1 and conceded to Trezeguet after two minutes of the return. Gera scored twice, Dempsey chipped the winner and Juventus finished with nine in the 4–1 defeat.",
+          "url": "https://www.uefa.com/uefaeuropaleague/news/01e3-0e741995f84f-81da59285bfd-1000--juve-floored-by-fulham-comeback/",
+          "note": "Accurate. Add «في الإياب» to the second clue to anchor the early goal explicitly."
+        },
+        {
+          "number": 16,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Schalke twice recovered from behind at Inter in 2011. Neuer headed clear outside his area and Stanković volleyed over him from halfway. Edu scored twice in Schalke's 5–2 victory.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/01f0-0e77b5d96753-b9039bf5239d-1000--five-star-schalke-leave-inter-defence-in-tatters/",
+          "note": "The final clue uniquely identifies Schalke. The episode title previews the incident without naming the club."
+        },
+        {
+          "number": 17,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "UEFA's honours board dated 30 May 2026 lists AC Milan with seven European Cups and Bayern München with six.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0275-1541637ad1db-88aeeefefefd-1000--all-time-european-cup-honours-board/",
+          "note": "Correct cumulative comparison with an explicit cutoff."
+        },
+        {
+          "number": 18,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA's complete Women's World Cup results through 2023 list US victories in 1991, 1999, 2015 and 2019, and German victories in 2003 and 2007.",
+          "url": "https://www.uefa.com/news/027a-166817b8be17-9e0082e122cd-1000--women-s-world-cup-draw-made/",
+          "note": "Correct. Verified through UEFA's readable official results because the supplied FIFA page returned no readable text."
+        },
+        {
+          "number": 19,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "UEFA lists Italy beating Ukraine in 2003 and Russia in 2014. Russia's sole championship through 2022 was the 1999 shootout victory against Spain.",
+          "url": "https://www.uefa.com/futsaleuro/news/029e-1f0306490e6a-f0ee1a82c598-1000--who-has-won-the-futsal-euro-champions-teams-players-scor/",
+          "note": "Correct. A genuinely difficult comparison with simple wording."
+        },
+        {
+          "number": 20,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "UEFA's 2026 Under-17 roll of honour lists the Netherlands winning in 2011, 2012, 2018 and 2019, and Spain in 2007, 2008 and 2017.",
+          "url": "https://www.uefa.com/under17/news/02a6-20d052685fbb-1be3c98b4d38-1000--italy-win-2026-under-17-euro-roll-of-honour/",
+          "note": "Correct for the Under-17 era. Adding «من ٢٠٠٢» would pre-empt confusion with the predecessor Under-16 competition."
+        },
+        {
+          "number": 21,
+          "difficulty": "impossible",
+          "issue": "ok",
+          "evidence": "UEFA identifies Shaun Maloney as the corner taker and Ben Watson as the near-post scorer in Wigan's 1–0 FA Cup final victory over Manchester City in 2013. The FA confirms Watson beat Joe Hart.",
+          "url": "https://www.uefa.com/news-media/news/0209-0e84b162bff7-7b4bf51a1d9b-1000--watson-steers-wigan-to-maiden-fa-cup-triumph/",
+          "note": "Excellent rare bonus. The fixture and scorer establish the event without disclosing the corner taker."
+        },
+        {
+          "number": 22,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "UEFA lists six German European Cup finalists, including Leverkusen, Mönchengladbach and Frankfurt with one final each. Werder Bremen is absent from the complete list.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0252-0e98c715bb79-dea77f56e2bd-1000/",
+          "note": "Verified unused reserve. No matching underlying question in the supplied history or main batch."
+        }
+      ],
+      "reserve": "ok"
+    },
+    "corrected": []
+  },
+  "difficulty-inspector": {
+    "status": "pass",
+    "checked": {
+      "estimates": {
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 2,
+        "easy": 5,
+        "impossible": 1
+      },
+      "target": {
+        "easy": 5,
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      }
+    },
+    "corrected": []
+  },
+  "creative-director": {
+    "status": "pass",
+    "checked": {
+      "lines": [
+        "نوير برّه!",
+        "جول من النص"
+      ],
+      "icon": 0,
+      "shorts": [
+        1,
+        5,
+        10,
+        16
+      ],
+      "template": "brass-cafe-v1"
+    },
+    "corrected": []
+  },
+  "rendering-engineer": {
+    "status": "pass",
+    "checked": {
+      "exports": [
+        "Full.mp4",
+        "Short-1.mp4",
+        "Short-2.mp4",
+        "Short-3.mp4",
+        "Short-4.mp4"
+      ]
+    },
+    "corrected": []
+  },
+  "visual-audio-inspector": {
+    "status": "pass",
+    "checked": "Cover sizes, centered social crops, intro frame comparison, 21 timer lengths",
+    "corrected": []
+  },
+  "playback-inspector": {
+    "status": "pass",
+    "checked": {
+      "full_decode": {
+        "Full.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-1.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-2.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-3.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-4.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        }
+      },
+      "timers": 21,
+      "checks": "Audio peak, black frames, orientation, duration, 4 sampled social frames. No full visual review."
+    },
+    "corrected": []
+  },
+  "22-publishing-manager": {
+    "status": "pass",
+    "checked": {
+      "scope": "Staging only. Live IDs tracked separately.",
+      "slots": {
+        "13:00": "Full",
+        "15:00": "Short-1",
+        "17:00": "Short-2",
+        "19:00": "Short-3",
+        "22:00": "Short-4"
+      },
+      "release": "4ec914b631d159dd8b86f2acbbdfaa2f394fa14438f389bfdc3c07e4865889ce"
+    },
+    "corrected": []
+  }
+}
