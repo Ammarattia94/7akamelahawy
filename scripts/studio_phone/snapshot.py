@@ -2,6 +2,7 @@ from base64 import b64encode, b64decode
 import json, re, secrets
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from channel_metrics import YOUTUBE, INSTAGRAM, TIKTOK, now, radar_summary
+from daily_activity import history, daily_rows
 
 NAMES = {}
 ROSTER = {'yt':YOUTUBE, 'ig':INSTAGRAM, 'tt':TIKTOK}
@@ -32,10 +33,12 @@ def mobile_snapshot(data, previous=None):
             if identity and identity!=expected:
                 raise ValueError('Unexpected account')
             profile = dict(key=name, name=NAMES[name], **summary[platform][name])
+            backup = next((p for p in (previous or {}).get(platform,[]) if p['key']==name),None)
+            if platform=='yt' and backup and backup.get('id') != expected:
+                backup = None
             if platform!='yt':
                 profile['handle'] = expected
             if not identity or not profile.get('updated'):
-                backup = next((p for p in (previous or {}).get(platform,[]) if p['key']==name),None)
                 if backup:
                     profile = dict(backup,saved=True)
                 elif identity is None or identity=='':
@@ -45,6 +48,10 @@ def mobile_snapshot(data, previous=None):
                 # A project key can identify different brands on YouTube and Instagram.
                 if name=='mmi' and identity==expected and account.get('name'):
                     profile['name']=account['name']
+                elif name=='mmi' and not backup:
+                    profile['name']='Little Mics, Big History'
+                activity = history(expected, account, (backup or {}).get('activity'), account.get('activity'))
+                profile.update(activity=activity, daily=daily_rows(activity))
             else:
                 profile.setdefault('handle',expected)
             if identity and account.get('updated') and platform in ('yt','tt'):
