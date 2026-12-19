@@ -385,6 +385,8 @@
     "at": "2026-12-20T17:00:00+02:00",
     "uploaded": "2026-12-19T16:36:16.202974+00:00",
     "sha256": "ca1ecb5ea875e671b96bc5d12f9dde4b7011c590874bdbe568d73fe04074df04",
-    "video": "Mj-3MpHZorg"
+    "video": "Mj-3MpHZorg",
+    "verified": true,
+    "cover": true
   }
 }
