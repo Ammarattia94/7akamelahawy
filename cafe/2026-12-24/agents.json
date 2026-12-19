@@ -269,7 +269,7 @@
         "جول المعار",
         "مين النادي؟"
       ],
-      "icon": 1,
+      "icon": "dec24",
       "shorts": [
         1,
         5,
@@ -295,7 +295,7 @@
   },
   "visual-audio-inspector": {
     "status": "pass",
-    "checked": "Cover sizes, centered social crops, intro frame comparison, 21 timer lengths",
+    "checked": "Separate daily illustration, inspected at phone size, matching master, timed covers and crop checks.",
     "corrected": []
   },
   "playback-inspector": {
@@ -339,7 +339,7 @@
         "19:00": "Short-3",
         "22:00": "Short-4"
       },
-      "release": "03b5a022cdd03b168a0751961ebf0f6cdc8a518174a66380f6bc876f06495b7a"
+      "release": "b630463e0323481329342b6a532dc8a9899d26cec6561d74c282910d26899493"
     },
     "corrected": []
   }

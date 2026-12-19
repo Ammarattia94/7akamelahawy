@@ -270,7 +270,7 @@
         "نوير برّه!",
         "جول من النص"
       ],
-      "icon": 0,
+      "icon": "dec25",
       "shorts": [
         1,
         5,
@@ -296,7 +296,7 @@
   },
   "visual-audio-inspector": {
     "status": "pass",
-    "checked": "Cover sizes, centered social crops, intro frame comparison, 21 timer lengths",
+    "checked": "Separate daily illustration, inspected at phone size, matching master, timed covers and crop checks.",
     "corrected": []
   },
   "playback-inspector": {
@@ -340,7 +340,7 @@
         "19:00": "Short-3",
         "22:00": "Short-4"
       },
-      "release": "4ec914b631d159dd8b86f2acbbdfaa2f394fa14438f389bfdc3c07e4865889ce"
+      "release": "c7137125c38ea00ac05e82e3d3a99b9725c70a1b3f72a9d1d65eab2a255522d8"
     },
     "corrected": []
   }

@@ -45,6 +45,15 @@ def stage(m, site, root=ROOT):
 
 
 def publish_full(m, site, state):
+    from .advance_gate import lookup, receipt
+    booked = lookup(m)
+    if booked:
+        link = "https://www.youtube.com/watch?v=" + booked["video"]
+        state["posts"].append({**st.post_entry(m), **receipt(booked), "at": datetime.now(timezone.utc).isoformat(),
+                               "platform": "youtube", "permalink": link, "media_id": ""})
+        st.save(state)
+        print(link)
+        return 0
     from .publish.youtube import YouTube
     yt = YouTube(os.environ["YT_CLIENT_ID"], os.environ["YT_CLIENT_SECRET"], os.environ["YT_REFRESH_TOKEN"])
     # Reserve before the network call. A lost response must never cause a second upload.

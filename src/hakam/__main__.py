@@ -352,6 +352,12 @@ def youtube_upload(m: dict, video: Path, level: str, state: dict, post: dict | N
         return "⚠️ YouTube: the video file was missing, not uploaded"
     cfg = load_config()
     yc = cfg.get("youtube") or {}
+    from .advance_gate import lookup, receipt
+    scheduled = lookup(m)
+    if scheduled:
+        (post or state["posts"][-1]).update(receipt(scheduled))
+        st.save(state)
+        return "▶️ YouTube booking: https://youtu.be/" + scheduled["video"]
     if m.get("recovery_at"):
         # These releases use separate, advance YouTube bookings. Never upload twice,
         # including when the booking exists on YouTube but its receipt was lost.

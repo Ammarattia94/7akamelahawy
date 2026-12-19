@@ -267,7 +267,7 @@
         "الحارس اتطرد",
         "مين لبس ده؟"
       ],
-      "icon": 0,
+      "icon": "dec23",
       "shorts": [
         5,
         1,
@@ -293,7 +293,7 @@
   },
   "visual-audio-inspector": {
     "status": "pass",
-    "checked": "Cover sizes, centered social crops, intro frame comparison, 21 timer lengths",
+    "checked": "Separate daily illustration, inspected at phone size, matching master, timed covers and crop checks.",
     "corrected": []
   },
   "playback-inspector": {
@@ -337,7 +337,7 @@
         "19:00": "Short-3",
         "22:00": "Short-4"
       },
-      "release": "e8a46cae34895ef00f087ea74c55e9823949c81386fba3a8230c01f7319a94ea"
+      "release": "3959e8d7616db932fa5fffb6ac8047673df269394062b4301d07b2e4cbc94e02"
     },
     "corrected": []
   }
