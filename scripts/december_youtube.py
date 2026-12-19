@@ -55,13 +55,25 @@ def booking_rows(n,history):
         title=normalize(head+('' if long else ' #shorts'))[:100]
         desc=normalize(m['caption']+('' if long else '\n\n#shorts #كورة #حكم_القهاوي'))[:4900]
         yield at,m,title,desc,long
+RESET=datetime(2026,12,20,8,0,tzinfo=timezone.utc)
+def quota_refusal(key,item,at,sig):
+    # Action 50511798204 got 429 on the session-opening POST. No session or PUT.
+    return (key=='tm35664' and at.isoformat()=='2026-12-21T12:00:00+02:00'
+            and sig=='03ecc56b85a58b3ae8139b744923adedbe927dff85c3021e66ecca9c9c7bc65b'
+            and item==dict(batch='dec-2026',at=at.isoformat(),sha256=sig,
+                          uploaded='2026-12-19T16:36:50.686300+00:00'))
 def main():
-    low=int(os.environ['FIRST_DAY']);high=int(os.environ['LAST_DAY'])
+    wake=os.environ.get('GITHUB_EVENT_NAME')=='schedule'
+    now=datetime.now(timezone.utc)
+    if wake and (now<RESET or now.astimezone(TZ).date()!=RESET.astimezone(TZ).date()):return
+    low,high=(21,31) if wake else (int(os.environ['FIRST_DAY']),int(os.environ['LAST_DAY']))
     if not 20<=low<=high<=31:raise ValueError('Scope')
-    mode=os.environ.get('MODE','verify')
+    mode='all' if wake else os.environ.get('MODE','verify')
     if mode not in ('verify','full','all'):raise ValueError('Mode')
+    if mode!='verify' and now<RESET:raise ValueError('Daily upload quota is exhausted')
     history=state.load()
-    rows=[row for n in range(low,high+1) for row in booking_rows(n,history)]
+    days=[21,22,28,29,30,31] if wake else list(range(low,high+1))
+    rows=[row for n in days for row in booking_rows(n,history)]
     for values in ([r[1]['id'] for r in rows],[r[1]['video_hash'] for r in rows],[r[2] for r in rows],[career_slot.digest(STAGED/r[1]['cover']) for r in rows]):
         if len(values)!=len(set(values)):raise ValueError('Repeated ID, video, title or cover')
     yt=YouTube(os.environ['YT_CLIENT_ID'],os.environ['YT_CLIENT_SECRET'],os.environ['YT_REFRESH_TOKEN'])
@@ -84,16 +96,22 @@ def main():
         if not lst.get('nextPageToken'):break
         more={'pageToken':lst['nextPageToken']}
     cache,_=ledger()
+    if mode=='verify' and now<RESET:
+        for h in (19,22):
+            slot=datetime(2026,12,19,h,tzinfo=TZ)
+            count=sum(bool(v['status'].get('publishAt')) and datetime.fromisoformat(v['status']['publishAt'])==slot for v in prior.values())
+            print('Dec 19',h,'scheduled count',count,flush=True)
     print('Authenticated channel',CHANNEL,'matching candidates',len(rows),flush=True)
     def check(vid,at,title):
         v,=query('videos',part='snippet,status',id=vid)['items']
         verify(v,at,title)
         return v
-    for at,m,title,desc,long in sorted(rows,key=lambda r:(not r[4],r[0])):
+    for at,m,title,desc,long in sorted(rows,key=lambda r:r[0]):
         key=m['id'];sig=m['video_hash'];item=cache.get(key)
         if at<=datetime.now(timezone.utc):raise ValueError('Elapsed slot')
         if mode=='full' and not long:continue
-        if item:
+        refused=quota_refusal(key,item,at,sig)
+        if item and not refused:
             if item.get('sha256')!=sig or item.get('at')!=at.isoformat() or not item.get('video'):
                 raise ValueError('Hold existing reservation '+key)
             check(item['video'],at,title)
@@ -101,13 +119,14 @@ def main():
             if item.get('verified') and (item.get('cover') or not long):continue
             vid=item['video'];current=item
         else:
-            if any(x.get('sha256')==sig or x.get('at')==at.isoformat() for x in cache.values()):raise ValueError('Already reserved '+key)
+            if any(x.get('sha256')==sig or x.get('at')==at.isoformat() for k,x in cache.items() if k!=key):raise ValueError('Already reserved '+key)
             if any(v['snippet']['title']==title or (v['status'].get('publishAt') and datetime.fromisoformat(v['status']['publishAt'])==at) for v in prior.values()):raise ValueError('Occupied YouTube slot or duplicate title '+key)
             print('Available',key,at.isoformat(),flush=True)
             if mode=='verify':continue
             account()
             reserved=dict(batch='dec-2026',at=at.isoformat(),uploaded=datetime.now(timezone.utc).isoformat(),sha256=sig)
-            record(key,reserved,None)
+            if refused:reserved.update(previous_http_429=item['uploaded'])
+            record(key,reserved,item if refused else None)
             vid=yt.upload_short(STAGED/m['video'],title,desc,['كورة','كرة القدم','football quiz']+([] if long else ['shorts']),publish_at=at)
             print('YouTube returned',key,vid,flush=True)
             current=dict(reserved,video=vid)
