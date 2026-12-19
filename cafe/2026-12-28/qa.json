@@ -1,0 +1,22 @@
+{
+  "Full.mp4": {
+    "peak_db": -0.9,
+    "decode": "pass"
+  },
+  "Short-1.mp4": {
+    "peak_db": -0.9,
+    "decode": "pass"
+  },
+  "Short-2.mp4": {
+    "peak_db": -0.9,
+    "decode": "pass"
+  },
+  "Short-3.mp4": {
+    "peak_db": -0.9,
+    "decode": "pass"
+  },
+  "Short-4.mp4": {
+    "peak_db": -0.9,
+    "decode": "pass"
+  }
+}

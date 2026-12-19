@@ -1,0 +1,341 @@
+{
+  "performance-analyst": {
+    "status": "warning",
+    "checked": {
+      "source": "Hakam café Shorts only",
+      "baselines": [],
+      "missing": [
+        "retention",
+        "CTR",
+        "shares",
+        "TikTok",
+        "duration-matched cohorts"
+      ],
+      "direction": "Insufficient comparable data. Keep a balanced mix."
+    },
+    "corrected": []
+  },
+  "researcher": {
+    "status": "pass",
+    "checked": {
+      "sources": "SOURCES.md",
+      "questions": 21,
+      "reserve_round": 1
+    },
+    "corrected": []
+  },
+  "question-writer": {
+    "status": "warning",
+    "checked": {
+      "advice": [
+        1,
+        2,
+        4,
+        14
+      ],
+      "packaging": "Keep the episode and Shorts 1, 5, 9 and 16. No failing slots or consumed reserve. Estimated difficulty is 5 easy, 8 medium, 5 hard, 2 very hard and 1 impossible. The title accurately describes Kaiserslautern's comeback without naming the club. The headline and subhead correctly describe six unanswered goals and complement the title. The Egyptian round covers four domestic league facts, including clubs beyond the Cairo derby. Editorial suggestions affect Q1, Q2, Q4 and Q14 only. Duplicate coverage includes the supplied history and saved Dashboard index. The write-capable index refresh was skipped to preserve read-only operation. No files were edited."
+    },
+    "corrected": [
+      19
+    ]
+  },
+  "memory-manager": {
+    "status": "pass",
+    "checked": {
+      "history": "dated releases, revised Shorts, queued drafts and posted cooldown",
+      "shorts": [
+        1,
+        5,
+        9,
+        16
+      ]
+    },
+    "corrected": []
+  },
+  "fact-checker": {
+    "status": "pass",
+    "checked": {
+      "evidence": [
+        {
+          "number": 1,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "UEFA lists Neymar for Barcelona and Paris, Mbappé for Paris and Madrid, and Filippo Inzaghi for Juventus and Milan. Benzema scored all four hat-tricks for Madrid.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0257-0e99f0d0d91b-eb0f4ba7a8f7-1000--champions-league-hat-tricks-who-has-scored-the-most-when-was-th/",
+          "note": "Use فيليبو إنزاجي to distinguish him from Simone, who also scored a Champions League hat-trick."
+        },
+        {
+          "number": 2,
+          "difficulty": "easy",
+          "issue": "advice",
+          "evidence": "Ajax, Bayern and Liverpool won all six group matches in 2021/22. Manchester City achieved six wins in 2023/24.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0253-0d7f933ba08d-eedf53763db3-1000--champions-league-group-stage-perfection-bayern-liverpool-and-aj/",
+          "note": "Use مجموعات ٢٠٢١–٢٢ for precise season identification."
+        },
+        {
+          "number": 3,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Juventus beat Olympiacos, Arsenal beat Slavia Praha and Valencia beat Genk 7–0 at home. Marseille won 7–0 away at Žilina in Slovakia in November 2010.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0240-0e935cdfe0e3-72b3c5cde380-1000--biggest-champions-league-wins-lens-1-9-como-liverpool-8-0-be/",
+          "note": "The home-versus-away distinction produces one correct answer."
+        },
+        {
+          "number": 4,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "UEFA's all-time European Cup finals appearances table gives Gento eight, Maldini eight, Di Stéfano seven and Kroos six.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0252-0e98c715bb79-dea77f56e2bd-1000--final-records-and-statistics/",
+          "note": "Clarify the historical scope with ٣ لعبوا ٧ نهائيات أوروبية على الأقل، مين الغريب؟ under the existing competition header."
+        },
+        {
+          "number": 5,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Fàbregas recorded 350 appearances, 50 goals and 111 assists. He supplied four against Blackburn in October 2009, 17 for Arsenal in 2007/08 and 18 for Chelsea in 2014/15.",
+          "url": "https://www.premierleague.com/en/events/hall-of-fame/nominees/cesc-fabregas",
+          "note": "The first clue is shared and the final two-club combination is decisive. Keep this Short."
+        },
+        {
+          "number": 6,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Fowler earned two monthly awards and scored 163 Premier League goals, including 128 for Liverpool and 28 in 1995/96.",
+          "url": "https://www.premierleague.com/en/events/hall-of-fame/nominees/robbie-fowler",
+          "note": "The Liverpool season provides a clear final identification."
+        },
+        {
+          "number": 7,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Baines made 420 Premier League appearances and scored 32 goals as a left-back. He joined Everton from Wigan in August 2007, played 348 league games there and retired in July 2020.",
+          "url": "https://www.premierleague.com/en/news/1743942",
+          "note": "Good progression from longevity to position and transfer history."
+        },
+        {
+          "number": 8,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Campbell won two Premier League titles, scored 20 goals and made 503 appearances. The centre-back went 56 consecutive appearances unbeaten between November 2002 and October 2004.",
+          "url": "https://www.premierleague.com/en/events/hall-of-fame/nominees/sol-campbell",
+          "note": "The individual unbeaten sequence correctly distinguishes him from Arsenal's team record."
+        },
+        {
+          "number": 9,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "CAF confirms Afsha scored the 95th-minute winner against Smouha in a 1–0 victory that secured Al Ahly's 44th Egyptian league championship in 2023/24.",
+          "url": "https://www.cafonline.com/news/al-ahly-win-their-44th-egypt-league-title/",
+          "note": "True. Familiar, memorable and suitable for the Egyptian football Short."
+        },
+        {
+          "number": 10,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "CAF's 6 May 2024 review records Smouha beating Zamalek 1–0 on Sunday, 5 May.",
+          "url": "https://www.cafonline.com/news/africa-s-domestic-league-weekend-action-review/",
+          "note": "False. Both the stated two goals and a two-goal margin are excluded by the result."
+        },
+        {
+          "number": 11,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "CAF reports that Al Ahly won their 13th league match 3–0 against El Gouna on the Saturday preceding Monday, 6 May 2024, establishing 4 May.",
+          "url": "https://www.cafonline.com/news/africa-s-domestic-league-weekend-action-review/",
+          "note": "False. The clean sheet and match number are supported."
+        },
+        {
+          "number": 12,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "CAF's report dated 6 May 2024 places Pyramids first, Al Masry second and ZED third in the Egyptian league standings.",
+          "url": "https://www.cafonline.com/news/africa-s-domestic-league-weekend-action-review/",
+          "note": "True. The date makes this temporary league position sufficiently precise."
+        },
+        {
+          "number": 13,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Bremen immediately returned after relegations in 1980 and 2021. Thomas Schaaf took over late in 1998/99, secured survival and won the German Cup against Bayern.",
+          "url": "https://www.bundesliga.com/en/bundesliga/news/all-clubs-that-have-played-in-germany-s-top-flight-bayern-munich-dortmund-24106",
+          "note": "The managerial appointment and cup opponent complete a unique combination."
+        },
+        {
+          "number": 14,
+          "difficulty": "very_hard",
+          "issue": "advice",
+          "evidence": "Cologne reached the 1985/86 UEFA Cup final. Dieter Müller scored six against Bremen in a 7–2 win in 1977/78. The rearranged Wednesday fixture had no television cameras.",
+          "url": "https://www.bundesliga.com/en/bundesliga/news/all-clubs-that-have-played-in-germany-s-top-flight-bayern-munich-dortmund-24106",
+          "note": "The six-goal feat is already unique in Bundesliga history. Use يوم الأربعاء ومفيش كاميرات تلفزيون صوّرته for a more precise reveal."
+        },
+        {
+          "number": 15,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Stuttgart spent two years in the second division before winning the Bundesliga in 1983/84. Klinsmann was top scorer in 1987/88. Khedira, Kimmich and Werner came through the academy. Hildebrand went 884 minutes without conceding in 2003.",
+          "url": "https://www.bundesliga.com/en/bundesliga/news/all-clubs-that-have-played-in-germany-s-top-flight-bayern-munich-dortmund-24106",
+          "note": "The academy trio is decisive and the goalkeeper statistic adds a separate payoff."
+        },
+        {
+          "number": 16,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "Kaiserslautern won the German Cup a week after relegation in 1996. They overturned a 3–1 defeat at Madrid with a 5–0 win in 1981/82 and beat Bayern 7–4 after trailing 4–1 after 57 minutes in October 1973.",
+          "url": "https://www.bundesliga.com/en/bundesliga/news/all-clubs-that-have-played-in-germany-s-top-flight-bayern-munich-dortmund-24106",
+          "note": "All three events belong to Kaiserslautern. The comeback supports both the selected Short and episode title."
+        },
+        {
+          "number": 17,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "UEFA's 2025/26 review explicitly credits Barcelona with three Youth League titles and Real Madrid with two following Madrid's 2026 victory.",
+          "url": "https://www.uefa.com/uefayouthleague/history/2026/",
+          "note": "Barcelona is correct. The earlier Chelsea–Porto comparison tested a different pairing."
+        },
+        {
+          "number": 18,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Spain won the 2000 and 2004 Futsal World Cups. Argentina won in 2016 and lost the 2024 final 2–1 to Brazil.",
+          "url": "https://www.uefa.com/futsalworldcup/news/028e-1b2711b56f2a-d5140b97e7e3-1000--futsal-world-cup-fixtures/",
+          "note": "Spain leads two titles to one through 2024."
+        },
+        {
+          "number": 19,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "FIFA's May 2025 pre-tournament draw announcement confirms Argentina held six men's U-20 World Cup titles and Brazil five following the 2023 edition.",
+          "url": "https://inside.fifa.com/organisation/news/world-football-turns-attention-draw-u-20-world-cup-chile-2025",
+          "note": "Argentina is correct. An alternative readable FIFA record confirms the supplied figures."
+        },
+        {
+          "number": 20,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "UEFA's 2024 Women's Under-19 EURO tournament summary lists Spain with six titles and France with five.",
+          "url": "https://www.uefa.com/womensunder19/news/028f-1b784c9e3f73-dbc1f4a7d3b2-1000--spain-win-2024-women-s-u19-euro-at-a-glance/",
+          "note": "Correct competition, age group and historical cutoff."
+        },
+        {
+          "number": 21,
+          "difficulty": "impossible",
+          "issue": "ok",
+          "evidence": "The FA records Hull leading 2–0 inside eight minutes and Kieran Gibbs clearing Alex Bruce's looping header off the line before 15 minutes. Arsenal eventually won 3–2 after extra time.",
+          "url": "https://www.thefa.com/news/2014/may/17/arsenal-v-hull-city-fa-cup-final-2014-match-report",
+          "note": "Excellent rare bonus. The two contextual hints distinguish the clearance from Bruce's earlier header that led to Hull's second goal."
+        },
+        {
+          "number": 22,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "UEFA lists Mbappé at seven minutes, Bafétimbi Gomis at eight and Mike Newell at nine. Sterling needed eleven against Atalanta on 22 October 2019.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0257-0e99f0d0d91b-eb0f4ba7a8f7-1000--champions-league-hat-tricks-who-has-scored-the-most-when-was-th/",
+          "note": "Verified unused reserve. The speed comparison differs from Q1's multiple-club comparison and the previous Salah question."
+        }
+      ],
+      "reserve": "ok"
+    },
+    "corrected": []
+  },
+  "difficulty-inspector": {
+    "status": "pass",
+    "checked": {
+      "estimates": {
+        "medium": 8,
+        "easy": 5,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      },
+      "target": {
+        "easy": 5,
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      }
+    },
+    "corrected": []
+  },
+  "creative-director": {
+    "status": "pass",
+    "checked": {
+      "lines": [
+        "٦ أجوان",
+        "قلبوا الماتش!"
+      ],
+      "icon": "dec28",
+      "shorts": [
+        1,
+        5,
+        9,
+        16
+      ],
+      "template": "brass-cafe-v1"
+    },
+    "corrected": []
+  },
+  "rendering-engineer": {
+    "status": "pass",
+    "checked": {
+      "exports": [
+        "Full.mp4",
+        "Short-1.mp4",
+        "Short-2.mp4",
+        "Short-3.mp4",
+        "Short-4.mp4"
+      ]
+    },
+    "corrected": []
+  },
+  "visual-audio-inspector": {
+    "status": "pass",
+    "checked": "Separate daily illustration, inspected at phone size, matching master, timed covers and crop checks.",
+    "corrected": []
+  },
+  "playback-inspector": {
+    "status": "pass",
+    "checked": {
+      "full_decode": {
+        "Full.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-1.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-2.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-3.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-4.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        }
+      },
+      "timers": 21,
+      "checks": "Audio peak, black frames, orientation, duration, 4 sampled social frames. No full visual review."
+    },
+    "corrected": []
+  },
+  "22-publishing-manager": {
+    "status": "pass",
+    "checked": {
+      "scope": "Staging only. Live IDs tracked separately.",
+      "slots": {
+        "13:00": "Full",
+        "15:00": "Short-1",
+        "17:00": "Short-2",
+        "19:00": "Short-3",
+        "22:00": "Short-4"
+      },
+      "release": "802929a153c47efdd0d76afec97db36067f9e7570ee2db65d8c277184c952988"
+    },
+    "corrected": []
+  }
+}
