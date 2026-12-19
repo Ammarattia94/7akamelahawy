@@ -1,0 +1,346 @@
+{
+  "performance-analyst": {
+    "status": "warning",
+    "checked": {
+      "source": "Hakam café Shorts only",
+      "baselines": [],
+      "missing": [
+        "retention",
+        "CTR",
+        "shares",
+        "TikTok",
+        "duration-matched cohorts"
+      ],
+      "direction": "Insufficient comparable data. Keep a balanced mix."
+    },
+    "corrected": []
+  },
+  "researcher": {
+    "status": "pass",
+    "checked": {
+      "sources": "SOURCES.md",
+      "questions": 21,
+      "reserve_round": 3
+    },
+    "corrected": []
+  },
+  "question-writer": {
+    "status": "warning",
+    "checked": {
+      "advice": [
+        3,
+        5,
+        9,
+        13,
+        14,
+        16
+      ],
+      "packaging": "PASS. The title accurately describes Solskjaer's 71st-minute introduction and four goals. The headline and subhead complement it without revealing his name. The title makes Q5 easier, which is acceptable. Preserve Shorts 4, 5, 9 and 13. No blocking defects or repeated underlying facts found in the supplied history. No replacements required. Estimated main-batch distribution is 5 easy, 9 medium, 4 hard, 2 very hard and 1 impossible. The archive was read without refreshing its index to honor the read-only instruction. No files were changed."
+    },
+    "corrected": [
+      1,
+      2,
+      6,
+      11
+    ]
+  },
+  "memory-manager": {
+    "status": "pass",
+    "checked": {
+      "history": "dated releases, revised Shorts, queued drafts and posted cooldown",
+      "shorts": [
+        4,
+        5,
+        9,
+        13
+      ]
+    },
+    "corrected": []
+  },
+  "fact-checker": {
+    "status": "pass",
+    "checked": {
+      "evidence": [
+        {
+          "number": 1,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA lists Munich in 1993 and 1997, Vienna in 1995, Amsterdam in 1998 and Moscow in 2008. The [2008 final report](https://www.uefa.com/newsfiles/UCL/2008/301604_FR.pdf#page=1) confirms United against Chelsea.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/025a-0ea4b8fec98a-b6eb8a2ae892-1000--2020-champions-league-final-when-and-where/",
+          "note": "Moscow is uniquely excluded. Clear positive category."
+        },
+        {
+          "number": 2,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Klopp reached finals with Dortmund and Liverpool, Van Gaal with Ajax and Bayern, Luis Enrique with Barcelona and Paris. Hitzfeld reached them with Dortmund and Bayern, both German.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0252-0e98c715bb79-dea77f56e2bd-1000/",
+          "note": "All four coaching records support the distinction."
+        },
+        {
+          "number": 3,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "UEFA's all-time European Cup records list six victorious final appearances for Gento and five each for Maldini, Benzema and Cristiano Ronaldo.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0252-0e98c715bb79-dea77f56e2bd-1000/",
+          "note": "Clarify the historical scope and exact count with «٣ كسبوا ٥ نهائيات بالظبط، مين الغريب؟». Include the European Cup era."
+        },
+        {
+          "number": 4,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "Piqué missed the 2008 final, Varane missed 2016 and Xavi missed 2006. Each played three of four winning finals. Kovačić earned four medals but appeared only in Chelsea's 2021 final.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0252-0e98c715bb79-dea77f56e2bd-1000/",
+          "note": "Excellent distinction between medals and appearances. Keep Short 4."
+        },
+        {
+          "number": 5,
+          "difficulty": "easy",
+          "issue": "advice",
+          "evidence": "Solskjaer entered away at Nottingham Forest in minute 71, scored his first nine minutes later and completed four goals in United's 8–1 victory on 6 February 1999.",
+          "url": "https://www.premierleague.com/en/news/1047959/on-this-day-solskjaer-comes-on-to-score-four",
+          "note": "The opening clue is extremely broad. The title also supplies the second clue early, although it never names the answer."
+        },
+        {
+          "number": 6,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "The Premier League records nine seasons, two four-goal matches, 95 goals and 252 appearances for Nigerian striker Yakubu, including Everton and Blackburn.",
+          "url": "https://www.premierleague.com/ar/news/1662550",
+          "note": "Good progression from career length through scoring achievement to nationality and clubs."
+        },
+        {
+          "number": 7,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Arshavin converted all four Arsenal shots on target, scored his fourth after 90 minutes and saw Benayoun equalise 4–4. The [match retrospective](https://www.premierleague.com/en/news/3829332) confirms Anfield in April 2009.",
+          "url": "https://www.premierleague.com/en/news/4154505/ten-memorable-moments-from-arsenal-v-liverpool/",
+          "note": "The final clue uniquely identifies a memorable performance."
+        },
+        {
+          "number": 8,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "The Premier League describes Viduka's two chips, header and turning finish against Liverpool in 2000. His first two brought Leeds level and his final two within two minutes secured victory.",
+          "url": "https://www.premierleague.com/en/news/4622555/the-best-individual-performances-in-premier-league-history",
+          "note": "Accurate progression. The final clue rewards knowledge of older Premier League matches."
+        },
+        {
+          "number": 9,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "CAF confirms substitute Nkoulou headed Cameroon's equaliser and fellow substitute Aboubakar scored the 88th-minute winner against Egypt in the 2017 final.",
+          "url": "https://www.cafonline.com/caf-africa-cup-of-nations/news/aboubakar-delivers-cup-of-nations-for-cameroon",
+          "note": "True. Remove the unnecessary stretching character in «للكـاميرون». Keep Short 9."
+        },
+        {
+          "number": 10,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "CAF records Salah equalising after the restart against Morocco and substitute Trezeguet scoring the extra-time winner from Salah's cross in the 2021 AFCON quarter-final.",
+          "url": "https://www.cafonline.com/caf-africa-cup-of-nations/news/egypt-beat-morocco-to-move-to-the-semis/",
+          "note": "False is correct. The edition and scoring roles are clear."
+        },
+        {
+          "number": 11,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "CAF's media guide, page 33, records Salah's 25-yard free kick after 11 minutes as the only goal against Ghana, putting Egypt top of Group D in 2017.",
+          "url": "https://www.cafonline.com/media/05ebfeih/ultimate-media-guide-afcon25.pdf#page=33",
+          "note": "True. Familiar Egyptian football wording and a sufficient explanation."
+        },
+        {
+          "number": 12,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "CAF records Trezeguet equalising against Cape Verde, Mostafa Mohamed subsequently putting Egypt ahead and Bryan Teixeira restoring parity for Cape Verde.",
+          "url": "https://www.cafonline.com/caf-africa-cup-of-nations/news/cape-verde-egypt-through-to-next-round-after-drama-filled-encounter/",
+          "note": "False is correct. Distinct from the previous Mostafa Mohamed question about DR Congo."
+        },
+        {
+          "number": 13,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "Mainz appointed injured defender Klopp in 2001, earned their first Bundesliga promotion in 2004 and appointed Tuchel in 2009 after Andersen's dismissal.",
+          "url": "https://www.bundesliga.com/en/bundesliga/news/mainz-bundesliga-club-by-club-historical-guide-klopp-tuchel-24188",
+          "note": "The injured-defender clue may identify Klopp early. Both Dortmund and Mainz employed Klopp and Tuchel, but the promotion year resolves the answer."
+        },
+        {
+          "number": 14,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "Rangnick secured consecutive promotions to reach the Bundesliga in 2008 with Demba Ba and Obasi leading the attack. Hoffenheim appointed Nagelsmann at 28 in 2016.",
+          "url": "https://www.bundesliga.com/en/bundesliga/news/hoffenheim-club-by-club-historical-guide-nagelsmann-hopp-24189",
+          "note": "Accurate. Demba Ba may identify the club before the final clue for knowledgeable viewers."
+        },
+        {
+          "number": 15,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Union reached the German Cup final in 2000/01, lost to Schalke, entered the UEFA Cup while in Bundesliga 2 and reached round two. Urs Fischer led their 2019 Bundesliga promotion.",
+          "url": "https://www.bundesliga.com/en/bundesliga/news/union-berlin-club-by-club-historical-guide-24212",
+          "note": "Strong progression and a unique combination of achievements."
+        },
+        {
+          "number": 16,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "Finke coached Freiburg for 16 years through three promotions and three relegations. Streich led them back as second-tier champions ahead of Leipzig and reached their first German Cup final in 2022.",
+          "url": "https://www.bundesliga.com/en/bundesliga/news/freiburg-club-by-club-historical-guide-streich-finke-petersen-24172",
+          "note": "Replace the second hint with «طلعت بطل الدرجة التانية ولايبزيج جه وصيف». This avoids implying a deciding match against Leipzig."
+        },
+        {
+          "number": 17,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Barcelona's official 2025 Copa del Rey title summary explicitly ranks Athletic Club second with 24 trophies and Real Madrid third with 20.",
+          "url": "https://www.fcbarcelona.com/en/news/4254814/record-32nd-copa-del-rey-for-fc-barcelona/amp",
+          "note": "Athletic Bilbao is correct under the cited official counting convention."
+        },
+        {
+          "number": 18,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "UEFA lists Lyon with eight titles and Arsenal with two. Arsenal won in 2007 and defeated Barcelona 1–0 in the 2025 final.",
+          "url": "https://www.uefa.com/womenschampionsleague/news/025b-0ef163bc672f-4f70d38ff3af-1000--uefa-women-s-champions-league-records/",
+          "note": "Clear comparison including the predecessor competition. Keep the easy question."
+        },
+        {
+          "number": 19,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "UEFA's finals list confirms Palma won in 2023, 2024 and 2025. Sporting won in 2019 and 2021 before collecting its third title in 2026.",
+          "url": "https://www.uefa.com/uefafutsalchampionsleague/news/02a5-209804f66144-a0e2cfdc156d-1000--2025-26-futsal-champions-league-at-a-glance-sporting-end-p/",
+          "note": "Palma is correct. Retain the 2025 cutoff because the subsequent final changed the comparison."
+        },
+        {
+          "number": 20,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "UEFA lists Germany with nine Women's U17 European titles, including 2025/26, and France with one in 2022/23.",
+          "url": "https://www.uefa.com/womensunder17/news/0252-0cda34060312-883600b00c36-1000--women-s-u17-facts-and-figures/",
+          "note": "Correct age group, competition and cutoff. The earlier Spain–Poland comparison tested different teams."
+        },
+        {
+          "number": 21,
+          "difficulty": "impossible",
+          "issue": "ok",
+          "evidence": "UEFA records Kuntz scoring in minute 16 against England in the EURO 1996 semi-final. Andreas Möller played left to Thomas Helmer, whose low delivery reached Kuntz past Seaman.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0253-0d7bd19d9445-0d79795f8ddb-1000--germany-condemn-england-to-sudden-death-again/",
+          "note": "Excellent rare bonus. The wording distinguishes Helmer's final pass from Möller's preceding ball."
+        },
+        {
+          "number": 22,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "CAF confirms Egypt's substitute goalkeeper saved Eric Bailly's penalty in the 5–4 shootout victory over Côte d’Ivoire that secured a quarter-final place at AFCON 2021.",
+          "url": "https://www.cafonline.com/afcon2025/news/pharaohs-fly-to-the-quarterfinals-after-shootouts-victory-over-cote-d-ivoire/",
+          "note": "True. Unused reserve. The 2026-12-25 Q10 save question concerned Cameroon in the semi-final, a different event."
+        }
+      ],
+      "reserve": "ok"
+    },
+    "corrected": []
+  },
+  "difficulty-inspector": {
+    "status": "warning",
+    "checked": {
+      "estimates": {
+        "medium": 9,
+        "very_hard": 2,
+        "easy": 5,
+        "hard": 4,
+        "impossible": 1
+      },
+      "target": {
+        "easy": 5,
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      }
+    },
+    "corrected": []
+  },
+  "creative-director": {
+    "status": "pass",
+    "checked": {
+      "lines": [
+        "بديل برباعية",
+        "فاكر اسمه؟"
+      ],
+      "icon": "dec29",
+      "shorts": [
+        4,
+        5,
+        9,
+        13
+      ],
+      "template": "brass-cafe-v1"
+    },
+    "corrected": []
+  },
+  "rendering-engineer": {
+    "status": "pass",
+    "checked": {
+      "exports": [
+        "Full.mp4",
+        "Short-1.mp4",
+        "Short-2.mp4",
+        "Short-3.mp4",
+        "Short-4.mp4"
+      ]
+    },
+    "corrected": []
+  },
+  "visual-audio-inspector": {
+    "status": "pass",
+    "checked": "Separate daily illustration, inspected at phone size, matching master, timed covers and crop checks.",
+    "corrected": []
+  },
+  "playback-inspector": {
+    "status": "pass",
+    "checked": {
+      "full_decode": {
+        "Full.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-1.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-2.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-3.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-4.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        }
+      },
+      "timers": 21,
+      "checks": "Audio peak, black frames, orientation, duration, 4 sampled social frames. No full visual review."
+    },
+    "corrected": []
+  },
+  "22-publishing-manager": {
+    "status": "pass",
+    "checked": {
+      "scope": "Staging only. Live IDs tracked separately.",
+      "slots": {
+        "13:00": "Full",
+        "15:00": "Short-1",
+        "17:00": "Short-2",
+        "19:00": "Short-3",
+        "22:00": "Short-4"
+      },
+      "release": "e6325c68c81ca58768a5aba2309057e7ed739cad30add0b8ef4c3f8a5c75529d"
+    },
+    "corrected": []
+  }
+}
