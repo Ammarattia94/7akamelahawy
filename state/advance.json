@@ -70,6 +70,8 @@
     "at": "2026-12-23T15:00:00+02:00",
     "uploaded": "2026-12-19T16:10:56.105966+00:00",
     "sha256": "7d42a926682cfbe8f32fe01bfe18256f35019af2e54a30c92cb58c89d1d8cab9",
-    "video": "wtQ50olvVZ8"
+    "video": "wtQ50olvVZ8",
+    "verified": true,
+    "cover": true
   }
 }
