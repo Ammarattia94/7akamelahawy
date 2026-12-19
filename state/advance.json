@@ -217,5 +217,11 @@
     "video": "sH6xOMb8rQ0",
     "verified": true,
     "cover": true
+  },
+  "tm48280": {
+    "batch": "dec-2026",
+    "at": "2026-12-26T12:00:00+02:00",
+    "uploaded": "2026-12-19T16:13:50.039522+00:00",
+    "sha256": "9fdaca971600cdacbed553cb7f99000254030aa21dae9443d775568e1e3446de"
   }
 }
