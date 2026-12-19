@@ -3,11 +3,11 @@ on:
   workflow_dispatch:
     inputs:
       first_day:
-        description: First approved December day, 23 to 31
+        description: First approved December day, 20 to 31
         type: string
         required: true
       last_day:
-        description: Last approved December day, 23 to 31
+        description: Last approved December day, 20 to 31
         type: string
         required: true
       mode:

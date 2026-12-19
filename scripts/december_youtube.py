@@ -12,18 +12,23 @@ from hakam.publishing_manager import verify_release
 from hakam.publish.youtube import YouTube
 TZ=ZoneInfo('Africa/Cairo')
 STAGED=ROOT/'out/december-youtube'
+EARLY={
+ 20:((44162,3455),'36bae835508e2751e86d4ff16a7431ebc3c48c456d37c414b0325efd1d1ed13b'),
+ 21:((19085,35664),'14027ff78b457a5a6af7c665d96415ad41a0effb07e665fdd75343e8f0a2e25b'),
+ 22:((37666,125781),'aa0b84d29f8851e4623aac3e91c6b98e8ba7d4e571ece4fd5517dd09b41c9f93')}
 PLAYERS=[58864,119296,5486,44352,362842,15951,221025,48280,15760,60444,27394,5757,34572,325443,40423,3515,160438,81789]
 def read(p):return json.loads(p.read_text(encoding='utf8'))
 def booking_rows(n,history):
-    if n not in range(23,32):raise ValueError("Outside approved range")
+    if n not in range(20,32):raise ValueError("Outside approved range")
     day=f'2026-12-{n}'
     d=ROOT/'cafe'/day
     info=read(d/'release.json')
     creative=read(d/'creative.json')
-    if creative['icon']!='dec'+str(n):raise ValueError('Undated art')
+    if n not in EARLY and creative['icon']!='dec'+str(n):raise ValueError('Undated art')
     roles=read(d/'agents.json')
     if len(roles)!=11 or any(x['status'] not in ('pass','warning') for x in roles.values()):raise ValueError('Incomplete checks')
     sig=hashlib.sha256(json.dumps(info,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+    if n in EARLY and sig!=EARLY[n][1]:raise ValueError('Changed original queue')
     if roles['22-publishing-manager']['checked']['release']!=sig:raise ValueError('Stale checks')
     people={r['tm_id']:r for r in read(ROOT/'morning/players.json')}
     blocked,names=career_slot.used(history)
@@ -36,7 +41,7 @@ def booking_rows(n,history):
         at=datetime.fromisoformat(day+'T'+t).replace(tzinfo=TZ)
         if i<2:
             from hakam.cafe_check import normalized
-            pid=PLAYERS[(n-23)*2+i]
+            pid=EARLY[n][0][i] if n in EARLY else PLAYERS[(n-23)*2+i]
             ep=people[pid]
             if pid in blocked or any(normalized(x.casefold()) in names for x in [ep['name_ar'],ep['name_en'],*ep.get('aliases',[])]):raise ValueError('Used career player '+str(pid))
             m=career_slot.build(ROOT/'morning'/f'tm{pid}',ep,at,STAGED)
@@ -52,7 +57,7 @@ def booking_rows(n,history):
         yield at,m,title,desc,long
 def main():
     low=int(os.environ['FIRST_DAY']);high=int(os.environ['LAST_DAY'])
-    if not 23<=low<=high<=31:raise ValueError('Scope')
+    if not 20<=low<=high<=31:raise ValueError('Scope')
     mode=os.environ.get('MODE','verify')
     if mode not in ('verify','full','all'):raise ValueError('Mode')
     history=state.load()
