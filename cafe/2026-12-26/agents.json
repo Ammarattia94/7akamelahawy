@@ -1,0 +1,348 @@
+{
+  "performance-analyst": {
+    "status": "warning",
+    "checked": {
+      "source": "Hakam café Shorts only",
+      "baselines": [],
+      "missing": [
+        "retention",
+        "CTR",
+        "shares",
+        "TikTok",
+        "duration-matched cohorts"
+      ],
+      "direction": "Insufficient comparable data. Keep a balanced mix."
+    },
+    "corrected": []
+  },
+  "researcher": {
+    "status": "pass",
+    "checked": {
+      "sources": "SOURCES.md",
+      "questions": 21,
+      "reserve_round": 1
+    },
+    "corrected": []
+  },
+  "question-writer": {
+    "status": "warning",
+    "checked": {
+      "advice": [
+        4,
+        5,
+        6,
+        8,
+        12,
+        15
+      ],
+      "packaging": "Keep the episode. No blocking slots or required replacements. Reserve 22 remains available. Estimated main-batch distribution is 6 easy, 8 medium, 4 hard, 2 very hard and 1 impossible. Preserve Shorts 2, 5, 9 and 15. The Egyptian round and menu comply. The title and cover accurately describe Q15 without revealing Ludogorets or Moţi. The hook asks for the rescuer while gameplay asks for the club, so name both clearly in the reveal. Suggested complementary cover copy is «ركلتين ترجيح» / «مين صدّهم؟». Duplicate review used the supplied history and existing Dashboard snapshot. The read-only restriction prevented an index refresh, reservation or independent live cooldown check. No files changed."
+    },
+    "corrected": [
+      2,
+      4,
+      10,
+      14,
+      15,
+      18
+    ]
+  },
+  "memory-manager": {
+    "status": "pass",
+    "checked": {
+      "history": "dated releases, revised Shorts, queued drafts and posted cooldown",
+      "shorts": [
+        2,
+        5,
+        9,
+        15
+      ]
+    },
+    "corrected": []
+  },
+  "fact-checker": {
+    "status": "pass",
+    "checked": {
+      "evidence": [
+        {
+          "number": 1,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "UEFA records consecutive titles for Real Madrid (1956–60 and 2016–18), Ajax (1971–73) and Bayern (1974–76). Benfica won in 1961 and 1962 only.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0252-0e98c715bb79-dea77f56e2bd-1000--final-records-and-statistics/",
+          "note": "Unique answer. Clear positive grouping."
+        },
+        {
+          "number": 2,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "UEFA lists Guardiola, Ancelotti and Zidane among player-manager winners. Mourinho won as coach with Porto in 2004 and Inter in 2010.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0275-15407684c988-5b733e851bf5-1000--champions-league-winning-coaches-carlo-ancelotti-leads-th/",
+          "note": "Valid accessible Short. The earlier Mourinho question tested different players."
+        },
+        {
+          "number": 3,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Van Gaal coached Bayern in 2010, Hitzfeld coached Dortmund and Bayern, and Heynckes coached Bayern. Tuchel reached the finals with PSG in 2020 and Chelsea in 2021.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0252-0e98c715bb79-dea77f56e2bd-1000--final-records-and-statistics/",
+          "note": "The distinction between coaching German clubs and coaching them in finals is clear."
+        },
+        {
+          "number": 4,
+          "difficulty": "very_hard",
+          "issue": "advice",
+          "evidence": "UEFA's Champions League-era final goals table lists Bayern with six and Dortmund, Juventus and Manchester United with four each through 2026.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0252-0e98c715bb79-dea77f56e2bd-1000--final-records-and-statistics/",
+          "note": "Correct. Add أجوان after ٤ for easier first reading. The previous question concerned goals conceded."
+        },
+        {
+          "number": 5,
+          "difficulty": "easy",
+          "issue": "advice",
+          "evidence": "Yamal equalised against France from outside the box via the post in the 2024 semi-final. At 16 years and 362 days he became EURO's youngest scorer.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/028f-1b544afc4a71-e17794a15449-1000--spain-2-1-france-la-roja-fight-back-to-reach-final/",
+          "note": "The second clue is already highly recognisable. Keep this accessible Short. Prefer أصغر لاعب سجّل to avoid a Golden Boot interpretation."
+        },
+        {
+          "number": 6,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "Kluivert scored right-footed goals at 24, 38 and 54 minutes in the 6–1 quarter-final. Bergkamp, Davids and Zenden provided the assists. The 51st-minute goal was an own goal.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0259-0e7a64659e4b-657d33c0fde2-1000--all-the-euro-finals-hat-tricks-david-villa-marco-van-basten-and/",
+          "note": "Use دافيدز for Edgar Davids. The teammate pairing narrows the answer early. December 20 Q12 tested the stage of the match."
+        },
+        {
+          "number": 7,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Nainggolan put Belgium ahead, Williams equalised, Robson-Kanu's Cruyff turn produced Wales's second goal and Vokes completed the 3–1 quarter-final victory in 2016.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/025c-0f2532e10cab-55c9b7522463-1000--euro-classics-wales-3-1-belgium/",
+          "note": "Good progression from a shared circumstance to a distinctive finish."
+        },
+        {
+          "number": 8,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "Conceição was a substitute in Portugal's first two matches. Against Germany he scored with his head at 35 minutes, left foot at 54 and right foot at 71 in Matthäus's final international.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0259-0e7a64659e4b-657d33c0fde2-1000--all-the-euro-finals-hat-tricks-david-villa-marco-van-basten-and/",
+          "note": "December 24 Q11 named him as player of the match. The perfect hat-trick is a distinct fact, although the recent overlap may help viewers."
+        },
+        {
+          "number": 9,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "CAF's chronological champions list identifies Ismaily as the 1969 winner and records Al Ahly's first victory in 1982.",
+          "url": "https://www.cafonline.com/caf-champions-league/news/all-you-need-to-know-about-past-winners-of-the-caf-champions-league/",
+          "note": "Correct and clear. Strong Egyptian Short beyond the Cairo derby."
+        },
+        {
+          "number": 10,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "USM Alger beat Al Ahly 1–0 in the 2023 Super Cup. Zinedine Belaid converted the decisive penalty in the 42nd minute during normal play.",
+          "url": "https://www.cafonline.com/caf-super-cup/news/superb-usm-alger-stun-al-ahly-to-clinch-maiden-caf-super-cup/",
+          "note": "False is correct. The distinction between a penalty and a shootout is fair."
+        },
+        {
+          "number": 11,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "CAF confirms Zamalek lost the first leg 2–1 in Morocco and defeated RS Berkane 1–0 in Cairo in the 2024 Confederation Cup final.",
+          "url": "https://www.cafonline.com/caf-confederation-cup/news/zamalek-overturn-first-leg-deficit-to-win-totalenergies-caf-confederation-cup/",
+          "note": "False is correct. The leg is explicit and the explanation is accurate."
+        },
+        {
+          "number": 12,
+          "difficulty": "easy",
+          "issue": "advice",
+          "evidence": "CAF credits Roger Aholou with the fourth-minute own goal that gave Al Ahly a 1–0 victory over Espérance in the 2024 Champions League final return leg.",
+          "url": "https://www.cafonline.com/caf-champions-league/news/ahly-crowned-champions-of-africa-for-record-extending-12th-title/",
+          "note": "Specify نهائي أبطال أفريقيا for precise competition scope."
+        },
+        {
+          "number": 13,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Cornet opened the scoring and De Bruyne equalised. Substitute Moussa Dembélé scored twice, with Sterling missing an open goal immediately before Lyon's third in the 2020 quarter-final.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0260-1020a1cccd7f-8ec9296cdba6-1000--man-city-1-3-lyon-dembele-double-stuns-guardiola-s-men/",
+          "note": "Accurate chronology and effective clue progression."
+        },
+        {
+          "number": 14,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Yakhshiboev headed Sheriff ahead away at Real Madrid. Benzema equalised from the spot and Sébastien Thill scored the 90th-minute winner for a 2–1 victory in September 2021.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/026d-135a7b9550a5-c4341fb04c7e-1000--highlights-sheriff-stun-madrid-messi-magic/",
+          "note": "The opening clue is shared and the final clue uniquely identifies Sheriff."
+        },
+        {
+          "number": 15,
+          "difficulty": "very_hard",
+          "issue": "advice",
+          "evidence": "Wanderson forced extra time in minute 90. Stoyanov was dismissed after all substitutions were used. Defender Cosmin Moţi converted the first kick and saved Pîrvulescu's and Râpă's attempts in the 6–5 shootout against Steaua.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0253-0d041cef5a2b-145fd4f62dd2-1000--joy-for-ludogorets-after-moti-heroics/",
+          "note": "Valid club answer and Short. This was the qualifying play-off. Use كوزمين موتسي for a closer rendering of Moţi and include his full name in the reveal."
+        },
+        {
+          "number": 16,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Sporting overturned a 3–0 first-leg loss in Norway, winning 5–0 after extra time in Lisbon in 2026. Maximiliano Araújo scored the fourth and Rafael Nel the fifth.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/02a3-202b970f0947-08e1ff835f53-1000--champions-league-highlights-and-round-up-real-madrid-and-pa/",
+          "note": "Correct aggregate and extra-time distinction. The Lisbon clue makes the answer accessible."
+        },
+        {
+          "number": 17,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "CAF confirms Ghana had won four titles by 1982. Egypt's first three titles were 1957, 1959 and 1986, as confirmed in [CAF finals records](https://www.cafonline.com/caf-africa-cup-of-nations/news/totalenergies-caf-africa-cup-of-nations-afcon-finals-records/).",
+          "url": "https://www.cafonline.com/en/caf-africa-cup-of-nations/news/in-numbers-totalenergies-caf-afcon/",
+          "note": "Ghana leads 4–3 at the stated cutoff. The historical date makes this challenging."
+        },
+        {
+          "number": 18,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Spain won in 1986, 1998, 2011, 2013 and 2019. England won in 1982, 1984 and 2023, beating Spain 1–0 in the 2023 final.",
+          "url": "https://www.uefa.com/under21/news/0267-11d37e00d5fe-1ea1a4467766-1000--under-21-euro-records-facts-and-figures/",
+          "note": "Correct 5–3 comparison. England's 2025 title falls outside the cutoff."
+        },
+        {
+          "number": 19,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA lists Bayern's Super Cup victories in 2013 and 2020 and Sevilla's sole victory in 2006.",
+          "url": "https://www.uefa.com/uefasupercup/news/0250-0c511a04f303-e09c8992bb78-1000--who-has-most-super-cup-wins/",
+          "note": "Correct 2–1 comparison. December 18 Q14 tested the 2020 match circumstances."
+        },
+        {
+          "number": 20,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "CAF's winners list credits Asante Kotoko with the 1970 and 1983 titles and Orlando Pirates with the 1995 title alone through 2024.",
+          "url": "https://www.cafonline.com/caf-champions-league/news/all-you-need-to-know-about-past-winners-of-the-caf-champions-league/",
+          "note": "Unique 2–1 comparison with a justified historical difficulty."
+        },
+        {
+          "number": 21,
+          "difficulty": "impossible",
+          "issue": "ok",
+          "evidence": "Liverpool's 2001 FA Cup final account explicitly describes McAllister's 83rd-minute free-kick, Babbel diverting the ball towards Owen and Owen beating Seaman to equalise at 1–1.",
+          "url": "https://www.liverpoolfc.com/news/first-team/119033-fa-cup-final-memories-2001",
+          "note": "Excellent rare bonus. The wording distinguishes Babbel's intervention from McAllister's initial delivery."
+        },
+        {
+          "number": 22,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Barcelona and Sampdoria were scoreless until Koeman's extra-time winner. The other finals reached 1–1 after regulation in [1968](https://www.uefa.com/uefachampionsleague/news/0253-0d7b1dd79a73-74a6f12936f7-1000%E2%80%931967-68-charlton-leads-united-charge/), [1970](https://www.uefa.com/uefachampionsleague/news/0253-0d0454f1446f-ddab68772bfb-1000--san-siro-s-previous-four-european-cup-finals/) and [2014](https://www.uefa.com/uefachampionsleague/news/0250-0c51093bd4a7-41ccc377a75c-1000--madrid-finally-fulfil-decima-dream/).",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0221-0e90f12ba364-721598ff6e28-1000--spain-v-italy-uefa-champions-league-finals/",
+          "note": "Verified unused reserve. December 25 Q03 tested whether extra time decided the final, a different distinction."
+        }
+      ],
+      "reserve": "ok"
+    },
+    "corrected": []
+  },
+  "difficulty-inspector": {
+    "status": "warning",
+    "checked": {
+      "estimates": {
+        "easy": 6,
+        "medium": 8,
+        "very_hard": 2,
+        "hard": 4,
+        "impossible": 1
+      },
+      "target": {
+        "easy": 5,
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      }
+    },
+    "corrected": []
+  },
+  "creative-director": {
+    "status": "pass",
+    "checked": {
+      "lines": [
+        "ركلتين ترجيح",
+        "مين صدّهم؟"
+      ],
+      "icon": "dec26",
+      "shorts": [
+        2,
+        5,
+        9,
+        15
+      ],
+      "template": "brass-cafe-v1"
+    },
+    "corrected": []
+  },
+  "rendering-engineer": {
+    "status": "pass",
+    "checked": {
+      "exports": [
+        "Full.mp4",
+        "Short-1.mp4",
+        "Short-2.mp4",
+        "Short-3.mp4",
+        "Short-4.mp4"
+      ]
+    },
+    "corrected": []
+  },
+  "visual-audio-inspector": {
+    "status": "pass",
+    "checked": "Separate daily illustration, inspected at phone size, matching master, timed covers and crop checks.",
+    "corrected": []
+  },
+  "playback-inspector": {
+    "status": "pass",
+    "checked": {
+      "full_decode": {
+        "Full.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-1.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-2.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-3.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-4.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        }
+      },
+      "timers": 21,
+      "checks": "Audio peak, black frames, orientation, duration, 4 sampled social frames. No full visual review."
+    },
+    "corrected": []
+  },
+  "22-publishing-manager": {
+    "status": "pass",
+    "checked": {
+      "scope": "Staging only. Live IDs tracked separately.",
+      "slots": {
+        "13:00": "Full",
+        "15:00": "Short-1",
+        "17:00": "Short-2",
+        "19:00": "Short-3",
+        "22:00": "Short-4"
+      },
+      "release": "ed752dc233ea86b3853b947ba376d1e7179a4ca68f3df67168f9fe547bdbd28d"
+    },
+    "corrected": []
+  }
+}
