@@ -178,6 +178,8 @@
     "at": "2026-12-25T15:00:00+02:00",
     "uploaded": "2026-12-19T16:13:04.034945+00:00",
     "sha256": "050db878334a9ec3b0d8d9483b155826a681e2ebf09a13d4d2fd5ce2f7be6e49",
-    "video": "WVceNz0UlZQ"
+    "video": "WVceNz0UlZQ",
+    "verified": true,
+    "cover": true
   }
 }
