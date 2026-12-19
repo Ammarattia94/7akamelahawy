@@ -100,5 +100,11 @@
     "video": "uiAqwYU8WUk",
     "verified": true,
     "cover": true
+  },
+  "tm5486": {
+    "batch": "dec-2026",
+    "at": "2026-12-24T10:00:00+02:00",
+    "uploaded": "2026-12-19T16:11:40.518405+00:00",
+    "sha256": "d1e8ff28cbfc113b719fc19ae1f28eee8d28ede2e5271a14fb57e8d7b8e6b0cd"
   }
 }
