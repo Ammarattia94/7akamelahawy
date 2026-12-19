@@ -1,0 +1,346 @@
+{
+  "performance-analyst": {
+    "status": "warning",
+    "checked": {
+      "source": "Hakam café Shorts only",
+      "baselines": [],
+      "missing": [
+        "retention",
+        "CTR",
+        "shares",
+        "TikTok",
+        "duration-matched cohorts"
+      ],
+      "direction": "Insufficient comparable data. Keep a balanced mix."
+    },
+    "corrected": []
+  },
+  "researcher": {
+    "status": "pass",
+    "checked": {
+      "sources": "SOURCES.md",
+      "questions": 21,
+      "reserve_round": 3
+    },
+    "corrected": []
+  },
+  "question-writer": {
+    "status": "warning",
+    "checked": {
+      "advice": [
+        1,
+        5,
+        8,
+        13,
+        14,
+        16
+      ],
+      "packaging": "All 21 answer keys and the unused reserve are verified. No factual replacements required. Difficulty estimate is 5 easy, 8 medium, 5 hard, 2 very hard and 1 impossible. The title, جول المعار headline and مين النادي؟ subhead accurately tease Q14 without naming Monaco. Shorts 1, 5, 14 and 21 remain unchanged. No repeated underlying fact was found in the supplied history. The archive was inspected without refreshing its index because this review is read-only. Separate production gap: the batch lacks the mandatory four-question Egyptian football round and its corresponding Short. The performance insight was supplied without independent analytics evidence."
+    },
+    "corrected": [
+      1,
+      2,
+      17,
+      18
+    ]
+  },
+  "memory-manager": {
+    "status": "pass",
+    "checked": {
+      "history": "dated releases, revised Shorts, queued drafts and posted cooldown",
+      "shorts": [
+        1,
+        5,
+        14,
+        21
+      ]
+    },
+    "corrected": []
+  },
+  "fact-checker": {
+    "status": "pass",
+    "checked": {
+      "evidence": [
+        {
+          "number": 1,
+          "difficulty": "very_hard",
+          "issue": "advice",
+          "evidence": "UEFA lists Morientes replaced in minute 81, Mijatović in 89 and Raúl in 90. Seedorf completed the final under Heynckes.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0221-0e9b50eccd5d-8f1dfc61d345-1000/",
+          "note": "Unique answer. More natural Egyptian wording would be ٣ اتبدّلوا في نهائي ١٩٩٨، مين الغريب؟"
+        },
+        {
+          "number": 2,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "UEFA identifies Overmars, Davids and Rijkaard in the move finished by Kluivert. Kanu had a separate unsuccessful attempt.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0131-0ea969a88ada-9aa85bac6453-1000--kluivert-strikes-as-ajax-force-changing-of-the-guard/",
+          "note": "Kanu is the correct outsider. Genuine detailed match knowledge."
+        },
+        {
+          "number": 3,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Massaro scored twice, Savićević and Desailly once each in Milan’s 4–0 victory. Panucci had a goal disallowed.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/01e8-0e7500aa6700-4fe71b1809c0-1000--1993-94-ac-milan-4-0-fc-barcelona-report/",
+          "note": "Excellent distractor and accurate explanation."
+        },
+        {
+          "number": 4,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Inter beat Benfica 1–0 in 1965 but lost to Celtic in 1967, Ajax in 1972 and Manchester City in 2023.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0299-1dcd426d9fc3-5f0f52b2c478-1000--champions-league-final-paris-saint-germain-vs-inter-facts/",
+          "note": "All four alternatives checked. Benfica is unique."
+        },
+        {
+          "number": 5,
+          "difficulty": "easy",
+          "issue": "advice",
+          "evidence": "Son scored twice against Norwich on the final day, finished level with Salah on 23 goals in 2021/22 and became the first Asian Golden Boot winner.",
+          "url": "https://www.premierleague.com/en/news/2626553",
+          "note": "Valid easy Short. The Tottenham total may already reveal Son before the final clue."
+        },
+        {
+          "number": 6,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Torres won the 2010 World Cup and EURO 2012, played for Chelsea and scored 24 league goals in his debut Liverpool season, finishing with 65 in 102 league appearances.",
+          "url": "https://www.premierleague.com/en/news/4327516",
+          "note": "The first two clues permit other Spanish internationals. Liverpool makes the answer unique."
+        },
+        {
+          "number": 7,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Silva joined City from Valencia, played under Mancini and Guardiola, earned three PFA Team of the Year selections and recorded 60 league goals and 93 assists.",
+          "url": "https://www.premierleague.com/en/news/4327516",
+          "note": "Good progression from a shared achievement to a decisive transfer."
+        },
+        {
+          "number": 8,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "Van der Sar spent four seasons at Fulham, kept 14 consecutive league clean sheets in 2008/09 and won his fourth United league title aged 40 in 2010/11.",
+          "url": "https://www.premierleague.com/en/news/2510341/hall-of-fame-2025-nominee-edwin-van-der-sar",
+          "note": "Accurate. The age and Fulham combination makes the second clue unusually decisive."
+        },
+        {
+          "number": 9,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "UEFA records Portugal 1–2 Greece on 12 June and Portugal 0–1 Greece in the final on 4 July 2004.",
+          "url": "https://www.uefa.com/news/025e-0f9c8722214d-322ca3bf47b7-1000--every-man-of-the-match/",
+          "note": "True. Clear and accessible."
+        },
+        {
+          "number": 10,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA awarded Nico Williams Player of the Match in the 2024 final against England and Lamine Yamal in the semifinal against France.",
+          "url": "https://www.uefa.com/news/025e-0f9c8722214d-322ca3bf47b7-1000--every-man-of-the-match/",
+          "note": "False as keyed. The explanation correctly distinguishes the two awards."
+        },
+        {
+          "number": 11,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Portugal defeated Germany 3–0 on 20 June 2000. Sérgio Conceição received the match award.",
+          "url": "https://www.uefa.com/news/025e-0f9c8722214d-322ca3bf47b7-1000--every-man-of-the-match/",
+          "note": "False as keyed. Both the score and award are confirmed."
+        },
+        {
+          "number": 12,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "UEFA lists Francesco Totti as the match award winner in France’s 2–1 victory over Italy in the EURO 2000 final.",
+          "url": "https://www.uefa.com/news/025e-0f9c8722214d-322ca3bf47b7-1000--every-man-of-the-match/",
+          "note": "True. Distinct from the previously used question about the final’s goalscorers."
+        },
+        {
+          "number": 13,
+          "difficulty": "easy",
+          "issue": "advice",
+          "evidence": "Ajax overturned a 2–1 home defeat with a 4–1 victory in Madrid in 2019. Ziyech and Neres scored the opening two goals. Ajax eliminated Juventus next.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/022c-0e93f6efb046-2143b786553a-1000--the-champions-league-s-greatest-shocks-in-the-knockout-stage/",
+          "note": "Correct. The Real Madrid–Juventus sequence may identify Ajax before the final clue."
+        },
+        {
+          "number": 14,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "Monaco lost 4–2 and won 3–1 in the 2004 quarterfinal, advancing on away goals at 5–5. Madrid loanee Morientes headed Monaco’s second goal and Giuly scored twice.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/022c-0e93f6efb046-2143b786553a-1000--the-champions-league-s-greatest-shocks-in-the-knockout-stage/",
+          "note": "Valid Short and title premise. Use موريانتس consistently with Q1."
+        },
+        {
+          "number": 15,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Dynamo Kyiv drew 1–1 in Madrid and won 2–0 at home in 1999. Shevchenko scored all three, with Rebrov supplying the second home goal. Bayern eliminated Dynamo in the semifinals.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/022c-0e93f6efb046-2143b786553a-1000--the-champions-league-s-greatest-shocks-in-the-knockout-stage/",
+          "note": "All three clues intersect correctly. The stage distinction is accurate."
+        },
+        {
+          "number": 16,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "APOEL overturned Lyon’s 1–0 first-leg advantage with a 1–0 home win. Chiotis saved penalties from Lacazette and Michel Bastos, taking the Cypriot club into the 2012 quarterfinals.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/01fb-0e7c45b518ae-ac0e681fa832-1000--apoel-aglow-after-lyon-shoot-out-win/",
+          "note": "Correct. For a clearer standalone opening use أنا وخصمي كسبنا على أرضنا ١–٠."
+        },
+        {
+          "number": 17,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Italy won the U21 championship in 1992, 1994, 1996, 2000 and 2004. The Netherlands won in 2006 and 2007. The 2019 cutoff gives 5–2.",
+          "url": "https://www.uefa.com/under21/news/0267-11d37e00d5fe-1ea1a4467766-1000--under-21-euro-records/",
+          "note": "Correct age category, cutoff and comparison."
+        },
+        {
+          "number": 18,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Norway won Women’s EURO in 1987 and 1993. Sweden’s sole championship was in 1984. The totals remained 2–1 through 2025.",
+          "url": "https://www.uefa.com/womenseuro/news/023d-0e16a7c86b1c-05ff0a6fb380-1000--uefa-women-s-euro-facts-and-figures/",
+          "note": "Accurate comparison with clear competition scope."
+        },
+        {
+          "number": 19,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "UEFA credits Juventus with the 1984 and 1996 Super Cup editions and Parma with 1993. Juventus leads 2–1 through the specified edition.",
+          "url": "https://www.uefa.com/uefasupercup/news/0250-0c511a04f303-e09c8992bb78-1000--who-has-most-super-cup-wins/",
+          "note": "The wording correctly uses edition year, important because the 1996 edition was played in 1997."
+        },
+        {
+          "number": 20,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Barcelona won in 2021, 2023 and 2024. Wolfsburg won in 2013 and 2014. The totals through 2024 are 3–2.",
+          "url": "https://www.uefa.com/womenschampionsleague/news/025b-0ef163bc672f-4f70d38ff3af-1000--uefa-women-s-champions-league-records/",
+          "note": "Correct historical cutoff. Later Barcelona titles are excluded."
+        },
+        {
+          "number": 21,
+          "difficulty": "impossible",
+          "issue": "ok",
+          "evidence": "The 2007 UEFA Cup final ended 2–2 after extra time. Sevilla won the shootout 3–1. UEFA’s match report identifies Pandiani as Espanyol’s only successful taker, and the official sheet places him second.",
+          "url": "https://www.uefa.com/newsfiles/uefacup/2006/300100_FR.pdf#page=2",
+          "note": "Excellent rare bonus. Confirmed independently by the [UEFA final report](https://www.uefa.com/uefaeuropaleague/news/01c1-0e82f2d9a67d-e255bf07c44c-1000%E2%80%93palop-ensures-cup-joy-for-sevilla/)."
+        },
+        {
+          "number": 22,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA lists Andrea Pirlo as Player of the Match for the 0–0 England–Italy quarterfinal on 24 June 2012, before the shootout.",
+          "url": "https://www.uefa.com/news/025e-0f9c8722214d-322ca3bf47b7-1000--every-man-of-the-match/",
+          "note": "True. Unused reserve for round three. No matching fact in the supplied history or main batch."
+        }
+      ],
+      "reserve": "ok"
+    },
+    "corrected": []
+  },
+  "difficulty-inspector": {
+    "status": "pass",
+    "checked": {
+      "estimates": {
+        "very_hard": 2,
+        "hard": 5,
+        "medium": 8,
+        "easy": 5,
+        "impossible": 1
+      },
+      "target": {
+        "easy": 5,
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      }
+    },
+    "corrected": []
+  },
+  "creative-director": {
+    "status": "pass",
+    "checked": {
+      "lines": [
+        "جول المعار",
+        "مين النادي؟"
+      ],
+      "icon": 1,
+      "shorts": [
+        1,
+        5,
+        14,
+        21
+      ],
+      "template": "brass-cafe-v1"
+    },
+    "corrected": []
+  },
+  "rendering-engineer": {
+    "status": "pass",
+    "checked": {
+      "exports": [
+        "Full.mp4",
+        "Short-1.mp4",
+        "Short-2.mp4",
+        "Short-3.mp4",
+        "Short-4.mp4"
+      ]
+    },
+    "corrected": []
+  },
+  "visual-audio-inspector": {
+    "status": "pass",
+    "checked": "Cover sizes, centered social crops, intro frame comparison, 21 timer lengths",
+    "corrected": []
+  },
+  "playback-inspector": {
+    "status": "pass",
+    "checked": {
+      "full_decode": {
+        "Full.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-1.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-2.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-3.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-4.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        }
+      },
+      "timers": 21,
+      "checks": "Audio peak, black frames, orientation, duration, 4 sampled social frames. No full visual review."
+    },
+    "corrected": []
+  },
+  "22-publishing-manager": {
+    "status": "pass",
+    "checked": {
+      "scope": "Staging only. Live IDs tracked separately.",
+      "slots": {
+        "13:00": "Full",
+        "15:00": "Short-1",
+        "17:00": "Short-2",
+        "19:00": "Short-3",
+        "22:00": "Short-4"
+      },
+      "release": "03b5a022cdd03b168a0751961ebf0f6cdc8a518174a66380f6bc876f06495b7a"
+    },
+    "corrected": []
+  }
+}
