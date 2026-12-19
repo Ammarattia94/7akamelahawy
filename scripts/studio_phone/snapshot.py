@@ -42,6 +42,9 @@ def mobile_snapshot(data, previous=None):
                     profile = dict(key=name,name=NAMES[name],saved=True,updated=None)
             if platform=='yt':
                 profile.setdefault('id',expected)
+                # A project key can identify different brands on YouTube and Instagram.
+                if name=='mmi' and identity==expected and account.get('name'):
+                    profile['name']=account['name']
             else:
                 profile.setdefault('handle',expected)
             if identity and account.get('updated') and platform in ('yt','tt'):
