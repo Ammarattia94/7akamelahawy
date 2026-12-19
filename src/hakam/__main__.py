@@ -358,9 +358,9 @@ def youtube_upload(m: dict, video: Path, level: str, state: dict, post: dict | N
         (post or state["posts"][-1]).update(receipt(scheduled))
         st.save(state)
         return "▶️ YouTube booking: https://youtu.be/" + scheduled["video"]
-    if m['id'] in POSTPONED:
+    if m.get('id') in POSTPONED:
         return "YouTube deferred to 20 December at %02d:00 Cairo." % POSTPONED[m['id']][1]
-    if m.get("recovery_at"):
+    if m.get("recovery_at") and m.get("id"):
         # These releases use separate, advance YouTube bookings. Never upload twice,
         # including when the booking exists on YouTube but its receipt was lost.
         book = ROOT / "state" / "advance.json"
@@ -388,6 +388,8 @@ def youtube_upload(m: dict, video: Path, level: str, state: dict, post: dict | N
                 and datetime.fromisoformat(p.get("youtube_uploaded") or p["at"]).astimezone(tz).date() == today)
     if on_yt >= cap:                                 # the channel's daily upload limit (see config.yaml)
         return f"ℹ️ YouTube: today's {cap} Shorts are up; this one is on Instagram only"
+    if not m.get("id"):
+        return "⚠️ Missing release ID. Skipped YouTube to prevent duplicate uploads."
     from .publish.youtube import YouTube
     from .games import GAMES
     g = GAMES.get(m.get("game") or "who", GAMES["who"])

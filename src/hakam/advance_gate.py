@@ -10,7 +10,7 @@ def lookup(m,root=ROOT):
     path=root/'state/advance.json'
     if not path.is_file():return None
     entries=json.loads(path.read_text(encoding='utf8'))
-    item=entries.get(m['id'])
+    item=entries.get(m.get('id'))
     if not item:
         for key,v in entries.items():
             if v.get('batch')!='dec-2026':continue
