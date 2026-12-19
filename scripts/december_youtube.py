@@ -7,6 +7,7 @@ from collections import Counter
 from agency_gate import normalize
 from book_recoveries import ledger,record,CHANNEL,verify
 from hakam import state,cafe,career_slot
+from hakam.advance_gate import POSTPONED
 from hakam.config import ROOT,load_config
 from hakam.publishing_manager import verify_release
 from hakam.publish.youtube import YouTube
@@ -56,6 +57,15 @@ def booking_rows(n,history):
         desc=normalize(m['caption']+('' if long else '\n\n#shorts #كورة #حكم_القهاوي'))[:4900]
         yield at,m,title,desc,long
 RESET=datetime(2026,12,20,8,0,tzinfo=timezone.utc)
+def catchup_rows(history):
+    for key,(old_hour,new_hour,sig) in POSTPONED.items():
+        at=datetime(2026,12,20,new_hour,tzinfo=TZ)
+        m=cafe.select(datetime(2026,12,19,old_hour,tzinfo=TZ),{'posts':[]})
+        if not m or m['id']!=key or m['video_hash']!=sig:raise ValueError('Deferred release changed')
+        if any(x.get('youtube') and (x.get('id')==key or x.get('video_hash')==sig) for x in history['posts']):
+            raise ValueError('Already published to YouTube')
+        verify_release(m);cafe.stage(m,STAGED)
+        yield at,m,normalize(m['name_ar']+' #shorts')[:100],normalize(m['caption']+'\n\n#shorts #كورة #حكم_القهاوي')[:4900],False
 def quota_refusal(key,item,at,sig):
     # Action 50511798204 got 429 on the session-opening POST. No session or PUT.
     return (key=='tm35664' and at.isoformat()=='2026-12-21T12:00:00+02:00'
@@ -63,7 +73,7 @@ def quota_refusal(key,item,at,sig):
             and item==dict(batch='dec-2026',at=at.isoformat(),sha256=sig,
                           uploaded='2026-12-19T16:36:50.686300+00:00'))
 def main():
-    wake=os.environ.get('GITHUB_EVENT_NAME')=='schedule'
+    wake=os.environ.get('GITHUB_EVENT_NAME')=='schedule' or os.environ.get('MODE')=='resume'
     now=datetime.now(timezone.utc)
     if wake and (now<RESET or now.astimezone(TZ).date()!=RESET.astimezone(TZ).date()):return
     low,high=(21,31) if wake else (int(os.environ['FIRST_DAY']),int(os.environ['LAST_DAY']))
@@ -74,6 +84,7 @@ def main():
     history=state.load()
     days=[21,22,28,29,30,31] if wake else list(range(low,high+1))
     rows=[row for n in days for row in booking_rows(n,history)]
+    if wake or (mode=='verify' and low==20):rows+=list(catchup_rows(history))
     for values in ([r[1]['id'] for r in rows],[r[1]['video_hash'] for r in rows],[r[2] for r in rows],[career_slot.digest(STAGED/r[1]['cover']) for r in rows]):
         if len(values)!=len(set(values)):raise ValueError('Repeated ID, video, title or cover')
     yt=YouTube(os.environ['YT_CLIENT_ID'],os.environ['YT_CLIENT_SECRET'],os.environ['YT_REFRESH_TOKEN'])
@@ -108,7 +119,13 @@ def main():
         return v
     for at,m,title,desc,long in sorted(rows,key=lambda r:r[0]):
         key=m['id'];sig=m['video_hash'];item=cache.get(key)
-        if at<=datetime.now(timezone.utc):raise ValueError('Elapsed slot')
+        if at<=datetime.now(timezone.utc):
+            if key in POSTPONED and item and item.get('verified') and item.get('video') and item.get('sha256')==sig:
+                continue
+            if key in POSTPONED:
+                print('Hold elapsed deferred slot',key,flush=True)
+                continue
+            raise ValueError('Elapsed slot')
         if mode=='full' and not long:continue
         refused=quota_refusal(key,item,at,sig)
         if item and not refused:

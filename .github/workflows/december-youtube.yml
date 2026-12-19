@@ -16,7 +16,7 @@ on:
       mode:
         type: choice
         description: Verify or schedule approved cuts
-        options: [verify, full, all]
+        options: [verify, full, all, resume]
         default: verify
 permissions:
   contents: write

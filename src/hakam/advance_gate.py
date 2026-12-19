@@ -3,6 +3,9 @@ from datetime import datetime
 from pathlib import Path
 import json
 from .config import ROOT
+POSTPONED={
+ 'cafe-day-2026-12-19-Short-3':(19,11,'46bb5f24e9013ed7f22cfbd76d848c792dd70a50e22878efc162093e6a7a3dfa'),
+ 'cafe-day-2026-12-19-Short-4':(22,21,'b5d297c6d52f513a5529febd5b717ca03043c9d4639b4be256197b0e4f548c68')}
 def lookup(m,root=ROOT):
     path=root/'state/advance.json'
     if not path.is_file():return None
@@ -19,7 +22,11 @@ def lookup(m,root=ROOT):
         raise ValueError('Pending or changed advance booking. No duplicate upload.')
     if m.get('career_slot') and m['career_slot']!=item['at']:
         raise ValueError('Career slot differs from scheduled upload.')
-    if m.get('day') and datetime.fromisoformat(item['at']).date().isoformat()!=m['day']:
+    if m['id'] in POSTPONED:
+        _,hour,signature=POSTPONED[m['id']]
+        if signature!=item['sha256'] or item['at']!=f'2026-12-20T{hour}:00:00+02:00':
+            raise ValueError('Unexpected deferred release')
+    elif m.get('day') and datetime.fromisoformat(item['at']).date().isoformat()!=m['day']:
         raise ValueError('Changed cafe date.')
     return item
 def receipt(item):
