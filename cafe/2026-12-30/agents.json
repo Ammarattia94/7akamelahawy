@@ -1,0 +1,345 @@
+{
+  "performance-analyst": {
+    "status": "warning",
+    "checked": {
+      "source": "Hakam café Shorts only",
+      "baselines": [],
+      "missing": [
+        "retention",
+        "CTR",
+        "shares",
+        "TikTok",
+        "duration-matched cohorts"
+      ],
+      "direction": "Insufficient comparable data. Keep a balanced mix."
+    },
+    "corrected": []
+  },
+  "researcher": {
+    "status": "pass",
+    "checked": {
+      "sources": "SOURCES.md",
+      "questions": 21,
+      "reserve_round": 1
+    },
+    "corrected": []
+  },
+  "question-writer": {
+    "status": "warning",
+    "checked": {
+      "advice": [
+        3,
+        5,
+        7,
+        11,
+        13,
+        15,
+        19
+      ],
+      "packaging": "Keep the episode. No failing slots or consumed reserve. Estimated main-batch distribution is 5 easy, 8 medium, 5 hard, 2 very hard and 1 impossible. Preserve Shorts 3, 8, 12 and 14. The title accurately promises Q8’s 7.69-second goal without naming Long. The headline «أسرع من ثواني» is awkward. Suggested two-line cover «جول في لمح البصر» / «مين المهاجم؟». No literal spoilers or repeated underlying facts found in the supplied history. The existing Dashboard snapshot was consulted without refreshing or writing the ledger, in keeping with the read-only instruction. Visual execution and actual playback timing were outside this text review."
+    },
+    "corrected": [
+      6,
+      18
+    ]
+  },
+  "memory-manager": {
+    "status": "pass",
+    "checked": {
+      "history": "dated releases, revised Shorts, queued drafts and posted cooldown",
+      "shorts": [
+        3,
+        8,
+        12,
+        14
+      ]
+    },
+    "corrected": []
+  },
+  "fact-checker": {
+    "status": "pass",
+    "checked": {
+      "evidence": [
+        {
+          "number": 1,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "UEFA lists Ronaldo 140, Messi 129, Lewandowski 109 and Benzema 90 goals, the latter with Lyon and Real Madrid.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0257-0e910cf2494a-5185150de9d4-1000--champions-league-all-time-/",
+          "note": "Unique exception. Clear threshold and explanation."
+        },
+        {
+          "number": 2,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Pepe scored aged 40 years 290 days, David Luiz 38 years 218 days and Totti 38 years 59 days. Giggs scored against Benfica aged 37 years 289 days.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/029d-1ec921147533-ccd82ce1a232-1000--oldest-champions-league-scorers-pepe-david-luiz-francesco/",
+          "note": "All four ages support the distinction."
+        },
+        {
+          "number": 3,
+          "difficulty": "easy",
+          "issue": "advice",
+          "evidence": "Piqué made four Champions League appearances for Manchester United and 124 for Barcelona. Müller, Xavi and Busquets played all their competition matches for one club each.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/025a-0e9f8a3d1e40-d534e8b4a897-1000--leaderboard-appearances/",
+          "note": "For the standalone Short, use «٣ لعبوا كل ماتشات الأبطال لنادي واحد، مين الغريب؟» to preserve competition scope."
+        },
+        {
+          "number": 4,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Milan beat Ajax 4–1 in 1969. Prati scored three, Sormani one and Vasović converted Ajax’s penalty. Cruyff did not score.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0258-0e6a0599c82c-3677d85736d2-1000--1968-69-prati-rises-to-the-occasion/",
+          "note": "The complete scorer list establishes the unique answer."
+        },
+        {
+          "number": 5,
+          "difficulty": "easy",
+          "issue": "advice",
+          "evidence": "Haaland scored nine in his first five Premier League appearances and consecutive home hat-tricks against Crystal Palace, Nottingham Forest and Manchester United, including the Manchester derby.",
+          "url": "https://www.premierleague.com/en/news/2836233",
+          "note": "The second clue already identifies a record. Consider «سجّلت هاتريك ضد كريستال بالاس» to leave more suspense."
+        },
+        {
+          "number": 6,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Leicester lost 2–0 to Manchester United on the final day. Vardy won his first Golden Boot with 23 goals in 2019/20, one ahead of Ings and Aubameyang.",
+          "url": "https://www.premierleague.com/en/news/1734688",
+          "note": "Good progression. Mentioning Ings alone does not imply he was the sole runner-up."
+        },
+        {
+          "number": 7,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "Wijnaldum played for Feyenoord and PSV before Newcastle. He led relegated Newcastle with 11 goals, supplied five assists and scored four against Norwich before joining Liverpool.",
+          "url": "https://www.premierleague.com/en/news/65684",
+          "note": "Use «جبت ٤ أجوان لنيوكاسل ضد نورويتش» to avoid a possible reading that the match was played in Norwich."
+        },
+        {
+          "number": 8,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Long blocked Cathcart’s clearance and lifted the ball over Foster after 7.69 seconds for Southampton. Gray equalised for Watford in the 90th minute.",
+          "url": "https://www.premierleague.com/en/news/1195251",
+          "note": "Strong progression from the result to the distinctive finish. Suitable for the selected Short."
+        },
+        {
+          "number": 9,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "CAF records Bouzouk striking the underside of the bar with his penalty in Casablanca in April 2023. El Shenawy saved a separate earlier shot. The match finished 0–0.",
+          "url": "https://www.cafonline.com/caf-champions-league/news/ahly-hold-on-for-draw-in-casablanca-to-make-total-energies-cl-semis/",
+          "note": "False is correct. The explanation distinguishes the missed penalty from the earlier save."
+        },
+        {
+          "number": 10,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "CAF records a 2–2 draw in Uyo on 8 December 2024. Jaziri and Omar Faraj put Zamalek two ahead before Enyimba recovered.",
+          "url": "https://www.cafonline.com/caf-confederation-cup/news/enyimba-hold-champions-zamalek-bravos-edge-spirited-sfaxien/",
+          "note": "True. Clear Egyptian phrasing and accurate scorers."
+        },
+        {
+          "number": 11,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "Simba scored both regulation goals through Mpanzu and Mukwala in the first half in Dar es Salaam on 9 April 2025. They subsequently won the shootout 4–1.",
+          "url": "https://www.cafonline.com/caf-confederation-cup/news/simba-seal-semi-final-berth-after-penalty-triumph-over-al-masry/",
+          "note": "False is correct. «المصري استقبل جولين بعد الراحة ضد سيمبا سنة ٢٠٢٥» identifies the fixture more directly."
+        },
+        {
+          "number": 12,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "CAF confirms that Mayele’s first-half goal and Ougola’s late finish were both disallowed for handball in the build-up during the 2025 semifinal first leg against Orlando Pirates in Soweto.",
+          "url": "https://www.cafonline.com/caf-champions-league/news/stalemate-in-soweto-as-pirates-and-pyramids-leave-semi-final-on-a-knife-edge/",
+          "note": "True. Both decisions are documented. Good Egyptian-round Short selection."
+        },
+        {
+          "number": 13,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "Gladbach entered the Bundesliga in 1965, became its first successful defending champions in 1970/71 and beat Dortmund 12–0 on the final day of 1977/78.",
+          "url": "https://www.bundesliga.com/en/bundesliga/news/borussia-monchengladbach-bundesliga-club-by-club-historical-guide-heynckes-netzer-24134",
+          "note": "The second clue is already unique. «كسبت الدوري مرتين ورا بعض» would keep additional clubs plausible until the final clue."
+        },
+        {
+          "number": 14,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Founding member Nuremberg won the 1967/68 title under Max Merkel and became the only reigning Bundesliga champion relegated the following season. Gündoğan played there before joining Dortmund in 2011.",
+          "url": "https://www.bundesliga.com/en/bundesliga/news/nuremberg-club-by-club-historical-guide-gundogan-max-morlock-24164",
+          "note": "The [Bundesliga player profile](https://www.bundesliga.com/en/bundesliga/news/ilkay-gundogan-made-in-borussia-dortmund-manchester-city-galatasaray-5979) confirms the transfer sequence. The final clue is decisive."
+        },
+        {
+          "number": 15,
+          "difficulty": "very_hard",
+          "issue": "advice",
+          "evidence": "1860 Munich finished fourth in 1999/2000, lost the Cup Winners’ Cup final 2–0 to West Ham and won the 1965/66 Bundesliga ahead of Dortmund and newly promoted Bayern.",
+          "url": "https://www.bundesliga.com/en/bundesliga/news/1860-munich-club-by-club-historical-guide-bayern-24181",
+          "note": "[Bundesliga history](https://www.bundesliga.com/en/bundesliga/news/why-bayern-munich-vs-borussia-monchengladbach-is-so-important-in-germany-3479-2600) confirms Bayern’s debut season. Prefer «خلّصت الدوري رابع سنة ٢٠٠٠» for precision."
+        },
+        {
+          "number": 16,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Bochum returned to the Bundesliga in 2021, developed Goretzka and Gündoğan, and supplied 2006/07 leading scorer Theofanis Gekas with 20 goals.",
+          "url": "https://www.bundesliga.com/en/bundesliga/news/bochum-club-by-club-historical-guide-asano-goretzka-kuntz-24163",
+          "note": "The [Goretzka](https://www.bundesliga.com/en/bundesliga/news/leon-goretzka-bayern-munich-bochum-boyhood-club-31203) and [Gündoğan](https://www.bundesliga.com/en/bundesliga/news/ilkay-gundogan-made-in-borussia-dortmund-manchester-city-galatasaray-5979) profiles independently confirm their academy spells."
+        },
+        {
+          "number": 17,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "UEFA’s 2025 Super Cup records list Barcelona with five victories and Chelsea with two.",
+          "url": "https://www.uefa.com/uefasupercup/news/0250-0c5116ce3025-fa215963bb70-1000--uefa-super-cup-records/",
+          "note": "Clear comparison with the correct cutoff."
+        },
+        {
+          "number": 18,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "The official German Supercup honours list gives Werder Bremen three victories in 1988, 1993 and 1994. Schalke won once in 2011.",
+          "url": "https://www.bundesliga.com/en/bundesliga/news/history-of-supercup-records-goals-all-matches-bayern-dortmund-leipzig-20635",
+          "note": "Correct through 2025. The explanation uses official competition totals."
+        },
+        {
+          "number": 19,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "UEFA’s combined UEFA Cup and Europa League honours list, updated in August 2026, records two titles for Feyenoord and one for Manchester United.",
+          "url": "https://www.uefa.com/uefaeuropaleague/news/0275-152d42886a65-efc6ff0e2d60-1000--uefa-cup-uefa-europa-league-roll-of-honour/",
+          "note": "Prefer «مين كسب كأس يويفا والدوري الأوروبي أكتر لحد ٢٠٢٦؟» for the complete competition name."
+        },
+        {
+          "number": 20,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "Concacaf lists Costa Rica’s Saprissa as winners in 1993, 1995 and 2005. Honduran Olimpia won in 1972 and 1988.",
+          "url": "https://es.concacaf.com/competitions/champions-cup/news/records-de-la-concacaf-copa-de-campeones-titulos-por-club-pais-y-entrenadores",
+          "note": "Correct three-to-two comparison. The national identifier removes potential Olimpia confusion."
+        },
+        {
+          "number": 21,
+          "difficulty": "impossible",
+          "issue": "ok",
+          "evidence": "UEFA’s 2013 quarterfinal second-leg report describes Baptista finding Isco, who passed to Joaquín. Joaquín turned and fired through Neven Subotić’s legs past Weidenfeller for the opener.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0208-0e84375f0965-020e001ded44-1000--last-gasp-dortmund-comeback-stuns-malaga/",
+          "note": "Rare but explicitly documented. The defender is uniquely identified and the bonus works as intended."
+        },
+        {
+          "number": 22,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "UEFA records Makaay at 10.12 seconds, Gilberto Silva at 20.07 and Pato at 24. Alaba scored for Bayern against Juventus after 26 seconds.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0237-0e966468be2a-209986d8dffd-1000--ten-years-on-makaay-scores-fastest-champions-league-goal/",
+          "note": "Valid unused round-one reserve. Its Champions League timing comparison is distinct from Q8’s Premier League goal."
+        }
+      ],
+      "reserve": "ok"
+    },
+    "corrected": []
+  },
+  "difficulty-inspector": {
+    "status": "pass",
+    "checked": {
+      "estimates": {
+        "easy": 5,
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      },
+      "target": {
+        "easy": 5,
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      }
+    },
+    "corrected": []
+  },
+  "creative-director": {
+    "status": "pass",
+    "checked": {
+      "lines": [
+        "قبل ٨ ثواني",
+        "مين سجّل؟"
+      ],
+      "icon": "dec30",
+      "shorts": [
+        3,
+        8,
+        12,
+        14
+      ],
+      "template": "brass-cafe-v1"
+    },
+    "corrected": []
+  },
+  "rendering-engineer": {
+    "status": "pass",
+    "checked": {
+      "exports": [
+        "Full.mp4",
+        "Short-1.mp4",
+        "Short-2.mp4",
+        "Short-3.mp4",
+        "Short-4.mp4"
+      ]
+    },
+    "corrected": []
+  },
+  "visual-audio-inspector": {
+    "status": "pass",
+    "checked": "Separate daily illustration, inspected at phone size, matching master, timed covers and crop checks.",
+    "corrected": []
+  },
+  "playback-inspector": {
+    "status": "pass",
+    "checked": {
+      "full_decode": {
+        "Full.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-1.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-2.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-3.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-4.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        }
+      },
+      "timers": 21,
+      "checks": "Audio peak, black frames, orientation, duration, 4 sampled social frames. No full visual review."
+    },
+    "corrected": []
+  },
+  "22-publishing-manager": {
+    "status": "pass",
+    "checked": {
+      "scope": "Staging only. Live IDs tracked separately.",
+      "slots": {
+        "13:00": "Full",
+        "15:00": "Short-1",
+        "17:00": "Short-2",
+        "19:00": "Short-3",
+        "22:00": "Short-4"
+      },
+      "release": "5dcd317072eb46bb15b469075c531791e7484c27b2b44dec310ddf182652ae39"
+    },
+    "corrected": []
+  }
+}
