@@ -1,0 +1,343 @@
+{
+  "performance-analyst": {
+    "status": "warning",
+    "checked": {
+      "source": "Hakam café Shorts only",
+      "baselines": [],
+      "missing": [
+        "retention",
+        "CTR",
+        "shares",
+        "TikTok",
+        "duration-matched cohorts"
+      ],
+      "direction": "Insufficient comparable data. Keep a balanced mix."
+    },
+    "corrected": []
+  },
+  "researcher": {
+    "status": "pass",
+    "checked": {
+      "sources": "SOURCES.md",
+      "questions": 21,
+      "reserve_round": 1
+    },
+    "corrected": []
+  },
+  "question-writer": {
+    "status": "warning",
+    "checked": {
+      "advice": [
+        5,
+        8,
+        12,
+        15,
+        16,
+        22
+      ],
+      "packaging": "No blocking defects or replacement slots. Keep Shorts 1, 5, 10 and 13. The title and cover accurately tease El Hadary’s unused 1998 championship without naming him, although they make Q10 easier. For complementary wording, consider the title مين خد أمم أفريقيا من على الدكة؟ ⚽ تحدي ٢١ سؤال مع حكم القهاوي alongside the existing cover. Estimated main-batch difficulty is 5 easy, 8 medium, 5 hard, 2 very hard and 1 impossible. No repeated question identified in the supplied history. Archive coverage was limited to that history, with no local refresh, reservation or file edits. The supplied performance figure was not independently verified. Keep existing posting slots."
+    },
+    "corrected": [
+      6
+    ]
+  },
+  "memory-manager": {
+    "status": "pass",
+    "checked": {
+      "history": "dated releases, revised Shorts, queued drafts and posted cooldown",
+      "shorts": [
+        1,
+        5,
+        10,
+        13
+      ]
+    },
+    "corrected": []
+  },
+  "fact-checker": {
+    "status": "warning",
+    "checked": {
+      "evidence": [
+        {
+          "number": 1,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA lists Dortmund 8–4 Legia, Monaco 8–3 Deportivo and Liverpool 8–0 Beşiktaş. PSG's highest listed score through 2023 was seven.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0240-0e935cdfe0e3-72b3c5cde380-1000--biggest-champions-league-wins-lens-1-9-como-liverpool-8-0-be/",
+          "note": "PSG is the unique outsider. Strong opening Short."
+        },
+        {
+          "number": 2,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA credits Casillas with 57 clean sheets, Buffon 52, Van der Sar 50 and Čech 47, counting completed matches.",
+          "url": "https://www.uefa.com/news/0253-0e99cb9576d8-81e0528b33a7-1000--champions-league-goalkeeper-records/",
+          "note": "Čech alone falls below 50. The inclusive threshold is clear."
+        },
+        {
+          "number": 3,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "UEFA's 2017 final table records Real Madrid 503, Barcelona 459, Bayern 415 and Manchester United 350 goals, excluding qualifying.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0250-0c5117b93be6-f97909cfe25c-1000--real-madrid-reach-reach-500-goal-milestone/",
+          "note": "United is uniquely correct under the stated Champions League scope."
+        },
+        {
+          "number": 4,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "UEFA's 11-point group-winning margin list includes Spartak 1995/96, Barcelona 2002/03, Real Madrid 2014/15 and Liverpool 2021/22. Bayern is absent.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0257-0e994d4dc7ad-61a6d5d372dd-1000--champions-league-group-stage-league-phase-records-and-stati/",
+          "note": "Bayern is the sole outsider among the four choices."
+        },
+        {
+          "number": 5,
+          "difficulty": "easy",
+          "issue": "advice",
+          "evidence": "Rashford scored twice on his senior debut against Midtjylland, then scored twice and assisted once against Arsenal aged 18 in United's 3–2 win.",
+          "url": "https://www.premierleague.com/en/news/4380202/best-premier-league-debuts-including-aguero-rashford-michu-haaland-reijnders-cherki-ekitike",
+          "note": "The second clue is already distinctive. Consider أول ماتش ليا مع الفريق الأول for precision. Keep the Short."
+        },
+        {
+          "number": 6,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Arsenal captain Adams won the Premier League in 1997/98 and 2001/02. One of his 12 league goals came in the title-clinching 4–0 Everton victory.",
+          "url": "https://www.premierleague.com/en/events/hall-of-fame/inductees/tony-adams",
+          "note": "Good progression from shared titles to a decisive match."
+        },
+        {
+          "number": 7,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Keane returned to Tottenham in February 2009 after six months at Liverpool. He scored at Anfield on the final day as Liverpool won 3–1.",
+          "url": "https://www.premierleague.com/en/news/645524",
+          "note": "The final transfer clue resolves the earlier shared clues cleanly."
+        },
+        {
+          "number": 8,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "Michu scored 17 league goals for Rayo before joining Swansea. Against QPR he hit the bar between two goals, finishing his second first-time in a 5–0 win.",
+          "url": "https://www.premierleague.com/en/news/4380202/best-premier-league-debuts-including-aguero-rashford-michu-haaland-reijnders-cherki-ekitike",
+          "note": "The first clue is unusually specific. Consider خبطت العارضة بين جولين في نفس الماتش. Use سوانزي consistently."
+        },
+        {
+          "number": 9,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "UEFA confirms Basel won the Swiss league during Salah's sole complete season, 2012/13, before retaining it following his January 2014 departure.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0250-0c511bb9a89c-e0ff5e83272e-1000--how-great-is-liverpool-and-egypt-s-mohamed-salah/",
+          "note": "True. The 2013 championship is distinct from his previously used Chelsea match fact."
+        },
+        {
+          "number": 10,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "CAF lists El Hadary's four winning editions as 1998, 2006, 2008 and 2010 and explicitly identifies him as an unused substitute in 1998 behind Nader El Sayed.",
+          "url": "https://www.cafonline.com/caf-africa-cup-of-nations/news/ahmed-hassan-and-el-hadary-four-titles-each-to-their-names/",
+          "note": "False. Zero minutes is verified. The selected Egyptian Short is valid."
+        },
+        {
+          "number": 11,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "CAF identifies Hossam Hassan as an AFCON winner in 1986, 1998 and 2006 as a player. His 1998 victory was his second.",
+          "url": "https://www.cafonline.com/afcon2025/news/the-pharaohs-and-the-obsession-with-an-eighth-star-egypt-hunt-history-in-morocco/",
+          "note": "False. His personal title chronology differs from the earlier national-team title comparison."
+        },
+        {
+          "number": 12,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "CAF confirms the inaugural 1957 final ended Egypt 4–0 Ethiopia, with Ad-Diba scoring all four goals.",
+          "url": "https://www.cafonline.com/caf-africa-cup-of-nations/news/totalenergies-caf-africa-cup-of-nations-informative-facts/",
+          "note": "True. الديبة سجّل رباعية في أول نهائي لأمم أفريقيا reads more naturally."
+        },
+        {
+          "number": 13,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "UEFA confirms Míchel's Girona finished third, lost the Spanish Cup quarter-final to Mallorca and secured its first Champions League qualification by beating Barcelona 4–2 on 4 May 2024.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0290-1bba0fe2ee16-d769932cddea-1000--champions-league-league-phase-draw-pot-4/",
+          "note": "Fair progression and a recognizable final clue. Keep the selected Short."
+        },
+        {
+          "number": 14,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Bologna qualified in fifth place. Leading scorer Zirkzee joined Manchester United and coach Motta joined Juventus. UEFA records the club's 1964/65 European Cup preliminary round.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0290-1bba0fe2ee16-d769932cddea-1000--champions-league-league-phase-draw-pot-4/",
+          "note": "The two summer departures uniquely identify Bologna."
+        },
+        {
+          "number": 15,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "Sparta Praha won the 2023/24 Czech double under Brian Priske, lost to Liverpool in the Europa League last 16 and beat Malmö 4–0 on aggregate in the following Champions League play-offs.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0290-1bba0fe2ee16-d769932cddea-1000--champions-league-league-phase-draw-pot-4/",
+          "note": "Clarify the season change with الموسم اللي بعده عدّيت مالمو برباعية. Liverpool may resolve the puzzle early."
+        },
+        {
+          "number": 16,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "Brest finished third in Ligue 1 five years after promotion and qualified for its European debut in the Champions League. Romain Del Castillo scored eight league goals.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0290-1bba0fe2ee16-d769932cddea-1000--champions-league-league-phase-draw-pot-4/",
+          "note": "The clues converge correctly. Consider اتأهلت لأوروبا بعد صعودي بخمس سنين to match the record precisely."
+        },
+        {
+          "number": 17,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "The Premier League winners list through 2023/24 contains 13 Manchester United titles and eight Manchester City titles.",
+          "url": "https://www.premierleague.com/en/premier-league-explained",
+          "note": "United is correct. Keep this accessible comparison."
+        },
+        {
+          "number": 18,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "Concacaf lists Cruz Azul's wins in 1969, 1970, 1971, 1996 and 1997. América won in 1977, 1987, 1990 and 1992 through the 2000 cutoff.",
+          "url": "https://es.concacaf.com/competitions/champions-cup/news/records-de-la-concacaf-copa-de-campeones-titulos-por-club-pais-y-entrenadores",
+          "note": "Cruz Azul leads 5–4 at the specified cutoff. Excellent rare comparison."
+        },
+        {
+          "number": 19,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA confirms Spain won its eighth Futsal EURO in 2026, defeating Portugal 5–3. Portugal's two victories came in 2018 and 2022.",
+          "url": "https://www.uefa.com/futsaleuro/news/029e-1f0306490e6a-f0ee1a82c598-1000--who-has-won-futsal-euro-champions-teams-players-scorers-a/",
+          "note": "Spain is correct. The prior Russia–Italy comparison tested a different fact."
+        },
+        {
+          "number": 20,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "AFC records four Japanese titles and three consecutive Iranian victories ending in 1976. Its 2019 final report confirms Qatar denied Japan a fifth title.",
+          "url": "https://www.the-afc.com/en/more/news/moments_and_milestones_the_1976_afc_asian_cup.html",
+          "note": "Japan leads 4–3. The earlier Japan–Saudi Arabia comparison used a different opponent and cutoff."
+        },
+        {
+          "number": 21,
+          "difficulty": "impossible",
+          "issue": "ok",
+          "evidence": "The FA identifies Konchesky's cross over Reina in Cardiff and Gerrard's subsequent 35-yard equaliser. Liverpool's match account confirms the cross made it 3–2 in the 63rd minute.",
+          "url": "https://www.thefa.com/news/2020/apr/03/henry-winter-my-favourite-fa-cup-final-020420",
+          "note": "A genuinely rare but recoverable bonus. The scorer is uniquely identified by the cross and scoreline."
+        },
+        {
+          "number": 22,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "UEFA lists Stuy winning in 1971–73, Maier in 1974–76 and Navas in 2016–18. Clemence won in 1977, 1978 and 1981.",
+          "url": "https://www.uefa.com/news/0253-0e99cb9576d8-81e0528b33a7-1000--champions-league-goalkeeper-records/",
+          "note": "Unused reserve. Prefer ٣ حراس كسبوا الكأس ٣ مواسم ورا بعض، مين الغريب؟ to distinguish consecutive seasons from personal final appearances."
+        }
+      ],
+      "reserve": "advice"
+    },
+    "corrected": []
+  },
+  "difficulty-inspector": {
+    "status": "pass",
+    "checked": {
+      "estimates": {
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 2,
+        "easy": 5,
+        "impossible": 1
+      },
+      "target": {
+        "easy": 5,
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      }
+    },
+    "corrected": []
+  },
+  "creative-director": {
+    "status": "pass",
+    "checked": {
+      "lines": [
+        "بطل أفريقيا",
+        "صفر دقايق!"
+      ],
+      "icon": "dec31",
+      "shorts": [
+        1,
+        5,
+        10,
+        13
+      ],
+      "template": "brass-cafe-v1"
+    },
+    "corrected": []
+  },
+  "rendering-engineer": {
+    "status": "pass",
+    "checked": {
+      "exports": [
+        "Full.mp4",
+        "Short-1.mp4",
+        "Short-2.mp4",
+        "Short-3.mp4",
+        "Short-4.mp4"
+      ]
+    },
+    "corrected": []
+  },
+  "visual-audio-inspector": {
+    "status": "pass",
+    "checked": "Separate daily illustration, inspected at phone size, matching master, timed covers and crop checks.",
+    "corrected": []
+  },
+  "playback-inspector": {
+    "status": "pass",
+    "checked": {
+      "full_decode": {
+        "Full.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-1.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-2.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-3.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-4.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        }
+      },
+      "timers": 21,
+      "checks": "Audio peak, black frames, orientation, duration, 4 sampled social frames. No full visual review."
+    },
+    "corrected": []
+  },
+  "22-publishing-manager": {
+    "status": "pass",
+    "checked": {
+      "scope": "Staging only. Live IDs tracked separately.",
+      "slots": {
+        "13:00": "Full",
+        "15:00": "Short-1",
+        "17:00": "Short-2",
+        "19:00": "Short-3",
+        "22:00": "Short-4"
+      },
+      "release": "aa0c6153940487a5cf250f4cbaf88e37941ffb9f0391c5a917ad03f1021aa1e1"
+    },
+    "corrected": []
+  }
+}
