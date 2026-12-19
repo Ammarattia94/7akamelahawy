@@ -1,0 +1,102 @@
+name: Verify approved Toons descriptions
+on:
+  workflow_dispatch:
+    inputs:
+      plan:
+        type: string
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: toons-approved-description-edit
+  cancel-in-progress: false
+jobs:
+  descriptions:
+    if: github.actor == github.repository_owner && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Check channel and schedule, update descriptions and verify
+        env:
+          CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          REFRESH: ${{ secrets.TOONS_YT_REFRESH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt, hashlib, json, os, time, urllib.parse, urllib.request, urllib.error
+
+          def require(value, message):
+              if not value:
+                  raise SystemExit(message)
+
+          def call(method,url,data=None,token=None):
+              headers = {'Content-Type':'application/json'} if token else {}
+              if token:
+                  headers['Authorization']='Bearer '+token
+              request=urllib.request.Request(url,data,headers,method=method)
+              try:
+                  with urllib.request.urlopen(request,timeout=25) as response:
+                      return json.load(response)
+              except urllib.error.HTTPError as error:
+                  try:
+                      reason=json.load(error)['error']['errors'][0]['reason']
+                  except Exception:
+                      reason='requestFailed'
+                  raise SystemExit(f'API {method} {error.code} {reason}') from None
+
+          event=json.load(open(os.environ['GITHUB_EVENT_PATH']))
+          raw=event['inputs']['plan']
+          require(hashlib.sha256(raw.encode()).hexdigest()=='f9662c7b4b88a81658f41c7512ac066b73ffbc7950076f57417d530b762fd5dc','Unexpected edit list')
+          plan=json.loads(raw)
+          require(len(plan)==4,'Expected four descriptions')
+          channel='UC30IQmuflnkrB5jSV-jGbug'
+          token=call('POST','https://oauth2.googleapis.com/token',urllib.parse.urlencode(dict(
+              grant_type='refresh_token',client_id=os.environ['CLIENT_ID'],client_secret=os.environ['CLIENT_SECRET'],
+              refresh_token=os.environ['REFRESH'])).encode())['access_token']
+          api='https://www.googleapis.com/youtube/v3/'
+          def get(resource,**query):
+              return call('GET',api+resource+'?'+urllib.parse.urlencode(query),token=token)['items']
+          require([c['id'] for c in get('channels',part='id',mine='true')]==[channel],'Wrong channel')
+          def fetch(ids):
+              items=get('videos',part='snippet,status',id=','.join(ids))
+              require({v['id'] for v in items}==set(ids),'Video not found')
+              return {v['id']:v for v in items}
+
+          def writable(v):
+              return {key:v['snippet'][key] for key in ('title','description','categoryId','tags','defaultLanguage','defaultAudioLanguage') if key in v['snippet']}
+
+          def check(v,p,description):
+              s=v['snippet']
+              t=v['status']
+              day=p['stamp'][:10]
+              require(s['channelId']==channel and s['title']==p['title'],day+' wrong channel or title')
+              require(s['description']==description,day+' description mismatch')
+              require(t['privacyStatus']=='private' and t.get('publishAt')==p['stamp'],day+' schedule mismatch')
+              require(dt.datetime.fromisoformat(p['stamp'].replace('Z','+00:00'))>dt.datetime.now(dt.timezone.utc),day+' slot elapsed')
+
+          before=fetch(plan.keys())
+          for vid,p in plan.items():
+              check(before[vid],p,p['old'])
+              print('Matched original',p['stamp'][:10],flush=True)
+          for vid,p in plan.items():
+              current=fetch([vid])[vid]
+              check(current,p,p['old'])
+              require(writable(current)==writable(before[vid]),'Metadata changed since check')
+              expected=dict(writable(current),description=p['new'])
+              updated=call('PUT',api+'videos?part=snippet',json.dumps(dict(id=vid,snippet=expected)).encode(),token)
+              require(updated['id']==vid and updated['snippet']['description']==p['new'],'Unexpected update response')
+              print('Applied',p['stamp'][:10],flush=True)
+              for wait in [1,2,4,8]:
+                  time.sleep(wait)
+                  after=fetch([vid])[vid]
+                  if after['snippet']['description']==p['new']:break
+              check(after,p,p['new'])
+              require(writable(after)==expected,'Non-description change in snippet')
+              print('Readback passed',p['stamp'][:10],flush=True)
+          final=fetch(plan.keys())
+          for vid,p in plan.items():
+              check(final[vid],p,p['new'])
+              require(writable(final[vid])==dict(writable(before[vid]),description=p['new']),'Final mismatch')
+          print('Verified four name-first descriptions and original titles, schedules, privacy, languages, categories and tags.',flush=True)
+
+          PY
