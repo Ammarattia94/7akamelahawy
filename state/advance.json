@@ -352,5 +352,11 @@
     "video": "pH7iTDT5gww",
     "verified": true,
     "cover": true
+  },
+  "tm44162": {
+    "batch": "dec-2026",
+    "at": "2026-12-20T10:00:00+02:00",
+    "uploaded": "2026-12-19T16:35:47.578610+00:00",
+    "sha256": "b8d5c545a044d857831792a070439a6508d870b512ad010ee93df80031ddfb69"
   }
 }
