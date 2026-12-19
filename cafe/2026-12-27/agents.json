@@ -1,0 +1,347 @@
+{
+  "performance-analyst": {
+    "status": "warning",
+    "checked": {
+      "source": "Hakam café Shorts only",
+      "baselines": [],
+      "missing": [
+        "retention",
+        "CTR",
+        "shares",
+        "TikTok",
+        "duration-matched cohorts"
+      ],
+      "direction": "Insufficient comparable data. Keep a balanced mix."
+    },
+    "corrected": []
+  },
+  "researcher": {
+    "status": "pass",
+    "checked": {
+      "sources": "SOURCES.md",
+      "questions": 21,
+      "reserve_round": 3
+    },
+    "corrected": []
+  },
+  "question-writer": {
+    "status": "warning",
+    "checked": {
+      "advice": [
+        5,
+        7,
+        10,
+        16,
+        20,
+        21
+      ],
+      "packaging": "PASS. No blocking slots or replacements. All 21 main questions and reserve 22 have confirming official records. No duplicate underlying facts found against the supplied history. The title and two-line headline accurately tease Q8 without naming Begović. The Premier League supports the long-distance claim and reports 13 seconds, with precise timing of 13.64 seconds. Optional complementary cover copy is «من آخر الملعب | والجون دخل!» to avoid repeating the title’s timing. Preserve Shorts 1, 8, 9 and 14, including the Egyptian-abroad selection. Estimated main-batch distribution is 6 easy, 8 medium, 5 hard, 1 very hard and 1 impossible. Keep the valid easy questions. The supplied performance insight was not independently verified. Review was read-only, so the Dashboard index was not refreshed and no files were changed."
+    },
+    "corrected": [
+      2,
+      8,
+      14,
+      19,
+      20
+    ]
+  },
+  "memory-manager": {
+    "status": "pass",
+    "checked": {
+      "history": "dated releases, revised Shorts, queued drafts and posted cooldown",
+      "shorts": [
+        1,
+        8,
+        9,
+        14
+      ]
+    },
+    "corrected": []
+  },
+  "fact-checker": {
+    "status": "pass",
+    "checked": {
+      "evidence": [
+        {
+          "number": 1,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "UEFA lists five goals each for Messi against Leverkusen, Luiz Adriano against BATE and Haaland against Leipzig. Kane scored four against Dinamo Zagreb in Bayern’s 9–2 win.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0257-0e99f0d0d91b-eb0f4ba7a8f7-1000--champions-league-hat-tricks-who-has-scored-the-most-when-was-th/",
+          "note": "Unique answer. Clear opening question and suitable Short."
+        },
+        {
+          "number": 2,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA lists Hamburg–Juventus in 2000, Chelsea–Liverpool in 2009 and Chelsea–Ajax in 2019 among its 4–4 draws. Manchester City is absent through 2024.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0240-0e935cdfe0e3-72b3c5cde380-1000--biggest-champions-league-wins/",
+          "note": "The cutoff and all three opponents are correct."
+        },
+        {
+          "number": 3,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "UEFA records debut hat-tricks by Asprilla in 1997, Grafite in 2009 and Brahimi in 2014. Müller scored 57 Champions League goals without a hat-trick.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0257-0e99f0d0d91b-eb0f4ba7a8f7-1000--champions-league-hat-tricks-who-has-scored-the-most-when-was-th/",
+          "note": "The round header establishes the competition. All four options work."
+        },
+        {
+          "number": 4,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Bolat and Provedel scored 95th-minute headers. Trubin headed in against Real Madrid in the 98th minute. Enyeama converted a penalty against Lyon in 2010.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0253-0e99cb9576d8-81e0528b33a7-1000--champions-league-goalkeeper-records/",
+          "note": "Three genuine headers and one distinct penalty scorer."
+        },
+        {
+          "number": 5,
+          "difficulty": "easy",
+          "issue": "advice",
+          "evidence": "Alisson went forward for a corner in the fifth minute of stoppage time and headed Liverpool’s winner against West Brom. He became the first Premier League goalkeeper to score a winning goal.",
+          "url": "https://www.premierleague.com/en/news/2145933/alisson-joins-goalscoring-goalkeepers-with-liverpool-winner",
+          "note": "The second hint nearly identifies him. Prefer طلعت منطقة الجزاء في الوقت الضايع to avoid implying he took the corner."
+        },
+        {
+          "number": 6,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Robinson’s free kick from deep inside his own half bounced over Ben Foster during Tottenham’s 3–1 victory against Watford in March 2007.",
+          "url": "https://www.premierleague.com/en/news/2145933/alisson-joins-goalscoring-goalkeepers-with-liverpool-winner",
+          "note": "Good progression. The first two hints allow other goalkeepers before the decisive fixture."
+        },
+        {
+          "number": 7,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "The Premier League identifies Howard’s wind-assisted long clearance over Adam Bogdan for Everton against Bolton on 4 January 2012. Its [distance records](https://www.premierleague.com/en/news/4741413) list 92.2 metres.",
+          "url": "https://www.premierleague.com/en/news/2145933/alisson-joins-goalscoring-goalkeepers-with-liverpool-winner",
+          "note": "Bogdan makes the second hint unusually decisive. Consider الكورة نطّت قبل ما تعدّي الحارس."
+        },
+        {
+          "number": 8,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "The Premier League reports Begović scoring after 13 seconds in Stoke’s 1–1 draw with Southampton on 2 November 2013. Its [distance table](https://www.premierleague.com/en/news/4741413) records 95.7 metres.",
+          "url": "https://www.premierleague.com/en/news/2145933/alisson-joins-goalscoring-goalkeepers-with-liverpool-winner",
+          "note": "The official narrative supports 13 seconds. The [precise timing](https://www.premierleague.com/en/news/3528857) is 13.64 seconds. Keep the Short."
+        },
+        {
+          "number": 9,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Manchester City confirms that Marmoush received Ederson’s chipped pass and lobbed Martin Dúbravka against Newcastle for his first City goal.",
+          "url": "https://www.mancity.com/news/mens/newcastle-united-home-premier-league-match-report-63875221",
+          "note": "True. Strong Egyptian football Short with a clear, memorable fact."
+        },
+        {
+          "number": 10,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "Trezeguet scored against Crystal Palace at 45+4 and 59 minutes in Aston Villa’s 2–0 victory in July 2020. Only the second goal followed half-time.",
+          "url": "https://www.premierleague.com/en/news/1716737",
+          "note": "False is correct. Add سنة ٢٠٢٠ to the question for immediate fixture context."
+        },
+        {
+          "number": 11,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "The Premier League includes Amr Zaki’s October 2008 goal against Liverpool in its official selection of bicycle kicks.",
+          "url": "https://www.premierleague.com/en/news/3798830",
+          "note": "True. Familiar Egyptian terminology and a valid easy question."
+        },
+        {
+          "number": 12,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "UEFA identifies Salah’s Rangers hat-trick on 12 October 2022 and explicitly confirms that he came off the bench and completed it in six minutes and 12 seconds.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0257-0e99f0d0d91b-eb0f4ba7a8f7-1000--champions-league-hat-tricks-who-has-scored-the-most-when-was-th/",
+          "note": "False is correct. The explanation uses the precise elapsed time."
+        },
+        {
+          "number": 13,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Olmo opened the scoring, João Félix equalised from the penalty spot and Adams struck two minutes from time against Atlético in 2020, sending Leipzig into their first Champions League semi-final.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0260-101fb313a33d-349eb78c4d93-1000--leipzig-2-1-atletico-tyler-adams-scores-late-winner/",
+          "note": "Shared opening fact, narrowing penalty clue and decisive scorer. Clear progression."
+        },
+        {
+          "number": 14,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Wanyama scored from Celtic’s first corner. Messi hit the crossbar and Sánchez hit the post before 18-year-old Watt scored Celtic’s second. Messi replied in added time.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0253-0d7edab8668d-4e81adefa19f-1000--debutant-watt-lights-up-memorable-celtic-victory/",
+          "note": "All three clues and their chronological order are confirmed. Keep the Short."
+        },
+        {
+          "number": 15,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Rubin earned their first Champions League group-stage victory away at holders Barcelona in 2009. Ryazantsev opened and Karadeniz scored the second-half winner for 2–1.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0253-0d03fb267fc8-747bc0037e24-1000--rubin-down-champions-barca/",
+          "note": "Effective progression from a shared achievement to a distinctive upset."
+        },
+        {
+          "number": 16,
+          "difficulty": "very_hard",
+          "issue": "advice",
+          "evidence": "BATE won 3–1 at Lille on matchday one and beat Bayern 3–1 on matchday two in 2012. Rodionov doubled their lead in the 78th minute.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0202-0e9d69a977b1-32be69c685ca-1000--patient-bate-take-bayern-by-stealth/",
+          "note": "Correct. The Lille–Bayern combination may identify BATE before the final clue. Consider كسبت الماتشين بنفس النتيجة as the middle hint."
+        },
+        {
+          "number": 17,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "The Bundesliga lists Dortmund as champions in 2010/11 and 2011/12, followed by Bayern in 2012/13, 2013/14 and 2014/15. Bayern lead three titles to two.",
+          "url": "https://www.bundesliga.com/en/bundesliga/news/german-champions-in-the-bundesliga-bayern-munich-borussia-dortmund-24221",
+          "note": "Correct using championship ending years. The explanation makes the intended period clear."
+        },
+        {
+          "number": 18,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "UEFA’s finals list records Chelsea winning in 2015 and 2016 and Porto winning in 2019. Chelsea lead 2–1 through the 2025 final.",
+          "url": "https://www.uefa.com/uefayouthleague/news/0298-1da17828f6a6-621ec70cb4b1-1000--uefa-youth-league-final-barcelona-claim-third-title-with/",
+          "note": "Correct competition and cutoff. Both distractor and answer are credible."
+        },
+        {
+          "number": 19,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Spain won the women’s U17 championship in 2010, 2011, 2015, 2018 and 2024. Poland’s sole title came in 2013.",
+          "url": "https://www.uefa.com/womensunder17/news/0252-0cda34060312-883600b00c36-1000--women-s-u17-facts-and-figures/",
+          "note": "The fifth Spanish title and gender and age category are correct."
+        },
+        {
+          "number": 20,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "UEFA’s May 2026 club records list Inter FS with five titles and Barcelona with four, covering both the UEFA Futsal Cup and Champions League eras.",
+          "url": "https://www.uefa.com/news/0257-0dee5f6c6262-cb26a24f2d96-1000--uefa-futsal-club-records/",
+          "note": "Correct. Prefer مين كسب أبطال أوروبا للصالات أكتر لحد ٢٠٢٦؟ to make the club competition explicit."
+        },
+        {
+          "number": 21,
+          "difficulty": "impossible",
+          "issue": "advice",
+          "evidence": "UEFA identifies Andy van der Meyde as the Dutch player denied by Petr Čech’s legs before Heitinga received his second caution. The Czech Republic won the EURO 2004 group match 3–2.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0253-0d7d20d8116f-8dfeb37559dc-1000--czechs-rally-to-down-ten-man-netherlands/",
+          "note": "Excellent rare bonus. مين اللي تشيك صدّ تسديدته برجليه قبل الطرد؟ reads more naturally."
+        },
+        {
+          "number": 22,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Liverpool’s March 2018 Watford report confirms that Salah supplied the cross and Firmino used his heel to score Liverpool’s third goal.",
+          "url": "https://www.liverpoolfc.com/news/first-team/294584-match-report-liverpool-watford-premier-league-mohamed-salah",
+          "note": "False is correct. Unused, verified round-three reserve. No repeated underlying fact in the supplied history."
+        }
+      ],
+      "reserve": "ok"
+    },
+    "corrected": []
+  },
+  "difficulty-inspector": {
+    "status": "warning",
+    "checked": {
+      "estimates": {
+        "easy": 6,
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 1,
+        "impossible": 1
+      },
+      "target": {
+        "easy": 5,
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      }
+    },
+    "corrected": []
+  },
+  "creative-director": {
+    "status": "pass",
+    "checked": {
+      "lines": [
+        "من آخر الملعب",
+        "في ١٣ ثانية!"
+      ],
+      "icon": "dec27",
+      "shorts": [
+        1,
+        8,
+        9,
+        14
+      ],
+      "template": "brass-cafe-v1"
+    },
+    "corrected": []
+  },
+  "rendering-engineer": {
+    "status": "pass",
+    "checked": {
+      "exports": [
+        "Full.mp4",
+        "Short-1.mp4",
+        "Short-2.mp4",
+        "Short-3.mp4",
+        "Short-4.mp4"
+      ]
+    },
+    "corrected": []
+  },
+  "visual-audio-inspector": {
+    "status": "pass",
+    "checked": "Separate daily illustration, inspected at phone size, matching master, timed covers and crop checks.",
+    "corrected": []
+  },
+  "playback-inspector": {
+    "status": "pass",
+    "checked": {
+      "full_decode": {
+        "Full.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-1.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-2.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-3.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-4.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        }
+      },
+      "timers": 21,
+      "checks": "Audio peak, black frames, orientation, duration, 4 sampled social frames. No full visual review."
+    },
+    "corrected": []
+  },
+  "22-publishing-manager": {
+    "status": "pass",
+    "checked": {
+      "scope": "Staging only. Live IDs tracked separately.",
+      "slots": {
+        "13:00": "Full",
+        "15:00": "Short-1",
+        "17:00": "Short-2",
+        "19:00": "Short-3",
+        "22:00": "Short-4"
+      },
+      "release": "dffff453f4d9f63cc2f1bb5e6b4c248dde708d791ca33db12b591b592d13a185"
+    },
+    "corrected": []
+  }
+}
