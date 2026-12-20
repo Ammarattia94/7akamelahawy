@@ -506,5 +506,11 @@
     "video": "yOkIklaLsuU",
     "verified": true,
     "cover": true
+  },
+  "cafe-day-2026-12-22-Short-2": {
+    "batch": "dec-2026",
+    "at": "2026-12-22T17:00:00+02:00",
+    "uploaded": "2026-12-20T08:18:34.725813+00:00",
+    "sha256": "0f39da1ffd2cb33ac31b807a6a6bc9144629c37d1f9c09415db610bdf989ec85"
   }
 }
