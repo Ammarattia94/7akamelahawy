@@ -560,5 +560,11 @@
     "video": "2965Fzikxek",
     "verified": true,
     "cover": true
+  },
+  "cafe-day-2026-12-28-Short-1": {
+    "batch": "dec-2026",
+    "at": "2026-12-28T15:00:00+02:00",
+    "uploaded": "2026-12-20T08:19:39.649676+00:00",
+    "sha256": "dada3b99d106bb2ff07d48c38ffcba0ee9782669834398638e155079146b211c"
   }
 }
