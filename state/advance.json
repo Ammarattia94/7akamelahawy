@@ -659,5 +659,11 @@
     "video": "lCcTrJFHMrU",
     "verified": true,
     "cover": true
+  },
+  "tm40423": {
+    "batch": "dec-2026",
+    "at": "2026-12-30T10:00:00+02:00",
+    "uploaded": "2026-12-20T10:53:20.064122+00:00",
+    "sha256": "49b7447dc121c3662e95e436aa67121fdf843dc8f67fa802b47b16677af0599c"
   }
 }
