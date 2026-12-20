@@ -668,5 +668,11 @@
     "video": "VUhPC7TrEwU",
     "verified": true,
     "cover": true
+  },
+  "tm3515": {
+    "batch": "dec-2026",
+    "at": "2026-12-30T12:00:00+02:00",
+    "uploaded": "2026-12-20T10:53:30.261307+00:00",
+    "sha256": "abd4cacb3f54326edcd37eafdcdac918f1d4738fdd46c2cda395bd767dea41a7"
   }
 }
