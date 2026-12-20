@@ -728,6 +728,8 @@
     "at": "2026-12-31T10:00:00+02:00",
     "uploaded": "2026-12-20T10:54:22.046001+00:00",
     "sha256": "cc518b0b1b17767052f4da4f0d15d32f53f9d0e5235f2a2660f2e06afce985a1",
-    "video": "RIcdcxh7mL8"
+    "video": "RIcdcxh7mL8",
+    "verified": true,
+    "cover": true
   }
 }
