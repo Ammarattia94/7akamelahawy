@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T00:19:14+00:00",
+ "updated": "2026-12-20T05:53:40+00:00",
  "channel": "حكاوي عمار | Ammar's Tales",
  "subscribers": 16,
  "views": 25321,
@@ -461,5 +461,6 @@
    "likeCount": 2,
    "commentCount": 0
   }
- }
+ },
+ "error": "needs the new YouTube sign-in (scripts/youtube_login.py)"
 }
