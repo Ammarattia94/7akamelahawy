@@ -683,6 +683,8 @@
     "at": "2026-12-30T13:00:00+02:00",
     "uploaded": "2026-12-20T10:53:38.754047+00:00",
     "sha256": "4d57bce4389f006e67b309e38e37e2fe64f790e14b7a0dc178fd7704c01107bc",
-    "video": "AtC5C3H6l7k"
+    "video": "AtC5C3H6l7k",
+    "verified": true,
+    "cover": true
   }
 }
