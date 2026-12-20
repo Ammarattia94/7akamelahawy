@@ -422,7 +422,9 @@
     "uploaded": "2026-12-20T08:17:09.477542+00:00",
     "sha256": "03ecc56b85a58b3ae8139b744923adedbe927dff85c3021e66ecca9c9c7bc65b",
     "previous_http_429": "2026-12-19T16:36:50.686300+00:00",
-    "video": "QEARCl_J9y0"
+    "video": "QEARCl_J9y0",
+    "verified": true,
+    "cover": true
   },
   "cafe-day-2026-12-19-Short-3": {
     "batch": "dec-2026",
