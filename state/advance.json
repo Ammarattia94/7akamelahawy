@@ -557,6 +557,8 @@
     "at": "2026-12-28T13:00:00+02:00",
     "uploaded": "2026-12-20T08:19:28.145402+00:00",
     "sha256": "34a1c3e75fb1888cbdb2a0647a15147bf0b8d3f8cb3e3a430e6670e1353925c8",
-    "video": "2965Fzikxek"
+    "video": "2965Fzikxek",
+    "verified": true,
+    "cover": true
   }
 }
