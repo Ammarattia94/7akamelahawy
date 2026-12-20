@@ -695,5 +695,11 @@
     "video": "ciMmnlSuZ-0",
     "verified": true,
     "cover": true
+  },
+  "cafe-day-2026-12-30-Short-2": {
+    "batch": "dec-2026",
+    "at": "2026-12-30T17:00:00+02:00",
+    "uploaded": "2026-12-20T10:53:56.528428+00:00",
+    "sha256": "1a5f062701118e033a17050ea77b9acce024a645e9f04a695b04a5f5b2a09dfe"
   }
 }
