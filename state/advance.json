@@ -436,6 +436,8 @@
     "at": "2026-12-20T21:00:00+02:00",
     "uploaded": "2026-12-20T08:16:57.269284+00:00",
     "sha256": "b5d297c6d52f513a5529febd5b717ca03043c9d4639b4be256197b0e4f548c68",
-    "video": "fIOAbw_PsBA"
+    "video": "fIOAbw_PsBA",
+    "verified": true,
+    "cover": true
   }
 }
