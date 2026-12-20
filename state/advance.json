@@ -641,5 +641,11 @@
     "video": "UnDQzOJKyDs",
     "verified": true,
     "cover": true
+  },
+  "cafe-day-2026-12-29-Short-3": {
+    "batch": "dec-2026",
+    "at": "2026-12-29T19:00:00+02:00",
+    "uploaded": "2026-12-20T10:53:02.662356+00:00",
+    "sha256": "d6bd0ec4746425d1db58bce01eb8e4f051038fd425c036720661c3cd87a10daa"
   }
 }
