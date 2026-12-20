@@ -782,6 +782,8 @@
     "at": "2026-12-31T22:00:00+02:00",
     "uploaded": "2026-12-20T10:55:14.278038+00:00",
     "sha256": "14aba42620647a1ea01af14213f50f003c2a4a393e7de325bafaf03894ab52b8",
-    "video": "fXnP1WNbdf8"
+    "video": "fXnP1WNbdf8",
+    "verified": true,
+    "cover": true
   }
 }
