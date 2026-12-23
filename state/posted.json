@@ -1214,6 +1214,25 @@
    "platform": "youtube",
    "permalink": "https://www.youtube.com/watch?v=kzLRAir0VkM",
    "media_id": ""
+  },
+  {
+   "tm_id": null,
+   "id": "cafe-day-2026-12-23-Short-1",
+   "name": "نجوم الملاعب | سجّلت هاتريك وأنا نازل بديل",
+   "difficulty": "",
+   "game": "cafe",
+   "keys": [],
+   "players": [],
+   "part": "Short-1",
+   "video_hash": "7d42a926682cfbe8f32fe01bfe18256f35019af2e54a30c92cb58c89d1d8cab9",
+   "media_id": "18144667666712551",
+   "permalink": "https://www.instagram.com/reel/DhSsTrsh3p3/",
+   "at": "2026-12-23T13:04:44+00:00",
+   "youtube": "wtQ50olvVZ8",
+   "youtube_uploaded": "2026-12-19T16:10:56.105966+00:00",
+   "yt_cover": true,
+   "buffer_id": "6b2bc6f1e229f887e85665fd",
+   "tiktok": "https://tiktok.com/@toonammar/video/7722484736907693320"
   }
  ],
  "failed": [
