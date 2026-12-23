@@ -1,0 +1,217 @@
+name: Toons approved thumbnails
+run-name: Toons covers ${{ inputs.ticket }}
+on:
+  workflow_dispatch:
+    inputs:
+      ticket: {required: true, type: string}
+      asset: {required: true, type: string}
+      sha256: {required: true, type: string}
+      resume: {required: false, type: string}
+      transfer: {required: false, type: string}
+permissions:
+  contents: read
+concurrency:
+  group: toon-youtube
+  cancel-in-progress: false
+jobs:
+  episode:
+    if: github.run_attempt == 1 && github.actor == github.repository_owner && github.ref == 'refs/heads/main' && github.triggering_actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+            state
+      - run: python3 -m pip install -q requests httpx cryptography pillow
+      - name: Verify Toons images and release settings
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KEY: ${{ secrets.TOON_REVIEW_AES_V1 }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          TOONS_YT_REFRESH_TOKEN: ${{ secrets.TOONS_YT_REFRESH_TOKEN }}
+          TICKET: ${{ inputs.ticket }}
+          ASSET: ${{ inputs.asset }}
+          EXPECTED: ${{ inputs.sha256 }}
+          RESUME: ${{ inputs.resume }}
+          TRANSFER_LOCATIONS: ${{ inputs.transfer }}
+        run: |
+          python3 - <<'PY'
+          """Run on the dedicated Toons publishing worker. Only authenticated, owner-dispatched Friday cuts."""
+          import os,sys,json,hashlib,time,base64,subprocess,re,tempfile
+          from datetime import datetime,timezone,timedelta
+          from zoneinfo import ZoneInfo
+          from pathlib import Path
+          from concurrent.futures import ThreadPoolExecutor
+          import requests
+          from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+          sys.path.insert(0,'scripts')
+          from upload_toon import login,TOONS_CHANNEL
+          env=os.environ
+          ticket=env['TICKET']
+          if not re.fullmatch('[a-f0-9]{24}',ticket):raise SystemExit('Invalid ticket')
+          key=AESGCM(bytes.fromhex(env['KEY']))
+          def transfer_locations():
+              import zlib
+              from urllib.parse import urlsplit
+              data=env.get('TRANSFER_LOCATIONS')
+              if not data:return {}
+              body=base64.b64decode(data,validate=True)
+              aad=(ticket+'/'+env['EXPECTED']+'/assets').encode()
+              links=json.loads(zlib.decompress(key.decrypt(body[:12],body[12:],aad)))
+              for asset, url in links.items():
+                  u=urlsplit(url)
+                  if not (asset.isdigit() and u.scheme=='https' and u.netloc=='release-assets.githubusercontent.com'):
+                      raise SystemExit('Invalid transfer location')
+              return links
+          locations=transfer_locations()
+          def receive(j,asset):
+              if not str(asset).isdigit():raise SystemExit('Invalid asset')
+              url='repos/'+env['GITHUB_REPOSITORY']+'/releases/assets/'+str(asset)
+              for attempt in range(3):
+                  if locations:
+                      try:
+                          r=requests.get(locations[str(asset)],allow_redirects=False,timeout=90)
+                          if r.status_code==200:
+                              b=r.content
+                              return key.decrypt(b[:12],b[12:],(ticket+'/'+str(j)).encode())
+                      except requests.RequestException:
+                          pass
+                      time.sleep(3)
+                      continue
+                  result=subprocess.run(['gh','api',url,'-H','Accept: application/octet-stream'],capture_output=True,timeout=120)
+                  if not result.returncode:
+                      b=result.stdout
+                      return key.decrypt(b[:12],b[12:],(ticket+'/'+str(j)).encode())
+                  time.sleep(3)
+              raise RuntimeError('Could not fetch encrypted segment '+str(j))
+          def report(**obj):
+              nonce=os.urandom(12)
+              print('FRIDAY_RECEIPT '+base64.b64encode(nonce+key.encrypt(nonce,json.dumps(obj).encode(),(ticket+'/receipt').encode())).decode(),flush=True)
+          def ensure(r,stage):
+              if not r.ok:
+                  try:reason=r.json()['error']['errors'][0]['reason']
+                  except Exception:reason='unavailable'
+                  raise SystemExit(f'{stage} denied {r.status_code} {reason}')
+              return r
+          def when(stamp):return datetime.fromisoformat(stamp.replace('Z','+00:00'))
+          """Append to the Toons publisher’s existing authenticated transfer helpers."""
+          import io
+          from urllib.parse import urlsplit
+          from PIL import Image, ImageOps, ImageStat, ImageChops
+
+          def digest(data):
+              return hashlib.sha256(data).hexdigest()
+
+          def load_art(data):
+              with Image.open(io.BytesIO(data)) as im:
+                  return im.convert("RGB")
+
+          def weight(pic, original):
+              size=(128,72) if original.width>original.height else (72,128)
+              ref=original.resize(size,Image.Resampling.LANCZOS)
+              sample=ImageOps.fit(pic,size,method=Image.Resampling.LANCZOS)
+              diff=ImageChops.difference(ref,sample)
+              band=(7,71,65,98) if size[0]==72 else (34,35,94,65)
+              return [round(max(ImageStat.Stat(im).mean),2) for im in (diff,diff.crop(band))]
+
+          def preview(vid,details,original):
+              sources=sorted(details['thumbnails'].values(),key=lambda a:a.get('width',0),reverse=True)
+              for row in sources[:3]:
+                  try:
+                      url=row['url']
+                      u=urlsplit(url)
+                      if not (u.scheme=='https' and u.netloc in ('i.ytimg.com','i9.ytimg.com','i1.ytimg.com','i2.ytimg.com','i3.ytimg.com','i4.ytimg.com') and '/'+vid+'/' in u.path):continue
+                      r=requests.get(url,timeout=10,allow_redirects=False,headers={'Cache-Control':'no-cache'})
+                      if r.status_code!=200:continue
+                      pic=load_art(r.content)
+                      score=weight(pic,original)
+                      info=dict(size=pic.size,error=score,matched=score[0]<8 and score[1]<10)
+                      small=io.BytesIO()
+                      pic.thumbnail((320,320), Image.Resampling.LANCZOS)
+                      pic.save(small,'JPEG',quality=83)
+                      return info,base64.b64encode(small.getvalue()).decode()
+                  except (OSError,ValueError,requests.RequestException):
+                      continue
+              return dict(matched=False,unavailable=True),None
+
+          def process():
+              assert env['EXPECTED']=='4f272a84c6524e282c3afe9805a3fd600933ac1b533e99a594255a4bb9637b10' and TOONS_CHANNEL=='UC30IQmuflnkrB5jSV-jGbug'
+              data=receive(0,env['ASSET'])
+              assert digest(data)==env['EXPECTED']
+              job=json.loads(data)
+              assert job['channel']==TOONS_CHANNEL and job['type']=='YouTube covers only'
+              update=job['apply']
+              assert isinstance(update,bool)
+              targets=job['targets']
+              assert len(targets)==3
+              arts={}; original={}
+              for vid,t in targets.items():
+                  assert re.fullmatch(r'[A-Za-z0-9_-]{11}',vid)
+                  arts[vid]=base64.b64decode(t['art'],validate=True)
+                  assert len(arts[vid])<2000000 and digest(arts[vid])==t['sha256']
+                  original[vid]=load_art(arts[vid])
+                  assert original[vid].size==((1920,1080) if t['slug']=='weekly' else (1080,1920))
+              client=login()
+              auth=client._auth()
+              def inspect():
+                  r=requests.get('https://www.googleapis.com/youtube/v3/videos',params={'part':'snippet,status,contentDetails','id':','.join(targets)},headers=auth,timeout=35)
+                  videos={v['id']:v for v in ensure(r,'inspect').json()['items']}
+                  assert videos.keys()==targets.keys()
+                  result={}
+                  for vid,v in videos.items():
+                      details,st=v['snippet'],v['status']
+                      assert details['channelId']==TOONS_CHANNEL
+                      assert details['title']==targets[vid]['title']
+                      assert st['privacyStatus']==targets[vid]['privacy']
+                      assert st.get('publishAt')==targets[vid]['publishAt']
+                      assert st['uploadStatus']=='processed'
+                      result[vid]=dict(title=details['title'],description_sha256=digest(details['description'].encode()),tags_sha256=digest(json.dumps(details.get('tags',[])).encode()),privacy=st['privacyStatus'],publishAt=st.get('publishAt'),duration=v['contentDetails']['duration'])
+                  return result,videos
+              before,raw=inspect()
+              report(phase='snapshot',channel=TOONS_CHANNEL,records=before)
+              pending=[]
+              for vid in targets:
+                  info,_=preview(vid,raw[vid]['snippet'],original[vid])
+                  report(phase='initial',video=vid,**info)
+                  if not info['matched']:pending.append(vid)
+              if update:
+                  assert inspect()[0]==before
+                  for vid in pending:
+                      report(phase='start',video=vid,sha256=targets[vid]['sha256'])
+                      # The only write is the thumbnail endpoint for these IDs.
+                      r=requests.post('https://www.googleapis.com/upload/youtube/v3/thumbnails/set',
+                          params={'videoId':vid,'uploadType':'media'},headers={**auth,'Content-Type':'image/jpeg'},
+                          data=arts[vid],timeout=75,allow_redirects=False)
+                      if r.status_code not in (200,201) or not r.json().get('items'):
+                          report(phase='rejected',video=vid,status=r.status_code)
+                          continue
+                      report(phase='accepted',video=vid,sha256=targets[vid]['sha256'],status=r.status_code,at=datetime.now(timezone.utc).isoformat())
+                  print('Finished thumbnail requests.',flush=True)
+              results={}
+              for delay in ([6,14,25,35] if update else [0]):
+                  time.sleep(delay)
+                  after,raw=inspect()
+                  assert before==after
+                  for vid in targets:
+                      if vid not in results or not results[vid][0]['matched']:
+                          results[vid]=preview(vid,raw[vid]['snippet'],original[vid])
+                  print('Matched images',sum(int(x[0]['matched']) for x in results.values()),flush=True)
+                  if all(x[0]['matched'] for x in results.values()):break
+              for vid,(info,thumb) in results.items():
+                  report(phase='readback',video=vid,**info)
+                  if thumb:
+                      for pos in range(0,len(thumb),3600):
+                          report(phase='preview',video=vid,pos=pos,jpeg=thumb[pos:pos+3600])
+              report(phase='complete',records=after,unchanged=before==after,at=datetime.now(timezone.utc).isoformat())
+              print('Confirmed unchanged titles, descriptions, tags, visibility, durations and release times.',flush=True)
+          try:
+              process()
+          except requests.RequestException as e:
+              raise SystemExit('Network interruption: '+type(e).__name__) from None
+
+          PY
