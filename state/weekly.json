@@ -31,6 +31,19 @@
     "maradona-1986",
     "cristiano-life"
    ]
+  },
+  "2026-12-25": {
+   "at": "2026-12-25T16:00:00Z",
+   "scheduled": true,
+   "sha256": "a120cd2adf9fef365dba246515231860bf1376fb64e5a5b5a88cbcff754f39f0",
+   "used": [
+    "mane-road",
+    "ronaldo-2002",
+    "wright-corridor",
+    "mabil-boots",
+    "williams-mural",
+    "diaz-shirt"
+   ]
   }
  }
 }
