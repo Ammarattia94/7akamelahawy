@@ -1,0 +1,348 @@
+{
+  "performance-analyst": {
+    "status": "warning",
+    "checked": {
+      "source": "Hakam café Shorts only",
+      "baselines": [],
+      "missing": [
+        "retention",
+        "CTR",
+        "shares",
+        "TikTok",
+        "duration-matched cohorts"
+      ],
+      "direction": "Insufficient comparable data. Keep a balanced mix."
+    },
+    "corrected": []
+  },
+  "researcher": {
+    "status": "pass",
+    "checked": {
+      "sources": "SOURCES.md",
+      "questions": 21,
+      "reserve_round": 3
+    },
+    "corrected": []
+  },
+  "question-writer": {
+    "status": "warning",
+    "checked": {
+      "advice": [
+        3,
+        4,
+        7,
+        11,
+        14,
+        22
+      ],
+      "packaging": "Keep the episode. No blocking slots or repeated underlying facts found against the supplied history. Reserve 22 remains available. Estimated main-batch distribution is 5 easy, 8 medium, 5 hard, 2 very hard and 1 impossible. Preserve Shorts 1, 5, 9 and 16. The title accurately teases Q9 without explicitly revealing its true/false answer. The headline and subhead are accurate but repeat the title’s hook. An optional complementary cover reads «فاكر اللقطة؟» / «صح ولا غلط؟». The Egyptian round uses the correct menu format. Archive coverage is limited to the supplied history because the read-only review excluded refreshing or modifying the ledger. No files, schedules or releases changed."
+    },
+    "corrected": [
+      3,
+      10,
+      16,
+      19,
+      20,
+      21
+    ]
+  },
+  "memory-manager": {
+    "status": "pass",
+    "checked": {
+      "history": "dated releases, revised Shorts, queued drafts and posted cooldown",
+      "shorts": [
+        1,
+        5,
+        9,
+        16
+      ]
+    },
+    "corrected": []
+  },
+  "fact-checker": {
+    "status": "warning",
+    "checked": {
+      "evidence": [
+        {
+          "number": 1,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "UEFA confirms Ronaldo, Bale and Benzema each scored twice in Madrid’s 6–1 first-leg victory at Schalke in February 2014. Isco scored none.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/025a-0ea87a6f21b4-634857422802-1000--schalke-seek-to-restore-pride-in-madrid/",
+          "note": "Clear positive category and unique exception. Strong opening Short."
+        },
+        {
+          "number": 2,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA lists knockout goals by Bojan at 17 years 217 days, Bellingham at 17 years 289 days and Musiala at 17 years 363 days. Fati’s Inter goal came in the group stage at 17 years 40 days.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/025a-0e9f8a869d0f-4945c17a2380-1000--champions-league-youngest-goalscorers-ansu-fati-yamal-kovaci/",
+          "note": "The knockout distinction makes Fati a fair and convincing distractor."
+        },
+        {
+          "number": 3,
+          "difficulty": "very_hard",
+          "issue": "advice",
+          "evidence": "UEFA’s distinct group-stage and league-phase participants through 2025/26 total Germany 15, Spain 14, France 12 and Italy 11.",
+          "url": "https://www.uefa.com/news/0257-0e994d4dc7ad-61a6d5d372dd-1000--champions-league-group-stage-records-and-statistics/",
+          "note": "Correct under UEFA’s main-stage definition. Mention the exclusion of qualifying rounds before the choices for greater precision."
+        },
+        {
+          "number": 4,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "UEFA records one group-stage goal conceded by Liverpool, Chelsea and Villarreal in 2005/06. Juventus achieved that figure in 2004/05 instead.",
+          "url": "https://www.uefa.com/news/0257-0e994d4dc7ad-61a6d5d372dd-1000--champions-league-group-stage-records-and-statistics/",
+          "note": "Prefer بمجموعات ٢٠٠٥–٠٦ to distinguish the season explicitly."
+        },
+        {
+          "number": 5,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Schick scored both Czech goals in their EURO 2020 opener against Scotland. He headed the opener before half-time and lobbed the advanced Marshall from near halfway in minute 52.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/026a-1284b7b6cf67-3930a9bb03e2-1000--scotland-0-2-czech-republic-schick-double-sinks-hosts/",
+          "note": "Good progression from shared scoring facts to the unmistakable lob. Keep the Short."
+        },
+        {
+          "number": 6,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Gomez headed Germany’s winner against Portugal in their opener, then scored both goals against the Netherlands in a 2–1 victory. Schweinsteiger supplied both passes.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0254-0d7e15c79dcb-23324a1ff658-1000--sharp-shooter-gomez-a-cut-above-the-rest/",
+          "note": "The successive opponents and final year establish a unique answer."
+        },
+        {
+          "number": 7,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "UEFA identifies Liverpool’s Czech striker Milan Baroš as EURO 2004 top scorer with five goals. Rooney of Everton and Van Nistelrooy of Manchester United scored four each.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0254-0d7b67731316-ed3ba8c91d21-1000--net-gains-for-brilliant-baros/",
+          "note": "The opening clue is accurate but vague. Prefer سبقت لاعبين من البريميرليج بجول في ترتيب الهدافين."
+        },
+        {
+          "number": 8,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "UEFA describes Schuster hitting the post before Allofs converted the rebound and participating in all three goals. West Germany beat the Netherlands 3–2 in Naples at EURO 1980.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0253-0d7b3026bc9a-269e5ce9c437-1000--allofs-hits-hat-trick-as-west-germany-see-off-netherlands-/",
+          "note": "Excellent historical challenge. The Schuster clue narrows the field without naming the scorer."
+        },
+        {
+          "number": 9,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "The Premier League confirms Salah beat Begovic twice before completing his hat-trick in Liverpool’s 4–0 victory at Bournemouth in December 2018.",
+          "url": "https://www.premierleague.com/en/news/936135",
+          "note": "True. Clear Egyptian wording and a suitable Egyptian-round Short."
+        },
+        {
+          "number": 10,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Manchester City’s 20 May 2025 report describes Marmoush shooting from 30 yards against Bournemouth, with the ball entering off the inside of the post.",
+          "url": "https://www.mancity.com/news/mens/city-v-bournemouth-match-gallery-pl-20-may-63883348",
+          "note": "False as keyed. The distance conclusively establishes that he was outside the area."
+        },
+        {
+          "number": 11,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "The Premier League records Trezeguet scoring Villa’s only goal against Arsenal after 27 minutes in July 2020. The November reverse fixture featured a Saka own goal and two Watkins goals.",
+          "url": "https://www.premierleague.com/en/news/1726003",
+          "note": "False as keyed. Add يوليو to identify the intended fixture immediately."
+        },
+        {
+          "number": 12,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "The Premier League confirms Hegazi scored on his West Brom debut against Bournemouth in the 2017/18 opener, heading Chris Brunt’s free-kick in after 31 minutes.",
+          "url": "https://www.premierleague.com/en/news/446525",
+          "note": "True. The debut, delivery and finish are all supported."
+        },
+        {
+          "number": 13,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "UEFA records Newcastle moving from eleventh to fourth, losing five of 38 league matches under Eddie Howe and returning to the group stage after 2002/03. Manchester United defeated them in the League Cup final.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0284-18dd79fa9d45-9373fbe41420-1000--champions-league-group-stage-draw-pot-4/",
+          "note": "The opener is shared, the loss count narrows it and Howe makes the final clue decisive."
+        },
+        {
+          "number": 14,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "UEFA confirms Real Sociedad finished fourth in Spain in 2022/23, won at Manchester United, lost to Roma in the Europa League round of 16 and exited the Copa del Rey against Barcelona.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0284-18dd79fa9d45-9373fbe41420-1000--champions-league-group-stage-draw-pot-4/",
+          "note": "Valid intersection. Smooth the first clue to فريق إيطالي وفريق إسباني خرجوني من بطولتين."
+        },
+        {
+          "number": 15,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA records Lens winning 11 of their final 12 league games, losing the French Cup quarter-final to Nantes and finishing one point behind Paris in 2022/23, their first runner-up finish since 2002.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0284-18dd79fa9d45-9373fbe41420-1000--champions-league-group-stage-draw-pot-4/",
+          "note": "Strong progression. The final placing and year resolve the club uniquely."
+        },
+        {
+          "number": 16,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "UEFA’s Swiss table on PDF page 56 gives Young Boys 74 points and 82 goals against second-placed Servette’s 58 and 53. The differences are 16 points and 29 goals. Young Boys beat Lugano 3–2 in the cup final. UEFA’s Pot 4 profile confirms their 16th league title.",
+          "url": "https://editorial.uefa.com/resources/0285-190255261841-9bf57d56cc0b-1000/uefa_first_division_clubs_2023-24.pdf#page=56",
+          "note": "The 29-goal comparison with the runner-up is correct. Keep the selected Short."
+        },
+        {
+          "number": 17,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "AFC lists Al Ain as inaugural 2002/03 Champions League winners and Saudi Al Ittihad as champions in both 2004 and 2005.",
+          "url": "https://www.the-afc.com/en/club/afc_champions_league/news/afc_champions_league_the_drama_the_glory.html",
+          "note": "Al Ittihad wins the inclusive comparison 2–1. Clear regional question."
+        },
+        {
+          "number": 18,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "UEFA’s official Super Cup history lists Ajax winning in 1973 and 1995 and Manchester United in 1991 through the 2000 edition. UEFA identifies 1973 as the first sanctioned edition.",
+          "url": "https://www.uefa.com/uefasupercup/history/",
+          "note": "Ajax leads 2–1. The explanation correctly excludes the unofficial 1972 contest."
+        },
+        {
+          "number": 19,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Lega Serie A’s honours list records nine Juventus Super Cups through 2020/21 and eight Inter victories through 2023/24, including three consecutive editions from 2021/22.",
+          "url": "https://www.legaseriea.it/supercoppa/albo",
+          "note": "Juventus leads 9–8 at the stated cutoff. Season notation matches the official record."
+        },
+        {
+          "number": 20,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Lega Serie A lists Torino’s five Coppa Italia wins ending in 1992/93 and Sampdoria’s four ending in 1993/94. Neither added another through the 2025 final.",
+          "url": "https://www.legaseriea.it/coppa-italia/albo",
+          "note": "Torino leads 5–4. A difficult but fair historical comparison."
+        },
+        {
+          "number": 21,
+          "difficulty": "impossible",
+          "issue": "ok",
+          "evidence": "UEFA identifies Milan’s San Siro as the venue for the 1995 UEFA Cup final return leg. Vialli scored at 33 minutes and Dino Baggio equalised at 54. Parma won 2–1 on aggregate.",
+          "url": "https://www.uefa.com/uefaeuropaleague/news/0132-0e6a14928ffb-eec446e0ed4c-1000--1994-95-baggio-gives-parma-lift-off/",
+          "note": "Excellent rare bonus. Accept Giuseppe Meazza as another name for the same stadium."
+        },
+        {
+          "number": 22,
+          "difficulty": "easy",
+          "issue": "advice",
+          "evidence": "The Premier League confirms Salah assisted Naby Keita’s opener and scored a hat-trick in Liverpool’s 5–0 away victory at Manchester United in October 2021.",
+          "url": "https://www.premierleague.com/en/news/2308646/shearer-nobody-can-live-with-salah-right-now",
+          "note": "Verified unused reserve. Prefer صلاح صنع أول جول في خماسية ليفربول ضد يونايتد to clarify which team scored five."
+        }
+      ],
+      "reserve": "advice"
+    },
+    "corrected": []
+  },
+  "difficulty-inspector": {
+    "status": "pass",
+    "checked": {
+      "estimates": {
+        "easy": 5,
+        "medium": 8,
+        "very_hard": 2,
+        "hard": 5,
+        "impossible": 1
+      },
+      "target": {
+        "easy": 5,
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      }
+    },
+    "corrected": []
+  },
+  "creative-director": {
+    "status": "pass",
+    "checked": {
+      "lines": [
+        "حارس واحد",
+        "مراوغتين؟"
+      ],
+      "icon": 0,
+      "shorts": [
+        1,
+        5,
+        9,
+        16
+      ],
+      "template": "brass-cafe-v1"
+    },
+    "corrected": []
+  },
+  "rendering-engineer": {
+    "status": "pass",
+    "checked": {
+      "exports": [
+        "Full.mp4",
+        "Short-1.mp4",
+        "Short-2.mp4",
+        "Short-3.mp4",
+        "Short-4.mp4"
+      ]
+    },
+    "corrected": []
+  },
+  "visual-audio-inspector": {
+    "status": "pass",
+    "checked": "Cover sizes, centered social crops, intro frame comparison, 21 timer lengths",
+    "corrected": []
+  },
+  "playback-inspector": {
+    "status": "pass",
+    "checked": {
+      "full_decode": {
+        "Full.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-1.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-2.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-3.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-4.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        }
+      },
+      "timers": 21,
+      "checks": "Audio peak, black frames, orientation, duration, 4 sampled social frames. No full visual review."
+    },
+    "corrected": []
+  },
+  "22-publishing-manager": {
+    "status": "pass",
+    "checked": {
+      "scope": "Staging only. Live IDs tracked separately.",
+      "slots": {
+        "13:00": "Full",
+        "15:00": "Short-1",
+        "17:00": "Short-2",
+        "19:00": "Short-3",
+        "22:00": "Short-4"
+      },
+      "release": "be643011fd1eb904198e0f91f124c87c0a6e91cbb89c83bf63aec805f3fde73c"
+    },
+    "corrected": []
+  }
+}
