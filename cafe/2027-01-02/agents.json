@@ -1,0 +1,342 @@
+{
+  "performance-analyst": {
+    "status": "warning",
+    "checked": {
+      "source": "Hakam café Shorts only",
+      "baselines": [],
+      "missing": [
+        "retention",
+        "CTR",
+        "shares",
+        "TikTok",
+        "duration-matched cohorts"
+      ],
+      "direction": "Insufficient comparable data. Keep a balanced mix."
+    },
+    "corrected": []
+  },
+  "researcher": {
+    "status": "pass",
+    "checked": {
+      "sources": "SOURCES.md",
+      "questions": 21,
+      "reserve_round": 3
+    },
+    "corrected": []
+  },
+  "question-writer": {
+    "status": "warning",
+    "checked": {
+      "advice": [
+        2,
+        4,
+        5,
+        6,
+        10,
+        14,
+        16
+      ],
+      "packaging": "PASS. All 21 main keys and reserve 22 are supported. No blocking slots or repeated underlying facts found in the supplied history. The title and cover accurately reflect Club Brugge’s 17-point deficit without naming the answer. The Belgian playoff format is useful context for the reveal. Optional complementary cover wording is «كان بعيد / وخد الدرع!». Estimated main distribution is 5 easy, 8 medium, 5 hard, 2 very hard and 1 impossible. Preserve Shorts 1, 5, 9 and 13. The existing dashboard was inspected without refreshing or modifying it, as requested. No scheduling changes recommended."
+    },
+    "corrected": []
+  },
+  "memory-manager": {
+    "status": "pass",
+    "checked": {
+      "history": "dated releases, revised Shorts, queued drafts and posted cooldown",
+      "shorts": [
+        1,
+        5,
+        9,
+        13
+      ]
+    },
+    "corrected": []
+  },
+  "fact-checker": {
+    "status": "pass",
+    "checked": {
+      "evidence": [
+        {
+          "number": 1,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Müller scored in minutes 4 and 31, Perišić in 21 and Gnabry in 27. Kimmich scored Bayern’s fifth in minute 63.",
+          "url": "https://fcbayern.com/en/news/matchreports/2020/08/match-report-champions-league-quarter-finals-fc-barcelona-v-fc-bayern-140820",
+          "note": "Unique answer. The famous scoreline makes a strong opening."
+        },
+        {
+          "number": 2,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "UEFA’s 2009 record lists Belgium, Greece and Sweden with one losing final each. Benfica and Porto had two victories apiece.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/01d9-0e723fb00248-203b61703893-1000--spain-savour-european-pre-eminence/",
+          "note": "Portugal is correct. Clarify that the countries represent clubs with «٣ بلاد أنديتها خسرت نهائيها الوحيد لحد ٢٠٠٩، مين الغريب؟»."
+        },
+        {
+          "number": 3,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Vasović scored in minute 55, Amancio in 70 and Serena in 76 of the 1966 final. Mazzola scored twice for Inter against Madrid in 1964.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/028d-1ae0986c81e3-d2926139ffb1-1000--champions-league-final-dortmund-and-real-madrid-s-previous-/",
+          "note": "All four alternatives are historically appropriate. Mazzola is the unique exception."
+        },
+        {
+          "number": 4,
+          "difficulty": "very_hard",
+          "issue": "advice",
+          "evidence": "UEFA’s all-time European Cup finals table records Liverpool conceding 12 goals, with Milan, Bayern and Inter each conceding 11.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0252-0e98c715bb79-dea77f56e2bd-1000--champions-league-final-records-and-statistics/",
+          "note": "Correct across the entire European Cup era. Add «من ١٩٥٦» to distinguish the modern Champions League table."
+        },
+        {
+          "number": 5,
+          "difficulty": "easy",
+          "issue": "advice",
+          "evidence": "Palmer converted his first ten Premier League penalties. His Brighton goals came in minutes 21, 28, 31 and 41, spanning exactly 19 minutes and 57 seconds.",
+          "url": "https://www.premierleague.com/en/news/4133127",
+          "note": "All clues hold. Specify «البريميرليج» in hint one. The exact elapsed time resolves the apparent 20-minute discrepancy."
+        },
+        {
+          "number": 6,
+          "difficulty": "easy",
+          "issue": "advice",
+          "evidence": "Milner represented Leeds, Newcastle, Villa, City, Liverpool and Brighton. He won two league titles with City and one with Liverpool, surpassing Barry with appearance 654 against Brentford.",
+          "url": "https://www.premierleague.com/en/news/4562466",
+          "note": "The second clue already strongly identifies Milner. The final clue confirms him without naming him."
+        },
+        {
+          "number": 7,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Mahrez joined City from Leicester in 2018, won four Premier League titles under Guardiola and finished with 82 goals and 61 assists in 284 appearances.",
+          "url": "https://www.premierleague.com/en/news/3608762",
+          "note": "Clear progression from a shared statistic to a decisive transfer. Keep unchanged."
+        },
+        {
+          "number": 8,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Foden lost the 2017 European U17 final on penalties, scored twice in England’s 5–2 U17 World Cup final victory and won best player. His league hat-tricks included Brentford and Villa.",
+          "url": "https://www.premierleague.com/en/news/4017385",
+          "note": "Distinct clues identify Foden reliably. The youth tournament details reward deeper knowledge."
+        },
+        {
+          "number": 9,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "CAF lists Al Ahly with 44 Egyptian league titles, Zamalek with 14 and third-ranked Ismaily with three following the 2024 season.",
+          "url": "https://www.cafonline.com/news/stat-attack-al-ahly/",
+          "note": "True. Clear Egyptian football question and suitable Short. The previous Ismaily question concerned African titles."
+        },
+        {
+          "number": 10,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "CAF’s 24 November 2025 report confirms Ceramica beat Pharco 2–0. Hussein El Sayed and Fagrie Lakay both scored in the final 15 minutes.",
+          "url": "https://www.cafonline.com/news/ceramica-open-lead-in-egyptian-premier-league-ud-songo-march-on/",
+          "note": "False is correct. More natural Egyptian wording is «فاركو دخل مرماه جولين قبل الراحة ضد سيراميكا في نوفمبر ٢٠٢٥»."
+        },
+        {
+          "number": 11,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "CAF reports a 2–0 away victory for El Gouna against Al Ittihad in Alexandria in November 2025.",
+          "url": "https://www.cafonline.com/news/ceramica-open-lead-in-egyptian-premier-league-ud-songo-march-on/",
+          "note": "True. The venue, opponent and winning margin are supported."
+        },
+        {
+          "number": 12,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "CAF’s 13 January 2025 report confirms ZED won 1–0 away at Al Ittihad in Alexandria, with Dilson scoring the winner.",
+          "url": "https://www.cafonline.com/news/african-leagues-round-up-ceramica-cleopatra-go-joint-top-in-egypt/",
+          "note": "False is correct. Different opponent and date distinguish this from Q11."
+        },
+        {
+          "number": 13,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Hayen became caretaker in March 2024. Club Brugge had trailed Union Saint-Gilloise by 17 points and secured their 19th Belgian title unbeaten across ten playoff games.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0291-1bc1ed5a7dfc-022b586a26e4-1000--meet-the-champions-league-inaugural-league-phase-teams/",
+          "note": "Strong progression and verified comeback. The packaging reveals the second clue but keeps the club hidden."
+        },
+        {
+          "number": 14,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "Lille exited the Conference League quarter-finals against Aston Villa on penalties, drew 2–2 with Nice on the final league day and lost Fonseca to Milan in June 2024.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0291-1bc1ed5a7dfc-022b586a26e4-1000--meet-the-champions-league-inaugural-league-phase-teams/",
+          "note": "Correct. Use «تعادلت مع نيس في آخر جولة موسم ٢٠٢٣–٢٤» to distinguish the season finale from December."
+        },
+        {
+          "number": 15,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "PSV lost only once in the 2023/24 Eredivisie, against NEC. UEFA’s inaugural league-phase profile confirms the Dortmund last-16 exit, 91 points and 111 goals, 19 above Feyenoord.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0292-1c178b043cfe-a27d7e4200c4-1000--paris-saint-germain-vs-psv-eindhoven-facts/",
+          "note": "The third hint identifies PSV uniquely. The scoring comparison is also confirmed in the [UEFA team profiles](https://www.uefa.com/uefachampionsleague/news/0291-1bc1ed5a7dfc-022b586a26e4-1000--meet-the-champions-league-inaugural-league-phase-teams/)."
+        },
+        {
+          "number": 16,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "Sturm Graz beat Salzburg 4–3 in the Austrian Cup semi-final and ended their ten-season league reign in 2024. Haaland scored 29 goals in 27 competitive appearances for Salzburg.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0291-1bc1ed5a7dfc-022b586a26e4-1000--meet-the-champions-league-inaugural-league-phase-teams/",
+          "note": "The key is correct. Avoid implying a seven-goal defeat with «خسرت نص نهائي الكأس في ماتش فيه ٧ أجوان»."
+        },
+        {
+          "number": 17,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Lega Serie A records seven Coppa Italia victories for Lazio, most recently in 2018/19, and six for Napoli, most recently in 2019/20. Both totals hold through 2024.",
+          "url": "https://www.legaseriea.it/coppa-italia/albo",
+          "note": "Lazio is uniquely correct. Clear competition and cutoff."
+        },
+        {
+          "number": 18,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "CAF lists Canon Yaoundé as champions in 1971, 1978 and 1980. JS Kabylie won in 1981 and 1990.",
+          "url": "https://www.cafonline.com/caf-champions-league/news/all-you-need-to-know-about-past-winners-of-the-caf-champions-league/",
+          "note": "Canon leads 3–2 including 1990. A fair specialist question."
+        },
+        {
+          "number": 19,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "The Bundesliga honours list gives Stuttgart the 1991/92 championship and Dortmund the 1994/95 and 1995/96 championships. Neither won another title within the stated interval.",
+          "url": "https://www.bundesliga.com/en/faq/10-things-on-the-bundesliga/german-champions-in-the-bundesliga-10554",
+          "note": "Dortmund wins 2–1. The interval is clear using season-ending years."
+        },
+        {
+          "number": 20,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Lega Serie A’s historical honours table credits Genoa with nine Italian championships and Torino with seven. Their latest titles were in 1923/24 and 1975/76 respectively.",
+          "url": "https://www.legaseriea.it/serie-a/albo",
+          "note": "Genoa is correct. The Arabic wording appropriately includes pre-Serie A Italian championships."
+        },
+        {
+          "number": 21,
+          "difficulty": "impossible",
+          "issue": "ok",
+          "evidence": "UEFA identifies Evra’s header as the ball Schweinsteiger blocked with his hand immediately before half-time in the EURO 2016 semi-final. Griezmann converted the resulting penalty.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0253-0d81c0b95b22-7bdc89454309-1000--griezmann-double-against-germany-takes-france-to-euro-2016-/",
+          "note": "Excellent rare bonus. The clues establish the incident while preserving the obscure identity."
+        },
+        {
+          "number": 22,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "CAF records Petrojet beating Haras El Hodood 3–1 in November 2025. Adham Hamed and Abdoulaye Diabate scored in stoppage time, producing a two-goal margin.",
+          "url": "https://www.cafonline.com/news/ceramica-open-lead-in-egyptian-premier-league-ud-songo-march-on/",
+          "note": "False is correct. The reserve remains unused and distinct from the other matches in the same report."
+        }
+      ],
+      "reserve": "ok"
+    },
+    "corrected": []
+  },
+  "difficulty-inspector": {
+    "status": "pass",
+    "checked": {
+      "estimates": {
+        "easy": 5,
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      },
+      "target": {
+        "easy": 5,
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      }
+    },
+    "corrected": []
+  },
+  "creative-director": {
+    "status": "pass",
+    "checked": {
+      "lines": [
+        "فرق ١٧ نقطة",
+        "وخد الدرع!"
+      ],
+      "icon": 1,
+      "shorts": [
+        1,
+        5,
+        9,
+        13
+      ],
+      "template": "brass-cafe-v1"
+    },
+    "corrected": []
+  },
+  "rendering-engineer": {
+    "status": "pass",
+    "checked": {
+      "exports": [
+        "Full.mp4",
+        "Short-1.mp4",
+        "Short-2.mp4",
+        "Short-3.mp4",
+        "Short-4.mp4"
+      ]
+    },
+    "corrected": []
+  },
+  "visual-audio-inspector": {
+    "status": "pass",
+    "checked": "Cover sizes, centered social crops, intro frame comparison, 21 timer lengths",
+    "corrected": []
+  },
+  "playback-inspector": {
+    "status": "pass",
+    "checked": {
+      "full_decode": {
+        "Full.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-1.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-2.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-3.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-4.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        }
+      },
+      "timers": 21,
+      "checks": "Audio peak, black frames, orientation, duration, 4 sampled social frames. No full visual review."
+    },
+    "corrected": []
+  },
+  "22-publishing-manager": {
+    "status": "pass",
+    "checked": {
+      "scope": "Staging only. Live IDs tracked separately.",
+      "slots": {
+        "13:00": "Full",
+        "15:00": "Short-1",
+        "17:00": "Short-2",
+        "19:00": "Short-3",
+        "22:00": "Short-4"
+      },
+      "release": "96582616e726d77eef3b891876a1001e4e630f339dcf117f79217b4c1a25be80"
+    },
+    "corrected": []
+  }
+}
