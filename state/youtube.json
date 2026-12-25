@@ -1,63 +1,78 @@
 {
- "updated": "2026-12-25T01:56:22+00:00",
+ "updated": "2026-12-25T11:10:23+00:00",
  "channel": "حكاوي عمار | Ammar's Tales",
- "subscribers": 26,
- "views": 37298,
- "videos": 80,
+ "subscribers": 27,
+ "views": 38043,
+ "videos": 83,
  "playlists": [],
  "metrics": {
+  "02t3_yu5qeM": {
+   "viewCount": 0,
+   "likeCount": 0,
+   "commentCount": 0
+  },
+  "f1Z9PynsOAg": {
+   "viewCount": 8,
+   "likeCount": 0,
+   "commentCount": 0
+  },
+  "SSYNI28Um1s": {
+   "viewCount": 160,
+   "likeCount": 2,
+   "commentCount": 0
+  },
   "m-n-_fKZHQw": {
-   "viewCount": 97,
+   "viewCount": 121,
    "likeCount": 1,
    "commentCount": 0
   },
   "1Js5me7sqeM": {
-   "viewCount": 167,
+   "viewCount": 179,
    "likeCount": 1,
    "commentCount": 0
   },
   "fgD6EH-hThw": {
-   "viewCount": 93,
+   "viewCount": 138,
    "likeCount": 2,
    "commentCount": 0
   },
   "fP6C1cRu3L0": {
-   "viewCount": 145,
+   "viewCount": 153,
    "likeCount": 0,
    "commentCount": 0
   },
   "W1yW_LlnYyI": {
-   "viewCount": 14,
+   "viewCount": 16,
    "likeCount": 1,
    "commentCount": 0
   },
   "_oEczJfi268": {
-   "viewCount": 284,
+   "viewCount": 320,
    "likeCount": 2,
    "commentCount": 0
   },
   "klAX91aGB4k": {
-   "viewCount": 453,
+   "viewCount": 481,
    "likeCount": 7,
    "commentCount": 0
   },
   "uiAqwYU8WUk": {
-   "viewCount": 214,
+   "viewCount": 238,
    "likeCount": 1,
    "commentCount": 0
   },
   "SlzXdcubwSQ": {
-   "viewCount": 149,
+   "viewCount": 151,
    "likeCount": 0,
    "commentCount": 0
   },
   "byxoabXoOj4": {
-   "viewCount": 472,
+   "viewCount": 498,
    "likeCount": 4,
    "commentCount": 0
   },
   "wtQ50olvVZ8": {
-   "viewCount": 299,
+   "viewCount": 310,
    "likeCount": 6,
    "commentCount": 0
   },
@@ -67,17 +82,17 @@
    "commentCount": 0
   },
   "799gyCrO2Mw": {
-   "viewCount": 720,
+   "viewCount": 724,
    "likeCount": 5,
    "commentCount": 0
   },
   "Qvf7e6T_NmM": {
-   "viewCount": 703,
+   "viewCount": 704,
    "likeCount": 8,
    "commentCount": 0
   },
   "YuQdcKW2r74": {
-   "viewCount": 802,
+   "viewCount": 803,
    "likeCount": 10,
    "commentCount": 0
   },
@@ -107,7 +122,7 @@
    "commentCount": 0
   },
   "_iYV1RH8zJI": {
-   "viewCount": 37,
+   "viewCount": 38,
    "likeCount": 1,
    "commentCount": 0
   },
@@ -241,21 +256,6 @@
    "likeCount": 0,
    "commentCount": 0
   },
-  "VUhPC7TrEwU": {
-   "viewCount": 0,
-   "likeCount": 0,
-   "commentCount": 0
-  },
-  "lCcTrJFHMrU": {
-   "viewCount": 0,
-   "likeCount": 0,
-   "commentCount": 0
-  },
-  "_l7v59lJSl0": {
-   "viewCount": 0,
-   "likeCount": 0,
-   "commentCount": 0
-  },
   "es1z6LM7IGs": {
    "viewCount": 0,
    "likeCount": 0,
@@ -341,22 +341,7 @@
    "likeCount": 0,
    "commentCount": 0
   },
-  "f1Z9PynsOAg": {
-   "viewCount": 0,
-   "likeCount": 0,
-   "commentCount": 0
-  },
-  "SSYNI28Um1s": {
-   "viewCount": 0,
-   "likeCount": 0,
-   "commentCount": 0
-  },
   "eKg2FqnhYws": {
-   "viewCount": 0,
-   "likeCount": 0,
-   "commentCount": 0
-  },
-  "02t3_yu5qeM": {
    "viewCount": 0,
    "likeCount": 0,
    "commentCount": 0
@@ -427,7 +412,7 @@
    "commentCount": 0
   },
   "iNyckDV_DgQ": {
-   "viewCount": 431,
+   "viewCount": 432,
    "likeCount": 2,
    "commentCount": 0
   },
@@ -442,7 +427,7 @@
    "commentCount": 0
   },
   "crV9gxOrXAA": {
-   "viewCount": 813,
+   "viewCount": 814,
    "likeCount": 3,
    "commentCount": 0
   },
@@ -504,6 +489,21 @@
   "430w1HNv6BU": {
    "viewCount": 1099,
    "likeCount": 8,
+   "commentCount": 0
+  },
+  "sepw_qmdPXA": {
+   "viewCount": 1046,
+   "likeCount": 4,
+   "commentCount": 0
+  },
+  "VrXf1DVuEf0": {
+   "viewCount": 127,
+   "likeCount": 3,
+   "commentCount": 0
+  },
+  "o44SxQOxLHA": {
+   "viewCount": 1209,
+   "likeCount": 3,
    "commentCount": 0
   }
  }
