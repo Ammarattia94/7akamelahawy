@@ -1573,6 +1573,24 @@
    "platform": "youtube",
    "permalink": "https://www.youtube.com/watch?v=eKg2FqnhYws",
    "media_id": ""
+  },
+  {
+   "tm_id": null,
+   "id": "cafe-day-2026-12-26-Short-1",
+   "name": "دوري أبطال أوروبا | ٣ كسبوا الكأس كلاعب ومدرب، مين الغريب؟",
+   "difficulty": "",
+   "game": "cafe",
+   "keys": [],
+   "players": [],
+   "part": "Short-1",
+   "video_hash": "7b097694c09241e3fcbb05ecd952068c0f876a3f4c553282065aecb535c3b74d",
+   "media_id": "18170775811488920",
+   "permalink": "https://www.instagram.com/reel/Dhaan6EhCC7/",
+   "at": "2026-12-26T13:04:16+00:00",
+   "youtube": "fqJtdwPxsjo",
+   "youtube_uploaded": "2026-12-19T16:13:58.809307+00:00",
+   "yt_cover": true,
+   "buffer_id": "6b2fbb5320526577bbca3eb0"
   }
  ],
  "failed": [
