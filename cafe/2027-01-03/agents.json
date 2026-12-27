@@ -1,0 +1,346 @@
+{
+  "performance-analyst": {
+    "status": "warning",
+    "checked": {
+      "source": "Hakam café Shorts only",
+      "baselines": [],
+      "missing": [
+        "retention",
+        "CTR",
+        "shares",
+        "TikTok",
+        "duration-matched cohorts"
+      ],
+      "direction": "Insufficient comparable data. Keep a balanced mix."
+    },
+    "corrected": []
+  },
+  "researcher": {
+    "status": "pass",
+    "checked": {
+      "sources": "SOURCES.md",
+      "questions": 21,
+      "reserve_round": 3
+    },
+    "corrected": []
+  },
+  "question-writer": {
+    "status": "warning",
+    "checked": {
+      "advice": [
+        7,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "packaging": "Keep the episode and Shorts 1, 5, 9 and 13. No blocking items or replacements. Estimated difficulty is 5 easy, 8 medium, 5 hard, 2 very hard and 1 impossible. The title and headline accurately describe Q5 without naming Rondón. Optional shorter title «ضيّع انفراد ورجع جاب هاتريك براسه! فاكره؟ ⚽ تحدي ٢١ سؤال مع حكم القهاوي» lets the cover supply the 13-minute detail. No duplicate found in the supplied history or saved Dashboard snapshot. The write-capable archive refresh and ledger reservation were skipped to preserve read-only scope. No files changed. Visual artwork, playback and private performance figures were outside the supplied evidence."
+    },
+    "corrected": [
+      16,
+      17,
+      19,
+      20
+    ]
+  },
+  "memory-manager": {
+    "status": "pass",
+    "checked": {
+      "history": "dated releases, revised Shorts, queued drafts and posted cooldown",
+      "shorts": [
+        1,
+        5,
+        9,
+        13
+      ]
+    },
+    "corrected": []
+  },
+  "fact-checker": {
+    "status": "pass",
+    "checked": {
+      "evidence": [
+        {
+          "number": 1,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA confirms Park scored once, Ronaldo twice and Van Persie once. Rooney supplied Ronaldo's second goal in United's 3–1 win.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/01d9-0e72227e4426-5f39dc7f3886-1000--ronaldo-leads-ruthless-united-to-rome/",
+          "note": "Rooney is uniquely correct. Clear opening question."
+        },
+        {
+          "number": 2,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "UEFA lists 4–0 semi-final wins by Bayern in 2013, Madrid in 2014, Liverpool in 2019 and City in 2023. Barcelona has none.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0251-0e98b6087305-3465998b7606-1000--champions-league-semi-final-records-and-statistics/",
+          "note": "Barcelona is the only exception within the stated period."
+        },
+        {
+          "number": 3,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "UEFA's Champions League semi-final scoring table gives Del Piero five goals and Mahrez, Mané and Müller four each.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0251-0e98b6087305-3465998b7606-1000--champions-league-semi-final-records-and-statistics/",
+          "note": "Unique answer. The round header establishes the necessary scope."
+        },
+        {
+          "number": 4,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "UEFA records eight lost Champions League semi-final ties each for Barcelona, Bayern and Real Madrid, against Chelsea's five.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0251-0e98b6087305-3465998b7606-1000--champions-league-semi-final-records-and-statistics/",
+          "note": "Correctly counts eliminations across ties. Chelsea is unique."
+        },
+        {
+          "number": 5,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "The Premier League confirms Rondón missed a clear first-half chance and scored three second-half headers in 13 minutes. West Brom beat Swansea 3–1 in December 2016.",
+          "url": "https://www.premierleague.com/en/news/211096/match-summary",
+          "note": "Strong progression. Duncan Ferguson's headed treble was against Bolton, so the final clue distinguishes Rondón."
+        },
+        {
+          "number": 6,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Zola joined Chelsea from Parma in November 1996, won two FA Cups and recorded 59 goals and 42 assists in 229 league appearances across seven seasons.",
+          "url": "https://www.premierleague.com/en/news/4067179",
+          "note": "The transfer provides a clear final identification. Keep all three clues."
+        },
+        {
+          "number": 7,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "Carrick recorded 24 goals and 40 assists, played for West Ham and Tottenham before Manchester United, completed 135 passes against Palace in February 2014 and won five titles in seven seasons.",
+          "url": "https://www.premierleague.com/en/news/3124116",
+          "note": "The second clue is more recognizable than the third. Consider putting the passing statistic second and the club sequence last."
+        },
+        {
+          "number": 8,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Les Ferdinand scored 149 Premier League goals for six clubs, including 25 for Newcastle in 1995/96. His hat-tricks came for QPR, Newcastle and Tottenham.",
+          "url": "https://www.premierleague.com/en/news/1653079",
+          "note": "Five players achieved hat-tricks for three clubs, making the opening clue appropriately shared."
+        },
+        {
+          "number": 9,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "CAF confirms Egypt beat Zimbabwe 2–1 at AFCON 2025. Marmoush scored Egypt's first and Salah scored the winner with his only shot on target.",
+          "url": "https://www.cafonline.com/afcon2025/news/match-stats-egypt-vs-south-africa-totalenergies-caf-africa-cup-of-nations-morocco-2025-group-b/",
+          "note": "True. The Arabic correctly distinguishes shots on target from total attempts."
+        },
+        {
+          "number": 10,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "CAF records South Africa's 1–0 victory over Egypt in the 2019 round of 16, with Thembinkosi Lorch scoring in the 85th minute.",
+          "url": "https://www.cafonline.com/afcon2025/news/match-stats-egypt-vs-south-africa-totalenergies-caf-africa-cup-of-nations-morocco-2025-group-b/",
+          "note": "False. Familiar and unambiguous for Egyptian supporters."
+        },
+        {
+          "number": 11,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "CAF explicitly records Ahmed Hassan missing a penalty during extra time against Côte d’Ivoire in the 2006 final, then converting in the shootout.",
+          "url": "https://www.cafonline.com/afcon2025/news/ahmed-hassan-and-el-hadary-four-titles-each-to-their-names/",
+          "note": "False. Excellent distinction between the two penalties."
+        },
+        {
+          "number": 12,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "CAF confirms Ahmed El Kaas scored the only goal in Egypt's last group match against South Africa in 1996. South Africa subsequently won the tournament.",
+          "url": "https://www.cafonline.com/afcon2025/news/match-stats-egypt-vs-south-africa-totalenergies-caf-africa-cup-of-nations-morocco-2025-group-b/",
+          "note": "True. For clearer chronology, consider «مصر غلبت بطل أمم ١٩٩٦ في مجموعات نفس النسخة»."
+        },
+        {
+          "number": 13,
+          "difficulty": "easy",
+          "issue": "advice",
+          "evidence": "UEFA confirms Napoli's return in 2022/23 after its 2019/20 appearance, Spalletti winning ten of his first eleven league games, third place in 2021/22 and Osimhen's Serie A Best Young Player award.",
+          "url": "https://www.uefa.com/news/0278-15f331a2be7b-8c1a6d735892-1000--meet-the-32-teams/",
+          "note": "Osimhen makes the final clue decisive. «رجعت لدوري الأبطال بعد غياب موسمين» avoids confusing elapsed years with missed editions."
+        },
+        {
+          "number": 14,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "Athletic reached the 1956/57 European Cup quarter-finals on debut, scoring 16 goals in six games. UEFA confirms fourth place in Spain in 2024/25 and Valverde's 2023/24 Copa del Rey victory.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/029d-1ea2e7e3e5d8-c5227ee0ab3c-1000--meet-the-2025-26-champions-league-league-phase-teams/",
+          "note": "Fourth place in a specified season already identifies the club. Consider «رجعت لدوري الأبطال من الدوري الإسباني» as the middle clue."
+        },
+        {
+          "number": 15,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "UEFA confirms Rangers reached the 1959/60 European Cup semi-finals, qualified under Van Bronckhorst by beating PSV 3–2 on aggregate in 2022 and had Čolak score in both legs.",
+          "url": "https://www.uefa.com/news/0278-15f331a2be7b-8c1a6d735892-1000--meet-the-32-teams/",
+          "note": "The opponent, score and year already settle clue two. Consider «عدّيت الملحق بفارق جول في المجموع» before revealing PSV and Čolak."
+        },
+        {
+          "number": 16,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "UEFA confirms nine wins in eleven European home games in 2024/25 and Norway's first main-stage entrant since Rosenborg in 2007/08. [Tottenham eliminated Bodø 5–1 on aggregate](https://www.uefa.com/uefaeuropaleague/news/0299-1db5e5ef39fc-01b76bc21f6a-1000--bodo-glimt-0-2-tottenham-agg-1-5-spurs-ease-into-europa-le/). [Bodø beat Sturm 5–0 in the first leg](https://www.uefa.com/uefachampionsleague/news/029c-1e850ed1547b-f323a545279b-1000--champions-league-play-off-first-legs-round-up-bodo-glimt-hi/), winning 6–2 overall.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/029d-1ea2e7e3e5d8-c5227ee0ab3c-1000--meet-the-2025-26-champions-league-league-phase-teams/",
+          "note": "Add «موسم ٢٠٢٤–٢٥» to the opening statistic. Use «ذهاب الملحق» for the five-goal win. Tottenham and 2025 already identify the club."
+        },
+        {
+          "number": 17,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "LaLiga's honours table gives Atlético Madrid eleven titles and Valencia six. [Barcelona won the 2024/25 edition](https://www.laliga.com/en-GB/news/fc-barcelona-crowned-champions-of-laliga-ea-sports-2024-25), leaving both totals unchanged.",
+          "url": "https://www.laliga.com/sala-de-prensa/palmares",
+          "note": "Atlético is correct. Keep the accessible comparison."
+        },
+        {
+          "number": 18,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "The Bundesliga lists Bayern as champions in 1980, 1981 and 1985, Hamburg in 1982 and 1983, and Stuttgart in 1984.",
+          "url": "https://www.bundesliga.com/en/faq/10-things-on-the-bundesliga/german-champions-in-the-bundesliga-10554",
+          "note": "Bayern wins 3–2 using inclusive championship years."
+        },
+        {
+          "number": 19,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "CAF's CHAN history identifies Libya as 2014 champion and Morocco as 2018 and 2020 champion. Senegal won the 2022 edition.",
+          "url": "https://www.cafonline.com/caf-african-nations-championship/news/totalenergies-caf-african-nations-championship-a-record-of-the-previous-champions/",
+          "note": "Morocco is correct. The wording distinguishes CHAN from senior AFCON."
+        },
+        {
+          "number": 20,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "The Bundesliga confirms Schalke's five DFB Cups and [Gladbach's three](https://www.bundesliga.com/en/bundesliga/news/borussia-monchengladbach-bundesliga-club-by-club-historical-guide-heynckes-netzer-24134). [Stuttgart won the 2025 final](https://www.bundesliga.com/en/bundesliga/news/2024-25-dfb-cup-live-fixtures-results-bayern-munich-borussia-dortmund-bayer-leverkusen-27662).",
+          "url": "https://www.bundesliga.com/en/bundesliga/news/fc-schalke-04-bundesliga-club-by-club-historical-guide-24140",
+          "note": "Schalke is correct. The individual club records provide stronger evidence than the supplied overview."
+        },
+        {
+          "number": 21,
+          "difficulty": "impossible",
+          "issue": "ok",
+          "evidence": "UEFA describes consecutive headers by Kim Vilfort, Brian Laudrup and Ronald Koeman before Henrik Larsen scored Denmark's second from the edge of the penalty area in the EURO 1992 semi-final.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0253-0d7b304421ec-0ee876f51d67-1000/",
+          "note": "Koeman is uniquely last in the sequence. The second-goal clue excludes Larsen's earlier header. Excellent rare bonus."
+        },
+        {
+          "number": 22,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "CAF confirms Ahmed Hassan missed the opening match against Cameroon at AFCON 2008 and played five matches without scoring.",
+          "url": "https://www.cafonline.com/afcon2025/news/ahmed-hassan-and-el-hadary-four-titles-each-to-their-names/",
+          "note": "False. Unused verified reserve. Q11 concerns a separate tournament and penalty event."
+        }
+      ],
+      "reserve": "ok"
+    },
+    "corrected": []
+  },
+  "difficulty-inspector": {
+    "status": "pass",
+    "checked": {
+      "estimates": {
+        "medium": 8,
+        "easy": 5,
+        "very_hard": 2,
+        "hard": 5,
+        "impossible": 1
+      },
+      "target": {
+        "easy": 5,
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      }
+    },
+    "corrected": []
+  },
+  "creative-director": {
+    "status": "pass",
+    "checked": {
+      "lines": [
+        "هاتريك بالراس",
+        "في ١٣ دقيقة!"
+      ],
+      "icon": 0,
+      "shorts": [
+        1,
+        5,
+        9,
+        13
+      ],
+      "template": "brass-cafe-v1"
+    },
+    "corrected": []
+  },
+  "rendering-engineer": {
+    "status": "pass",
+    "checked": {
+      "exports": [
+        "Full.mp4",
+        "Short-1.mp4",
+        "Short-2.mp4",
+        "Short-3.mp4",
+        "Short-4.mp4"
+      ]
+    },
+    "corrected": []
+  },
+  "visual-audio-inspector": {
+    "status": "pass",
+    "checked": "Cover sizes, centered social crops, intro frame comparison, 21 timer lengths",
+    "corrected": []
+  },
+  "playback-inspector": {
+    "status": "pass",
+    "checked": {
+      "full_decode": {
+        "Full.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-1.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-2.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-3.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-4.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        }
+      },
+      "timers": 21,
+      "checks": "Audio peak, black frames, orientation, duration, 4 sampled social frames. No full visual review."
+    },
+    "corrected": []
+  },
+  "22-publishing-manager": {
+    "status": "pass",
+    "checked": {
+      "scope": "Staging only. Live IDs tracked separately.",
+      "slots": {
+        "13:00": "Full",
+        "15:00": "Short-1",
+        "17:00": "Short-2",
+        "19:00": "Short-3",
+        "22:00": "Short-4"
+      },
+      "release": "3dc3eb586f9250b619b66d2c35ca672b40a2ec2dbe65d8788bbb302835bf365b"
+    },
+    "corrected": []
+  }
+}
