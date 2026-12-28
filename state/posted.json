@@ -1806,6 +1806,24 @@
    "platform": "youtube",
    "permalink": "https://www.youtube.com/watch?v=2965Fzikxek",
    "media_id": ""
+  },
+  {
+   "tm_id": null,
+   "id": "cafe-day-2026-12-28-Short-1",
+   "name": "دوري أبطال أوروبا | ٣ عملوا هاتريك مع ناديين، مين الغريب؟",
+   "difficulty": "",
+   "game": "cafe",
+   "keys": [],
+   "players": [],
+   "part": "Short-1",
+   "video_hash": "dada3b99d106bb2ff07d48c38ffcba0ee9782669834398638e155079146b211c",
+   "media_id": "18103163744469388",
+   "permalink": "https://www.instagram.com/reel/DhfkPyHMjfD/",
+   "at": "2026-12-28T13:04:32+00:00",
+   "youtube": "KDA8FLLOWs4",
+   "youtube_uploaded": "2026-12-20T08:19:39.649676+00:00",
+   "yt_cover": true,
+   "buffer_id": "6b325e792947d60420617729"
   }
  ],
  "failed": [
