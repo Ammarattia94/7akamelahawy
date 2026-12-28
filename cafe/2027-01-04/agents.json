@@ -1,0 +1,343 @@
+{
+  "performance-analyst": {
+    "status": "warning",
+    "checked": {
+      "source": "Hakam café Shorts only",
+      "baselines": [],
+      "missing": [
+        "retention",
+        "CTR",
+        "shares",
+        "TikTok",
+        "duration-matched cohorts"
+      ],
+      "direction": "Insufficient comparable data. Keep a balanced mix."
+    },
+    "corrected": []
+  },
+  "researcher": {
+    "status": "pass",
+    "checked": {
+      "sources": "SOURCES.md",
+      "questions": 21,
+      "reserve_round": 3
+    },
+    "corrected": []
+  },
+  "question-writer": {
+    "status": "warning",
+    "checked": {
+      "advice": [
+        4,
+        5,
+        12,
+        16
+      ],
+      "packaging": "Pass. No blocking slots or repeated underlying facts found in the supplied history. The title and headline accurately describe Q5 without naming either player. «هاتريك كامل» could suggest a perfect hat-trick, so «٣ ضربات جزاء» with «مين سجّلهم؟» is an optional clearer cover. Retain Shorts 1, 5, 12 and 13. Estimated main-batch distribution is 6 easy, 7 medium, 5 hard, 2 very hard and 1 impossible. Keep all 21 questions and reserve 22. The existing Dashboard archive was checked without refreshing its index because this review is read-only. No files or publishing settings were changed."
+    },
+    "corrected": [
+      11,
+      18,
+      20
+    ]
+  },
+  "memory-manager": {
+    "status": "pass",
+    "checked": {
+      "history": "dated releases, revised Shorts, queued drafts and posted cooldown",
+      "shorts": [
+        1,
+        5,
+        12,
+        13
+      ]
+    },
+    "corrected": []
+  },
+  "fact-checker": {
+    "status": "pass",
+    "checked": {
+      "evidence": [
+        {
+          "number": 1,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "UEFA lists Mbappé, Filippo Inzaghi and Shevchenko on nine quarter-final goals each. Raúl scored ten for Real Madrid and Schalke.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0250-0e989a96f9ba-0609a81a9e5c-1000--champions-league-quarter-final-records-and-statistics/",
+          "note": "Unique answer. Keep the quarter-final header visible in the Short."
+        },
+        {
+          "number": 2,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Ajax beat Atlético in 1997, Dortmund beat Bayern in 1998 and Juventus beat Barcelona in 2003 in extra time. PSV eliminated Lyon 4–2 on penalties after a 2–2 aggregate draw in 2005.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0250-0e989a96f9ba-0609a81a9e5c-1000--champions-league-quarter-final-records-and-statistics/",
+          "note": "Correct distinction between extra-time winners and shootout winners."
+        },
+        {
+          "number": 3,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "UEFA’s all-era European Cup quarter-final table gives Benfica, Juventus and Manchester United 19 appearances each, Liverpool 18 through April 2026.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0250-0e989a96f9ba-0609a81a9e5c-1000--champions-league-quarter-final-records-and-statistics/",
+          "note": "Exact historical totals make this difficult but fair."
+        },
+        {
+          "number": 4,
+          "difficulty": "very_hard",
+          "issue": "advice",
+          "evidence": "Hamburg, Leeds and Steaua have three successful quarter-final ties from three attempts. Panathinaikos have three successes and one elimination.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0250-0e989a96f9ba-0609a81a9e5c-1000--champions-league-quarter-final-records-and-statistics/",
+          "note": "Simplify to «٣ عدّوا ٣ مرات من ٣، مين الغريب؟»."
+        },
+        {
+          "number": 5,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "Kluivert scored twice inside 18 minutes and converted all three penalties won by Evanilson against Wolves. Bournemouth won 4–2, producing the first all-penalty hat-trick in Premier League history.",
+          "url": "https://www.premierleague.com/en/news/4178459",
+          "note": "The second hint is unusually decisive. «زميلي إيفانيلسون اتعرقل ٣ مرات جوه المنطقة» clarifies who earned the penalties."
+        },
+        {
+          "number": 6,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Wolves and Chelsea were level 2–2 at half-time. Madueke scored three times in 14 minutes from the right of the box, all assisted by Palmer, in Chelsea’s 6–2 victory.",
+          "url": "https://www.premierleague.com/en/news/4092411",
+          "note": "Good progression from a shared scoreline to a distinctive assist combination."
+        },
+        {
+          "number": 7,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Barcelona records Pavlidis scoring in minutes 2, 22 and 30, the third a penalty. UEFA’s January 21, 2025 match report confirms Benfica led 3–1 at half-time and lost 4–5.",
+          "url": "https://www.fcbarcelona.com/en/matches/123297",
+          "note": "All three clues agree with the official match records."
+        },
+        {
+          "number": 8,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Dinamo Zagreb lost the first leg 2–0. Oršić opened from outside the area, forced extra time with his second and completed the hat-trick in a 3–0 home win over Tottenham in March 2021.",
+          "url": "https://www.uefa.com/uefaeuropaleague/news/0267-11d44ce00d78-75138d9f9946-1000--highlights-and-round-up-last-eight-set/",
+          "note": "Distinctive comeback with a decisive final clue."
+        },
+        {
+          "number": 9,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "CAF confirms Mohamed Abdelmonem headed Ali Maaloul’s corner home in minute 78 to equalise against Wydad in Casablanca in the 2023 final.",
+          "url": "https://www.cafonline.com/caf-champions-league/news/abdelmonem-goal-hands-ahly-record-extending-11th-totalenergies-caf-cl-title/",
+          "note": "True. Familiar incident with clear Egyptian wording."
+        },
+        {
+          "number": 10,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "CAF records a goalless first leg in Cairo followed by Zamalek’s 3–0 semifinal victory against Dreams in Kumasi in 2024.",
+          "url": "https://www.cafonline.com/caf-confederation-cup/news/totalenergies-caf-confederation-cup-zamalek-road-to-the-final/",
+          "note": "False as keyed. The winning margin was three goals."
+        },
+        {
+          "number": 11,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "CAF’s January 12, 2025 Confederation Cup results give Enyimba 1–1 Al Masry at Enyimba International Stadium in Aba.",
+          "url": "https://www.cafonline.com/caf-confederation-cup/news/totalenergies-caf-confederation-cup-matchday-5-fixtures-timings-and-results/",
+          "note": "False as keyed. The earlier Zamalek–Enyimba question concerns a different match."
+        },
+        {
+          "number": 12,
+          "difficulty": "easy",
+          "issue": "advice",
+          "evidence": "CAF confirms El Karti headed Mohanad Lasheen’s cross into the net in stoppage time for a 1–1 draw against Sundowns in Pretoria in the 2025 final first leg.",
+          "url": "https://www.cafonline.com/caf-champions-league/news/el-karti-s-late-header-rescues-draw-for-pyramids-in-champions-league-final-first-leg/",
+          "note": "True. For standalone clarity use «الكرتي عادل لبيراميدز بعد الـ٩٠ في ذهاب نهائي ٢٠٢٥»."
+        },
+        {
+          "number": 13,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Captain Alyaksandr Martynovich celebrated his birthday when Kazakh champions Kairat qualified. Both Celtic play-off legs ended goalless and Kairat won the shootout 3–2.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/029d-1ea2e7e3e5d8-c5227ee0ab3c-1000--meet-the-2025-26-champions-league-league-phase-teams/",
+          "note": "Strong progression. The birthday clue is obscure and the Celtic clue resolves the identity."
+        },
+        {
+          "number": 14,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Pafos won their maiden Cypriot league title by one point, lost the cup final to AEK Larnaca on penalties and beat Crvena Zvezda 3–2 on aggregate. UEFA confirms David Luiz joined and Pafos became Cyprus’s third main-stage representative.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/029d-1ea2e7e3e5d8-c5227ee0ab3c-1000--meet-the-2025-26-champions-league-league-phase-teams/",
+          "note": "The three clues intersect uniquely. All explanation details are supported."
+        },
+        {
+          "number": 15,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Copenhagen completed the 2024–25 Danish double with their 16th league title. Chelsea eliminated them in the Conference League round of 16, and Copenhagen subsequently beat Basel 3–1 on aggregate in qualifying.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/029d-1ea2e7e3e5d8-c5227ee0ab3c-1000--meet-the-2025-26-champions-league-league-phase-teams/",
+          "note": "The Chelsea clue narrows the field substantially. The final clue confirms the club."
+        },
+        {
+          "number": 16,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "Qarabağ finished 15 points ahead of Zira and 36th in the 2024–25 Europa League league phase. Their 2017–18 group contained Chelsea, Roma and Atlético. They beat Ferencváros 5–4 on aggregate.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/029d-1ea2e7e3e5d8-c5227ee0ab3c-1000--meet-the-2025-26-champions-league-league-phase-teams/",
+          "note": "Clarify the second hint with «خلصت مرحلة الدوري في اليوروباليج في المركز ٣٦»."
+        },
+        {
+          "number": 17,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "The official honours roll gives Inter their twentieth championship in 2023–24. Milan had 19, most recently in 2021–22. Inter’s subsequent 2025–26 title falls outside the cutoff.",
+          "url": "https://www.legaseriea.it/serie-a/albo",
+          "note": "Correct historical comparison. Keep the easy question."
+        },
+        {
+          "number": 18,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Manchester City’s official 2025 FA Cup final preview explicitly lists Arsenal with 14 victories and Manchester United with 13.",
+          "url": "https://www.mancity.com/news/mens/crystal-palace-v-manchester-city-fa-cup-final-team-news-63883083",
+          "note": "Clear cutoff and unique answer."
+        },
+        {
+          "number": 19,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Serie A’s Supercoppa honours roll lists Milan’s eighth win in 2024–25. Lazio’s five titles through that season were in 1998–99, 2000–01, 2009–10, 2017–18 and 2019–20.",
+          "url": "https://www.legaseriea.it/supercoppa/albo",
+          "note": "Correct season-specific totals. The earlier Juventus–Inter comparison is a different fact."
+        },
+        {
+          "number": 20,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "CAF’s history published before the 2025 U20 tournament records seven titles for Nigeria and four for Ghana through the 2023 edition.",
+          "url": "https://www.cafonline.com/caf-u-20-africa-cup-of-nations/news/history-of-the-totalenergies-caf-under-20-africa-cup-of-nations/",
+          "note": "Correct age category, cutoff and winner."
+        },
+        {
+          "number": 21,
+          "difficulty": "impossible",
+          "issue": "ok",
+          "evidence": "UEFA describes Forlán diverting Agüero’s cross into the far corner via Brede Hangeland with four minutes of extra time remaining in Atlético’s 2–1 victory over Fulham in 2010.",
+          "url": "https://www.uefa.com/uefaeuropaleague/news/0250-0c50f4f42d9b-b99f75c54493-1000--forlan-double-gives-atletico-glory/",
+          "note": "Excellent rare bonus. The deflecting defender is explicitly identified in the match report."
+        },
+        {
+          "number": 22,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "CAF confirms Belouizdad beat Al Ahly 1–0 on January 3, 2025. Noufel Khacef scored from Mohamed El-Shennawy’s saved rebound in the first minute of second-half stoppage time.",
+          "url": "https://www.cafonline.com/caf-champions-league/news/belouizdad-end-al-ahly-s-unbeaten-streak-with-last-gasp-winner/",
+          "note": "False as keyed. Verified, unused Egyptian-round reserve."
+        }
+      ],
+      "reserve": "ok"
+    },
+    "corrected": []
+  },
+  "difficulty-inspector": {
+    "status": "warning",
+    "checked": {
+      "estimates": {
+        "hard": 5,
+        "very_hard": 2,
+        "medium": 7,
+        "easy": 6,
+        "impossible": 1
+      },
+      "target": {
+        "easy": 5,
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      }
+    },
+    "corrected": []
+  },
+  "creative-director": {
+    "status": "pass",
+    "checked": {
+      "lines": [
+        "هاتريك كامل",
+        "من نفس النقطة"
+      ],
+      "icon": 1,
+      "shorts": [
+        1,
+        5,
+        12,
+        13
+      ],
+      "template": "brass-cafe-v1"
+    },
+    "corrected": []
+  },
+  "rendering-engineer": {
+    "status": "pass",
+    "checked": {
+      "exports": [
+        "Full.mp4",
+        "Short-1.mp4",
+        "Short-2.mp4",
+        "Short-3.mp4",
+        "Short-4.mp4"
+      ]
+    },
+    "corrected": []
+  },
+  "visual-audio-inspector": {
+    "status": "pass",
+    "checked": "Cover sizes, centered social crops, intro frame comparison, 21 timer lengths",
+    "corrected": []
+  },
+  "playback-inspector": {
+    "status": "pass",
+    "checked": {
+      "full_decode": {
+        "Full.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-1.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-2.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-3.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-4.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        }
+      },
+      "timers": 21,
+      "checks": "Audio peak, black frames, orientation, duration, 4 sampled social frames. No full visual review."
+    },
+    "corrected": []
+  },
+  "22-publishing-manager": {
+    "status": "pass",
+    "checked": {
+      "scope": "Staging only. Live IDs tracked separately.",
+      "slots": {
+        "13:00": "Full",
+        "15:00": "Short-1",
+        "17:00": "Short-2",
+        "19:00": "Short-3",
+        "22:00": "Short-4"
+      },
+      "release": "dd102e897c0ad0c98b4b064ff49e27fd01178d122a54a730746b203e22ace444"
+    },
+    "corrected": []
+  }
+}
