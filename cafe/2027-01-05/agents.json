@@ -1,0 +1,347 @@
+{
+  "performance-analyst": {
+    "status": "warning",
+    "checked": {
+      "source": "Hakam café Shorts only",
+      "baselines": [],
+      "missing": [
+        "retention",
+        "CTR",
+        "shares",
+        "TikTok",
+        "duration-matched cohorts"
+      ],
+      "direction": "Insufficient comparable data. Keep a balanced mix."
+    },
+    "corrected": []
+  },
+  "researcher": {
+    "status": "pass",
+    "checked": {
+      "sources": "SOURCES.md",
+      "questions": 21,
+      "reserve_round": 1
+    },
+    "corrected": []
+  },
+  "question-writer": {
+    "status": "warning",
+    "checked": {
+      "advice": [
+        5,
+        9,
+        11,
+        13
+      ],
+      "packaging": "Keep the episode. No blocking slots or consumed reserve. The title and cover accurately describe Walters's two own goals followed by a missed penalty without naming him. They preview Q5's decisive event, which slightly reduces its difficulty. Optional cover wording is جولين في مرماه / وضيّع جزاء؟. Keep Shorts 1, 5, 10 and 13. Main difficulty estimate is 5 easy, 8 medium, 5 hard, 2 very hard and 1 impossible. No repeated underlying fact found in the supplied history. The existing Dashboard index was consulted without refreshing because refresh writes files. No files changed."
+    },
+    "corrected": [
+      4,
+      7,
+      11,
+      12,
+      17,
+      19,
+      20
+    ]
+  },
+  "memory-manager": {
+    "status": "pass",
+    "checked": {
+      "history": "dated releases, revised Shorts, queued drafts and posted cooldown",
+      "shorts": [
+        1,
+        5,
+        10,
+        13
+      ]
+    },
+    "corrected": []
+  },
+  "fact-checker": {
+    "status": "pass",
+    "checked": {
+      "evidence": [
+        {
+          "number": 1,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA lists Adriano (2005), Bendtner (2010) and Mané (2018) against Porto. Mbappé scored his 2021 hat-trick against Barcelona.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/024f-0e99649529d9-09cef0d97320-1000--champions-league-round-of-16-records-cristiano-ronaldo-and-l/",
+          "note": "Unique answer. Keep the round-of-16 header visible."
+        },
+        {
+          "number": 2,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Lyon beat Bremen, Bayern beat Arsenal and City beat Schalke 10–2 on aggregate. Bayern beat Sporting 12–1 in 2008/09.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/024f-0e99649529d9-09cef0d97320-1000--champions-league-round-of-16-records-cristiano-ronaldo-and-l/",
+          "note": "Clear aggregate-score comparison."
+        },
+        {
+          "number": 3,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Arsenal beat Porto, Atlético beat Inter and Real Madrid beat Atlético 4–2 on penalties. Paris beat Liverpool 4–1 in 2024/25.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/024f-0e99649529d9-09cef0d97320-1000--champions-league-round-of-16-records-cristiano-ronaldo-and-l/",
+          "note": "Shootout scores are correctly distinguished from aggregate scores."
+        },
+        {
+          "number": 4,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "UEFA records 27 round-of-16 appearances for Ramos and 26 each for Kroos, Lewandowski and Pepe. Ramos also started both Paris–Bayern legs in 2023.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/024f-0e99649529d9-09cef0d97320-1000--champions-league-round-of-16-records-cristiano-ronaldo-and-l/",
+          "note": "UEFA's club attribution omits Paris. Its [first-leg sheet](https://www.uefa.com/newsfiles/UCL/2023/2036583_LU.pdf) and [second-leg line-ups](https://www.uefa.com/uefachampionsleague/news/027f-1777f44b8eb0-d54c92e71bfa-1000--champions-league-round-of-16-second-leg-predicted-line-ups/) support the explanation."
+        },
+        {
+          "number": 5,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "Walters scored two own goals for Stoke at home against Chelsea in 2012/13, then missed a penalty.",
+          "url": "https://www.premierleague.com/en/news/2999869/faes-own-goals-stats",
+          "note": "Strong progression. Replace المدافع عن ألوان ستوك with مهاجم ستوك to avoid suggesting he was a defender."
+        },
+        {
+          "number": 6,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "United led 5–2 before Lukaku completed his hat-trick with two late goals alongside Mulumbu's goal. Ferguson's farewell finished 5–5.",
+          "url": "https://www.premierleague.com/en/news/4316018/the-best-final-day-moments-in-premier-league-history",
+          "note": "The final clue identifies the memorable comeback clearly."
+        },
+        {
+          "number": 7,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Chelsea confirms Hasselbaink's running long-range opener, headed second and left-footed third past two defenders in the March 2002 league win over Spurs, 4–0.",
+          "url": "https://www.chelseafc.com/en/news/article/six-memorable-moments-against-tottenham",
+          "note": "Good progression. The league header distinguishes the separate 4–0 FA Cup win."
+        },
+        {
+          "number": 8,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "West Ham needed one point for survival. Tevez scored the winner away to newly crowned champions Manchester United on the final day in 2007.",
+          "url": "https://www.premierleague.com/en/news/4316018/the-best-final-day-moments-in-premier-league-history",
+          "note": "The survival context narrows naturally to the decisive clue."
+        },
+        {
+          "number": 9,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "Hassan opened the scoring from a 34th-minute penalty in Anderlecht's 2006 Super Cup replay. The original July fixture was abandoned at 0–0.",
+          "url": "https://www.uefa.com/news-media/news/01bc-0f848fe15330-50ce4b1788e2-1000--super-cup-delight-for-anderlecht/",
+          "note": "True for his first edition following his [2006 transfer](https://www.uefa.com/news-media/news/01b5-0f8ea8b09fc0-9aa00256e8f0-1000--anderlecht-secure-hassan-coup/). Prefer أحمد حسن سجّل من جزاء في السوبر البلجيكي ٢٠٠٦."
+        },
+        {
+          "number": 10,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Liverpool finished second with 97 points in 2018/19 and won with 99 in 2019/20. Liverpool confirms Salah's participation in that title season.",
+          "url": "https://www.premierleague.com/en/news/4076323",
+          "note": "Correct false statement. [Salah's title-season record](https://www.liverpoolfc.com/news/first-team/404310-premier-league-champions-mohamed-salah-s-best-bits) supports the player connection."
+        },
+        {
+          "number": 11,
+          "difficulty": "easy",
+          "issue": "advice",
+          "evidence": "CAF identifies Ahmed El Shenawy as Pyramids' goalkeeper in their 1–0 victory over RS Berkane in their first Super Cup appearance.",
+          "url": "https://www.cafonline.com/en/caf-super-cup/news/pyramids-fc-make-history-with-maiden-totalenergies-caf-super-cup-triumph/",
+          "note": "Use أحمد الشناوي to distinguish him from Mohamed El Shenawy. CAF also confirms the [competition debut](https://www.cafonline.com/caf-super-cup/news/pyramids-fc-the-fast-rising-cairo-club-aiming-to-add-the-totalenergies-caf-super-cup-to-their-breakthrough-year/)."
+        },
+        {
+          "number": 12,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "City won the first leg 2–0. Marmoush scored twice in the deciding Newcastle leg before City beat Arsenal in the 2026 League Cup final.",
+          "url": "https://www.mancity.com/news/mens/mens-team-forwards-review-63917062",
+          "note": "Correct leg and competition. His January 2025 arrival and Newcastle's previous title support the first League Cup claim."
+        },
+        {
+          "number": 13,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "Tello secured Beşiktaş's 1–0 win in 2009, ending United's 23-match unbeaten European home run. Rüştü saved headers from Macheda and Brown in added time.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/01df-0e736325209f-f12f6dd7b413-1000--besiktas-triumph-at-old-trafford/",
+          "note": "Specify the streak in hint two. Suggested wording is وقفت سلسلة ٢٣ ماتش أوروبي من غير خسارة بملعبهم."
+        },
+        {
+          "number": 14,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "With Gilardino suspended, 19-year-old Jovetić scored twice before half-time in Fiorentina's 2–0 win against Liverpool, their first Group E points in 2009/10.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0254-0d7c86fa44eb-fbd023cf9bd5-1000--jovetic-too-hot-for-liverpool-to-handle/",
+          "note": "Three distinct clues narrow cleanly to Fiorentina."
+        },
+        {
+          "number": 15,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA's match sheet records Real Madrid 0–3 CSKA at the Bernabéu on 12 December 2018. Chalov scored at 37 minutes, Schennikov at 43 and Sigurdsson at 73.",
+          "url": "https://www.uefa.com/newsfiles/UCL/2019/2025145_TS.pdf",
+          "note": "The six-minute interval and scorer order are correct."
+        },
+        {
+          "number": 16,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "Blanc's Bordeaux secured Group A before the final matchday with a fourth consecutive win. Fernando headed past Buffon after 54 minutes and Chamakh added another header.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/01df-0e7363758d72-3869c3cac32b-1000--bordeaux-win-group-with-juve-scalp/",
+          "note": "Challenging but decisive. No competing club fits the final clue."
+        },
+        {
+          "number": 17,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Al Hilal beat Pohang 2–0 in the 2021 final to win a fourth Asian championship. Pohang remained on three titles from 1997, 1998 and 2009.",
+          "url": "https://www.the-afc.com/en/club/afc_champions_league/news/2021_afc_champions_league_final_stats__facts.html",
+          "note": "The AFC explicitly includes predecessor competition titles."
+        },
+        {
+          "number": 18,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA's updated honours list credits Paris with the 2025 and 2026 Super Cups and Lazio with 1999 alone.",
+          "url": "https://www.uefa.com/uefasupercup/news/0250-0c511a04f303-e09c8992bb78-1000--uefa-super-cup-roll-of-honour/",
+          "note": "The 2026 cutoff and 2–1 comparison are verified."
+        },
+        {
+          "number": 19,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "China won its ninth Women's Asian Cup in 2022, eliminating Japan, the defending champions from the previous two editions.",
+          "url": "https://www.the-afc.com/en/national/afc_womens_asian_cup/news/year_in_review_china_pr_celebrate_ninth_title_triumph.html",
+          "note": "Clear historical comparison with a plausible distractor."
+        },
+        {
+          "number": 20,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Equatorial Guinea won in 2008 and 2012. South Africa won in 2022. Nigeria won the 2024 edition, leaving the comparison at two titles to one.",
+          "url": "https://www.cafonline.com/caf-womens-africa-cup-of-nations/news/match-stats-cameroon-face-malawi-in-historic-wafcon-final/",
+          "note": "The edition cutoff is correct despite the delayed 2024 tournament."
+        },
+        {
+          "number": 21,
+          "difficulty": "impossible",
+          "issue": "ok",
+          "evidence": "Tytoń replaced Rybus in minute 70 after Szczęsny's dismissal at 1–1 and saved Karagounis's 71st-minute penalty in the EURO 2012 opener.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0254-0d7dee5be59e-a226f3a4320b-1000--greece-fightback-foils-co-hosts-poland-in-euro-2012-group-a/",
+          "note": "UEFA explicitly confirms the [first-touch save](https://www.uefa.com/uefaeuro/history/news/0253-0d7ed20b76b9-1565b2cdf1a7-1000--a-to-z-of-uefa-euro-2012/). Rare but uniquely solvable bonus."
+        },
+        {
+          "number": 22,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "UEFA lists six round-of-16 eliminations each for Inter, Juventus and Lyon, versus seven for Chelsea through 2025/26.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/024f-0e99649529d9-09cef0d97320-1000--champions-league-round-of-16-records-cristiano-ronaldo-and-l/",
+          "note": "Verified unused reserve. The earlier Chelsea semifinal question concerns a different stage and count."
+        }
+      ],
+      "reserve": "ok"
+    },
+    "corrected": []
+  },
+  "difficulty-inspector": {
+    "status": "pass",
+    "checked": {
+      "estimates": {
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 2,
+        "easy": 5,
+        "impossible": 1
+      },
+      "target": {
+        "easy": 5,
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      }
+    },
+    "corrected": []
+  },
+  "creative-director": {
+    "status": "pass",
+    "checked": {
+      "lines": [
+        "جولين عكسي",
+        "وكمان جزاء؟"
+      ],
+      "icon": 0,
+      "shorts": [
+        1,
+        5,
+        10,
+        13
+      ],
+      "template": "brass-cafe-v1"
+    },
+    "corrected": []
+  },
+  "rendering-engineer": {
+    "status": "pass",
+    "checked": {
+      "exports": [
+        "Full.mp4",
+        "Short-1.mp4",
+        "Short-2.mp4",
+        "Short-3.mp4",
+        "Short-4.mp4"
+      ]
+    },
+    "corrected": []
+  },
+  "visual-audio-inspector": {
+    "status": "pass",
+    "checked": "Cover sizes, centered social crops, intro frame comparison, 21 timer lengths",
+    "corrected": []
+  },
+  "playback-inspector": {
+    "status": "pass",
+    "checked": {
+      "full_decode": {
+        "Full.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-1.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-2.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-3.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-4.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        }
+      },
+      "timers": 21,
+      "checks": "Audio peak, black frames, orientation, duration, 4 sampled social frames. No full visual review."
+    },
+    "corrected": []
+  },
+  "22-publishing-manager": {
+    "status": "pass",
+    "checked": {
+      "scope": "Staging only. Live IDs tracked separately.",
+      "slots": {
+        "13:00": "Full",
+        "15:00": "Short-1",
+        "17:00": "Short-2",
+        "19:00": "Short-3",
+        "22:00": "Short-4"
+      },
+      "release": "3d9ce139b67bd3574f4c6ab70d85b32e18ee697effe31fea3b471cb10771fe6d"
+    },
+    "corrected": []
+  }
+}
