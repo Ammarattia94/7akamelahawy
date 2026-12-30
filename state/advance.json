@@ -800,6 +800,8 @@
     "batch": "jan-2027",
     "uploaded": "2026-12-30T23:04:43.238123+00:00",
     "sha256": "2ecc83a71e77e1fa1aabb67feb9c6633f9934ce2a712669b14deb1bc31aa2682",
-    "video": "37NjGSwUqIU"
+    "video": "37NjGSwUqIU",
+    "verified": true,
+    "cover": true
   }
 }
