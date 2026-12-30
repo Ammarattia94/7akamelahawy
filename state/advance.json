@@ -1196,6 +1196,8 @@
     "batch": "jan-2027",
     "uploaded": "2026-12-30T23:30:25.058261+00:00",
     "sha256": "dfbbebf7420d45098517359a3486529f5ec0031fc79a3181922186cd4a5cd31f",
-    "video": "C3KQyz_Ph54"
+    "video": "C3KQyz_Ph54",
+    "verified": true,
+    "cover": true
   }
 }
