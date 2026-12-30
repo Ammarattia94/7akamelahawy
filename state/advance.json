@@ -980,6 +980,8 @@
     "batch": "jan-2027",
     "uploaded": "2026-12-30T23:09:32.418148+00:00",
     "sha256": "a9dfa64a7d61e6a30687b05a18caeb81ddf130ce89cea575c7693dbbebc699d7",
-    "video": "CYQ93NygDbk"
+    "video": "CYQ93NygDbk",
+    "verified": true,
+    "cover": true
   }
 }
