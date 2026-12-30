@@ -872,6 +872,8 @@
     "batch": "jan-2027",
     "uploaded": "2026-12-30T23:06:36.187664+00:00",
     "sha256": "7c50e167c90bcbe2334541c155d203d765dd423714aed3a35c52db8a1b211baf",
-    "video": "Fbp--k9Rv5Q"
+    "video": "Fbp--k9Rv5Q",
+    "verified": true,
+    "cover": true
   }
 }
