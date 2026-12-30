@@ -1025,6 +1025,8 @@
     "batch": "jan-2027",
     "uploaded": "2026-12-30T23:10:50.672157+00:00",
     "sha256": "756f92dac8db84f3188efca2c1bcf6bc0a479b8751ec1cca86bf7a0adcdb6323",
-    "video": "oMCD_gVmd3M"
+    "video": "oMCD_gVmd3M",
+    "verified": true,
+    "cover": true
   }
 }
