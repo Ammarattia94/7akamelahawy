@@ -962,6 +962,8 @@
     "batch": "jan-2027",
     "uploaded": "2026-12-30T23:09:00.327786+00:00",
     "sha256": "5194f808c202d8cf2f2125eed3d1010f81974e8dc256854622252a08163c0352",
-    "video": "fCPV-RLuAAs"
+    "video": "fCPV-RLuAAs",
+    "verified": true,
+    "cover": true
   }
 }
