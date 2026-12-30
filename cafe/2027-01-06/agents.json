@@ -1,0 +1,345 @@
+{
+  "performance-analyst": {
+    "status": "warning",
+    "checked": {
+      "source": "Hakam café Shorts only",
+      "baselines": [],
+      "missing": [
+        "retention",
+        "CTR",
+        "shares",
+        "TikTok",
+        "duration-matched cohorts"
+      ],
+      "direction": "Insufficient comparable data. Keep a balanced mix."
+    },
+    "corrected": []
+  },
+  "researcher": {
+    "status": "pass",
+    "checked": {
+      "sources": "SOURCES.md",
+      "questions": 21,
+      "reserve_round": 3
+    },
+    "corrected": []
+  },
+  "question-writer": {
+    "status": "warning",
+    "checked": {
+      "advice": [
+        5,
+        7,
+        12,
+        13,
+        16,
+        17,
+        19
+      ],
+      "packaging": "Keep the episode and Shorts 2, 5, 9 and 13. No blocking replacements identified. The title, headline and subhead accurately describe Wood’s away hat-trick without revealing his identity. The headline and subhead complement the title. Apply the suggested Q13 wording to remove the unconfirmed injury detail. Estimated main-batch distribution is 6 easy, 8 medium, 4 hard, 2 very hard and 1 impossible. No duplicate found against the supplied history. The read-only review did not refresh the Dashboard index or independently establish additional archive coverage. No files changed."
+    },
+    "corrected": [
+      12,
+      20
+    ]
+  },
+  "memory-manager": {
+    "status": "pass",
+    "checked": {
+      "history": "dated releases, revised Shorts, queued drafts and posted cooldown",
+      "shorts": [
+        2,
+        5,
+        9,
+        13
+      ]
+    },
+    "corrected": []
+  },
+  "fact-checker": {
+    "status": "pass",
+    "checked": {
+      "evidence": [
+        {
+          "number": 1,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA lists Bale with three Champions League final goals, Messi, Ramos and Vinícius with two each.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0252-0e98c715bb79-dea77f56e2bd-1000--champions-league-final-records-and-statistics/",
+          "note": "Unique answer with the stated 1993 cutoff."
+        },
+        {
+          "number": 2,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Shevchenko scored four at Fenerbahçe, Gnabry at Tottenham and Giroud at Sevilla. Gomez scored four at home against Basel in 2012.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0257-0e99f0d0d91b-eb0f4ba7a8f7-1000--champions-league-hat-tricks-all-the-records-and-st/",
+          "note": "The home-away distinction works well for the Short."
+        },
+        {
+          "number": 3,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA records three Champions League final defeats each for Bayern, Milan and Liverpool. Atlético lost twice, in 2014 and 2016.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0252-0e98c715bb79-dea77f56e2bd-1000--champions-league-final-records-and-statistics/",
+          "note": "The date range correctly excludes Atlético’s 1974 defeat."
+        },
+        {
+          "number": 4,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "UEFA’s group-stage record lists exactly three clubs conceding 24 goals. BATE in 2014/15, Legia in 2016/17 and Plzeň in 2022/23.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0257-0e994d4dc7ad-61a6d5d372dd-1000--champions-league-group-stage-records-and-statistics/?n=%40",
+          "note": "Dinamo Zagreb is a credible distractor. The group-stage scope is clear."
+        },
+        {
+          "number": 5,
+          "difficulty": "easy",
+          "issue": "advice",
+          "evidence": "Wood scored a Boxing Day hat-trick against former club Newcastle at St James’ Park in 2023, securing Nuno’s first Forest victory. He had scored one Premier League home goal for Newcastle.",
+          "url": "https://www.premierleague.com/en/news/3836846",
+          "note": "The clues narrow correctly. Clarify the reveal to سجّل جول دوري واحد هناك بقميص نيوكاسل."
+        },
+        {
+          "number": 6,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Doku opened the scoring on 30 minutes aged 21 and supplied four assists in City’s 6–1 win, twice for Bernardo Silva and once each for Akanji and Foden.",
+          "url": "https://www.premierleague.com/en/news/3767738",
+          "note": "Good progression from a shared opening clue to a distinctive performance."
+        },
+        {
+          "number": 7,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "Amad overturned Southampton’s lead with goals in the 82nd, 90th and 90+4 minutes in Manchester United’s 3–1 victory.",
+          "url": "https://www.premierleague.com/en/news/4225919",
+          "note": "بدأت التسجيل can imply opening the match scoring. Prefer جبت أول جول لفريقي وإحنا خسرانين بهدف."
+        },
+        {
+          "number": 8,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Mateta scored twice before half-time against Villa on the final day. Eze supplied his third and Mateta supplied Eze’s fifth. The Premier League separately confirms 16 goals in 2023/24.",
+          "url": "https://www.premierleague.com/en/news/4016800",
+          "note": "Clear progression. Season total confirmed at https://www.premierleague.com/en/news/4090479."
+        },
+        {
+          "number": 9,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Marmoush scored twice and assisted Ekitiké once in Frankfurt’s 3–3 draw with Bayern in October 2024.",
+          "url": "https://www.bundesliga.com/en/bundesliga/news/omar-marmoush-s-late-heroics-secure-thrilling-draw-for-frankfurt-against-dominant-bayern-munich-29255",
+          "note": "False is correct. A clear Egyptian-football Short with a fair scoring-versus-assisting distinction."
+        },
+        {
+          "number": 10,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA confirms Salah scored for Roma against Fiorentina in the sixth minute and received a second booking after half-time in October 2015.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0226-0e9248bab62b-e59209262b79-1000--suarez-soars-for-barca-manchester-rivals-draw/",
+          "note": "True. Both events occurred in the same match."
+        },
+        {
+          "number": 11,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Zidan scored a hat-trick in Mainz’s 4–1 victory over Energie Cottbus on 10 February 2007. The result lifted Klopp’s side out of the relegation zone.",
+          "url": "https://www.uefa.com/news-media/news/01bf-0f84a944e8f1-781ebdbc46a3-1000--zidan-back-to-break-bremen-hearts/",
+          "note": "True. The explanation accurately describes the immediate league position."
+        },
+        {
+          "number": 12,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "UEFA describes Salah equalising against Tottenham with the outside of his left boot from 20 metres in Basel’s 2013 Europa League quarter-final.",
+          "url": "https://www.uefa.com/uefaeuropaleague/news/0208-0e8447710676-3c9ec8dc1f7f-1000--basel-break-spurs-hearts-from-the-spot/",
+          "note": "False is correct. Shorten the reveal to عادل بوش رجله الشمال الخارجي من ٢٠ متر."
+        },
+        {
+          "number": 13,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "UEFA confirms Middlesbrough lost captain Southgate during the Steaua semi-final, trailed by three on aggregate and won 4–2. His replacement Maccarone scored their first and fourth goals.",
+          "url": "https://www.uefa.com/uefaeuropaleague/news/01b4-0ea85ab6bf17-47c4281fb8ba-1000--fairytale-finish-for-middlesbrough/",
+          "note": "The key is verified. The report does not specify why Southgate left. Use كابتني خرج بدري في نص النهائي. The previous Basel quarter-final question on 2026-12-22 Q21 is a different event."
+        },
+        {
+          "number": 14,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Isco supplied Ezzalzouli’s ninth-minute opener for Betis. Chelsea scored all four goals after half-time to win the 2025 Conference League final 4–1.",
+          "url": "https://www.uefa.com/uefaconferenceleague/news/0299-1dde1ba33803-6370dd142717-1000--real-betis-1-4-chelsea-the-blues-complete-the-set-with-confe/",
+          "note": "The third clue identifies Betis clearly without naming the club."
+        },
+        {
+          "number": 15,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Braga reached their first UEFA club final in Dublin in 2011. Falcao headed Porto’s winner before half-time and Mossoró missed within a minute of the restart.",
+          "url": "https://www.uefa.com/uefaeuropaleague/news/0250-0c50f8680b62-7a96c1afdbf0-1000--falcao-heads-porto-to-europa-league-glory/",
+          "note": "The clues progress naturally and the 1–0 explanation is accurate."
+        },
+        {
+          "number": 16,
+          "difficulty": "very_hard",
+          "issue": "advice",
+          "evidence": "Mechelen finished second in 1986/87 and 1987/88, beat Ajax through Piet den Boer in the 1988 Cup Winners’ Cup final, defeated PSV in the Super Cup and won the 1988/89 Belgian league.",
+          "url": "https://www.uefa.com/news-media/news/01a6-0f8447bc4c07-4b159a4c2e54-1000--the-miracle-of-mechelen/",
+          "note": "The PSV clue is already highly distinctive. Use دين بور or بيت دين بور consistently."
+        },
+        {
+          "number": 17,
+          "difficulty": "easy",
+          "issue": "advice",
+          "evidence": "The Premier League’s June 2016 League Cup history records eight Liverpool victories and five for Aston Villa.",
+          "url": "https://www.premierleague.com/en/news/58907",
+          "note": "Prefer كأس الرابطة الإنجليزية for natural grammatical agreement."
+        },
+        {
+          "number": 18,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Lega Serie A’s honours board records Roma’s two victories in 2001/02 and 2007/08 and Parma’s sole victory in 1999/00.",
+          "url": "https://www.legaseriea.it/supercoppa/albo",
+          "note": "Roma is the unique winner of the comparison. The calendar years are correct."
+        },
+        {
+          "number": 19,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "UEFA’s combined UEFA Cup and Europa League honours board lists Eintracht Frankfurt with two titles and Schalke with one.",
+          "url": "https://www.uefa.com/uefaeuropaleague/news/0275-152d42886a65-efc6ff0e2d60-1000/",
+          "note": "Add the verb for clarity. مين كسب كأس يويفا والدوري الأوروبي أكتر لـ٢٠٢٦؟"
+        },
+        {
+          "number": 20,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "UEFA confirms Paris won their first title in 2025 and retained it in 2026. Marseille have one European Cup title, won in 1993.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0275-1541637ad1db-88aeeefefefd-1000--all-time-european-cup-honours-board/",
+          "note": "The comparison is valid through 2026. Marseille’s 1993 victory is separately confirmed by UEFA."
+        },
+        {
+          "number": 21,
+          "difficulty": "impossible",
+          "issue": "ok",
+          "evidence": "UEFA’s 1989 final match sheet records Aitor Beguiristain leaving for Luis López Rekarte in minute 74. Rekarte scored Barcelona’s second in minute 80 against Sampdoria.",
+          "url": "https://www.uefa.com/news-media/news/00ea-0e6a0cbbcd31-ed2cf8bfadce-1000--1988-89-hat-trick-for-barcelona/",
+          "note": "Excellent rare bonus. The substitution record establishes the answer directly, and the final-quarter-hour clue is accurate."
+        },
+        {
+          "number": 22,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Liverpool confirms Salah’s September 2020 hat-trick against Leeds comprised two penalties and a left-footed drive in a 4–3 victory.",
+          "url": "https://www.liverpoolfc.com/amp/news/first-team/408463-liverpool-leeds-united-talking-points",
+          "note": "False is correct. Unused verified round-three reserve with no matching fact in the supplied history."
+        }
+      ],
+      "reserve": "ok"
+    },
+    "corrected": []
+  },
+  "difficulty-inspector": {
+    "status": "warning",
+    "checked": {
+      "estimates": {
+        "medium": 8,
+        "hard": 4,
+        "very_hard": 2,
+        "easy": 6,
+        "impossible": 1
+      },
+      "target": {
+        "easy": 5,
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      }
+    },
+    "corrected": []
+  },
+  "creative-director": {
+    "status": "pass",
+    "checked": {
+      "lines": [
+        "كان واحد منهم",
+        "ودكّهم بتلاتة"
+      ],
+      "icon": 1,
+      "shorts": [
+        2,
+        5,
+        9,
+        13
+      ],
+      "template": "brass-cafe-v1"
+    },
+    "corrected": []
+  },
+  "rendering-engineer": {
+    "status": "pass",
+    "checked": {
+      "exports": [
+        "Full.mp4",
+        "Short-1.mp4",
+        "Short-2.mp4",
+        "Short-3.mp4",
+        "Short-4.mp4"
+      ]
+    },
+    "corrected": []
+  },
+  "visual-audio-inspector": {
+    "status": "pass",
+    "checked": "Cover sizes, centered social crops, intro frame comparison, 21 timer lengths",
+    "corrected": []
+  },
+  "playback-inspector": {
+    "status": "pass",
+    "checked": {
+      "full_decode": {
+        "Full.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-1.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-2.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-3.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-4.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        }
+      },
+      "timers": 21,
+      "checks": "Audio peak, black frames, orientation, duration, 4 sampled social frames. No full visual review."
+    },
+    "corrected": []
+  },
+  "22-publishing-manager": {
+    "status": "pass",
+    "checked": {
+      "scope": "Staging only. Live IDs tracked separately.",
+      "slots": {
+        "13:00": "Full",
+        "15:00": "Short-1",
+        "17:00": "Short-2",
+        "19:00": "Short-3",
+        "22:00": "Short-4"
+      },
+      "release": "04981bac8451d20c71ca7b981eb1849470989bf26c479ae7960c4b0b6b86eaf8"
+    },
+    "corrected": []
+  }
+}
