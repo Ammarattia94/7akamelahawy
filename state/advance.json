@@ -1088,6 +1088,8 @@
     "batch": "jan-2027",
     "uploaded": "2026-12-30T23:18:23.679716+00:00",
     "sha256": "2a50a6492aa0e0a16c1e819d7d15d0a62745416dc9bef6db176e082c440d9515",
-    "video": "Cj3vgp2owmE"
+    "video": "Cj3vgp2owmE",
+    "verified": true,
+    "cover": true
   }
 }
