@@ -1169,6 +1169,8 @@
     "batch": "jan-2027",
     "uploaded": "2026-12-30T23:26:04.709731+00:00",
     "sha256": "c73bfef49511f24bb4bfad9206e52f79b3d72165dfe4e75e7a3b9e87078cfd46",
-    "video": "jgJOmyx15EI"
+    "video": "jgJOmyx15EI",
+    "verified": true,
+    "cover": true
   }
 }
