@@ -845,6 +845,8 @@
     "batch": "jan-2027",
     "uploaded": "2026-12-30T23:05:54.553987+00:00",
     "sha256": "f70cfae3a0e62fbf7b7d51ea18faa5caa69a21950ae519b470d62d087f99ca62",
-    "video": "Pe50srPGd8M"
+    "video": "Pe50srPGd8M",
+    "verified": true,
+    "cover": true
   }
 }
