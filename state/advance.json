@@ -1007,6 +1007,8 @@
     "batch": "jan-2027",
     "uploaded": "2026-12-30T23:10:17.584370+00:00",
     "sha256": "ef6035646c5852955ccdba487514dffee7518dcaea4b66b0c2b7836879cd10e5",
-    "video": "JbrbVA154UA"
+    "video": "JbrbVA154UA",
+    "verified": true,
+    "cover": true
   }
 }
