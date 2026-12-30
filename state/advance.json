@@ -1028,5 +1028,11 @@
     "video": "oMCD_gVmd3M",
     "verified": true,
     "cover": true
+  },
+  "cafe-day-2027-01-06-Short-2": {
+    "at": "2027-01-06T17:00:00+02:00",
+    "batch": "jan-2027",
+    "uploaded": "2026-12-30T23:11:04.109574+00:00",
+    "sha256": "9dc048596ecde04bcbac3fe372fa808d2aac2f8169737a6221fb5bd2ac45d90e"
   }
 }
