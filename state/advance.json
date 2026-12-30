@@ -998,6 +998,8 @@
     "batch": "jan-2027",
     "uploaded": "2026-12-30T23:10:00.829951+00:00",
     "sha256": "95981dfd933661d9a773c2d98a51b94027101a4408bd914e2e8a70f004be8e44",
-    "video": "GATj-8POuPM"
+    "video": "GATj-8POuPM",
+    "verified": true,
+    "cover": true
   }
 }
