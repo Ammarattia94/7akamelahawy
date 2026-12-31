@@ -1244,5 +1244,11 @@
     "video": "fjOK49Fife8",
     "verified": true,
     "cover": true
+  },
+  "cafe-day-2027-01-07-Short-1": {
+    "at": "2027-01-07T15:00:00+02:00",
+    "batch": "jan-2027",
+    "uploaded": "2026-12-31T08:34:41.098497+00:00",
+    "sha256": "6f0ee8649a5e77cc849ee72b676c429d51588c78f0fc238a8f1b53fbeba12390"
   }
 }
