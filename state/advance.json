@@ -1241,6 +1241,8 @@
     "batch": "jan-2027",
     "uploaded": "2026-12-31T08:34:23.904125+00:00",
     "sha256": "3c1a0633c9533893b2bf10066cb965b7e9e0b53c333b9c4e94d63883c5dbf3cc",
-    "video": "fjOK49Fife8"
+    "video": "fjOK49Fife8",
+    "verified": true,
+    "cover": true
   }
 }
