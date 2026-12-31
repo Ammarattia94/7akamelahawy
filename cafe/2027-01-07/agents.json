@@ -1,0 +1,343 @@
+{
+  "performance-analyst": {
+    "status": "warning",
+    "checked": {
+      "source": "Hakam café Shorts only",
+      "baselines": [],
+      "missing": [
+        "retention",
+        "CTR",
+        "shares",
+        "TikTok",
+        "duration-matched cohorts"
+      ],
+      "direction": "Insufficient comparable data. Keep a balanced mix."
+    },
+    "corrected": []
+  },
+  "researcher": {
+    "status": "pass",
+    "checked": {
+      "sources": "SOURCES.md",
+      "questions": 21,
+      "reserve_round": 3
+    },
+    "corrected": []
+  },
+  "question-writer": {
+    "status": "warning",
+    "checked": {
+      "advice": [
+        1,
+        5,
+        6,
+        10,
+        16
+      ],
+      "packaging": "Pass. No failing slots or replacement required. The title and cover accurately round Billing's 9.11-second goal and conceal Nelson's identity. Optional complementary cover wording is جول بعد ٩ ثواني! / مين قلبها؟. Preserve Shorts 1, 5, 9 and 13. Main difficulty estimate is 5 easy, 8 medium, 5 hard, 2 very hard and 1 impossible. No repeated underlying fact found in the supplied history. The existing Dashboard index was inspected without refreshing or modifying it, consistent with the read-only request. No scheduling changes recommended."
+    },
+    "corrected": [
+      17,
+      20
+    ]
+  },
+  "memory-manager": {
+    "status": "pass",
+    "checked": {
+      "history": "dated releases, revised Shorts, queued drafts and posted cooldown",
+      "shorts": [
+        1,
+        5,
+        9,
+        13
+      ]
+    },
+    "corrected": []
+  },
+  "fact-checker": {
+    "status": "pass",
+    "checked": {
+      "evidence": [
+        {
+          "number": 1,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "Barcelona lost in 1961 and 1986 before winning in 1992. Manchester United, Bayern and Liverpool won their first finals in 1968, 1974 and 1977 respectively.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/022d-0e9475a3f13d-96d6cbb93192-1000--can-atletico-make-it-third-time-lucky-in-milan/",
+          "note": "Correct across European Cup history. Adding كأس أوروبا would clarify the pre-1993 scope."
+        },
+        {
+          "number": 2,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "UEFA lists Maldini's eight finals exclusively with Milan. Kroos represented Bayern and Madrid, Van der Sar Ajax and Manchester United, Ronaldo United and Madrid.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0252-0e98c715bb79-dea77f56e2bd-1000--final-records-and-statistics/",
+          "note": "Unique answer. Maldini's one-club career makes this an effective easy question."
+        },
+        {
+          "number": 3,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA's Champions League table through 2025/26 records Milan, Bayern and Juventus with six finals each and Liverpool with five.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0252-0e98c715bb79-dea77f56e2bd-1000--final-records-and-statistics/",
+          "note": "Correct era and exact count. Different relationship from the previous losing-final question."
+        },
+        {
+          "number": 4,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "UEFA dates the first finals of Atlético to 1974, Leeds to 1975, Club Brugge to 1978 and Hamburg to 1980.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0251-0e99ba5382bd-dba4d65747f8-1000--spurs-aiming-to-be-23rd-european-cup-winners-how-many-ca/",
+          "note": "All four alternatives resolve cleanly. The explanation specifies the European Cup."
+        },
+        {
+          "number": 5,
+          "difficulty": "easy",
+          "issue": "advice",
+          "evidence": "Billing scored after 9.11 seconds. Substitute Nelson crossed for White's equaliser and struck the 3–2 winner from a corner in stoppage time against Bournemouth in 2023.",
+          "url": "https://www.premierleague.com/en/news/3092343",
+          "note": "Accurate rounding. The distinctive opening and White assist make the second clue nearly decisive. Keep the selected Short."
+        },
+        {
+          "number": 6,
+          "difficulty": "easy",
+          "issue": "advice",
+          "evidence": "City confirms substitute Gündoğan scored twice inside five and a half minutes. His header preceded Rodri's equaliser and De Bruyne supplied the far-post title winner against Villa.",
+          "url": "https://www.mancity.com/news/mens/ilkay-gundogan-castrol-premier-league-game-changer-award-63789323",
+          "note": "Correct. Naming Rodri makes the comeback recognizable before the final clue."
+        },
+        {
+          "number": 7,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Liverpool trailed Gordon's goal after Van Dijk's dismissal. Uruguayan substitute Núñez entered in minute 77 and scored twice at Newcastle to win 2–1 in August 2023.",
+          "url": "https://www.liverpoolfc.com/news/darwin-nunezs-late-double-sees-10-man-liverpool-beat-newcastle-st-james-park",
+          "note": "Good progression from the match situation to the decisive fixture."
+        },
+        {
+          "number": 8,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Chelsea records substitutes Pulisic and Batshuayi entering in minutes 66 and 71. Batshuayi shot over before converting Pulisic's low cross in minute 86 for a 1–0 win in Amsterdam.",
+          "url": "https://www.chelseafc.com/en/news/article/match-report--ajax-vs-chelsea",
+          "note": "All three clues fit. The final fixture distinguishes the scorer from the provider."
+        },
+        {
+          "number": 9,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "CAF reports that Ali Gabr scored seven minutes into stoppage time in Alexandria, giving Pyramids a 1–0 away victory against Smouha in February 2025.",
+          "url": "https://www.cafonline.com/news/african-club-round-up-pyramids-sundowns-get-vital-wins/",
+          "note": "True. Minute 97 is accurate. Suitable Egyptian league Short."
+        },
+        {
+          "number": 10,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "CAF records Ceramica Cleopatra's 1–0 away win at Ghazl El Mahalla in January 2025, with Fagrie Lakay scoring in minute 86.",
+          "url": "https://www.cafonline.com/news/african-leagues-round-up-al-ahly-rally-to-draw-with-pyramids/",
+          "note": "False key is correct. Use في يناير ٢٠٢٥ in the question to specify the fixture."
+        },
+        {
+          "number": 11,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "CAF explicitly states that El Gouna moved off the bottom following a goalless draw against El Geish, joining ENPPI and Modern on seven points.",
+          "url": "https://www.cafonline.com/news/african-club-round-up-pyramids-sundowns-get-vital-wins/",
+          "note": "True. The wording correctly distinguishes leaving last place from escaping relegation positions."
+        },
+        {
+          "number": 12,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "CAF reports Zamalek's 2–0 February 2025 win over Ismaily through Mostafa Shalaby and Nabil Emad despite substitute Nasser Maher's dismissal.",
+          "url": "https://www.cafonline.com/news/african-club-round-up-pyramids-sundowns-get-vital-wins/",
+          "note": "False key is correct. Clear Egyptian wording and a useful explanation."
+        },
+        {
+          "number": 13,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Rostov lost their competition-proper debut 5–0 in Munich. Noboa's free kick secured a 3–2 home victory over Bayern in November 2016, their first group-stage win.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0233-0e95b4e90d94-2551a8f64521-1000--resilient-rostov-pull-off-bayern-upset/",
+          "note": "Strong progressive clues. The final clue uniquely identifies Rostov."
+        },
+        {
+          "number": 14,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Hamburg retained the Bundesliga, eliminated Real Sociedad in the semi-finals and beat Juventus 1–0 in Athens in 1983 through Magath's ninth-minute strike past Zoff.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/00a1-0e6a0ac0571c-8d8943df8967-1000--1982-83-magath-thunderbolt-downs-juve/",
+          "note": "Verified throughout. Hamburg's appearance in Q4 tests a different underlying fact."
+        },
+        {
+          "number": 15,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Almeida scored for Bremen in minute four. Klose was dismissed before half-time. Valverde's Espanyol won the away second leg 2–1 and advanced 5–1 overall to the 2007 UEFA Cup final.",
+          "url": "https://www.uefa.com/uefaeuropaleague/news/01c1-0ea8b769fdda-4b2079eed9be-1000--valverde-savours-semi-final-success/",
+          "note": "Good narrowing sequence. The earlier Espanyol shootout question concerned a different match and fact."
+        },
+        {
+          "number": 16,
+          "difficulty": "very_hard",
+          "issue": "advice",
+          "evidence": "Gent finished second behind Zenit and ahead of Valencia and Lyon. Milićević secured a 2–1 win, denying Zenit maximum points and ending Belgium's 15-year absence from the last 16.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0228-0e92dd8401a9-6940361c7210-1000--gent-edge-past-zenit-and-into-knockout-stage/",
+          "note": "Use خلصت مجموعتي قدّام فالنسيا وليون to express standings more clearly. The opening pair is unusually specific."
+        },
+        {
+          "number": 17,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "The FA's July 2014 historical winners table lists Aston Villa with seven FA Cups and Newcastle United with six.",
+          "url": "https://www.thefa.com/news/2014/Jul/19/20-july-1871-charles-alcock-meeting-challenge-cup",
+          "note": "Correct cutoff and comparison. Both alternatives are plausible."
+        },
+        {
+          "number": 18,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "CAF lists Egypt as champions in 1996, 2000 and 2004, followed by Libya in 2008 and Morocco in 2016, 2020 and 2024.",
+          "url": "https://www.cafonline.com/caf-futsal-africa-cup-of-nations/news/everything-you-need-to-know-about-the-totalenergies-caf-futsal-afcon-morocco-2026/",
+          "note": "Egypt leads three titles to one. Clear distinction from outdoor AFCON."
+        },
+        {
+          "number": 19,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Gladbach won the seasons ending in 1971, 1975, 1976 and 1977. Bayern won the intervening three in 1972, 1973 and 1974.",
+          "url": "https://www.bundesliga.com/en/faq/10-things-on-the-bundesliga/german-champions-in-the-bundesliga-10554",
+          "note": "Correct inclusive count using championship years. Distinct from earlier Bundesliga comparisons."
+        },
+        {
+          "number": 20,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "CAF identifies Madagascar as the 2015 inaugural champion and Senegal as winner of five consecutive editions between 2016 and 2024.",
+          "url": "https://www.cafonline.com/en/caf-beach-soccer-africa-cup-of-nations/news/everything-you-need-to-know-about-the-caf-beach-soccer-africa-cup-of-nations-senegal-2026/",
+          "note": "Correct. Senegal's reputation makes this an accessible comparison."
+        },
+        {
+          "number": 21,
+          "difficulty": "impossible",
+          "issue": "ok",
+          "evidence": "UEFA describes Kane's header striking Ben Davies on the head and then the hand before Bale opened the scoring from a free kick in the EURO 2016 group match.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0253-0d80e6a688fd-f52cff7c4155-1000--sturridge-earns-england-late-comeback-win-against-wales-/",
+          "note": "Excellent rare bonus. The replay identifies Davies uniquely without claiming a penalty was awarded."
+        },
+        {
+          "number": 22,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "CAF records Al Ahly beating Petrojet 2–1 in February 2025, with Ashour and Gradišar scoring for Ahly and Ahmed Farouk scoring the late consolation.",
+          "url": "https://www.cafonline.com/news/african-club-round-up-pyramids-sundowns-get-vital-wins/",
+          "note": "True. Verified unused round-three reserve. CAF's final reference to the hosts is a wording slip resolved by the score and named Ahly scorers."
+        }
+      ],
+      "reserve": "ok"
+    },
+    "corrected": []
+  },
+  "difficulty-inspector": {
+    "status": "pass",
+    "checked": {
+      "estimates": {
+        "medium": 8,
+        "easy": 5,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      },
+      "target": {
+        "easy": 5,
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      }
+    },
+    "corrected": []
+  },
+  "creative-director": {
+    "status": "pass",
+    "checked": {
+      "lines": [
+        "بعد ٩ ثواني!",
+        "مين أنقذهم؟"
+      ],
+      "icon": 0,
+      "shorts": [
+        1,
+        5,
+        9,
+        13
+      ],
+      "template": "brass-cafe-v1"
+    },
+    "corrected": []
+  },
+  "rendering-engineer": {
+    "status": "pass",
+    "checked": {
+      "exports": [
+        "Full.mp4",
+        "Short-1.mp4",
+        "Short-2.mp4",
+        "Short-3.mp4",
+        "Short-4.mp4"
+      ]
+    },
+    "corrected": []
+  },
+  "visual-audio-inspector": {
+    "status": "pass",
+    "checked": "Cover sizes, centered social crops, intro frame comparison, 21 timer lengths",
+    "corrected": []
+  },
+  "playback-inspector": {
+    "status": "pass",
+    "checked": {
+      "full_decode": {
+        "Full.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-1.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-2.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-3.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-4.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        }
+      },
+      "timers": 21,
+      "checks": "Audio peak, black frames, orientation, duration, 4 sampled social frames. No full visual review."
+    },
+    "corrected": []
+  },
+  "22-publishing-manager": {
+    "status": "pass",
+    "checked": {
+      "scope": "Staging only. Live IDs tracked separately.",
+      "slots": {
+        "13:00": "Full",
+        "15:00": "Short-1",
+        "17:00": "Short-2",
+        "19:00": "Short-3",
+        "22:00": "Short-4"
+      },
+      "release": "becd99ffdee1474086f8937f770f96580caeecf27714859c7754c9ea9c27cde6"
+    },
+    "corrected": []
+  }
+}
