@@ -1235,5 +1235,11 @@
     "video": "ivQ02QCO0tc",
     "verified": true,
     "cover": true
+  },
+  "cafe-day-2027-01-07-Full": {
+    "at": "2027-01-07T13:00:00+02:00",
+    "batch": "jan-2027",
+    "uploaded": "2026-12-31T08:34:23.904125+00:00",
+    "sha256": "3c1a0633c9533893b2bf10066cb965b7e9e0b53c333b9c4e94d63883c5dbf3cc"
   }
 }
