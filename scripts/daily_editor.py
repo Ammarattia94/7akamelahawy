@@ -108,7 +108,11 @@ For rounds 1,3,5 answer must equal one choice exactly. For 2 and 4 use first clu
         return dict(type="object",properties=props,required=list(props),additionalProperties=False)
     def arr(item):return dict(type="array",items=item)
     string={"type":"string"}
-    item=obj(line=string,url=string)
+    spec+="""\nFor new Hakam posts prioritise a current, verified football talking point, then a famous player. Anchor the quiz to completed facts. Give every item including the reserve these additional JSON fields:
+context = short match or season label in Egyptian Arabic, non-spoiling and under 32 characters. Use an empty string for progressive hints.
+comment = a specific conversational Egyptian Arabic follow-up about this question, maximum 36 characters, no generic CTA, no new assumptions.
+portraits = array of exact English Wikipedia footballer page names for verified free lead-photo lookup. For player options, include every player in the exact option order. For a named player in a true/false question include that one player. For a hidden footballer include ONLY the answer (shown at reveal). Empty array for club, country and non-player subjects. Keep application of this metadata separate from the four quiz fields. Do not supply URLs to images."""
+    item=obj(line=string,url=string,context=string,comment=string,portraits=arr(string))
     schema=obj(rounds=arr(obj(header=string,items=arr(item))),shorts=arr({"type":"integer"}),title=string,
                headline=string,subhead=string,reserveRound={"type":"integer"},reserve=item,insight=string)
     save(folder/"schema.json",schema)

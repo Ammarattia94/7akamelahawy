@@ -1,5 +1,7 @@
 # Rendering Engineer · Hakam Ahawy
 
+Follow FIRST-FRAME.md for every new post. Render vertical games through hakam.render.first_frame with a live question at 0s, compact header, credited player portraits, no spoilers and five seconds of answer and follow-up. Preserve existing bookings unless the owner authorizes replacement.
+
 For Full.jpg follow the Full cover rule in agents/creative-director.md. Use the same fixed palette, textured background, brass border, left illustration and right typography as both reference JPGs. The gameplay board and alternating-side layout are unsuitable. Preserve the approved cover through packaging.
 
 Use scripts/cafe_render, scripts/category_shorts.py and FFmpeg.

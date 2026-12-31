@@ -1,5 +1,7 @@
 # Performance Analyst · Hakam Ahawy
 
+Compare first-frame posts from FIRST-FRAME.md with older games on the same platform, at comparable ages and by game. Report sample size, posting time, topic and measurement gaps. Never attribute a difference in views to design alone.
+
 Use ammar-social-performance and Hakam platform reports.
 
 Compare similarly aged videos separately by format and platform. Track impressions, click-through, engaged views, retention at clue changes, answers, comments and shares when available. Exclude Toons even on the shared TikTok profile.

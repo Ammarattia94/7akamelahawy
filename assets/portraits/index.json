@@ -1,0 +1,108 @@
+{
+  "patrik-schick": {
+    "names": [
+      "Patrik Schick",
+      "باتريك شيك"
+    ],
+    "crop": [
+      0.5,
+      0.45,
+      0.928
+    ],
+    "credit": "Steffen Prößdorf · 2020-03-10 Fußball, Männer, UEFA Champions League Achtelfinale, RB Leipzig - Tottenham Hotspur 1DX 3672 by Stepro.jpg · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:2020-03-10_Fu%C3%9Fball,_M%C3%A4nner,_UEFA_Champions_League_Achtelfinale,_RB_Leipzig_-_Tottenham_Hotspur_1DX_3672_by_Stepro.jpg",
+    "sha256": "f48b5ddd67fafd4c3965ba667a96a43b7026e6754b4456329ae28af38f17e937"
+  },
+  "fernando-llorente": {
+    "names": [
+      "Fernando Llorente",
+      "فيرناندو يورينتي"
+    ],
+    "crop": [
+      0.49,
+      0.33,
+      0.62
+    ],
+    "credit": "Original: Tatono Derivative work: Crowsus · Fernando Llorente contra el Hércules en el estadio José Rico Pérez (cropped).jpg · Public domain  · https://commons.wikimedia.org/wiki/File:Fernando_Llorente_contra_el_H%C3%A9rcules_en_el_estadio_Jos%C3%A9_Rico_P%C3%A9rez_(cropped).jpg",
+    "sha256": "cf854421636ec6343a68f18f2b7c142b1233877bdc27dcaca6db4a109319ad2c"
+  },
+  "gareth-bale": {
+    "names": [
+      "Gareth Bale",
+      "جاريث بيل"
+    ],
+    "crop": [
+      0.49,
+      0.34,
+      0.736
+    ],
+    "credit": "Дмитрий Журавель / Football.ua · Gareth Bale 2015 (1).jpg · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0 · https://commons.wikimedia.org/wiki/File:Gareth_Bale_2015_(1).jpg",
+    "sha256": "7dd7cd8b81f2812882bc1d013fba678ac73fb8436848e84d1c9f40dbaefaadfc"
+  },
+  "karim-benzema": {
+    "names": [
+      "Karim Benzema",
+      "بنزيما",
+      "كريم بنزيما"
+    ],
+    "crop": [
+      0.52,
+      0.299,
+      0.65
+    ],
+    "credit": "Real Madrid · Karim Benzema wearing Real Madrid home kit 2021-2022.jpg · CC BY 3.0 https://creativecommons.org/licenses/by/3.0 · https://commons.wikimedia.org/wiki/File:Karim_Benzema_wearing_Real_Madrid_home_kit_2021-2022.jpg",
+    "sha256": "5c488984ab9006193ee5ce550b522cb29c9b359f9514ab2a4a66c95e1ebdf39c"
+  },
+  "isco": {
+    "names": [
+      "Isco",
+      "إيسكو"
+    ],
+    "crop": [
+      0.433,
+      0.272,
+      0.94
+    ],
+    "credit": "Антон Зайцев / Soccer.ru · Liver-RM (5) (cropped).jpg · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0 · https://commons.wikimedia.org/wiki/File:Liver-RM_(5)_(cropped).jpg",
+    "sha256": "51432996ce4539e43c22567c3e9f4093daced31eaf482ad15c69a257d1ba0170"
+  },
+  "loris-karius": {
+    "names": [
+      "Loris Karius",
+      "لوريس كاريوس"
+    ],
+    "crop": [
+      0.52,
+      0.175,
+      0.68
+    ],
+    "credit": "Антон Зайцев / Soccer.ru · Loris Karius.jpg · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0 · https://commons.wikimedia.org/wiki/File:Loris_Karius.jpg",
+    "sha256": "be492c0db48b5c40f8e3aba306d64fefe4a6b26e28a07264c91100d614d4a7e9"
+  },
+  "mohamed-salah": {
+    "names": [
+      "Mohamed Salah",
+      "محمد صلاح",
+      "صلاح"
+    ],
+    "crop": [
+      0.499,
+      0.344,
+      0.985
+    ],
+    "credit": "Bryan Berlin / WikiPortraits · Mohamed Salah Argentina v Egypt 7 July 2026-163 (cropped).jpg · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:Mohamed_Salah_Argentina_v_Egypt_7_July_2026-163_(cropped).jpg",
+    "sha256": "58488cf73fb696fe1e8511f5b9ef0fdfaf0a48dca7f1ae6cc0ce5954f8a2121d"
+  },
+  "cristiano-ronaldo": {
+    "names": [
+      "Cristiano Ronaldo",
+      "كريستيانو رونالدو"
+    ],
+    "crop": [
+      0.497,
+      0.306,
+      0.727
+    ],
+    "credit": "Chris Deahr · Ronaldo vs. FC Schalke 04 (16854146922, cropped).jpg · CC BY 2.0 https://creativecommons.org/licenses/by/2.0 · https://commons.wikimedia.org/wiki/File:Ronaldo_vs._FC_Schalke_04_(16854146922,_cropped).jpg",
+    "sha256": "0572f02bb6b0d0a08233bab4fa5da270ee9a71982391c9cebc040d8527aa800f"
+  }
+}

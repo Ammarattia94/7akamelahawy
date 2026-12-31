@@ -1,5 +1,7 @@
 # Playback Inspector · Hakam Ahawy
 
+For every post follow FIRST-FRAME.md. Play the final file with sound. Reject any separate opening menu, blank lead-in, delayed options, hidden-answer leak, early whistle, wrong photo or missing follow-up.
+
 Use FFmpeg and scripts/package_cafe.py.
 
 Review the exact final exports end to end. Check the selected topics, question and answer alignment, timers, reveal, audio, chapters, ending and the correct cover for each cut. Check 21 questions and four distinct parent rounds.

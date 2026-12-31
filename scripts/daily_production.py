@@ -11,7 +11,7 @@ def render(folder):
     out=folder/'social'
     env=dict(os.environ,HAKAM_WORK=str(folder),HAKAM_SHORTS=str(out),
              PYTHONUTF8='1',PYTHONPATH=str(ROOT/'src'))
-    for script in ['cafe_render/long_quiz.py','cafe_render/quizshorts.py','category_shorts.py']:
+    for script in ['cafe_render/long_quiz.py','category_shorts.py']:
         subprocess.run([sys.executable,str(ROOT/'scripts'/script)],cwd=ROOT,env=env,check=True,timeout=5400)
 
 def poster(folder,batch,target):
@@ -47,7 +47,7 @@ def finish(f,b,report):
     with tempfile.TemporaryDirectory(dir=f) as tmp:
         stage=Path(tmp)/'cafe'/day
         stage.mkdir(parents=True)
-        for src in [f/'quiz.txt',f/'SOURCES.md',long/'chapters.json',long/'timers.json',long/'Full.mp4']+[f/'social'/f'Short-{n}.{ext}' for n in range(1,5) for ext in ['mp4','jpg']]:
+        for src in [f/'quiz.txt',f/'SOURCES.md',long/'chapters.json',long/'timers.json',long/'Full.mp4']+[f/'social'/f'Short-{n}.{ext}' for n in range(1,5) for ext in ['mp4','jpg','json']]:
             shutil.copyfile(src,stage/src.name)
         report.record(7,'pass',dict(exports=sorted(p.name for p in stage.glob('*.mp4'))))
         report.start(6)
@@ -55,7 +55,7 @@ def finish(f,b,report):
         report.record(6,'pass',read(stage/'creative.json'))
         report.start(8)
         rel=package(stage,'day-'+day,b['shorts'],b['title'],description)
-        report.record(8,'pass','Cover sizes, centered social crops, intro frame comparison, 21 timer lengths')
+        report.record(8,'pass','Cover sizes, centered social crops, first frame, progressive clues, reveal and café sound, 21 timer lengths')
         report.start(9)
         save(stage/'qa.json',{p.name:audit(p) for p in stage.glob('*.mp4')})
         save(stage/'release.json',rel)

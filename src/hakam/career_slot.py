@@ -6,7 +6,7 @@ import unicodedata
 from .config import ROOT
 from .state import posted_ids
 from .cafe_check import normalized
-from .publishing_manager import template_id as cafe_template
+from .publishing_manager import template_id as cafe_template, PREVIOUS_CREST, existing_booking
 
 
 def digest(path):
@@ -52,6 +52,11 @@ def used(state, root=ROOT):
     return ids, names
 
 
+def current(item):
+    return (item.get("template_id")==template_id() and item.get("format")=="first-frame-v1"
+            and item.get("video_cover_timestamp_ms")==1600)
+
+
 def pick(state, root=ROOT):
     ids,names = used(state, root)
     directory = root/"morning"
@@ -66,7 +71,7 @@ def pick(state, root=ROOT):
         if not review.exists():
             continue
         item = json.loads(review.read_text(encoding="utf8"))
-        if (item.get("identity")!=identity(ep) or item.get("template_id")!=template_id()
+        if (item.get("identity")!=identity(ep) or not current(item)
                 or not item.get("video_cover_timestamp_ms") or not ep.get("sources")
                 or item.get("mp4") in {p.get("video_hash") for p in state["posts"]}):
             continue
@@ -78,7 +83,7 @@ def manifest(folder, ep, slot, site):
     key = folder.name
     video, cover = f"reels/{key}.mp4", f"reels/{key}.jpg"
     item = json.loads((folder/"review.json").read_text(encoding="utf8"))
-    if (item["template_id"]!=template_id() or item["identity"]!=identity(ep)
+    if ((not current(item) and not existing_booking(key,item,slot.isoformat(),PREVIOUS_CREST)) or item["identity"]!=identity(ep)
             or item["mp4"]!=digest(site/video) or item["jpg"]!=digest(site/cover)):
         raise ValueError("Café crest video, cover or template differs from review")
     return dict(id=key, tm_id=int(ep["tm_id"]), source="morning/" + key,

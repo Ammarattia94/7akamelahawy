@@ -28,6 +28,10 @@ def test_publishing_manager_rejects_stale_and_missing_templates():
         with pytest.raises(ValueError, match="HOLD"):
             verify_release(item)
         item["assets"]["template_id"] = template_id(part)
+        if part!="Full":
+            with pytest.raises(ValueError, match="HOLD"):
+                verify_release(item)
+            item["assets"].update(format="first-frame-v1",video_cover_timestamp_ms=1600)
         verify_release(item)
 
 

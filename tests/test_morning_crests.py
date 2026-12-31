@@ -49,11 +49,24 @@ def test_block_permanent_ids_older_group_names_and_cafe_mentions(tmp_path):
 
 def test_review_binding_and_slot_recheck(tmp_path):
     history={"posts":[]}
-    folder, player = releases.pick(history)
+    # Test manifest binding with a fixture, never approve a historical production cut.
+    base=tmp_path/"morning"
+    base.mkdir()
+    player=json.loads((ROOT/"morning"/"players.json").read_bytes())[0]
+    (base/"players.json").write_text(json.dumps([player]))
+    d=base/f"tm{player['tm_id']}"
+    d.mkdir()
+    (d/"short.mp4").write_bytes(b"fixture video")
+    (d/"cover.jpg").write_bytes(b"fixture cover")
+    review=dict(identity=releases.identity(player),template_id=releases.template_id(),
+        format="first-frame-v1",video_cover_timestamp_ms=1600,caption="guess the player",
+        mp4=releases.digest(d/"short.mp4"),jpg=releases.digest(d/"cover.jpg"))
+    (d/"review.json").write_text(json.dumps(review))
+    folder, player = releases.pick(history,tmp_path)
     m=releases.build(folder,player,at(10),tmp_path)
     assert releases.verify(m,folder,player,at(10),tmp_path)
     assert not releases.verify(m,folder,player,at(12),tmp_path)
-    assert m["assets"]["video_cover_timestamp_ms"]==4967
+    assert m["assets"]["video_cover_timestamp_ms"]==1600
     assert m["assets"]["mp4"]==m["video_hash"] and m["assets"]["jpg"]==m["cover_hash"]
     assert m["source"].startswith("morning/")
     assert player["name_ar"] not in m["caption"]
@@ -65,7 +78,7 @@ def test_review_binding_and_slot_recheck(tmp_path):
             releases.verify(m,folder,player,at(10),tmp_path)
         path.write_bytes(original)
     for row in [post_entry(m),{"players":[player["tm_id"]]}, {"name":player["name_en"]}]:
-        result=releases.pick({"posts":[row]})
+        result=releases.pick({"posts":[row]},tmp_path)
         assert not result or result[1]["tm_id"]!=player["tm_id"]
 
 

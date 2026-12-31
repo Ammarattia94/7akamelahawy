@@ -39,7 +39,7 @@ def inspect(path, long):
     if not streams.get("audio") or (v["width"] > v["height"]) != long:
         raise ValueError(f"Check audio or orientation in {path}")
     duration = float(meta["format"]["duration"])
-    if not (480 <= duration <= 720 if long else 24 < duration <= 60):
+    if not (480 <= duration <= 720 if long else min(abs(duration-20),abs(duration-25))<0.1):
         raise ValueError(f"Check duration of {path}")
     with Image.open(path.with_suffix(".jpg")) as cover:
         if cover.size != (v["width"], v["height"]):
@@ -47,26 +47,15 @@ def inspect(path, long):
         cover.verify()
 
 
-def check_social_cover(path, topic, prompt, hints=False):
-    import io
-    from PIL import ImageChops, ImageStat
-    from hakam.render.grid_cover import grid_cover
-    from hakam.render.topic_menu import FRAMES
-    ms = round(1000 * FRAMES / 30) + 500
-    ref = grid_cover(topic, prompt, hints)
-    frame = subprocess.check_output(["ffmpeg","-v","error","-ss",str(ms/1000),
-        "-i",str(path),"-frames:v","1","-f","image2pipe","-vcodec","png","-"])
-    for source in (path.with_suffix(".jpg"), io.BytesIO(frame)):
-        with Image.open(source) as im:
-            if im.size != ref.size:
-                raise ValueError(f"Wrong social cover size for {path}")
-            for y1,y2 in [(280,340),(340,600),(600,793),(793,940),(940,1000)]:
-                box = (15,y1,705,y2)
-                diff = ImageChops.difference(im.convert("RGB").crop(box),ref.crop(box))
-                if max(ImageStat.Stat(diff).mean)>7:
-                    raise ValueError(f"Review centered cover and TikTok frame for {path}")
-    return ms
-
+def check_social_cover(path,number,row):
+    from hakam.render.first_frame_check import inspect as inspect_short
+    from hakam.render.first_frame import COVER_MS
+    game,credits=inspect_short(path,checks=ROOT/'out/daily'/path.parent.name/'checks')
+    if game.get("number")!=number or game.get("original")!=row or game["answer"]!=row.split("|")[2]:
+        raise ValueError("Short differs from the selected question")
+    if "options" in game and game["options"]!=row.split("|")[1].split("/"):
+        raise ValueError("Check options and order")
+    return COVER_MS,credits,game
 
 def package(folder, episode, questions, title, caption):
     date.fromisoformat(folder.name)
@@ -120,7 +109,12 @@ def package(folder, episode, questions, title, caption):
             raise ValueError("Check metadata for " + part)
         inspect(folder / (part+".mp4"), i==0)
         if i:
-            item["video_cover_timestamp_ms"] = check_social_cover(folder/(part+".mp4"), topic, prompt, player_hints(mode))
+            stamp,credits,game=check_social_cover(folder/(part+".mp4"),questions[i-1],data[r][q+1])
+            if game['d']!=(20 if player_hints(mode) else 15):
+                raise ValueError("Check first-frame game timing")
+            item.update(video_cover_timestamp_ms=stamp,format='first-frame-v1')
+            if credits:item["caption"]+="\n\n"+credits
+            if len(item["caption"])>2180:raise ValueError("Shorten caption without losing attribution")
         for ext in ("mp4","jpg"):
             item[ext]=hashlib.sha256((folder/f"{part}.{ext}").read_bytes()).hexdigest()
         if item["mp4"] in prior:

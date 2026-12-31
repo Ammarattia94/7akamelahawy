@@ -1,5 +1,9 @@
 # Hakam Ahawy production
 
+## Hakam’s standing format from 1 January 2027
+
+Every new Hakam post follows the first-frame format in [the production guide](FIRST-FRAME.md). It applies to manual work, automated batches, morning games, remakes, new series, covers and all destinations. Put the question or first clue on screen immediately. Show freely reusable, credited photos with named players and keep any hidden identity out of the opening. This takes precedence over older menu, cover-hold and no-photo directions for Shorts. Keep Hakam separate from Footy Guru, Toons and Football Edits.
+
 For new daily batches reserve one full four-question round for Egyptian football and select one of its questions for one of the four Shorts. Rotate the league, Egypt national team, Egyptian clubs in Africa and Egyptians abroad. Include clubs beyond the Cairo derby. A passing mention or a distractor does not count. Keep the other three Shorts varied. Do not alter existing releases automatically.
 
 Before work, read DESIGN.md, README.md and config.yaml. Apply the mandatory daily café quiz and category Shorts section of DESIGN.md to that format. Verify the current posting workflow separately from the preview scripts. Preserve existing branding unless the owner requests a change.
