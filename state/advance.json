@@ -798,11 +798,15 @@
   "cafe-day-2027-01-01-Short-1": {
     "at": "2027-01-01T15:00:00+02:00",
     "batch": "jan-2027",
-    "uploaded": "2026-12-30T23:04:43.238123+00:00",
+    "uploaded": "2026-12-31T22:06:57.203135+00:00",
     "sha256": "2ecc83a71e77e1fa1aabb67feb9c6633f9934ce2a712669b14deb1bc31aa2682",
-    "video": "37NjGSwUqIU",
+    "video": "7Ilp5b86Wb8",
     "verified": true,
-    "cover": true
+    "cover": true,
+    "superseded_video": "37NjGSwUqIU",
+    "youtube_sha256": "712200e390f7a1f0c93f043fe4ee53b547db6ccd068ec08d6b4f03ecaffce032",
+    "youtube_title": "\u0663 \u062c\u0627\u0628\u0648\u0627 \u062c\u0648\u0644\u064a\u0646 \u0641\u064a \u0633\u062f\u0627\u0633\u064a\u0629 \u0631\u064a\u0627\u0644 \u0645\u062f\u0631\u064a\u062f \u0636\u062f \u0634\u0627\u0644\u0643\u0647.. \u0645\u064a\u0646 \u0627\u0644\u063a\u0631\u064a\u0628\u061f #shorts",
+    "published_early": "2026-12-31T22:07:20Z"
   },
   "cafe-day-2027-01-01-Short-2": {
     "at": "2027-01-01T17:00:00+02:00",
