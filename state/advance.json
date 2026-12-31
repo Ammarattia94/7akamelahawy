@@ -1253,5 +1253,11 @@
     "video": "3RJgOrHHBO0",
     "verified": true,
     "cover": true
+  },
+  "cafe-day-2027-01-07-Short-2": {
+    "at": "2027-01-07T17:00:00+02:00",
+    "batch": "jan-2027",
+    "uploaded": "2026-12-31T08:34:54.594791+00:00",
+    "sha256": "d236e26dfd2582164b4038fe82a5945487a2ef524789fdae01b0841806119f06"
   }
 }
