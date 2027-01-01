@@ -297,7 +297,7 @@
   },
   "visual-audio-inspector": {
     "status": "pass",
-    "checked": "Cover sizes, centered social crops, intro frame comparison, 21 timer lengths",
+    "checked": "First-frame game, reveal and 1600ms cover checked. Full episode unchanged.",
     "corrected": []
   },
   "playback-inspector": {
@@ -326,14 +326,14 @@
         }
       },
       "timers": 21,
-      "checks": "Audio peak, black frames, orientation, duration, 4 sampled social frames. No full visual review."
+      "checks": "Vertical first-frame exports decoded in full, matched to café audio and timed frames. Inspected sampled states and phone crops."
     },
     "corrected": []
   },
   "22-publishing-manager": {
     "status": "pass",
     "checked": {
-      "scope": "Staging only. Live IDs tracked separately.",
+      "scope": "First-frame vertical reissue. Full unchanged. Separate YouTube bookings take precedence.",
       "slots": {
         "13:00": "Full",
         "15:00": "Short-1",
@@ -341,7 +341,7 @@
         "19:00": "Short-3",
         "22:00": "Short-4"
       },
-      "release": "be643011fd1eb904198e0f91f124c87c0a6e91cbb89c83bf63aec805f3fde73c"
+      "release": "97592894942b8b628b4932539f37172bee9d1faff037594e0af33dabed4490bc"
     },
     "corrected": []
   }
