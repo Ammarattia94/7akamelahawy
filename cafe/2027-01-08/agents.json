@@ -1,0 +1,344 @@
+{
+  "performance-analyst": {
+    "status": "warning",
+    "checked": {
+      "source": "Hakam café Shorts only",
+      "baselines": [],
+      "missing": [
+        "retention",
+        "CTR",
+        "shares",
+        "TikTok",
+        "duration-matched cohorts"
+      ],
+      "direction": "Insufficient comparable data. Keep a balanced mix."
+    },
+    "corrected": []
+  },
+  "researcher": {
+    "status": "pass",
+    "checked": {
+      "sources": "SOURCES.md",
+      "questions": 21,
+      "reserve_round": 3
+    },
+    "corrected": []
+  },
+  "question-writer": {
+    "status": "warning",
+    "checked": {
+      "advice": [
+        3,
+        5,
+        8,
+        13,
+        20
+      ],
+      "packaging": "PASS. All 21 keys and the unused reserve are verified. No blocking defects or repeated underlying facts found in the supplied history. No replacements required. The title accurately describes Costa’s 115th-minute save and three consecutive shootout saves. The headline «٣ ركلات | ولا جول!» is accurate and keeps his identity hidden. Preserve Shorts 2, 5, 9 and 13. Estimated main-batch difficulty is 6 easy, 7 medium, 5 hard, 2 very hard and 1 impossible. Optional wording improvements apply to Q3, Q5, Q8, Q13 and Q20. Archive coverage was limited to the supplied history, with no index refresh or file edits."
+    },
+    "corrected": [
+      3,
+      18,
+      21
+    ]
+  },
+  "memory-manager": {
+    "status": "pass",
+    "checked": {
+      "history": "dated releases, revised Shorts, queued drafts and posted cooldown",
+      "shorts": [
+        2,
+        5,
+        9,
+        13
+      ]
+    },
+    "corrected": []
+  },
+  "fact-checker": {
+    "status": "pass",
+    "checked": {
+      "evidence": [
+        {
+          "number": 1,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA’s 8 December 2026 report names Fermín López, Haaland and Raphinha as the scorers. Olmo was Player of the Match.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/02ac-2242b030ab60-4f125932b336-1000--champions-league-round-up-slavia-praha-stun-bayern-munchen-/",
+          "note": "Unique answer. The matchday context resolves the fixture."
+        },
+        {
+          "number": 2,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA lists Ronaldo, Kahveci and Nkunku among losing hat-trick scorers. Mbappé scored four in Madrid’s 4–3 win over Olympiacos. Madrid also won their November 2026 Matchday 5 fixture.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0257-0e99f0d0d91b-eb0f4ba7a8f7-1000--champions-league-hat-tricks-who-has-the-most-when-was-th/",
+          "note": "Valid distinction between losing a match and losing a tie. Keep the selected Short."
+        },
+        {
+          "number": 3,
+          "difficulty": "easy",
+          "issue": "advice",
+          "evidence": "UEFA counts eight Dutch appearances, including six by Ajax. Scotland, Romania and Serbia each have two. Serbia includes Partizan and Crvena Zvezda representing Yugoslavia.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0252-0e98c715bb79-dea77f56e2bd-1000--final-records-and-statistics/",
+          "note": "Correct under UEFA’s historical classification. Consider «٣ بلاد أنديتها لعبت نهائيين، مين الغريب؟» and clarify Yugoslavia in the reveal."
+        },
+        {
+          "number": 4,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "UEFA’s Champions League-era finals table records six goals conceded by Inter and five each by Dortmund, Atlético and Real Madrid.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0252-0e98c715bb79-dea77f56e2bd-1000--final-records-and-statistics/",
+          "note": "Correct era and totals. The earlier all-time finals question used a different comparison."
+        },
+        {
+          "number": 5,
+          "difficulty": "easy",
+          "issue": "advice",
+          "evidence": "Costa denied Šeško one-on-one in minute 115, saved all three Slovenian shootout kicks and became the first goalkeeper to save three in one EURO shootout.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/028f-1b444b669763-02cf9eef0516-1000--portugal-0-0-slovenia-aet-3-0-pens-diogo-costa-heroics-take-/",
+          "note": "The second clue is already highly distinctive. Valid easy question and strong Short."
+        },
+        {
+          "number": 6,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Atlético trailed 2–0 on aggregate. Depay levelled the tie in minute 87. Oblak saved Sánchez and Klaassen before Atlético won the 2024 last-16 shootout 3–2.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/028b-1a6716f1730a-879d57ef7026-1000--report-atletico-beat-inter-on-penalties/",
+          "note": "Clear progression from aggregate deficit to the decisive saves."
+        },
+        {
+          "number": 7,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Freuler was dismissed in minute 77. Busquets hit the post, Simón saved Schär and Akanji, and Oyarzabal secured Spain’s semi-final place.",
+          "url": "https://www.uefa.com/news/026b-12a94a0fe9f1-c2503bc98c72-1000--spain-pip-swiss-on-penalties/",
+          "note": "All clues agree. The EURO edition distinguishes this from Q8."
+        },
+        {
+          "number": 8,
+          "difficulty": "easy",
+          "issue": "advice",
+          "evidence": "Embolo scored in minute 75. Shaqiri hit the post directly from a corner in minute 117. Pickford saved Akanji’s kick and Alexander-Arnold completed England’s 5–3 shootout win.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/028f-1b4e143fd946-8d1c55ab8bed-1000--england-1-1-switzerland-aet-5-3-pens-pickford-and-saka-l/",
+          "note": "Use «دخل فيا جول في الدقيقة ٧٥» to distinguish regulation time from the eventual end of extra time."
+        },
+        {
+          "number": 9,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "CAF confirms Rabia headed Salah’s corner into the net in minute 32 for Egypt’s second goal against Côte d’Ivoire in the AFCON 2025 quarter-final.",
+          "url": "https://www.cafonline.com/afcon2025/news/salah-sparkles-as-egypt-eliminates-holders-to-book-last-four-date-with-senegal/",
+          "note": "True. Clear Egyptian football hook and suitable Short."
+        },
+        {
+          "number": 10,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "CAF records Dossou’s 83rd-minute equaliser and Ibrahim’s 97th-minute header restoring Egypt’s lead during extra time against Benin.",
+          "url": "https://www.cafonline.com/afcon2025/news/yasser-ibrahim-and-mohamed-salah-send-egypt-through-after-extra-time/",
+          "note": "False is correct. The explanation clearly resolves the timing."
+        },
+        {
+          "number": 11,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "CAF records Egypt’s 2–1 quarter-final victory in Kumasi in 2008. Zaki scored the winner in minute 36 after Abdrabou and Manucho scored.",
+          "url": "https://www.cafonline.com/afcon2025/news/match-stats-angola-vs-egypt-totalenergies-caf-africa-cup-of-nations-morocco-2025-group-b/",
+          "note": "False is correct. The winning goal came before half-time."
+        },
+        {
+          "number": 12,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "CAF explicitly credits Mohamed El Shenawy with six saves against South Africa, confirms Egypt’s clean sheet and identifies Salah’s penalty as the only goal.",
+          "url": "https://www.cafonline.com/afcon2025/news/match-stats-angola-vs-egypt-totalenergies-caf-africa-cup-of-nations-morocco-2025-group-b/",
+          "note": "True. Exact count and explanation verified."
+        },
+        {
+          "number": 13,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "UEFA confirms Ito scored after five minutes, left-back Jurásek scored twice before half-time and Slavia won 5–3 in Munich on 8 December 2026 for their first Champions League victory in 19 years.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/02ac-2242b030ab60-4f125932b336-1000--champions-league-round-up-slavia-praha-stun-bayern-munchen-/",
+          "note": "Good progression. Specify «في الدور الرئيسي» in the explanation to exclude qualifying matches."
+        },
+        {
+          "number": 14,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "UEFA confirms Milan won 4–1 in Trondheim and needed a point in the return fixture. Heggem secured Rosenborg’s 2–1 victory and quarter-final qualification in December 1996.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0228-0e162770deaf-4e04e0f60547-1000--were-these-the-most-dramatic-group-stage-league-phase-fin/",
+          "note": "Difficult but fair. The final clue uniquely identifies the Norwegian club."
+        },
+        {
+          "number": 15,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Cluj beat Roma 2–1 on their Champions League debut in September 2008. Culio scored in both halves in Trombetta’s second match in charge.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/01d1-0e6fdcde7c69-4dd2dc58ebd8-1000--newcomers-cfr-catch-roma-cold/",
+          "note": "Three accurate clues with a decisive final combination."
+        },
+        {
+          "number": 16,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "Vilana opened with an own goal. Debutant Tudor saved Davis’s penalty. Lafferty and McCulloch scored own goals in Petrescu’s Unirea’s 4–1 win, their first European victory.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/01de-0e73155669ce-d1ca8ba2b568-1000--unirea-rejoice-in-ibrox-triumph/",
+          "note": "All three own goals and the goalkeeper’s debut are verified. Rare but uniquely identifiable."
+        },
+        {
+          "number": 17,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Chelsea’s September 2020 League Cup briefing lists Chelsea with five trophies and Tottenham with four.",
+          "url": "https://www.chelseafc.com/en/news/article/pre-match-briefing--kicking-off-in-the-cup",
+          "note": "Correct historical comparison. Distinct from the earlier Liverpool–Villa question."
+        },
+        {
+          "number": 18,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "The AFC lists Qatar as champions in 2019 and 2023 and Iraq as champions in 2007.",
+          "url": "https://www.the-afc.com/en/national/afc_asian_cup.html/news/asiancup2027-final-draw-know-your-teams",
+          "note": "Correct edition labels and unique answer. Keep unchanged."
+        },
+        {
+          "number": 19,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "UEFA’s national league title table dated 25 April 2016 lists Benfica with 34 and Ajax with 33.",
+          "url": "https://www.uefa.com/news-media/news/022c-0f8e2a4b4370-898711b6d4ec-1000--europe-s-top-league-title-winners/",
+          "note": "The one-title difference is verified. The context supplies the exact cutoff."
+        },
+        {
+          "number": 20,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "UEFA’s 25 April 2016 table lists Anderlecht with 33 national championships and Bayern with 25.",
+          "url": "https://www.uefa.com/news-media/news/022c-0f8e2a4b4370-898711b6d4ec-1000--europe-s-top-league-title-winners/",
+          "note": "Use «مين كسب دوري بلده أكتر لحد ٢٥ أبريل ٢٠١٦؟» to express a cumulative cutoff clearly."
+        },
+        {
+          "number": 21,
+          "difficulty": "impossible",
+          "issue": "ok",
+          "evidence": "UEFA confirms Diaby converted immediately before Tonetto sent Roma’s eighth kick over the bar in the 2009 last-16 second leg. Arsenal advanced to the quarter-finals.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/01d7-0e710c7fbcce-689fb045c00c-1000--arsenal-advance-after-epic-rome-shoot-out/",
+          "note": "Exact shootout sequence verified. Appropriate rare bonus with no competing answer."
+        },
+        {
+          "number": 22,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "CAF records Ahmed El Kass scoring in minutes 30 and 33 against debutants Angola on 15 January 1996. Egypt won 2–1.",
+          "url": "https://www.cafonline.com/afcon2025/news/match-stats-angola-vs-egypt-totalenergies-caf-africa-cup-of-nations-morocco-2025-group-b/",
+          "note": "Unused verified reserve. The 2027-01-03 Q12 concerned his winner against South Africa, a different match and fact."
+        }
+      ],
+      "reserve": "ok"
+    },
+    "corrected": []
+  },
+  "difficulty-inspector": {
+    "status": "warning",
+    "checked": {
+      "estimates": {
+        "medium": 7,
+        "easy": 6,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      },
+      "target": {
+        "easy": 5,
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      }
+    },
+    "corrected": []
+  },
+  "creative-director": {
+    "status": "pass",
+    "checked": {
+      "lines": [
+        "٣ ركلات",
+        "ولا جول!"
+      ],
+      "icon": 1,
+      "shorts": [
+        2,
+        5,
+        9,
+        13
+      ],
+      "template": "brass-cafe-v1"
+    },
+    "corrected": []
+  },
+  "rendering-engineer": {
+    "status": "pass",
+    "checked": {
+      "exports": [
+        "Full.mp4",
+        "Short-1.mp4",
+        "Short-2.mp4",
+        "Short-3.mp4",
+        "Short-4.mp4"
+      ]
+    },
+    "corrected": []
+  },
+  "visual-audio-inspector": {
+    "status": "pass",
+    "checked": "Cover sizes, centered social crops, first frame, progressive clues, reveal and café sound, 21 timer lengths",
+    "corrected": []
+  },
+  "playback-inspector": {
+    "status": "pass",
+    "checked": {
+      "full_decode": {
+        "Full.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-1.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-2.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-3.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-4.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        }
+      },
+      "timers": 21,
+      "checks": "Audio peak, black frames, orientation, duration, 4 sampled social frames. No full visual review."
+    },
+    "corrected": []
+  },
+  "22-publishing-manager": {
+    "status": "pass",
+    "checked": {
+      "scope": "Staging only. Live IDs tracked separately.",
+      "slots": {
+        "13:00": "Full",
+        "15:00": "Short-1",
+        "17:00": "Short-2",
+        "19:00": "Short-3",
+        "22:00": "Short-4"
+      },
+      "release": "16c2a446cd1527e77d658f4c52b0d3b59581c0ab9c914055769530266ac2a4a4"
+    },
+    "corrected": []
+  }
+}

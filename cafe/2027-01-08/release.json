@@ -1,0 +1,55 @@
+{
+  "episode": "day-2027-01-08",
+  "slots": {
+    "13:00": "Full",
+    "15:00": "Short-1",
+    "17:00": "Short-2",
+    "19:00": "Short-3",
+    "22:00": "Short-4"
+  },
+  "items": {
+    "Full": {
+      "title": "أنقذ انفراد في الدقيقة ١١٥ وصدّ ٣ ركلات ورا بعض! عرفت مين؟ ⚽ تحدي ٢١ سؤال مع حكم القهاوي",
+      "caption": "أنقذ انفراد في الدقيقة ١١٥ وصدّ ٣ ركلات ورا بعض! عرفت مين؟ ⚽ تحدي ٢١ سؤال مع حكم القهاوي\nاكتب نتيجتك من ٢١ في التعليقات!\n\n00:00 دوري أبطال أوروبا | مين الغريب؟\n01:42 حراس الترجيح | خمّن اللاعب\n03:37 كورة عربية | صح ولا غلط؟\n05:17 مفاجآت أوروبا | خمّن النادي\n07:12 صراع الألقاب | مين أكتر؟\n08:52 سؤال المستحيل | نقطة إضافية\n\n#حكم_القهاوي #كورة",
+      "mp4": "334069e50140b44f831730b390e6c8bb2cf8067d15726e53738e480eb4480c95",
+      "jpg": "d88b2ecced6389a53105fea9fceb4bb22854576d52b0ab1390c1468313ba8165",
+      "template_id": "cf1a57616246aedcead8fc9357ab1d518e21e3eaa76f8e70d345e8441b1c2451"
+    },
+    "Short-1": {
+      "title": "دوري أبطال أوروبا | ٣ عملوا هاتريك وخسروا الماتش، مين الغريب؟",
+      "caption": "مين الغريب؟ ⚽ ٣ عملوا هاتريك وخسروا الماتش، مين الغريب؟\nمعاك ١٥ ثانية! اكتب إجابتك قبل الصفارة.\n#حكم_القهاوي #كورة",
+      "video_cover_timestamp_ms": 1600,
+      "format": "first-frame-v1",
+      "mp4": "1fa5dfc1a03a7761673b0c4213e0362266dc3afdee2197eff600f4fef21e454a",
+      "jpg": "7a853f9b6bf107e5f8fc01d322c7ee8e23d3fc955c9a4457bdf5b9afcacafbed",
+      "template_id": "880fb82612f8c00afd4f02a483636b0948afca40ac5f391d62370a4362e94c2e"
+    },
+    "Short-2": {
+      "title": "حراس الترجيح | أنقذت انفراد في الوقت الإضافي",
+      "caption": "خمّن اللاعب ⚽ أنقذت انفراد في الوقت الإضافي\nمعاك ٢٠ ثانية! اكتب إجابتك قبل الصفارة.\n#حكم_القهاوي #كورة",
+      "video_cover_timestamp_ms": 1600,
+      "format": "first-frame-v1",
+      "mp4": "e211780a97ba75e4a3c5a4af2661b3138289fb6fcad44bedbbe1171772ccbdce",
+      "jpg": "be65833eba9390246f3651b54cb73ad9a352cd1caaed70fdb17b47bb32a0a0b7",
+      "template_id": "880fb82612f8c00afd4f02a483636b0948afca40ac5f391d62370a4362e94c2e"
+    },
+    "Short-3": {
+      "title": "كورة عربية | صلاح صنع جول ربيعة من ركنية ضد كوت ديفوار",
+      "caption": "صح ولا غلط؟ ⚽ صلاح صنع جول ربيعة من ركنية ضد كوت ديفوار\nمعاك ١٥ ثانية! اكتب إجابتك قبل الصفارة.\n#حكم_القهاوي #كورة\n\nPhotos via Wikimedia Commons. Circular crops, original licenses retained.\nBryan Berlin / WikiPortraits · Mohamed Salah Argentina v Egypt 7 July 2026-163 (cropped).jpg · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:Mohamed_Salah_Argentina_v_Egypt_7_July_2026-163_(cropped).jpg",
+      "video_cover_timestamp_ms": 1600,
+      "format": "first-frame-v1",
+      "mp4": "0743204b12340dfe78d1dda3febc8e8ce094d9cbe065f1fb004afebfe64a9459",
+      "jpg": "92cef9b4f005d3805acea2057e0732a19e4700e52876a52117425a53299bebce",
+      "template_id": "880fb82612f8c00afd4f02a483636b0948afca40ac5f391d62370a4362e94c2e"
+    },
+    "Short-4": {
+      "title": "مفاجآت أوروبا | دخل فيا جول بعد ٥ دقايق",
+      "caption": "خمّن النادي ⚽ دخل فيا جول بعد ٥ دقايق\nمعاك ٢٠ ثانية! اكتب إجابتك قبل الصفارة.\n#حكم_القهاوي #كورة",
+      "video_cover_timestamp_ms": 1600,
+      "format": "first-frame-v1",
+      "mp4": "c819e7842e7b066359cb94fc22b126357b844921696a983a1530b9aa9c1eb254",
+      "jpg": "1cd0f7b49437be86b5d4baabf7c22703ccfaa8a3c027e2b0dd9f263304ca3064",
+      "template_id": "880fb82612f8c00afd4f02a483636b0948afca40ac5f391d62370a4362e94c2e"
+    }
+  }
+}
