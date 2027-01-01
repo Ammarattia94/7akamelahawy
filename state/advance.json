@@ -1,1337 +1,1362 @@
 {
   "cafe-day-2026-12-18-Short-2": {
-    "sha256": "d1780c2863fa72c87017cdb878a3353b1de6c755ff14d653898902f69aec9421",
     "at": "2026-12-18T23:55:00+02:00",
+    "sha256": "d1780c2863fa72c87017cdb878a3353b1de6c755ff14d653898902f69aec9421",
     "uploaded": "2026-12-18T20:18:20.345477+00:00",
     "video": "mA0ccaCTxBM"
   },
   "cafe-day-2026-12-18-Short-3": {
-    "sha256": "f713017e41a7339ba79af400dfebcb6f0c00638e80066d4a6a067b98438e5ed5",
     "at": "2026-12-18T22:30:00+02:00",
+    "sha256": "f713017e41a7339ba79af400dfebcb6f0c00638e80066d4a6a067b98438e5ed5",
     "uploaded": "2026-12-18T20:18:20.345477+00:00",
     "video": "RBeRVC8Pqvo"
   },
-  "cafe-day-2026-12-23-Full": {
-    "batch": "dec-2026",
-    "at": "2026-12-23T13:00:00+02:00",
-    "uploaded": "2026-12-19T16:09:50.837548+00:00",
-    "sha256": "334e80156914dee765ede5f0dbdba1ee668374309b0cfd9deb9070b81d2e7441",
-    "video": "kzLRAir0VkM",
-    "verified": true,
-    "cover": true
-  },
-  "cafe-day-2026-12-24-Full": {
-    "batch": "dec-2026",
-    "at": "2026-12-24T13:00:00+02:00",
-    "uploaded": "2026-12-19T16:10:01.297624+00:00",
-    "sha256": "8e07932c10256b7f91a70cff040aba56bed739398e613c315754d660ccc2e25c",
-    "video": "W1yW_LlnYyI",
-    "verified": true,
-    "cover": true
-  },
-  "cafe-day-2026-12-25-Full": {
-    "batch": "dec-2026",
-    "at": "2026-12-25T13:00:00+02:00",
-    "uploaded": "2026-12-19T16:10:13.254141+00:00",
-    "sha256": "7be0558c23807dca1b3d927239c1a0a32c75d8140f4240b33d1ef1a3e75045f4",
-    "video": "02t3_yu5qeM",
-    "verified": true,
-    "cover": true
-  },
-  "cafe-day-2026-12-26-Full": {
-    "batch": "dec-2026",
-    "at": "2026-12-26T13:00:00+02:00",
-    "uploaded": "2026-12-19T16:10:24.354099+00:00",
-    "sha256": "1e5bd499a90125d43091863777b47246a2ac79c2775c40589d5ca6fe5f4d515e",
-    "video": "eKg2FqnhYws",
-    "verified": true,
-    "cover": true
-  },
-  "tm58864": {
-    "batch": "dec-2026",
-    "at": "2026-12-23T10:00:00+02:00",
-    "uploaded": "2026-12-19T16:10:33.364757+00:00",
-    "sha256": "c466b8abd3b55ea2fe902f941f8d7a5a0311c893fc9131ac71e338f45698f9d4",
-    "video": "Qvf7e6T_NmM",
-    "verified": true,
-    "cover": true
-  },
-  "tm119296": {
-    "batch": "dec-2026",
-    "at": "2026-12-23T12:00:00+02:00",
-    "uploaded": "2026-12-19T16:10:43.092071+00:00",
-    "sha256": "fa3ca4e5bf4b79d42dd383347bab585eec0624f253652011a7134d0bc409c50d",
-    "video": "799gyCrO2Mw",
-    "verified": true,
-    "cover": true
-  },
-  "cafe-day-2026-12-23-Short-1": {
-    "batch": "dec-2026",
-    "at": "2026-12-23T15:00:00+02:00",
-    "uploaded": "2026-12-19T16:10:56.105966+00:00",
-    "sha256": "7d42a926682cfbe8f32fe01bfe18256f35019af2e54a30c92cb58c89d1d8cab9",
-    "video": "wtQ50olvVZ8",
-    "verified": true,
-    "cover": true
-  },
-  "cafe-day-2026-12-23-Short-2": {
-    "batch": "dec-2026",
-    "at": "2026-12-23T17:00:00+02:00",
-    "uploaded": "2026-12-19T16:11:07.871934+00:00",
-    "sha256": "18e8ba1ec6d53130aae2a801d1552585f29d91deefe6b4be912fb3537aa13457",
-    "video": "byxoabXoOj4",
-    "verified": true,
-    "cover": true
-  },
-  "cafe-day-2026-12-23-Short-3": {
-    "batch": "dec-2026",
-    "at": "2026-12-23T19:00:00+02:00",
-    "uploaded": "2026-12-19T16:11:17.265699+00:00",
-    "sha256": "f7b7ad3817fc9dee2e8d6e0161969b5a0c4a6b35cdfdab0dc6f77e641a599600",
-    "video": "SlzXdcubwSQ",
-    "verified": true,
-    "cover": true
-  },
-  "cafe-day-2026-12-23-Short-4": {
-    "batch": "dec-2026",
-    "at": "2026-12-23T22:00:00+02:00",
-    "uploaded": "2026-12-19T16:11:29.939452+00:00",
-    "sha256": "563ca20907bfcd28c92f259f3c3c9971f7ff9952c86c5f8a809ecc7ccb6d3336",
-    "video": "uiAqwYU8WUk",
-    "verified": true,
-    "cover": true
-  },
-  "tm5486": {
-    "batch": "dec-2026",
-    "at": "2026-12-24T10:00:00+02:00",
-    "uploaded": "2026-12-19T16:11:40.518405+00:00",
-    "sha256": "d1e8ff28cbfc113b719fc19ae1f28eee8d28ede2e5271a14fb57e8d7b8e6b0cd",
-    "video": "klAX91aGB4k",
-    "verified": true,
-    "cover": true
-  },
-  "tm44352": {
-    "batch": "dec-2026",
-    "at": "2026-12-24T12:00:00+02:00",
-    "uploaded": "2026-12-19T16:11:50.077927+00:00",
-    "sha256": "2e6a4cca35cdfd93cd3f3d8c44e7cb50298b8839aaa2d77f53919744048c88fb",
-    "video": "_oEczJfi268",
-    "verified": true,
-    "cover": true
-  },
-  "cafe-day-2026-12-24-Short-1": {
-    "batch": "dec-2026",
-    "at": "2026-12-24T15:00:00+02:00",
-    "uploaded": "2026-12-19T16:11:58.306449+00:00",
-    "sha256": "dc5581f84d927b23b8190a71ab80b8fe725621bd5439cb3a399b7a10ef710aaa",
-    "video": "fP6C1cRu3L0",
-    "verified": true,
-    "cover": true
-  },
-  "cafe-day-2026-12-24-Short-2": {
-    "batch": "dec-2026",
-    "at": "2026-12-24T17:00:00+02:00",
-    "uploaded": "2026-12-19T16:12:07.194550+00:00",
-    "sha256": "bbb86c1574b8aa715c30aa4e17449def1daf8d46d7993c9ddca8316349e76eeb",
-    "video": "fgD6EH-hThw",
-    "verified": true,
-    "cover": true
-  },
-  "cafe-day-2026-12-24-Short-3": {
-    "batch": "dec-2026",
-    "at": "2026-12-24T19:00:00+02:00",
-    "uploaded": "2026-12-19T16:12:19.069121+00:00",
-    "sha256": "0dcb7efa4f1e674c0e4315227a630c3d15e25702c32d6fb4f0cd2c3a7ec150d5",
-    "video": "1Js5me7sqeM",
-    "verified": true,
-    "cover": true
-  },
-  "cafe-day-2026-12-24-Short-4": {
-    "batch": "dec-2026",
-    "at": "2026-12-24T22:00:00+02:00",
-    "uploaded": "2026-12-19T16:12:30.183229+00:00",
-    "sha256": "774c6ee85a8b768e35f7b6bdda3e1ad314726e6ee7b4a9e4120c1015d7b4a17e",
-    "video": "m-n-_fKZHQw",
-    "verified": true,
-    "cover": true
-  },
-  "tm362842": {
-    "batch": "dec-2026",
-    "at": "2026-12-25T10:00:00+02:00",
-    "uploaded": "2026-12-19T16:12:41.129565+00:00",
-    "sha256": "c9687bb603aea6d8e828a5ab2507b556f08b439677d1058ee4267019fba028f3",
-    "video": "SSYNI28Um1s",
-    "verified": true,
-    "cover": true
-  },
-  "tm15951": {
-    "batch": "dec-2026",
-    "at": "2026-12-25T12:00:00+02:00",
-    "uploaded": "2026-12-19T16:12:52.908990+00:00",
-    "sha256": "aa205e56999f757eb4a27bba8ed456590ca4c5f497625ef892db7958445c197f",
-    "video": "f1Z9PynsOAg",
-    "verified": true,
-    "cover": true
-  },
-  "cafe-day-2026-12-25-Short-1": {
-    "batch": "dec-2026",
-    "at": "2026-12-25T15:00:00+02:00",
-    "uploaded": "2026-12-19T16:13:04.034945+00:00",
-    "sha256": "050db878334a9ec3b0d8d9483b155826a681e2ebf09a13d4d2fd5ce2f7be6e49",
-    "video": "WVceNz0UlZQ",
-    "verified": true,
-    "cover": true
-  },
-  "cafe-day-2026-12-25-Short-2": {
-    "batch": "dec-2026",
-    "at": "2026-12-25T17:00:00+02:00",
-    "uploaded": "2026-12-19T16:13:13.995438+00:00",
-    "sha256": "6a5c845bfe4bf0eb410f6af91b4fa1264b4bf33f3bb4fcc89ff2367e97b44db6",
-    "video": "YJcr8yBBOgU",
-    "verified": true,
-    "cover": true
-  },
-  "cafe-day-2026-12-25-Short-3": {
-    "batch": "dec-2026",
-    "at": "2026-12-25T19:00:00+02:00",
-    "uploaded": "2026-12-19T16:13:23.352081+00:00",
-    "sha256": "7546f7938639cd9a8ad0d6665023f85c22de977b403a34a67fb3d4fab91a4d58",
-    "video": "4qng1OOf73U",
-    "verified": true,
-    "cover": true
-  },
-  "cafe-day-2026-12-25-Short-4": {
-    "batch": "dec-2026",
-    "at": "2026-12-25T22:00:00+02:00",
-    "uploaded": "2026-12-19T16:13:32.023353+00:00",
-    "sha256": "3a5789a9ca7946591bb26002ff28a417009a997103b1f823b34eeb4cd163c3c2",
-    "video": "AW13aPAZgJo",
-    "verified": true,
-    "cover": true
-  },
-  "tm221025": {
-    "batch": "dec-2026",
-    "at": "2026-12-26T10:00:00+02:00",
-    "uploaded": "2026-12-19T16:13:41.185847+00:00",
-    "sha256": "b51fab305210b6f76249caf85b04a8516bac0af2c6d9a8e0629545358220d4c3",
-    "video": "sH6xOMb8rQ0",
-    "verified": true,
-    "cover": true
-  },
-  "tm48280": {
-    "batch": "dec-2026",
-    "at": "2026-12-26T12:00:00+02:00",
-    "uploaded": "2026-12-19T16:13:50.039522+00:00",
-    "sha256": "9fdaca971600cdacbed553cb7f99000254030aa21dae9443d775568e1e3446de",
-    "video": "X3Ut8AG6xak",
-    "verified": true,
-    "cover": true
-  },
-  "cafe-day-2026-12-26-Short-1": {
-    "batch": "dec-2026",
-    "at": "2026-12-26T15:00:00+02:00",
-    "uploaded": "2026-12-19T16:13:58.809307+00:00",
-    "sha256": "7b097694c09241e3fcbb05ecd952068c0f876a3f4c553282065aecb535c3b74d",
-    "video": "fqJtdwPxsjo",
-    "verified": true,
-    "cover": true
-  },
-  "cafe-day-2026-12-26-Short-2": {
-    "batch": "dec-2026",
-    "at": "2026-12-26T17:00:00+02:00",
-    "uploaded": "2026-12-19T16:14:07.855543+00:00",
-    "sha256": "bebdbb86c39166aedeee6cfa7d446a1041c83d4a87f5de1d3812739757d93796",
-    "video": "D8RUiImfllE",
-    "verified": true,
-    "cover": true
-  },
-  "cafe-day-2026-12-26-Short-3": {
-    "batch": "dec-2026",
-    "at": "2026-12-26T19:00:00+02:00",
-    "uploaded": "2026-12-19T16:14:15.739058+00:00",
-    "sha256": "4578661045ca934c698a3034289dc7361ee44aff0a1b983bfcc7eadaeaa01ad8",
-    "video": "XTF7sXm6k60",
-    "verified": true,
-    "cover": true
-  },
-  "cafe-day-2026-12-26-Short-4": {
-    "batch": "dec-2026",
-    "at": "2026-12-26T22:00:00+02:00",
-    "uploaded": "2026-12-19T16:14:24.145109+00:00",
-    "sha256": "f5d66d355ce5f66784766e9b0ee2208b1ce2007e4f55764ff2496a772cf94fbd",
-    "video": "w6t2nJ6Fbog",
-    "verified": true,
-    "cover": true
-  },
-  "cafe-day-2026-12-27-Full": {
-    "batch": "dec-2026",
-    "at": "2026-12-27T13:00:00+02:00",
-    "uploaded": "2026-12-19T16:24:51.454065+00:00",
-    "sha256": "7dd85c483b5f84207f4c4fe079f8881ba54c607ce293034e3e040349679521e3",
-    "video": "deVIO2tpTD8",
-    "verified": true,
-    "cover": true
-  },
-  "tm15760": {
-    "batch": "dec-2026",
-    "at": "2026-12-27T10:00:00+02:00",
-    "uploaded": "2026-12-19T16:25:03.254623+00:00",
-    "sha256": "f4b8b7ef2434356c16147da2a703bff9c5dda2d40155333a49920406827f2b5e",
-    "video": "fG66twj8bv4",
-    "verified": true,
-    "cover": true
-  },
-  "tm60444": {
-    "batch": "dec-2026",
-    "at": "2026-12-27T12:00:00+02:00",
-    "uploaded": "2026-12-19T16:25:13.782138+00:00",
-    "sha256": "08192d26e0061353a4e695b83e7c061a60f4826a3a695319f81952122cb35bbc",
-    "video": "NfQsXgteO7A",
-    "verified": true,
-    "cover": true
-  },
-  "cafe-day-2026-12-27-Short-1": {
-    "batch": "dec-2026",
-    "at": "2026-12-27T15:00:00+02:00",
-    "uploaded": "2026-12-19T16:25:26.608353+00:00",
-    "sha256": "c5af7d71247092fac93f51ca44ccda15793aa8e610ada12a5ccc64af2e924ffe",
-    "video": "0ypARD01M2o",
-    "verified": true,
-    "cover": true
-  },
-  "cafe-day-2026-12-27-Short-2": {
-    "batch": "dec-2026",
-    "at": "2026-12-27T17:00:00+02:00",
-    "uploaded": "2026-12-19T16:25:38.520438+00:00",
-    "sha256": "b626d87ba71416594a21205976b978f0441259b3b650c00a7dd2c53173905c52",
-    "video": "WrzTRFUv5rA",
-    "verified": true,
-    "cover": true
-  },
-  "cafe-day-2026-12-27-Short-3": {
-    "batch": "dec-2026",
-    "at": "2026-12-27T19:00:00+02:00",
-    "uploaded": "2026-12-19T16:25:51.825234+00:00",
-    "sha256": "5c1c9f65ba5d7f285c9d0599d4659196036d8b2732dc20323adc19c11ede741a",
-    "video": "aTDVu8VQ_ZY",
-    "verified": true,
-    "cover": true
-  },
-  "cafe-day-2026-12-27-Short-4": {
-    "batch": "dec-2026",
-    "at": "2026-12-27T22:00:00+02:00",
-    "uploaded": "2026-12-19T16:26:05.161521+00:00",
-    "sha256": "987c2712b9d4f1b0b4ff9f335f2924a9657bb5538ea0f9823c49929a7375e973",
-    "video": "es1z6LM7IGs",
-    "verified": true,
-    "cover": true
-  },
-  "cafe-day-2026-12-20-Full": {
-    "batch": "dec-2026",
-    "at": "2026-12-20T13:00:00+02:00",
-    "uploaded": "2026-12-19T16:35:20.996547+00:00",
-    "sha256": "adec0d51f1455b714c383b83a2eab7c34df62d605ee55324dd4ef4fff627887a",
-    "video": "KWU8U0Ai31A",
-    "verified": true,
-    "cover": true
-  },
-  "cafe-day-2026-12-21-Full": {
-    "batch": "dec-2026",
-    "at": "2026-12-21T13:00:00+02:00",
-    "uploaded": "2026-12-19T16:35:30.825133+00:00",
-    "sha256": "e0e2f1039a12b242cd1ea65ca1c3180e6ada7ce9df901e0b0ca00c15ce2617b2",
-    "video": "_srPMEzNW1U",
-    "verified": true,
-    "cover": true
-  },
-  "cafe-day-2026-12-22-Full": {
-    "batch": "dec-2026",
-    "at": "2026-12-22T13:00:00+02:00",
-    "uploaded": "2026-12-19T16:35:39.084639+00:00",
-    "sha256": "5a829d9fa2849c8ddd57866979413e825767c606f86fd1e94143a7e18ebb39d4",
-    "video": "pH7iTDT5gww",
-    "verified": true,
-    "cover": true
-  },
-  "tm44162": {
-    "batch": "dec-2026",
-    "at": "2026-12-20T10:00:00+02:00",
-    "uploaded": "2026-12-19T16:35:47.578610+00:00",
-    "sha256": "b8d5c545a044d857831792a070439a6508d870b512ad010ee93df80031ddfb69",
-    "video": "myxKp78guW8",
-    "verified": true,
-    "cover": true
-  },
-  "tm3455": {
-    "batch": "dec-2026",
-    "at": "2026-12-20T12:00:00+02:00",
-    "uploaded": "2026-12-19T16:35:58.253442+00:00",
-    "sha256": "3e9e7d554d5797c2edd5c9dfb58c32882ed51352fa6c5b3d46a24af24605faf9",
-    "video": "UGtGaaHAvC0",
-    "verified": true,
-    "cover": true
-  },
-  "cafe-day-2026-12-20-Short-1": {
-    "batch": "dec-2026",
-    "at": "2026-12-20T15:00:00+02:00",
-    "uploaded": "2026-12-19T16:36:06.617561+00:00",
-    "sha256": "9cb39f271521ea098c8daa8be515c1cdb6301df9dc2fa6f5762bf888ef32a6a6",
-    "video": "bct1dx6oY4Y",
-    "verified": true,
-    "cover": true
-  },
-  "cafe-day-2026-12-20-Short-2": {
-    "batch": "dec-2026",
-    "at": "2026-12-20T17:00:00+02:00",
-    "uploaded": "2026-12-19T16:36:16.202974+00:00",
-    "sha256": "ca1ecb5ea875e671b96bc5d12f9dde4b7011c590874bdbe568d73fe04074df04",
-    "video": "Mj-3MpHZorg",
-    "verified": true,
-    "cover": true
-  },
-  "cafe-day-2026-12-20-Short-3": {
-    "batch": "dec-2026",
-    "at": "2026-12-20T19:00:00+02:00",
-    "uploaded": "2026-12-19T16:36:24.574194+00:00",
-    "sha256": "337775b12fd00e806eda90dd492d7ec2bd227876bed0c160ff707ba3558276e3",
-    "video": "1pOj3ErWEC4",
-    "verified": true,
-    "cover": true
-  },
-  "cafe-day-2026-12-20-Short-4": {
-    "batch": "dec-2026",
-    "at": "2026-12-20T22:00:00+02:00",
-    "uploaded": "2026-12-19T16:36:33.452183+00:00",
-    "sha256": "a0c227b1ddddedb8569b7d3e4be0f616413a965918b9fb727eddb8905aef4f7f",
-    "video": "wyBfqCGCHLI",
-    "verified": true,
-    "cover": true
-  },
-  "tm19085": {
-    "batch": "dec-2026",
-    "at": "2026-12-21T10:00:00+02:00",
-    "uploaded": "2026-12-19T16:36:41.654005+00:00",
-    "sha256": "7b33e9916b4f41e6a3ba493f0ee63db67d19ebb77e0de2e128253fdc5d044ede",
-    "video": "4P_tk9lT10U",
-    "verified": true,
-    "cover": true
-  },
-  "tm35664": {
-    "batch": "dec-2026",
-    "at": "2026-12-21T12:00:00+02:00",
-    "uploaded": "2026-12-20T08:17:09.477542+00:00",
-    "sha256": "03ecc56b85a58b3ae8139b744923adedbe927dff85c3021e66ecca9c9c7bc65b",
-    "previous_http_429": "2026-12-19T16:36:50.686300+00:00",
-    "video": "QEARCl_J9y0",
-    "verified": true,
-    "cover": true
-  },
   "cafe-day-2026-12-19-Short-3": {
-    "batch": "dec-2026",
     "at": "2026-12-20T11:00:00+02:00",
-    "uploaded": "2026-12-20T08:16:48.196618+00:00",
+    "batch": "dec-2026",
+    "cover": true,
     "sha256": "46bb5f24e9013ed7f22cfbd76d848c792dd70a50e22878efc162093e6a7a3dfa",
-    "video": "ty0qcBecDIc",
+    "uploaded": "2026-12-20T08:16:48.196618+00:00",
     "verified": true,
-    "cover": true
+    "video": "ty0qcBecDIc"
   },
   "cafe-day-2026-12-19-Short-4": {
-    "batch": "dec-2026",
     "at": "2026-12-20T21:00:00+02:00",
-    "uploaded": "2026-12-20T08:16:57.269284+00:00",
+    "batch": "dec-2026",
+    "cover": true,
     "sha256": "b5d297c6d52f513a5529febd5b717ca03043c9d4639b4be256197b0e4f548c68",
-    "video": "fIOAbw_PsBA",
+    "uploaded": "2026-12-20T08:16:57.269284+00:00",
     "verified": true,
-    "cover": true
+    "video": "fIOAbw_PsBA"
+  },
+  "cafe-day-2026-12-20-Full": {
+    "at": "2026-12-20T13:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "adec0d51f1455b714c383b83a2eab7c34df62d605ee55324dd4ef4fff627887a",
+    "uploaded": "2026-12-19T16:35:20.996547+00:00",
+    "verified": true,
+    "video": "KWU8U0Ai31A"
+  },
+  "cafe-day-2026-12-20-Short-1": {
+    "at": "2026-12-20T15:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "9cb39f271521ea098c8daa8be515c1cdb6301df9dc2fa6f5762bf888ef32a6a6",
+    "uploaded": "2026-12-19T16:36:06.617561+00:00",
+    "verified": true,
+    "video": "bct1dx6oY4Y"
+  },
+  "cafe-day-2026-12-20-Short-2": {
+    "at": "2026-12-20T17:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "ca1ecb5ea875e671b96bc5d12f9dde4b7011c590874bdbe568d73fe04074df04",
+    "uploaded": "2026-12-19T16:36:16.202974+00:00",
+    "verified": true,
+    "video": "Mj-3MpHZorg"
+  },
+  "cafe-day-2026-12-20-Short-3": {
+    "at": "2026-12-20T19:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "337775b12fd00e806eda90dd492d7ec2bd227876bed0c160ff707ba3558276e3",
+    "uploaded": "2026-12-19T16:36:24.574194+00:00",
+    "verified": true,
+    "video": "1pOj3ErWEC4"
+  },
+  "cafe-day-2026-12-20-Short-4": {
+    "at": "2026-12-20T22:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "a0c227b1ddddedb8569b7d3e4be0f616413a965918b9fb727eddb8905aef4f7f",
+    "uploaded": "2026-12-19T16:36:33.452183+00:00",
+    "verified": true,
+    "video": "wyBfqCGCHLI"
+  },
+  "cafe-day-2026-12-21-Full": {
+    "at": "2026-12-21T13:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "e0e2f1039a12b242cd1ea65ca1c3180e6ada7ce9df901e0b0ca00c15ce2617b2",
+    "uploaded": "2026-12-19T16:35:30.825133+00:00",
+    "verified": true,
+    "video": "_srPMEzNW1U"
   },
   "cafe-day-2026-12-21-Short-1": {
-    "batch": "dec-2026",
     "at": "2026-12-21T15:00:00+02:00",
-    "uploaded": "2026-12-20T08:17:22.577694+00:00",
+    "batch": "dec-2026",
+    "cover": true,
     "sha256": "eb73beb2f968936ef46f6a57e94e12d9a031d7027e563d25a66aac154f31a9ab",
-    "video": "b8MEv9Q7Uqg",
+    "uploaded": "2026-12-20T08:17:22.577694+00:00",
     "verified": true,
-    "cover": true
+    "video": "b8MEv9Q7Uqg"
   },
   "cafe-day-2026-12-21-Short-2": {
-    "batch": "dec-2026",
     "at": "2026-12-21T17:00:00+02:00",
-    "uploaded": "2026-12-20T08:17:34.531692+00:00",
+    "batch": "dec-2026",
+    "cover": true,
     "sha256": "21b2aeb585f29c8c993d409526982f6688c994f852aa5771b43613c54cca6373",
-    "video": "v3SlORZ2As4",
+    "uploaded": "2026-12-20T08:17:34.531692+00:00",
     "verified": true,
-    "cover": true
+    "video": "v3SlORZ2As4"
   },
   "cafe-day-2026-12-21-Short-3": {
-    "batch": "dec-2026",
     "at": "2026-12-21T19:00:00+02:00",
-    "uploaded": "2026-12-20T08:17:44.382867+00:00",
+    "batch": "dec-2026",
+    "cover": true,
     "sha256": "d612f5c5b492e315ffaab99f56acc3aba956d60d16684fdb08c3b1a11e57e7e6",
-    "video": "ySkgIXT3Jtg",
+    "uploaded": "2026-12-20T08:17:44.382867+00:00",
     "verified": true,
-    "cover": true
+    "video": "ySkgIXT3Jtg"
   },
   "cafe-day-2026-12-21-Short-4": {
-    "batch": "dec-2026",
     "at": "2026-12-21T22:00:00+02:00",
-    "uploaded": "2026-12-20T08:17:55.245369+00:00",
+    "batch": "dec-2026",
+    "cover": true,
     "sha256": "62f32a792e2dcb3fbf5037bc5b5d2d9b96b6f1427085dda37736cff17938ae41",
-    "video": "u-3eCp5_f6Q",
+    "uploaded": "2026-12-20T08:17:55.245369+00:00",
     "verified": true,
-    "cover": true
+    "video": "u-3eCp5_f6Q"
   },
-  "tm37666": {
+  "cafe-day-2026-12-22-Full": {
+    "at": "2026-12-22T13:00:00+02:00",
     "batch": "dec-2026",
-    "at": "2026-12-22T10:00:00+02:00",
-    "uploaded": "2026-12-20T08:18:05.072820+00:00",
-    "sha256": "2bc532e3f789e4eda78ed50df5b3a01184d24cca9833ef1349047ffcb2309133",
-    "video": "_iYV1RH8zJI",
+    "cover": true,
+    "sha256": "5a829d9fa2849c8ddd57866979413e825767c606f86fd1e94143a7e18ebb39d4",
+    "uploaded": "2026-12-19T16:35:39.084639+00:00",
     "verified": true,
-    "cover": true
-  },
-  "tm125781": {
-    "batch": "dec-2026",
-    "at": "2026-12-22T12:00:00+02:00",
-    "uploaded": "2026-12-20T08:18:15.107122+00:00",
-    "sha256": "4d6663bdeba34a1a61eff5bbb4056dfa10e3473b9c263570daa7fac04d1e66ea",
-    "video": "GQN9iRvNhTA",
-    "verified": true,
-    "cover": true
+    "video": "pH7iTDT5gww"
   },
   "cafe-day-2026-12-22-Short-1": {
-    "batch": "dec-2026",
     "at": "2026-12-22T15:00:00+02:00",
-    "uploaded": "2026-12-20T08:18:25.484512+00:00",
+    "batch": "dec-2026",
+    "cover": true,
     "sha256": "3039f26ba6c36404be2a9f18fc75acc7fe59a1d459a4163f8ddc011276cf48ca",
-    "video": "yOkIklaLsuU",
+    "uploaded": "2026-12-20T08:18:25.484512+00:00",
     "verified": true,
-    "cover": true
+    "video": "yOkIklaLsuU"
   },
   "cafe-day-2026-12-22-Short-2": {
-    "batch": "dec-2026",
     "at": "2026-12-22T17:00:00+02:00",
-    "uploaded": "2026-12-20T08:18:34.725813+00:00",
+    "batch": "dec-2026",
+    "cover": true,
     "sha256": "0f39da1ffd2cb33ac31b807a6a6bc9144629c37d1f9c09415db610bdf989ec85",
-    "video": "QxTQUeAlv2c",
+    "uploaded": "2026-12-20T08:18:34.725813+00:00",
     "verified": true,
-    "cover": true
+    "video": "QxTQUeAlv2c"
   },
   "cafe-day-2026-12-22-Short-3": {
-    "batch": "dec-2026",
     "at": "2026-12-22T19:00:00+02:00",
-    "uploaded": "2026-12-20T08:18:45.251856+00:00",
+    "batch": "dec-2026",
+    "cover": true,
     "sha256": "8c263e0156729458521661c8705291c7a4880446145b864de19b5adcee3e0ac4",
-    "video": "q2Lg7MONeRE",
+    "uploaded": "2026-12-20T08:18:45.251856+00:00",
     "verified": true,
-    "cover": true
+    "video": "q2Lg7MONeRE"
   },
   "cafe-day-2026-12-22-Short-4": {
-    "batch": "dec-2026",
     "at": "2026-12-22T22:00:00+02:00",
-    "uploaded": "2026-12-20T08:18:54.633320+00:00",
+    "batch": "dec-2026",
+    "cover": true,
     "sha256": "9954eef3999925c1c9597791ae257a5d34f37c9a1b14e622deaa48550901457a",
-    "video": "YuQdcKW2r74",
+    "uploaded": "2026-12-20T08:18:54.633320+00:00",
     "verified": true,
-    "cover": true
+    "video": "YuQdcKW2r74"
   },
-  "tm27394": {
+  "cafe-day-2026-12-23-Full": {
+    "at": "2026-12-23T13:00:00+02:00",
     "batch": "dec-2026",
-    "at": "2026-12-28T10:00:00+02:00",
-    "uploaded": "2026-12-20T08:19:04.912570+00:00",
-    "sha256": "39af923567caf1be40e2ea256254020718e4dfc3320fcab0c8eecd7538f5b583",
-    "video": "jIsoOzMVNUo",
+    "cover": true,
+    "sha256": "334e80156914dee765ede5f0dbdba1ee668374309b0cfd9deb9070b81d2e7441",
+    "uploaded": "2026-12-19T16:09:50.837548+00:00",
     "verified": true,
-    "cover": true
+    "video": "kzLRAir0VkM"
   },
-  "tm5757": {
+  "cafe-day-2026-12-23-Short-1": {
+    "at": "2026-12-23T15:00:00+02:00",
     "batch": "dec-2026",
-    "at": "2026-12-28T12:00:00+02:00",
-    "uploaded": "2026-12-20T08:19:17.367370+00:00",
-    "sha256": "efc78460d9324402573a584c807661f86fe6aa552237a0104380063956a1343a",
-    "video": "SjFcYkren2s",
+    "cover": true,
+    "sha256": "7d42a926682cfbe8f32fe01bfe18256f35019af2e54a30c92cb58c89d1d8cab9",
+    "uploaded": "2026-12-19T16:10:56.105966+00:00",
     "verified": true,
-    "cover": true
+    "video": "wtQ50olvVZ8"
+  },
+  "cafe-day-2026-12-23-Short-2": {
+    "at": "2026-12-23T17:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "18e8ba1ec6d53130aae2a801d1552585f29d91deefe6b4be912fb3537aa13457",
+    "uploaded": "2026-12-19T16:11:07.871934+00:00",
+    "verified": true,
+    "video": "byxoabXoOj4"
+  },
+  "cafe-day-2026-12-23-Short-3": {
+    "at": "2026-12-23T19:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "f7b7ad3817fc9dee2e8d6e0161969b5a0c4a6b35cdfdab0dc6f77e641a599600",
+    "uploaded": "2026-12-19T16:11:17.265699+00:00",
+    "verified": true,
+    "video": "SlzXdcubwSQ"
+  },
+  "cafe-day-2026-12-23-Short-4": {
+    "at": "2026-12-23T22:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "563ca20907bfcd28c92f259f3c3c9971f7ff9952c86c5f8a809ecc7ccb6d3336",
+    "uploaded": "2026-12-19T16:11:29.939452+00:00",
+    "verified": true,
+    "video": "uiAqwYU8WUk"
+  },
+  "cafe-day-2026-12-24-Full": {
+    "at": "2026-12-24T13:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "8e07932c10256b7f91a70cff040aba56bed739398e613c315754d660ccc2e25c",
+    "uploaded": "2026-12-19T16:10:01.297624+00:00",
+    "verified": true,
+    "video": "W1yW_LlnYyI"
+  },
+  "cafe-day-2026-12-24-Short-1": {
+    "at": "2026-12-24T15:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "dc5581f84d927b23b8190a71ab80b8fe725621bd5439cb3a399b7a10ef710aaa",
+    "uploaded": "2026-12-19T16:11:58.306449+00:00",
+    "verified": true,
+    "video": "fP6C1cRu3L0"
+  },
+  "cafe-day-2026-12-24-Short-2": {
+    "at": "2026-12-24T17:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "bbb86c1574b8aa715c30aa4e17449def1daf8d46d7993c9ddca8316349e76eeb",
+    "uploaded": "2026-12-19T16:12:07.194550+00:00",
+    "verified": true,
+    "video": "fgD6EH-hThw"
+  },
+  "cafe-day-2026-12-24-Short-3": {
+    "at": "2026-12-24T19:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "0dcb7efa4f1e674c0e4315227a630c3d15e25702c32d6fb4f0cd2c3a7ec150d5",
+    "uploaded": "2026-12-19T16:12:19.069121+00:00",
+    "verified": true,
+    "video": "1Js5me7sqeM"
+  },
+  "cafe-day-2026-12-24-Short-4": {
+    "at": "2026-12-24T22:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "774c6ee85a8b768e35f7b6bdda3e1ad314726e6ee7b4a9e4120c1015d7b4a17e",
+    "uploaded": "2026-12-19T16:12:30.183229+00:00",
+    "verified": true,
+    "video": "m-n-_fKZHQw"
+  },
+  "cafe-day-2026-12-25-Full": {
+    "at": "2026-12-25T13:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "7be0558c23807dca1b3d927239c1a0a32c75d8140f4240b33d1ef1a3e75045f4",
+    "uploaded": "2026-12-19T16:10:13.254141+00:00",
+    "verified": true,
+    "video": "02t3_yu5qeM"
+  },
+  "cafe-day-2026-12-25-Short-1": {
+    "at": "2026-12-25T15:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "050db878334a9ec3b0d8d9483b155826a681e2ebf09a13d4d2fd5ce2f7be6e49",
+    "uploaded": "2026-12-19T16:13:04.034945+00:00",
+    "verified": true,
+    "video": "WVceNz0UlZQ"
+  },
+  "cafe-day-2026-12-25-Short-2": {
+    "at": "2026-12-25T17:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "6a5c845bfe4bf0eb410f6af91b4fa1264b4bf33f3bb4fcc89ff2367e97b44db6",
+    "uploaded": "2026-12-19T16:13:13.995438+00:00",
+    "verified": true,
+    "video": "YJcr8yBBOgU"
+  },
+  "cafe-day-2026-12-25-Short-3": {
+    "at": "2026-12-25T19:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "7546f7938639cd9a8ad0d6665023f85c22de977b403a34a67fb3d4fab91a4d58",
+    "uploaded": "2026-12-19T16:13:23.352081+00:00",
+    "verified": true,
+    "video": "4qng1OOf73U"
+  },
+  "cafe-day-2026-12-25-Short-4": {
+    "at": "2026-12-25T22:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "3a5789a9ca7946591bb26002ff28a417009a997103b1f823b34eeb4cd163c3c2",
+    "uploaded": "2026-12-19T16:13:32.023353+00:00",
+    "verified": true,
+    "video": "AW13aPAZgJo"
+  },
+  "cafe-day-2026-12-26-Full": {
+    "at": "2026-12-26T13:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "1e5bd499a90125d43091863777b47246a2ac79c2775c40589d5ca6fe5f4d515e",
+    "uploaded": "2026-12-19T16:10:24.354099+00:00",
+    "verified": true,
+    "video": "eKg2FqnhYws"
+  },
+  "cafe-day-2026-12-26-Short-1": {
+    "at": "2026-12-26T15:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "7b097694c09241e3fcbb05ecd952068c0f876a3f4c553282065aecb535c3b74d",
+    "uploaded": "2026-12-19T16:13:58.809307+00:00",
+    "verified": true,
+    "video": "fqJtdwPxsjo"
+  },
+  "cafe-day-2026-12-26-Short-2": {
+    "at": "2026-12-26T17:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "bebdbb86c39166aedeee6cfa7d446a1041c83d4a87f5de1d3812739757d93796",
+    "uploaded": "2026-12-19T16:14:07.855543+00:00",
+    "verified": true,
+    "video": "D8RUiImfllE"
+  },
+  "cafe-day-2026-12-26-Short-3": {
+    "at": "2026-12-26T19:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "4578661045ca934c698a3034289dc7361ee44aff0a1b983bfcc7eadaeaa01ad8",
+    "uploaded": "2026-12-19T16:14:15.739058+00:00",
+    "verified": true,
+    "video": "XTF7sXm6k60"
+  },
+  "cafe-day-2026-12-26-Short-4": {
+    "at": "2026-12-26T22:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "f5d66d355ce5f66784766e9b0ee2208b1ce2007e4f55764ff2496a772cf94fbd",
+    "uploaded": "2026-12-19T16:14:24.145109+00:00",
+    "verified": true,
+    "video": "w6t2nJ6Fbog"
+  },
+  "cafe-day-2026-12-27-Full": {
+    "at": "2026-12-27T13:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "7dd85c483b5f84207f4c4fe079f8881ba54c607ce293034e3e040349679521e3",
+    "uploaded": "2026-12-19T16:24:51.454065+00:00",
+    "verified": true,
+    "video": "deVIO2tpTD8"
+  },
+  "cafe-day-2026-12-27-Short-1": {
+    "at": "2026-12-27T15:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "c5af7d71247092fac93f51ca44ccda15793aa8e610ada12a5ccc64af2e924ffe",
+    "uploaded": "2026-12-19T16:25:26.608353+00:00",
+    "verified": true,
+    "video": "0ypARD01M2o"
+  },
+  "cafe-day-2026-12-27-Short-2": {
+    "at": "2026-12-27T17:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "b626d87ba71416594a21205976b978f0441259b3b650c00a7dd2c53173905c52",
+    "uploaded": "2026-12-19T16:25:38.520438+00:00",
+    "verified": true,
+    "video": "WrzTRFUv5rA"
+  },
+  "cafe-day-2026-12-27-Short-3": {
+    "at": "2026-12-27T19:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "5c1c9f65ba5d7f285c9d0599d4659196036d8b2732dc20323adc19c11ede741a",
+    "uploaded": "2026-12-19T16:25:51.825234+00:00",
+    "verified": true,
+    "video": "aTDVu8VQ_ZY"
+  },
+  "cafe-day-2026-12-27-Short-4": {
+    "at": "2026-12-27T22:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "987c2712b9d4f1b0b4ff9f335f2924a9657bb5538ea0f9823c49929a7375e973",
+    "uploaded": "2026-12-19T16:26:05.161521+00:00",
+    "verified": true,
+    "video": "es1z6LM7IGs"
   },
   "cafe-day-2026-12-28-Full": {
-    "batch": "dec-2026",
     "at": "2026-12-28T13:00:00+02:00",
-    "uploaded": "2026-12-20T08:19:28.145402+00:00",
+    "batch": "dec-2026",
+    "cover": true,
     "sha256": "34a1c3e75fb1888cbdb2a0647a15147bf0b8d3f8cb3e3a430e6670e1353925c8",
-    "video": "2965Fzikxek",
+    "uploaded": "2026-12-20T08:19:28.145402+00:00",
     "verified": true,
-    "cover": true
+    "video": "2965Fzikxek"
   },
   "cafe-day-2026-12-28-Short-1": {
-    "batch": "dec-2026",
     "at": "2026-12-28T15:00:00+02:00",
-    "uploaded": "2026-12-20T08:19:39.649676+00:00",
+    "batch": "dec-2026",
+    "cover": true,
     "sha256": "dada3b99d106bb2ff07d48c38ffcba0ee9782669834398638e155079146b211c",
-    "video": "KDA8FLLOWs4",
+    "uploaded": "2026-12-20T08:19:39.649676+00:00",
     "verified": true,
-    "cover": true
+    "video": "KDA8FLLOWs4"
   },
   "cafe-day-2026-12-28-Short-2": {
-    "batch": "dec-2026",
     "at": "2026-12-28T17:00:00+02:00",
-    "uploaded": "2026-12-20T08:19:52.340423+00:00",
+    "batch": "dec-2026",
+    "cover": true,
     "sha256": "1ab2d68e57e2dba4ff31abdb60fa0e6c111a448e25642ae29d82471589fbb3e1",
-    "video": "qxRysx6zbws",
+    "uploaded": "2026-12-20T08:19:52.340423+00:00",
     "verified": true,
-    "cover": true
+    "video": "qxRysx6zbws"
   },
   "cafe-day-2026-12-28-Short-3": {
-    "batch": "dec-2026",
     "at": "2026-12-28T19:00:00+02:00",
-    "uploaded": "2026-12-20T08:20:02.473498+00:00",
+    "batch": "dec-2026",
+    "cover": true,
     "sha256": "f1fec21d717f7bc2f995242e487971a5f2a565d2b8ded7cf5a9f1ae8d2041ab4",
-    "video": "IDYUz5Z77GM",
+    "uploaded": "2026-12-20T08:20:02.473498+00:00",
     "verified": true,
-    "cover": true
+    "video": "IDYUz5Z77GM"
   },
   "cafe-day-2026-12-28-Short-4": {
-    "batch": "dec-2026",
     "at": "2026-12-28T22:00:00+02:00",
-    "uploaded": "2026-12-20T08:20:13.639988+00:00",
+    "batch": "dec-2026",
+    "cover": true,
     "sha256": "cc2f7a62b17839f112a9a59a2866284057535df2b2d778ec1a72bba17aa0aef9",
-    "video": "UlPkDXPg8GI",
+    "uploaded": "2026-12-20T08:20:13.639988+00:00",
     "verified": true,
-    "cover": true
-  },
-  "tm34572": {
-    "batch": "dec-2026",
-    "at": "2026-12-29T10:00:00+02:00",
-    "uploaded": "2026-12-20T08:20:25.213778+00:00",
-    "sha256": "8ce8875a400478753e1818999951cb2e617c6a8c7e684fc37cd7f8f46538f06f",
-    "video": "b63UU0MxtY4",
-    "verified": true,
-    "cover": true
-  },
-  "tm325443": {
-    "batch": "dec-2026",
-    "at": "2026-12-29T12:00:00+02:00",
-    "uploaded": "2026-12-20T08:20:36.349821+00:00",
-    "sha256": "33c5b22a581e197ed9a02cb76009c83ba79920a46bc0403eb974c951c03fc7be",
-    "video": "8WVn5hUwi3w",
-    "verified": true,
-    "cover": true
+    "video": "UlPkDXPg8GI"
   },
   "cafe-day-2026-12-29-Full": {
-    "batch": "dec-2026",
     "at": "2026-12-29T13:00:00+02:00",
-    "uploaded": "2026-12-20T08:20:46.262690+00:00",
+    "batch": "dec-2026",
+    "cover": true,
     "sha256": "af95ecb9704e337382be946bf23221637dd6b04bcfaa0ea7f9a3b022106b12cc",
-    "video": "_yQV_M73gcQ",
+    "uploaded": "2026-12-20T08:20:46.262690+00:00",
     "verified": true,
-    "cover": true
+    "video": "_yQV_M73gcQ"
   },
   "cafe-day-2026-12-29-Short-1": {
-    "batch": "dec-2026",
     "at": "2026-12-29T15:00:00+02:00",
-    "uploaded": "2026-12-20T08:20:58.419532+00:00",
+    "batch": "dec-2026",
+    "cover": true,
     "sha256": "5b1d22cd811eddffb5e9c19db1e945b495e90139fdfa217554de7e443135db15",
-    "video": "u1dHkUl5tJE",
+    "uploaded": "2026-12-20T08:20:58.419532+00:00",
     "verified": true,
-    "cover": true
+    "video": "u1dHkUl5tJE"
   },
   "cafe-day-2026-12-29-Short-2": {
-    "batch": "dec-2026",
     "at": "2026-12-29T17:00:00+02:00",
-    "uploaded": "2026-12-20T08:21:10.793090+00:00",
+    "batch": "dec-2026",
+    "cover": true,
     "sha256": "f75f90f98946182933d96de81b6a8935f1c3b1880cc9cc57880c857454010892",
-    "video": "UnDQzOJKyDs",
+    "uploaded": "2026-12-20T08:21:10.793090+00:00",
     "verified": true,
-    "cover": true
+    "video": "UnDQzOJKyDs"
   },
   "cafe-day-2026-12-29-Short-3": {
-    "batch": "dec-2026",
     "at": "2026-12-29T19:00:00+02:00",
-    "uploaded": "2026-12-20T10:53:02.662356+00:00",
+    "batch": "dec-2026",
+    "cover": true,
     "sha256": "d6bd0ec4746425d1db58bce01eb8e4f051038fd425c036720661c3cd87a10daa",
-    "video": "_l7v59lJSl0",
+    "uploaded": "2026-12-20T10:53:02.662356+00:00",
     "verified": true,
-    "cover": true
+    "video": "_l7v59lJSl0"
   },
   "cafe-day-2026-12-29-Short-4": {
-    "batch": "dec-2026",
     "at": "2026-12-29T22:00:00+02:00",
-    "uploaded": "2026-12-20T10:53:11.837756+00:00",
+    "batch": "dec-2026",
+    "cover": true,
     "sha256": "5167f284ab38dc535892cf490cda83578dbab96697e90404629de266034220d4",
-    "video": "lCcTrJFHMrU",
+    "uploaded": "2026-12-20T10:53:11.837756+00:00",
     "verified": true,
-    "cover": true
-  },
-  "tm40423": {
-    "batch": "dec-2026",
-    "at": "2026-12-30T10:00:00+02:00",
-    "uploaded": "2026-12-20T10:53:20.064122+00:00",
-    "sha256": "49b7447dc121c3662e95e436aa67121fdf843dc8f67fa802b47b16677af0599c",
-    "video": "VUhPC7TrEwU",
-    "verified": true,
-    "cover": true
-  },
-  "tm3515": {
-    "batch": "dec-2026",
-    "at": "2026-12-30T12:00:00+02:00",
-    "uploaded": "2026-12-20T10:53:30.261307+00:00",
-    "sha256": "abd4cacb3f54326edcd37eafdcdac918f1d4738fdd46c2cda395bd767dea41a7",
-    "video": "Q0P5CaeziS4",
-    "verified": true,
-    "cover": true
+    "video": "lCcTrJFHMrU"
   },
   "cafe-day-2026-12-30-Full": {
-    "batch": "dec-2026",
     "at": "2026-12-30T13:00:00+02:00",
-    "uploaded": "2026-12-20T10:53:38.754047+00:00",
+    "batch": "dec-2026",
+    "cover": true,
     "sha256": "4d57bce4389f006e67b309e38e37e2fe64f790e14b7a0dc178fd7704c01107bc",
-    "video": "AtC5C3H6l7k",
+    "uploaded": "2026-12-20T10:53:38.754047+00:00",
     "verified": true,
-    "cover": true
+    "video": "AtC5C3H6l7k"
   },
   "cafe-day-2026-12-30-Short-1": {
-    "batch": "dec-2026",
     "at": "2026-12-30T15:00:00+02:00",
-    "uploaded": "2026-12-20T10:53:47.622580+00:00",
+    "batch": "dec-2026",
+    "cover": true,
     "sha256": "ff06b256830a76c8b37d889d1d4a7f39307efad994d28149d7e90ccccb83fe96",
-    "video": "ciMmnlSuZ-0",
+    "uploaded": "2026-12-20T10:53:47.622580+00:00",
     "verified": true,
-    "cover": true
+    "video": "ciMmnlSuZ-0"
   },
   "cafe-day-2026-12-30-Short-2": {
-    "batch": "dec-2026",
     "at": "2026-12-30T17:00:00+02:00",
-    "uploaded": "2026-12-20T10:53:56.528428+00:00",
+    "batch": "dec-2026",
+    "cover": true,
     "sha256": "1a5f062701118e033a17050ea77b9acce024a645e9f04a695b04a5f5b2a09dfe",
-    "video": "kCsy5v5yQ9c",
+    "uploaded": "2026-12-20T10:53:56.528428+00:00",
     "verified": true,
-    "cover": true
+    "video": "kCsy5v5yQ9c"
   },
   "cafe-day-2026-12-30-Short-3": {
-    "batch": "dec-2026",
     "at": "2026-12-30T19:00:00+02:00",
-    "uploaded": "2026-12-20T10:54:05.434697+00:00",
+    "batch": "dec-2026",
+    "cover": true,
     "sha256": "a03b49556e7f0abca442c02c8c069424f1a53220680ffda0d55b1a3478c291e4",
-    "video": "suM33XcylLA",
+    "uploaded": "2026-12-20T10:54:05.434697+00:00",
     "verified": true,
-    "cover": true
+    "video": "suM33XcylLA"
   },
   "cafe-day-2026-12-30-Short-4": {
-    "batch": "dec-2026",
     "at": "2026-12-30T22:00:00+02:00",
-    "uploaded": "2026-12-20T10:54:13.639930+00:00",
+    "batch": "dec-2026",
+    "cover": true,
     "sha256": "4f2190a2a843b331f251a17c3b080358a6b8c906f940a15d077585ba8dd10f1d",
-    "video": "RcCpX4joeFA",
+    "uploaded": "2026-12-20T10:54:13.639930+00:00",
     "verified": true,
-    "cover": true
-  },
-  "tm160438": {
-    "batch": "dec-2026",
-    "at": "2026-12-31T10:00:00+02:00",
-    "uploaded": "2026-12-20T10:54:22.046001+00:00",
-    "sha256": "cc518b0b1b17767052f4da4f0d15d32f53f9d0e5235f2a2660f2e06afce985a1",
-    "video": "RIcdcxh7mL8",
-    "verified": true,
-    "cover": true
-  },
-  "tm81789": {
-    "batch": "dec-2026",
-    "at": "2026-12-31T12:00:00+02:00",
-    "uploaded": "2026-12-20T10:54:30.466620+00:00",
-    "sha256": "4011c8ce4c1e607e381cce881dfc0ac78ee5affe0a247072cc1478406729778c",
-    "video": "vSYuTJr0lTQ",
-    "verified": true,
-    "cover": true
+    "video": "RcCpX4joeFA"
   },
   "cafe-day-2026-12-31-Full": {
-    "batch": "dec-2026",
     "at": "2026-12-31T13:00:00+02:00",
-    "uploaded": "2026-12-20T10:54:38.855179+00:00",
+    "batch": "dec-2026",
+    "cover": true,
     "sha256": "17485ce289571b09c9829327ec7511fb8cd4598745429e9643746af887c9ff58",
-    "video": "nYRgH-EGeaY",
+    "uploaded": "2026-12-20T10:54:38.855179+00:00",
     "verified": true,
-    "cover": true
+    "video": "nYRgH-EGeaY"
   },
   "cafe-day-2026-12-31-Short-1": {
-    "batch": "dec-2026",
     "at": "2026-12-31T15:00:00+02:00",
-    "uploaded": "2026-12-20T10:54:48.685022+00:00",
+    "batch": "dec-2026",
+    "cover": true,
     "sha256": "b363095bb9067c2a943b61487aff0c9772240d23c4fbe84cf2232b7e6f68a26c",
-    "video": "6RZiCquIymY",
+    "uploaded": "2026-12-20T10:54:48.685022+00:00",
     "verified": true,
-    "cover": true
+    "video": "6RZiCquIymY"
   },
   "cafe-day-2026-12-31-Short-2": {
-    "batch": "dec-2026",
     "at": "2026-12-31T17:00:00+02:00",
-    "uploaded": "2026-12-20T10:54:56.512607+00:00",
+    "batch": "dec-2026",
+    "cover": true,
     "sha256": "6b6a3ec0dd948744864c4283e89443e04f2116ebb1d7bf9b4264b784337cec7a",
-    "video": "309hLkbhTLY",
+    "uploaded": "2026-12-20T10:54:56.512607+00:00",
     "verified": true,
-    "cover": true
+    "video": "309hLkbhTLY"
   },
   "cafe-day-2026-12-31-Short-3": {
-    "batch": "dec-2026",
     "at": "2026-12-31T19:00:00+02:00",
-    "uploaded": "2026-12-20T10:55:05.075559+00:00",
+    "batch": "dec-2026",
+    "cover": true,
     "sha256": "a0d39c2c207d463693261b5c292cce02f75c94ba00a5f31eafd5ea1952b81263",
-    "video": "ze6LcEJ_4Dk",
+    "uploaded": "2026-12-20T10:55:05.075559+00:00",
     "verified": true,
-    "cover": true
+    "video": "ze6LcEJ_4Dk"
   },
   "cafe-day-2026-12-31-Short-4": {
-    "batch": "dec-2026",
     "at": "2026-12-31T22:00:00+02:00",
-    "uploaded": "2026-12-20T10:55:14.278038+00:00",
+    "batch": "dec-2026",
+    "cover": true,
     "sha256": "14aba42620647a1ea01af14213f50f003c2a4a393e7de325bafaf03894ab52b8",
-    "video": "fXnP1WNbdf8",
+    "uploaded": "2026-12-20T10:55:14.278038+00:00",
     "verified": true,
-    "cover": true
+    "video": "fXnP1WNbdf8"
   },
   "cafe-day-2027-01-01-Full": {
     "at": "2027-01-01T13:00:00+02:00",
     "batch": "jan-2027",
-    "uploaded": "2026-12-30T23:04:27.400416+00:00",
+    "cover": true,
     "sha256": "e625afdabc4c0ad1a0ac54da50017cde1b870c260bea29bfa5fd8bc63640a7a9",
-    "video": "bXjpN4DlanU",
+    "uploaded": "2026-12-30T23:04:27.400416+00:00",
     "verified": true,
-    "cover": true
+    "video": "bXjpN4DlanU"
   },
   "cafe-day-2027-01-01-Short-1": {
     "at": "2027-01-01T15:00:00+02:00",
     "batch": "jan-2027",
-    "uploaded": "2026-12-31T22:06:57.203135+00:00",
-    "sha256": "2ecc83a71e77e1fa1aabb67feb9c6633f9934ce2a712669b14deb1bc31aa2682",
-    "video": "7Ilp5b86Wb8",
-    "verified": true,
     "cover": true,
+    "published_early": "2026-12-31T22:07:20Z",
+    "sha256": "2ecc83a71e77e1fa1aabb67feb9c6633f9934ce2a712669b14deb1bc31aa2682",
     "superseded_video": "37NjGSwUqIU",
+    "uploaded": "2026-12-31T22:06:57.203135+00:00",
+    "verified": true,
+    "video": "7Ilp5b86Wb8",
     "youtube_sha256": "712200e390f7a1f0c93f043fe4ee53b547db6ccd068ec08d6b4f03ecaffce032",
-    "youtube_title": "\u0663 \u062c\u0627\u0628\u0648\u0627 \u062c\u0648\u0644\u064a\u0646 \u0641\u064a \u0633\u062f\u0627\u0633\u064a\u0629 \u0631\u064a\u0627\u0644 \u0645\u062f\u0631\u064a\u062f \u0636\u062f \u0634\u0627\u0644\u0643\u0647.. \u0645\u064a\u0646 \u0627\u0644\u063a\u0631\u064a\u0628\u061f #shorts",
-    "published_early": "2026-12-31T22:07:20Z"
+    "youtube_title": "\u0663 \u062c\u0627\u0628\u0648\u0627 \u062c\u0648\u0644\u064a\u0646 \u0641\u064a \u0633\u062f\u0627\u0633\u064a\u0629 \u0631\u064a\u0627\u0644 \u0645\u062f\u0631\u064a\u062f \u0636\u062f \u0634\u0627\u0644\u0643\u0647.. \u0645\u064a\u0646 \u0627\u0644\u063a\u0631\u064a\u0628\u061f #shorts"
   },
   "cafe-day-2027-01-01-Short-2": {
     "at": "2027-01-01T17:00:00+02:00",
     "batch": "jan-2027",
-    "uploaded": "2027-01-01T09:59:43.727683+00:00",
+    "cover": true,
+    "paused": true,
     "sha256": "e4927829baf7026adb64c2b198ce7addf20ff87906accca8945a363873dd529e",
-    "video": "LMKAQn863K8",
-    "verified": true,
-    "cover": true
+    "uploaded": "2027-01-01T09:59:43.727683+00:00",
+    "verified": false,
+    "video": "LMKAQn863K8"
   },
   "cafe-day-2027-01-01-Short-3": {
     "at": "2027-01-01T19:00:00+02:00",
     "batch": "jan-2027",
-    "uploaded": "2026-12-31T22:06:18.003369+00:00",
-    "sha256": "9a0912e447f12916bcf7255bebb03714cff0581260ddab458726eff3d79594e3",
-    "video": "wMxneMx-1HI",
-    "verified": true,
     "cover": true,
+    "published_early": "2026-12-31T22:06:37Z",
+    "sha256": "9a0912e447f12916bcf7255bebb03714cff0581260ddab458726eff3d79594e3",
     "superseded_video": "S_jYQP0vy40",
+    "uploaded": "2026-12-31T22:06:18.003369+00:00",
+    "verified": true,
+    "video": "wMxneMx-1HI",
     "youtube_sha256": "66b91adc75638e62ec0561ae1be78af5b3911679309aafe26a1ba6e28b4e25ac",
-    "youtube_title": "\u0635\u0644\u0627\u062d \u0639\u062f\u0651\u0649 \u0645\u0646 \u0646\u0641\u0633 \u0627\u0644\u062d\u0627\u0631\u0633 \u0645\u0631\u062a\u064a\u0646 \u0641\u064a \u062c\u0648\u0644 \u0648\u0627\u062d\u062f\u061f \ud83d\udc40 #shorts",
-    "published_early": "2026-12-31T22:06:37Z"
+    "youtube_title": "\u0635\u0644\u0627\u062d \u0639\u062f\u0651\u0649 \u0645\u0646 \u0646\u0641\u0633 \u0627\u0644\u062d\u0627\u0631\u0633 \u0645\u0631\u062a\u064a\u0646 \u0641\u064a \u062c\u0648\u0644 \u0648\u0627\u062d\u062f\u061f \ud83d\udc40 #shorts"
   },
   "cafe-day-2027-01-01-Short-4": {
     "at": "2027-01-01T22:00:00+02:00",
     "batch": "jan-2027",
-    "uploaded": "2027-01-01T10:00:31.223175+00:00",
+    "cover": true,
+    "paused": true,
     "sha256": "dd29c229526fb8070b496a874d47bf7493d4a29fdbc77f8e5a2e6b16a2ef1bde",
-    "video": "z9OQu2XpXH4",
-    "verified": true,
-    "cover": true
+    "uploaded": "2027-01-01T10:00:31.223175+00:00",
+    "verified": false,
+    "video": "z9OQu2XpXH4"
   },
   "cafe-day-2027-01-02-Full": {
     "at": "2027-01-02T13:00:00+02:00",
     "batch": "jan-2027",
-    "uploaded": "2026-12-30T23:05:38.708901+00:00",
+    "cover": true,
     "sha256": "5ff67fa089bd67f5e2e4a90e57e0bd16ca8e8872e53d2efab81d53e2ba4bae19",
-    "video": "NPDz1KiNeYM",
+    "uploaded": "2026-12-30T23:05:38.708901+00:00",
     "verified": true,
-    "cover": true
+    "video": "NPDz1KiNeYM"
   },
   "cafe-day-2027-01-02-Short-1": {
     "at": "2027-01-02T15:00:00+02:00",
     "batch": "jan-2027",
-    "uploaded": "2027-01-01T10:05:52.850014+00:00",
+    "cover": true,
     "sha256": "f30d19c5c2dca7014ba55e32d940cbfcaed939bc824c369ab25cf2cda2185dbf",
-    "video": "-gOIFDwUY8o",
+    "uploaded": "2027-01-01T10:05:52.850014+00:00",
     "verified": true,
-    "cover": true
+    "video": "-gOIFDwUY8o"
   },
   "cafe-day-2027-01-02-Short-2": {
     "at": "2027-01-02T17:00:00+02:00",
     "batch": "jan-2027",
-    "uploaded": "2026-12-30T23:06:07.814587+00:00",
+    "cover": true,
+    "paused": true,
     "sha256": "841f9beeca86a8fcbb89a3c5e9431e74e2fb2d264c1fd6e6a73127136bf717ea",
-    "video": "-czc0FxVM_U",
-    "verified": true,
-    "cover": true
+    "uploaded": "2026-12-30T23:06:07.814587+00:00",
+    "verified": false,
+    "video": "-czc0FxVM_U"
   },
   "cafe-day-2027-01-02-Short-3": {
     "at": "2027-01-02T19:00:00+02:00",
     "batch": "jan-2027",
-    "uploaded": "2027-01-01T10:05:52.997748+00:00",
+    "cover": true,
     "sha256": "1434bef1c0a3307027b709d46ef8c16cc230e1bd8783c5a7ed55502efdf65021",
-    "video": "Ezkc0BJdRV8",
+    "uploaded": "2027-01-01T10:05:52.997748+00:00",
     "verified": true,
-    "cover": true
+    "video": "Ezkc0BJdRV8"
   },
   "cafe-day-2027-01-02-Short-4": {
     "at": "2027-01-02T22:00:00+02:00",
     "batch": "jan-2027",
-    "uploaded": "2026-12-30T23:06:36.187664+00:00",
+    "cover": true,
+    "paused": true,
     "sha256": "7c50e167c90bcbe2334541c155d203d765dd423714aed3a35c52db8a1b211baf",
-    "video": "Fbp--k9Rv5Q",
-    "verified": true,
-    "cover": true
+    "uploaded": "2026-12-30T23:06:36.187664+00:00",
+    "verified": false,
+    "video": "Fbp--k9Rv5Q"
   },
   "cafe-day-2027-01-03-Full": {
     "at": "2027-01-03T13:00:00+02:00",
     "batch": "jan-2027",
-    "uploaded": "2026-12-30T23:06:49.831232+00:00",
+    "cover": true,
     "sha256": "f64a6dabd7622f8c7a83bf1e6993e4ea641e7f0a35911cc7f8dcc78f8970fc13",
-    "video": "5UB699RV9BQ",
+    "uploaded": "2026-12-30T23:06:49.831232+00:00",
     "verified": true,
-    "cover": true
+    "video": "5UB699RV9BQ"
   },
   "cafe-day-2027-01-03-Short-1": {
     "at": "2027-01-03T15:00:00+02:00",
     "batch": "jan-2027",
-    "uploaded": "2027-01-01T10:06:42.114755+00:00",
+    "cover": true,
     "sha256": "e738f20b827944359b9370c51e09947210449b2ffac3a6b772db119abf093a78",
-    "video": "lBEOUjEBcws",
+    "uploaded": "2027-01-01T10:06:42.114755+00:00",
     "verified": true,
-    "cover": true
+    "video": "lBEOUjEBcws"
   },
   "cafe-day-2027-01-03-Short-2": {
     "at": "2027-01-03T17:00:00+02:00",
     "batch": "jan-2027",
-    "uploaded": "2026-12-30T23:07:21.017125+00:00",
+    "cover": true,
+    "paused": true,
     "sha256": "21bc4eda926bd5a45b2c73e722898e38b88993763182947afed8f132dfc0e9de",
-    "video": "Iq4ENj_Whho",
-    "verified": true,
-    "cover": true
+    "uploaded": "2026-12-30T23:07:21.017125+00:00",
+    "verified": false,
+    "video": "Iq4ENj_Whho"
   },
   "cafe-day-2027-01-03-Short-3": {
     "at": "2027-01-03T19:00:00+02:00",
     "batch": "jan-2027",
-    "uploaded": "2027-01-01T10:06:56.901007+00:00",
+    "cover": true,
     "sha256": "31e7081a0b212e4a13d62b0f11bcf67fecb610ff16592db87b3297854ff0b037",
-    "video": "_l-WKShNWOM",
+    "uploaded": "2027-01-01T10:06:56.901007+00:00",
     "verified": true,
-    "cover": true
+    "video": "_l-WKShNWOM"
   },
   "cafe-day-2027-01-03-Short-4": {
     "at": "2027-01-03T22:00:00+02:00",
     "batch": "jan-2027",
-    "uploaded": "2026-12-30T23:07:47.465899+00:00",
+    "cover": true,
+    "paused": true,
     "sha256": "d4c7ca171d4505d9130fa0fb3aec6e7ff13f35cc2042a7f88e4191bdfc06b2ed",
-    "video": "tDOa9O3T4Ns",
-    "verified": true,
-    "cover": true
+    "uploaded": "2026-12-30T23:07:47.465899+00:00",
+    "verified": false,
+    "video": "tDOa9O3T4Ns"
   },
   "cafe-day-2027-01-04-Full": {
     "at": "2027-01-04T13:00:00+02:00",
     "batch": "jan-2027",
-    "uploaded": "2026-12-30T23:08:02.388549+00:00",
+    "cover": true,
     "sha256": "e372ac917e165359721f03ddf7db868e049a25432108c01caf2e5ea7e1fa9ada",
-    "video": "mzdRZDh6mAc",
+    "uploaded": "2026-12-30T23:08:02.388549+00:00",
     "verified": true,
-    "cover": true
+    "video": "mzdRZDh6mAc"
   },
   "cafe-day-2027-01-04-Short-1": {
     "at": "2027-01-04T15:00:00+02:00",
     "batch": "jan-2027",
-    "uploaded": "2027-01-01T10:07:29.828645+00:00",
+    "cover": true,
     "sha256": "20d517a24aa5f51ef66e7d7efb1e4a3cfe4995272a631b401cfa6c3f316ba2f1",
-    "video": "09tO_WPsbwE",
+    "uploaded": "2027-01-01T10:07:29.828645+00:00",
     "verified": true,
-    "cover": true
+    "video": "09tO_WPsbwE"
   },
   "cafe-day-2027-01-04-Short-2": {
     "at": "2027-01-04T17:00:00+02:00",
     "batch": "jan-2027",
-    "uploaded": "2026-12-30T23:08:33.363377+00:00",
+    "cover": true,
+    "paused": true,
     "sha256": "84164f4b4ce95632a06cf819ea3809806b686c1a5b74f6eaacd2721c35b0b8b6",
-    "video": "5XJjGKixK9U",
-    "verified": true,
-    "cover": true
+    "uploaded": "2026-12-30T23:08:33.363377+00:00",
+    "verified": false,
+    "video": "5XJjGKixK9U"
   },
   "cafe-day-2027-01-04-Short-3": {
     "at": "2027-01-04T19:00:00+02:00",
     "batch": "jan-2027",
-    "uploaded": "2027-01-01T10:07:43.491864+00:00",
+    "cover": true,
     "sha256": "1976de96369334d4b28bc47a97c7e86cc0685baf2cc3b663a5a9a959348d3a0a",
-    "video": "X5cerasxsr8",
+    "uploaded": "2027-01-01T10:07:43.491864+00:00",
     "verified": true,
-    "cover": true
+    "video": "X5cerasxsr8"
   },
   "cafe-day-2027-01-04-Short-4": {
     "at": "2027-01-04T22:00:00+02:00",
     "batch": "jan-2027",
-    "uploaded": "2026-12-30T23:09:00.327786+00:00",
+    "cover": true,
+    "paused": true,
     "sha256": "5194f808c202d8cf2f2125eed3d1010f81974e8dc256854622252a08163c0352",
-    "video": "fCPV-RLuAAs",
-    "verified": true,
-    "cover": true
+    "uploaded": "2026-12-30T23:09:00.327786+00:00",
+    "verified": false,
+    "video": "fCPV-RLuAAs"
   },
   "cafe-day-2027-01-05-Full": {
     "at": "2027-01-05T13:00:00+02:00",
     "batch": "jan-2027",
-    "uploaded": "2026-12-30T23:09:14.834510+00:00",
+    "cover": true,
     "sha256": "6eee50b7be2a3e9e537fb353ddbb9e9eef3a7748ddbe0a63f0ab83326786efc9",
-    "video": "XC9XWil8PnY",
+    "uploaded": "2026-12-30T23:09:14.834510+00:00",
     "verified": true,
-    "cover": true
+    "video": "XC9XWil8PnY"
   },
   "cafe-day-2027-01-05-Short-1": {
     "at": "2027-01-05T15:00:00+02:00",
     "batch": "jan-2027",
-    "uploaded": "2027-01-01T10:08:16.855702+00:00",
+    "cover": true,
     "sha256": "4b5698b72975bd568c2c8bcb5c1512ed15815500de9f29948fc7f2521c8d32c3",
-    "video": "ONdT5egQRsg",
+    "uploaded": "2027-01-01T10:08:16.855702+00:00",
     "verified": true,
-    "cover": true
+    "video": "ONdT5egQRsg"
   },
   "cafe-day-2027-01-05-Short-2": {
     "at": "2027-01-05T17:00:00+02:00",
     "batch": "jan-2027",
-    "uploaded": "2026-12-30T23:09:46.368719+00:00",
+    "cover": true,
+    "paused": true,
     "sha256": "73361326e6cf9f48e20584f4a7da73570932285b4bc588d6fe64780c9d1f9bf6",
-    "video": "vLMTzEp7zsg",
-    "verified": true,
-    "cover": true
+    "uploaded": "2026-12-30T23:09:46.368719+00:00",
+    "verified": false,
+    "video": "vLMTzEp7zsg"
   },
   "cafe-day-2027-01-05-Short-3": {
     "at": "2027-01-05T19:00:00+02:00",
     "batch": "jan-2027",
-    "uploaded": "2027-01-01T10:08:19.598332+00:00",
+    "cover": true,
     "sha256": "850dc95c667e9f350c2d4ef5a2a0cf34aa24e21646593ac463415956c7df20d3",
-    "video": "4FdwYwxJ-jU",
+    "uploaded": "2027-01-01T10:08:19.598332+00:00",
     "verified": true,
-    "cover": true
+    "video": "4FdwYwxJ-jU"
   },
   "cafe-day-2027-01-05-Short-4": {
     "at": "2027-01-05T22:00:00+02:00",
     "batch": "jan-2027",
-    "uploaded": "2026-12-30T23:10:17.584370+00:00",
+    "cover": true,
+    "paused": true,
     "sha256": "ef6035646c5852955ccdba487514dffee7518dcaea4b66b0c2b7836879cd10e5",
-    "video": "JbrbVA154UA",
-    "verified": true,
-    "cover": true
+    "uploaded": "2026-12-30T23:10:17.584370+00:00",
+    "verified": false,
+    "video": "JbrbVA154UA"
   },
   "cafe-day-2027-01-06-Full": {
     "at": "2027-01-06T13:00:00+02:00",
     "batch": "jan-2027",
-    "uploaded": "2026-12-30T23:10:33.891487+00:00",
+    "cover": true,
     "sha256": "7072f311fb8e878bccb79def4821ec75fb6887fbeadd105995ffa9dd355417dc",
-    "video": "kmlSRFvLp8o",
+    "uploaded": "2026-12-30T23:10:33.891487+00:00",
     "verified": true,
-    "cover": true
+    "video": "kmlSRFvLp8o"
   },
   "cafe-day-2027-01-06-Short-1": {
     "at": "2027-01-06T15:00:00+02:00",
     "batch": "jan-2027",
-    "uploaded": "2027-01-01T10:09:03.361152+00:00",
+    "cover": true,
     "sha256": "180d90bf3519ace184e9a5a776c9826573e07da50b02629204283a2507fa32d4",
-    "video": "HDDdm1a9qD4",
+    "uploaded": "2027-01-01T10:09:03.361152+00:00",
     "verified": true,
-    "cover": true
+    "video": "HDDdm1a9qD4"
   },
   "cafe-day-2027-01-06-Short-2": {
     "at": "2027-01-06T17:00:00+02:00",
     "batch": "jan-2027",
-    "uploaded": "2026-12-30T23:11:04.109574+00:00",
+    "cover": true,
+    "paused": true,
     "sha256": "9dc048596ecde04bcbac3fe372fa808d2aac2f8169737a6221fb5bd2ac45d90e",
-    "video": "Up_84h3wWEI",
-    "verified": true,
-    "cover": true
+    "uploaded": "2026-12-30T23:11:04.109574+00:00",
+    "verified": false,
+    "video": "Up_84h3wWEI"
   },
   "cafe-day-2027-01-06-Short-3": {
     "at": "2027-01-06T19:00:00+02:00",
     "batch": "jan-2027",
-    "uploaded": "2027-01-01T10:09:06.357732+00:00",
+    "cover": true,
     "sha256": "c41875bd2a7bb7d81060865446e84bdbc8fb1d5309e633932328b725d9bfa03c",
-    "video": "RlN0uPRs8sU",
+    "uploaded": "2027-01-01T10:09:06.357732+00:00",
     "verified": true,
-    "cover": true
+    "video": "RlN0uPRs8sU"
   },
   "cafe-day-2027-01-06-Short-4": {
     "at": "2027-01-06T22:00:00+02:00",
     "batch": "jan-2027",
-    "uploaded": "2026-12-30T23:11:31.772083+00:00",
+    "cover": true,
+    "paused": true,
     "sha256": "cee046225861e570ae3e1df29d52cc4ad44fe38d79fd270ded6bec7ab9dbd920",
-    "video": "6r7cf3A3tVA",
-    "verified": true,
-    "cover": true
-  },
-  "tm35564": {
-    "at": "2027-01-01T10:00:00+02:00",
-    "batch": "jan-2027",
-    "uploaded": "2026-12-30T23:11:51.163577+00:00",
-    "sha256": "bfefec0c1157b81562af0fc2cecbf7183a39a3613b00ba4ddf7a54c9ad95bfaa",
-    "video": "VEP6W2NT-f4",
-    "verified": true,
-    "cover": true
-  },
-  "tm85864": {
-    "at": "2027-01-01T12:00:00+02:00",
-    "batch": "jan-2027",
-    "uploaded": "2027-01-01T09:58:39.008618+00:00",
-    "sha256": "d2b64ede702524b0effa513bb80783dae6238e95e3b8b8410cb579b37380e1a2",
-    "video": "IL97wpNrZJY",
-    "verified": true,
-    "cover": true
-  },
-  "tm33706": {
-    "at": "2027-01-02T10:00:00+02:00",
-    "batch": "jan-2027",
-    "uploaded": "2027-01-01T10:05:53.532104+00:00",
-    "sha256": "70b33abe0b13bb9d76aa35e0c801d40527b35db0b648f1ffde0e28ea49e3341c",
-    "video": "TCy8cPzdU8o",
-    "verified": true,
-    "cover": true
-  },
-  "tm6091": {
-    "at": "2027-01-02T12:00:00+02:00",
-    "batch": "jan-2027",
-    "uploaded": "2026-12-30T23:18:23.679716+00:00",
-    "sha256": "2a50a6492aa0e0a16c1e819d7d15d0a62745416dc9bef6db176e082c440d9515",
-    "video": "Cj3vgp2owmE",
-    "verified": true,
-    "cover": true
-  },
-  "tm145988": {
-    "at": "2027-01-03T10:00:00+02:00",
-    "batch": "jan-2027",
-    "uploaded": "2027-01-01T10:06:39.732019+00:00",
-    "sha256": "64d483322192a60463075d288f44a50f94ed85c3bf71edb805efebce1f156e4e",
-    "video": "42AHF-OFPdk",
-    "verified": true,
-    "cover": true
-  },
-  "tm37647": {
-    "at": "2027-01-03T12:00:00+02:00",
-    "batch": "jan-2027",
-    "uploaded": "2026-12-30T23:18:50.960228+00:00",
-    "sha256": "3751f82d47fa96dfd85b7bdef1f109a630c4fafdf2d60f6e9e29af7eb1124416",
-    "video": "sXUIOxkEAb0",
-    "verified": true,
-    "cover": true
-  },
-  "tm18301": {
-    "at": "2027-01-04T10:00:00+02:00",
-    "batch": "jan-2027",
-    "uploaded": "2027-01-01T10:07:26.741183+00:00",
-    "sha256": "5cb588b11ef99557824cc8d8acdc2e07d5b3a58b7278094672a6f8e4684b0057",
-    "video": "ZugdRvFMvjQ",
-    "verified": true,
-    "cover": true
-  },
-  "tm4192": {
-    "at": "2027-01-04T12:00:00+02:00",
-    "batch": "jan-2027",
-    "uploaded": "2026-12-30T23:19:18.671151+00:00",
-    "sha256": "e9f03176c838c30c870c2135b03f8df3f97609f6585944f9968213c548a74255",
-    "video": "cn21Lfn4HMc",
-    "verified": true,
-    "cover": true
-  },
-  "tm192279": {
-    "at": "2027-01-05T10:00:00+02:00",
-    "batch": "jan-2027",
-    "uploaded": "2027-01-01T10:08:00.594143+00:00",
-    "sha256": "712b9e8fc2a930d172406cf96315c1067061f993039ca2f656c6949d75872569",
-    "video": "SHwlHc8eiHQ",
-    "verified": true,
-    "cover": true
-  },
-  "tm39153": {
-    "at": "2027-01-05T12:00:00+02:00",
-    "batch": "jan-2027",
-    "uploaded": "2026-12-30T23:19:47.340967+00:00",
-    "sha256": "c3bdac75a66fbd4a06e0f951fce8ad36fb38db3e109daa82a5260b8a4caebd07",
-    "video": "FlNdstjLp2A",
-    "verified": true,
-    "cover": true
-  },
-  "tm95424": {
-    "at": "2027-01-06T10:00:00+02:00",
-    "batch": "jan-2027",
-    "uploaded": "2027-01-01T10:08:47.310200+00:00",
-    "sha256": "f94b8ad354cf4e563239705b335bf00738eb3d91bf71292fbc7de2deb4f2755f",
-    "video": "z17oI9xlVyo",
-    "verified": true,
-    "cover": true
-  },
-  "tm32467": {
-    "at": "2027-01-06T12:00:00+02:00",
-    "batch": "jan-2027",
-    "uploaded": "2026-12-30T23:20:14.637312+00:00",
-    "sha256": "5d4d02b4cee8cb792820fa99715ad40f7c56078ff037a9e8576d395c77c12cf1",
-    "video": "CxdldfYefU8",
-    "verified": true,
-    "cover": true
-  },
-  "tm59866": {
-    "at": "2027-01-07T10:00:00+02:00",
-    "batch": "jan-2027",
-    "uploaded": "2026-12-30T23:26:04.709731+00:00",
-    "sha256": "c73bfef49511f24bb4bfad9206e52f79b3d72165dfe4e75e7a3b9e87078cfd46",
-    "video": "jgJOmyx15EI",
-    "verified": true,
-    "cover": true
-  },
-  "tm4015": {
-    "at": "2027-01-07T12:00:00+02:00",
-    "batch": "jan-2027",
-    "uploaded": "2026-12-30T23:26:17.855890+00:00",
-    "sha256": "077347377f5b6d6f4ab6b53c7ecc41cdd55dde0a716fe65924af1a06da776367",
-    "video": "hvObHoen3eA",
-    "verified": true,
-    "cover": true
-  },
-  "tm315858": {
-    "at": "2027-01-08T10:00:00+02:00",
-    "batch": "jan-2027",
-    "uploaded": "2026-12-30T23:30:11.612112+00:00",
-    "sha256": "3c64d9752561de0d053d5093b75a2e1a026d1e1aa8ff292f637a7548a6eccc2b",
-    "video": "kl_e0s-Rny8",
-    "verified": true,
-    "cover": true
-  },
-  "tm112515": {
-    "at": "2027-01-08T12:00:00+02:00",
-    "batch": "jan-2027",
-    "uploaded": "2026-12-30T23:30:25.058261+00:00",
-    "sha256": "dfbbebf7420d45098517359a3486529f5ec0031fc79a3181922186cd4a5cd31f",
-    "video": "C3KQyz_Ph54",
-    "verified": true,
-    "cover": true
-  },
-  "tm36371": {
-    "at": "2027-01-09T10:00:00+02:00",
-    "batch": "jan-2027",
-    "uploaded": "2026-12-30T23:30:40.426020+00:00",
-    "sha256": "cb108609abbae855009fe5de4ba0a6284c48c428a3b38fbde4c347170acf8f82",
-    "video": "VJtNndNNtUQ",
-    "verified": true,
-    "cover": true
-  },
-  "tm52769": {
-    "at": "2027-01-09T12:00:00+02:00",
-    "batch": "jan-2027",
-    "uploaded": "2026-12-30T23:30:54.328545+00:00",
-    "sha256": "7050c26ae4477797a83c203d1a5ed5b006703cd768a2f75c1a48ba730aa52580",
-    "video": "qUTwzQABH5g",
-    "verified": true,
-    "cover": true
-  },
-  "tm29241": {
-    "at": "2027-01-10T10:00:00+02:00",
-    "batch": "jan-2027",
-    "uploaded": "2026-12-30T23:31:09.195665+00:00",
-    "sha256": "bce5c96419fa87926b8263368f3cf7eb12c66e3ee1738b705fcf8f57a54e8231",
-    "video": "-eeMqZ6AWpc",
-    "verified": true,
-    "cover": true
-  },
-  "tm85148": {
-    "at": "2027-01-10T12:00:00+02:00",
-    "batch": "jan-2027",
-    "uploaded": "2026-12-30T23:31:23.252007+00:00",
-    "sha256": "86f9b55243b090d60b234eb2d35d5b6df1771b319afc264ee2c4383906a044a3",
-    "video": "ivQ02QCO0tc",
-    "verified": true,
-    "cover": true
+    "uploaded": "2026-12-30T23:11:31.772083+00:00",
+    "verified": false,
+    "video": "6r7cf3A3tVA"
   },
   "cafe-day-2027-01-07-Full": {
     "at": "2027-01-07T13:00:00+02:00",
     "batch": "jan-2027",
-    "uploaded": "2026-12-31T08:34:23.904125+00:00",
+    "cover": true,
     "sha256": "3c1a0633c9533893b2bf10066cb965b7e9e0b53c333b9c4e94d63883c5dbf3cc",
-    "video": "fjOK49Fife8",
+    "uploaded": "2026-12-31T08:34:23.904125+00:00",
     "verified": true,
-    "cover": true
+    "video": "fjOK49Fife8"
   },
   "cafe-day-2027-01-07-Short-1": {
     "at": "2027-01-07T15:00:00+02:00",
     "batch": "jan-2027",
-    "uploaded": "2026-12-31T08:34:41.098497+00:00",
+    "cover": true,
     "sha256": "6f0ee8649a5e77cc849ee72b676c429d51588c78f0fc238a8f1b53fbeba12390",
-    "video": "3RJgOrHHBO0",
+    "uploaded": "2026-12-31T08:34:41.098497+00:00",
     "verified": true,
-    "cover": true
+    "video": "3RJgOrHHBO0"
   },
   "cafe-day-2027-01-07-Short-2": {
     "at": "2027-01-07T17:00:00+02:00",
     "batch": "jan-2027",
-    "uploaded": "2026-12-31T08:34:54.594791+00:00",
+    "cover": true,
+    "paused": true,
     "sha256": "d236e26dfd2582164b4038fe82a5945487a2ef524789fdae01b0841806119f06",
-    "video": "iROjSwJ9gik",
-    "verified": true,
-    "cover": true
+    "uploaded": "2026-12-31T08:34:54.594791+00:00",
+    "verified": false,
+    "video": "iROjSwJ9gik"
   },
   "cafe-day-2027-01-07-Short-3": {
     "at": "2027-01-07T19:00:00+02:00",
     "batch": "jan-2027",
-    "uploaded": "2026-12-31T08:35:08.431010+00:00",
+    "cover": true,
     "sha256": "0ef8d6c9be29d10350d63ade93fac3b3fde6d3d70b4d94aabfa6261db3d68157",
-    "video": "vxpWRJMxTJI",
+    "uploaded": "2026-12-31T08:35:08.431010+00:00",
     "verified": true,
-    "cover": true
+    "video": "vxpWRJMxTJI"
   },
   "cafe-day-2027-01-07-Short-4": {
     "at": "2027-01-07T22:00:00+02:00",
     "batch": "jan-2027",
-    "uploaded": "2026-12-31T08:35:21.824626+00:00",
+    "cover": true,
+    "paused": true,
     "sha256": "ae4e8dee365370fd09898965b0a45bfd05f92a2fc52d1290419df5a15f139393",
-    "video": "C5NuFEL5g7Q",
-    "verified": true,
-    "cover": true
+    "uploaded": "2026-12-31T08:35:21.824626+00:00",
+    "verified": false,
+    "video": "C5NuFEL5g7Q"
   },
   "cafe-day-2027-01-08-Full": {
     "at": "2027-01-08T13:00:00+02:00",
     "batch": "jan-2027",
-    "uploaded": "2027-01-01T09:30:26.470930+00:00",
+    "cover": true,
     "sha256": "334069e50140b44f831730b390e6c8bb2cf8067d15726e53738e480eb4480c95",
-    "video": "IxrCZPp9i0E",
+    "uploaded": "2027-01-01T09:30:26.470930+00:00",
     "verified": true,
-    "cover": true
+    "video": "IxrCZPp9i0E"
   },
   "cafe-day-2027-01-08-Short-1": {
     "at": "2027-01-08T15:00:00+02:00",
     "batch": "jan-2027",
-    "uploaded": "2027-01-01T09:30:46.705148+00:00",
+    "cover": true,
     "sha256": "1fa5dfc1a03a7761673b0c4213e0362266dc3afdee2197eff600f4fef21e454a",
-    "video": "cmNluLeweNE",
+    "uploaded": "2027-01-01T09:30:46.705148+00:00",
     "verified": true,
-    "cover": true
+    "video": "cmNluLeweNE"
   },
   "cafe-day-2027-01-08-Short-2": {
     "at": "2027-01-08T17:00:00+02:00",
     "batch": "jan-2027",
-    "uploaded": "2027-01-01T09:31:03.880243+00:00",
+    "cover": true,
+    "paused": true,
     "sha256": "e211780a97ba75e4a3c5a4af2661b3138289fb6fcad44bedbbe1171772ccbdce",
-    "video": "AIVI8WoZOqM",
-    "verified": true,
-    "cover": true
+    "uploaded": "2027-01-01T09:31:03.880243+00:00",
+    "verified": false,
+    "video": "AIVI8WoZOqM"
   },
   "cafe-day-2027-01-08-Short-3": {
     "at": "2027-01-08T19:00:00+02:00",
     "batch": "jan-2027",
-    "uploaded": "2027-01-01T09:31:19.877676+00:00",
+    "cover": true,
     "sha256": "0743204b12340dfe78d1dda3febc8e8ce094d9cbe065f1fb004afebfe64a9459",
-    "video": "1sV-5bU0fO4",
+    "uploaded": "2027-01-01T09:31:19.877676+00:00",
     "verified": true,
-    "cover": true
+    "video": "1sV-5bU0fO4"
   },
   "cafe-day-2027-01-08-Short-4": {
     "at": "2027-01-08T22:00:00+02:00",
     "batch": "jan-2027",
-    "uploaded": "2027-01-01T09:31:37.101450+00:00",
+    "cover": true,
+    "paused": true,
     "sha256": "c819e7842e7b066359cb94fc22b126357b844921696a983a1530b9aa9c1eb254",
-    "video": "vKkYjdjTBmU",
+    "uploaded": "2027-01-01T09:31:37.101450+00:00",
+    "verified": false,
+    "video": "vKkYjdjTBmU"
+  },
+  "tm112515": {
+    "at": "2027-01-08T12:00:00+02:00",
+    "batch": "jan-2027",
+    "cover": true,
+    "paused": true,
+    "sha256": "dfbbebf7420d45098517359a3486529f5ec0031fc79a3181922186cd4a5cd31f",
+    "uploaded": "2026-12-30T23:30:25.058261+00:00",
+    "verified": false,
+    "video": "C3KQyz_Ph54"
+  },
+  "tm119296": {
+    "at": "2026-12-23T12:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "fa3ca4e5bf4b79d42dd383347bab585eec0624f253652011a7134d0bc409c50d",
+    "uploaded": "2026-12-19T16:10:43.092071+00:00",
     "verified": true,
-    "cover": true
+    "video": "799gyCrO2Mw"
+  },
+  "tm125781": {
+    "at": "2026-12-22T12:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "4d6663bdeba34a1a61eff5bbb4056dfa10e3473b9c263570daa7fac04d1e66ea",
+    "uploaded": "2026-12-20T08:18:15.107122+00:00",
+    "verified": true,
+    "video": "GQN9iRvNhTA"
+  },
+  "tm145988": {
+    "at": "2027-01-03T10:00:00+02:00",
+    "batch": "jan-2027",
+    "cover": true,
+    "sha256": "64d483322192a60463075d288f44a50f94ed85c3bf71edb805efebce1f156e4e",
+    "uploaded": "2027-01-01T10:06:39.732019+00:00",
+    "verified": true,
+    "video": "42AHF-OFPdk"
+  },
+  "tm15760": {
+    "at": "2026-12-27T10:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "f4b8b7ef2434356c16147da2a703bff9c5dda2d40155333a49920406827f2b5e",
+    "uploaded": "2026-12-19T16:25:03.254623+00:00",
+    "verified": true,
+    "video": "fG66twj8bv4"
+  },
+  "tm15951": {
+    "at": "2026-12-25T12:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "aa205e56999f757eb4a27bba8ed456590ca4c5f497625ef892db7958445c197f",
+    "uploaded": "2026-12-19T16:12:52.908990+00:00",
+    "verified": true,
+    "video": "f1Z9PynsOAg"
+  },
+  "tm160438": {
+    "at": "2026-12-31T10:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "cc518b0b1b17767052f4da4f0d15d32f53f9d0e5235f2a2660f2e06afce985a1",
+    "uploaded": "2026-12-20T10:54:22.046001+00:00",
+    "verified": true,
+    "video": "RIcdcxh7mL8"
+  },
+  "tm18301": {
+    "at": "2027-01-04T10:00:00+02:00",
+    "batch": "jan-2027",
+    "cover": true,
+    "sha256": "5cb588b11ef99557824cc8d8acdc2e07d5b3a58b7278094672a6f8e4684b0057",
+    "uploaded": "2027-01-01T10:07:26.741183+00:00",
+    "verified": true,
+    "video": "ZugdRvFMvjQ"
+  },
+  "tm19085": {
+    "at": "2026-12-21T10:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "7b33e9916b4f41e6a3ba493f0ee63db67d19ebb77e0de2e128253fdc5d044ede",
+    "uploaded": "2026-12-19T16:36:41.654005+00:00",
+    "verified": true,
+    "video": "4P_tk9lT10U"
+  },
+  "tm192279": {
+    "at": "2027-01-05T10:00:00+02:00",
+    "batch": "jan-2027",
+    "cover": true,
+    "sha256": "712b9e8fc2a930d172406cf96315c1067061f993039ca2f656c6949d75872569",
+    "uploaded": "2027-01-01T10:08:00.594143+00:00",
+    "verified": true,
+    "video": "SHwlHc8eiHQ"
+  },
+  "tm221025": {
+    "at": "2026-12-26T10:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "b51fab305210b6f76249caf85b04a8516bac0af2c6d9a8e0629545358220d4c3",
+    "uploaded": "2026-12-19T16:13:41.185847+00:00",
+    "verified": true,
+    "video": "sH6xOMb8rQ0"
+  },
+  "tm27394": {
+    "at": "2026-12-28T10:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "39af923567caf1be40e2ea256254020718e4dfc3320fcab0c8eecd7538f5b583",
+    "uploaded": "2026-12-20T08:19:04.912570+00:00",
+    "verified": true,
+    "video": "jIsoOzMVNUo"
+  },
+  "tm29241": {
+    "at": "2027-01-10T10:00:00+02:00",
+    "batch": "jan-2027",
+    "cover": true,
+    "sha256": "bce5c96419fa87926b8263368f3cf7eb12c66e3ee1738b705fcf8f57a54e8231",
+    "uploaded": "2026-12-30T23:31:09.195665+00:00",
+    "verified": true,
+    "video": "-eeMqZ6AWpc"
+  },
+  "tm315858": {
+    "at": "2027-01-08T10:00:00+02:00",
+    "batch": "jan-2027",
+    "cover": true,
+    "sha256": "3c64d9752561de0d053d5093b75a2e1a026d1e1aa8ff292f637a7548a6eccc2b",
+    "uploaded": "2026-12-30T23:30:11.612112+00:00",
+    "verified": true,
+    "video": "kl_e0s-Rny8"
+  },
+  "tm32467": {
+    "at": "2027-01-06T12:00:00+02:00",
+    "batch": "jan-2027",
+    "cover": true,
+    "paused": true,
+    "sha256": "5d4d02b4cee8cb792820fa99715ad40f7c56078ff037a9e8576d395c77c12cf1",
+    "uploaded": "2026-12-30T23:20:14.637312+00:00",
+    "verified": false,
+    "video": "CxdldfYefU8"
+  },
+  "tm325443": {
+    "at": "2026-12-29T12:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "33c5b22a581e197ed9a02cb76009c83ba79920a46bc0403eb974c951c03fc7be",
+    "uploaded": "2026-12-20T08:20:36.349821+00:00",
+    "verified": true,
+    "video": "8WVn5hUwi3w"
+  },
+  "tm33706": {
+    "at": "2027-01-02T10:00:00+02:00",
+    "batch": "jan-2027",
+    "cover": true,
+    "sha256": "70b33abe0b13bb9d76aa35e0c801d40527b35db0b648f1ffde0e28ea49e3341c",
+    "uploaded": "2027-01-01T10:05:53.532104+00:00",
+    "verified": true,
+    "video": "TCy8cPzdU8o"
+  },
+  "tm3455": {
+    "at": "2026-12-20T12:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "3e9e7d554d5797c2edd5c9dfb58c32882ed51352fa6c5b3d46a24af24605faf9",
+    "uploaded": "2026-12-19T16:35:58.253442+00:00",
+    "verified": true,
+    "video": "UGtGaaHAvC0"
+  },
+  "tm34572": {
+    "at": "2026-12-29T10:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "8ce8875a400478753e1818999951cb2e617c6a8c7e684fc37cd7f8f46538f06f",
+    "uploaded": "2026-12-20T08:20:25.213778+00:00",
+    "verified": true,
+    "video": "b63UU0MxtY4"
+  },
+  "tm3515": {
+    "at": "2026-12-30T12:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "abd4cacb3f54326edcd37eafdcdac918f1d4738fdd46c2cda395bd767dea41a7",
+    "uploaded": "2026-12-20T10:53:30.261307+00:00",
+    "verified": true,
+    "video": "Q0P5CaeziS4"
+  },
+  "tm35564": {
+    "at": "2027-01-01T10:00:00+02:00",
+    "batch": "jan-2027",
+    "cover": true,
+    "sha256": "bfefec0c1157b81562af0fc2cecbf7183a39a3613b00ba4ddf7a54c9ad95bfaa",
+    "uploaded": "2026-12-30T23:11:51.163577+00:00",
+    "verified": true,
+    "video": "VEP6W2NT-f4"
+  },
+  "tm35664": {
+    "at": "2026-12-21T12:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "previous_http_429": "2026-12-19T16:36:50.686300+00:00",
+    "sha256": "03ecc56b85a58b3ae8139b744923adedbe927dff85c3021e66ecca9c9c7bc65b",
+    "uploaded": "2026-12-20T08:17:09.477542+00:00",
+    "verified": true,
+    "video": "QEARCl_J9y0"
+  },
+  "tm362842": {
+    "at": "2026-12-25T10:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "c9687bb603aea6d8e828a5ab2507b556f08b439677d1058ee4267019fba028f3",
+    "uploaded": "2026-12-19T16:12:41.129565+00:00",
+    "verified": true,
+    "video": "SSYNI28Um1s"
+  },
+  "tm36371": {
+    "at": "2027-01-09T10:00:00+02:00",
+    "batch": "jan-2027",
+    "cover": true,
+    "sha256": "cb108609abbae855009fe5de4ba0a6284c48c428a3b38fbde4c347170acf8f82",
+    "uploaded": "2026-12-30T23:30:40.426020+00:00",
+    "verified": true,
+    "video": "VJtNndNNtUQ"
+  },
+  "tm37647": {
+    "at": "2027-01-03T12:00:00+02:00",
+    "batch": "jan-2027",
+    "cover": true,
+    "paused": true,
+    "sha256": "3751f82d47fa96dfd85b7bdef1f109a630c4fafdf2d60f6e9e29af7eb1124416",
+    "uploaded": "2026-12-30T23:18:50.960228+00:00",
+    "verified": false,
+    "video": "sXUIOxkEAb0"
+  },
+  "tm37666": {
+    "at": "2026-12-22T10:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "2bc532e3f789e4eda78ed50df5b3a01184d24cca9833ef1349047ffcb2309133",
+    "uploaded": "2026-12-20T08:18:05.072820+00:00",
+    "verified": true,
+    "video": "_iYV1RH8zJI"
+  },
+  "tm39153": {
+    "at": "2027-01-05T12:00:00+02:00",
+    "batch": "jan-2027",
+    "cover": true,
+    "paused": true,
+    "sha256": "c3bdac75a66fbd4a06e0f951fce8ad36fb38db3e109daa82a5260b8a4caebd07",
+    "uploaded": "2026-12-30T23:19:47.340967+00:00",
+    "verified": false,
+    "video": "FlNdstjLp2A"
+  },
+  "tm4015": {
+    "at": "2027-01-07T12:00:00+02:00",
+    "batch": "jan-2027",
+    "cover": true,
+    "paused": true,
+    "sha256": "077347377f5b6d6f4ab6b53c7ecc41cdd55dde0a716fe65924af1a06da776367",
+    "uploaded": "2026-12-30T23:26:17.855890+00:00",
+    "verified": false,
+    "video": "hvObHoen3eA"
+  },
+  "tm40423": {
+    "at": "2026-12-30T10:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "49b7447dc121c3662e95e436aa67121fdf843dc8f67fa802b47b16677af0599c",
+    "uploaded": "2026-12-20T10:53:20.064122+00:00",
+    "verified": true,
+    "video": "VUhPC7TrEwU"
+  },
+  "tm4192": {
+    "at": "2027-01-04T12:00:00+02:00",
+    "batch": "jan-2027",
+    "cover": true,
+    "paused": true,
+    "sha256": "e9f03176c838c30c870c2135b03f8df3f97609f6585944f9968213c548a74255",
+    "uploaded": "2026-12-30T23:19:18.671151+00:00",
+    "verified": false,
+    "video": "cn21Lfn4HMc"
+  },
+  "tm44162": {
+    "at": "2026-12-20T10:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "b8d5c545a044d857831792a070439a6508d870b512ad010ee93df80031ddfb69",
+    "uploaded": "2026-12-19T16:35:47.578610+00:00",
+    "verified": true,
+    "video": "myxKp78guW8"
+  },
+  "tm44352": {
+    "at": "2026-12-24T12:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "2e6a4cca35cdfd93cd3f3d8c44e7cb50298b8839aaa2d77f53919744048c88fb",
+    "uploaded": "2026-12-19T16:11:50.077927+00:00",
+    "verified": true,
+    "video": "_oEczJfi268"
+  },
+  "tm48280": {
+    "at": "2026-12-26T12:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "9fdaca971600cdacbed553cb7f99000254030aa21dae9443d775568e1e3446de",
+    "uploaded": "2026-12-19T16:13:50.039522+00:00",
+    "verified": true,
+    "video": "X3Ut8AG6xak"
+  },
+  "tm52769": {
+    "at": "2027-01-09T12:00:00+02:00",
+    "batch": "jan-2027",
+    "cover": true,
+    "paused": true,
+    "sha256": "7050c26ae4477797a83c203d1a5ed5b006703cd768a2f75c1a48ba730aa52580",
+    "uploaded": "2026-12-30T23:30:54.328545+00:00",
+    "verified": false,
+    "video": "qUTwzQABH5g"
+  },
+  "tm5486": {
+    "at": "2026-12-24T10:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "d1e8ff28cbfc113b719fc19ae1f28eee8d28ede2e5271a14fb57e8d7b8e6b0cd",
+    "uploaded": "2026-12-19T16:11:40.518405+00:00",
+    "verified": true,
+    "video": "klAX91aGB4k"
+  },
+  "tm5757": {
+    "at": "2026-12-28T12:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "efc78460d9324402573a584c807661f86fe6aa552237a0104380063956a1343a",
+    "uploaded": "2026-12-20T08:19:17.367370+00:00",
+    "verified": true,
+    "video": "SjFcYkren2s"
+  },
+  "tm58864": {
+    "at": "2026-12-23T10:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "c466b8abd3b55ea2fe902f941f8d7a5a0311c893fc9131ac71e338f45698f9d4",
+    "uploaded": "2026-12-19T16:10:33.364757+00:00",
+    "verified": true,
+    "video": "Qvf7e6T_NmM"
+  },
+  "tm59866": {
+    "at": "2027-01-07T10:00:00+02:00",
+    "batch": "jan-2027",
+    "cover": true,
+    "sha256": "c73bfef49511f24bb4bfad9206e52f79b3d72165dfe4e75e7a3b9e87078cfd46",
+    "uploaded": "2026-12-30T23:26:04.709731+00:00",
+    "verified": true,
+    "video": "jgJOmyx15EI"
+  },
+  "tm60444": {
+    "at": "2026-12-27T12:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "08192d26e0061353a4e695b83e7c061a60f4826a3a695319f81952122cb35bbc",
+    "uploaded": "2026-12-19T16:25:13.782138+00:00",
+    "verified": true,
+    "video": "NfQsXgteO7A"
+  },
+  "tm6091": {
+    "at": "2027-01-02T12:00:00+02:00",
+    "batch": "jan-2027",
+    "cover": true,
+    "paused": true,
+    "sha256": "2a50a6492aa0e0a16c1e819d7d15d0a62745416dc9bef6db176e082c440d9515",
+    "uploaded": "2026-12-30T23:18:23.679716+00:00",
+    "verified": false,
+    "video": "Cj3vgp2owmE"
+  },
+  "tm81789": {
+    "at": "2026-12-31T12:00:00+02:00",
+    "batch": "dec-2026",
+    "cover": true,
+    "sha256": "4011c8ce4c1e607e381cce881dfc0ac78ee5affe0a247072cc1478406729778c",
+    "uploaded": "2026-12-20T10:54:30.466620+00:00",
+    "verified": true,
+    "video": "vSYuTJr0lTQ"
+  },
+  "tm85148": {
+    "at": "2027-01-10T12:00:00+02:00",
+    "batch": "jan-2027",
+    "cover": true,
+    "paused": true,
+    "sha256": "86f9b55243b090d60b234eb2d35d5b6df1771b319afc264ee2c4383906a044a3",
+    "uploaded": "2026-12-30T23:31:23.252007+00:00",
+    "verified": false,
+    "video": "ivQ02QCO0tc"
+  },
+  "tm85864": {
+    "at": "2027-01-01T12:00:00+02:00",
+    "batch": "jan-2027",
+    "cover": true,
+    "sha256": "d2b64ede702524b0effa513bb80783dae6238e95e3b8b8410cb579b37380e1a2",
+    "uploaded": "2027-01-01T09:58:39.008618+00:00",
+    "verified": true,
+    "video": "IL97wpNrZJY"
+  },
+  "tm95424": {
+    "at": "2027-01-06T10:00:00+02:00",
+    "batch": "jan-2027",
+    "cover": true,
+    "sha256": "f94b8ad354cf4e563239705b335bf00738eb3d91bf71292fbc7de2deb4f2755f",
+    "uploaded": "2027-01-01T10:08:47.310200+00:00",
+    "verified": true,
+    "video": "z17oI9xlVyo"
   }
 }
