@@ -1421,5 +1421,14 @@
     "sha256": "bd6530327181709b152f6e9a8904c7a7ac2847af69ce63fea3c12a92cc7ac96c",
     "verified": true,
     "cover": true
+  },
+  "tm7602": {
+    "video": "Zj0BE2CJBc4",
+    "at": "2027-01-28T10:00:00+02:00",
+    "batch": "jan-2027",
+    "uploaded": "2027-01-01T10:20:54.028707+00:00",
+    "sha256": "aa88ee651320434db095ca0ddab30e49b1e6a6c1a1f9a43e89f52723aaf9bba8",
+    "verified": true,
+    "cover": true
   }
 }
