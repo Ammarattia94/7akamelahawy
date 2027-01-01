@@ -1324,14 +1324,13 @@
     "video": "vSYuTJr0lTQ"
   },
   "tm85148": {
-    "at": "2027-01-10T12:00:00+02:00",
+    "video": "-Q2ocvUpkbA",
+    "at": "2027-01-19T10:00:00+02:00",
     "batch": "jan-2027",
-    "cover": true,
-    "paused": true,
-    "sha256": "86f9b55243b090d60b234eb2d35d5b6df1771b319afc264ee2c4383906a044a3",
-    "uploaded": "2026-12-30T23:31:23.252007+00:00",
-    "verified": false,
-    "video": "ivQ02QCO0tc"
+    "uploaded": "2027-01-01T10:16:45.572992+00:00",
+    "sha256": "e1f49293d2006b1ea6e48f743bbd23dd1da1c0bdffe64ed2a142fe6bee48c969",
+    "verified": true,
+    "cover": true
   },
   "tm85864": {
     "at": "2027-01-01T12:00:00+02:00",
