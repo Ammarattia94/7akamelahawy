@@ -1412,5 +1412,14 @@
     "sha256": "1ed42451f271b9f7d5c31c3bf6f533775e72f1005bbee868cfdd48f0dcd411a5",
     "verified": true,
     "cover": true
+  },
+  "tm74683": {
+    "video": "UyKoeHirM1E",
+    "at": "2027-01-27T10:00:00+02:00",
+    "batch": "jan-2027",
+    "uploaded": "2027-01-01T10:20:47.324475+00:00",
+    "sha256": "bd6530327181709b152f6e9a8904c7a7ac2847af69ce63fea3c12a92cc7ac96c",
+    "verified": true,
+    "cover": true
   }
 }
