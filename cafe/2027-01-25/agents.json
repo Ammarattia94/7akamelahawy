@@ -1,0 +1,344 @@
+{
+  "performance-analyst": {
+    "status": "warning",
+    "checked": {
+      "source": "Hakam café Shorts only",
+      "baselines": [],
+      "missing": [
+        "retention",
+        "CTR",
+        "shares",
+        "TikTok",
+        "duration-matched cohorts"
+      ],
+      "direction": "Insufficient comparable data. Keep a balanced mix."
+    },
+    "corrected": []
+  },
+  "researcher": {
+    "status": "pass",
+    "checked": {
+      "sources": "SOURCES.md",
+      "questions": 21,
+      "reserve_round": 1
+    },
+    "corrected": []
+  },
+  "question-writer": {
+    "status": "warning",
+    "checked": {
+      "advice": [
+        5,
+        6,
+        8,
+        9,
+        21
+      ],
+      "packaging": "PASS. No blocking slots or duplicated candidate facts found against the supplied history. Reserve 22 remains available. The title accurately describes Q5 without naming McTominay, and «الوقت خلص؟ / لسه جولين!» complements it without revealing the answer. Keep Shorts 5, 2, 9 and 15. Estimated main-batch difficulty is 5 easy, 8 medium, 5 hard, 2 very hard and 1 impossible. Optional wording improvements apply to Q5, Q6, Q8, Q9 and Q21. The Egyptian round uses the correct menu label. Review was read-only, with no archive refresh, reservation, publishing or file changes. Historical coverage is limited to the supplied records and existing local index. No rendered artwork was supplied for visual inspection."
+    },
+    "corrected": [
+      16,
+      19,
+      20
+    ]
+  },
+  "memory-manager": {
+    "status": "pass",
+    "checked": {
+      "history": "dated releases, revised Shorts, queued drafts and posted cooldown",
+      "shorts": [
+        5,
+        2,
+        9,
+        15
+      ]
+    },
+    "corrected": []
+  },
+  "fact-checker": {
+    "status": "pass",
+    "checked": {
+      "evidence": [
+        {
+          "number": 1,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA's 9 December 2026 Matchday 6 table lists Raphinha on five goals and Kane, Dembélé and Bruno Fernandes on four each.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/02a9-218f8e669a0a-debba167a199-1000--champions-league-top-scorer-kylian-mbappe-leads-erling-haal/",
+          "note": "Unique answer. Keep the season and six-round cutoff visible."
+        },
+        {
+          "number": 2,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "UEFA's before-21 ranking gives Mbappé 19 goals, with Messi, Raúl and Saviola on eight each.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/025a-0e9f86f38818-04f38907ccaf-1000--kylian-mbappe-champions-league-record-breaker/",
+          "note": "Clear distinction and suitable Short. Keep unchanged."
+        },
+        {
+          "number": 3,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA's 9 May 2021 table records Bayern 751, Barcelona 653, Manchester United 521 and Juventus 459 goals.",
+          "url": "https://www.uefa.com/news/0253-0d822547c1d9-f5b77ad0a2e8-1000--who-tops-the-all-time-european-cup-rankings/",
+          "note": "Juventus alone falls below 500. The historical cutoff is essential."
+        },
+        {
+          "number": 4,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "The same UEFA table gives Arsenal, Dynamo Kyiv and Celtic exactly 101 wins each, against Ajax's 104.",
+          "url": "https://www.uefa.com/news/0253-0d822547c1d9-f5b77ad0a2e8-1000--who-tops-the-all-time-european-cup-rankings/",
+          "note": "Exceptionally specific but fair. The exact-count wording works."
+        },
+        {
+          "number": 5,
+          "difficulty": "easy",
+          "issue": "advice",
+          "evidence": "McTominay entered in minute 87 with United trailing 1–0 against Brentford. He scored at 90+3 and headed Maguire's flick-on home at 90+7.",
+          "url": "https://www.premierleague.com/en/news/3722428",
+          "note": "The second clue is already highly recognizable, especially with the episode title. Valid easy opener and Short."
+        },
+        {
+          "number": 6,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "Richarlison headed Perisic's corner home for his 50th Premier League goal at 90+8 against Sheffield United, then assisted Kulusevski two minutes later.",
+          "url": "https://www.premierleague.com/en/news/3687313",
+          "note": "Use «جولي رقم ٥٠ في الدوري كان جول التعادل» for smoother Arabic. Specify Sheffield United in the final hint."
+        },
+        {
+          "number": 7,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Bournemouth trailed Luton 3–0 at half-time. Semenyo equalised two minutes after Zabarnyi's 62nd-minute header and scored the 84th-minute winner, making it 4–3.",
+          "url": "https://www.premierleague.com/en/news/3930809",
+          "note": "Good progression from the deficit to the player's exact contribution and fixture."
+        },
+        {
+          "number": 8,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "Sarabia scored less than four minutes after coming on, flicking up Cunha's cross and volleying home. He supplied Lemina's 90+7 winner against Spurs.",
+          "url": "https://www.premierleague.com/en/news/3778779",
+          "note": "Use «صنعت جول الفوز لماريو ليمينا ضد توتنهام» to avoid the awkward joined spelling «للمينا»."
+        },
+        {
+          "number": 9,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "Chelsea's shootout record lists Milner, Fabinho, Van Dijk, Alexander-Arnold and then Salah for Liverpool. Salah scored high into the corner in the 11–10 victory. [Liverpool's honours record](https://www.liverpoolfc.com/news/liverpools-greatest-no4-mohamed-salah?amp=1) lists his League Cups in 2022 and 2024.",
+          "url": "https://www.chelseafc.com/en/news/article/carabao-cup-final-report--chelsea-liverpool",
+          "note": "The intended team-relative reading is correct. Prefer «صلاح سدّد خامس ركلة لليفربول في الترجيح» and «كأس الرابطة ٢٠٢٢» to eliminate overall kick-order confusion."
+        },
+        {
+          "number": 10,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "FIFA confirms Doumbia equalised in the last minute and Sobhi scored Egypt's 2–1 winner in extra time. [CAF's tournament history](https://www.cafonline.com/caf-u-23-africa-cup-of-nations/news/the-race-towards-totalenergies-u23-afcon-and-2024-olympics-peaks-as-african-team/) identifies Gabon and Nigeria as the preceding champions.",
+          "url": "https://inside.fifa.com/fr/tournaments/mens/mensolympic/tokyo2020/news/les-tirs-au-but-envoient-l-afrique-du-sud-au-japon",
+          "note": "The false key is correct. The U23 competition context makes the first-title claim precise."
+        },
+        {
+          "number": 11,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "The FA confirms Sánchez saved Marmoush's turning effort and Semenyo scored the only goal in minute 71. Marmoush [joined City in January 2025](https://www.premierleague.com/en/news/4220800), before [Palace won the 2025 final](https://www.premierleague.com/en/news/4311160/crystal-palace-fa-cup-winners-what-it-means).",
+          "url": "https://www.thefa.com/news/2026/may/16/emirates-fa-cup-final-chelsea-v-manchester-city-report-20261605",
+          "note": "Correct false key. The explanation clearly distinguishes the saved shot from the winning goal."
+        },
+        {
+          "number": 12,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "CAF confirms Hassan won his first AFCON in 1998, played five of Egypt's six matches and missed only the group-stage defeat against Morocco.",
+          "url": "https://www.cafonline.com/caf-africa-cup-of-nations/news/ahmed-hassan-and-el-hadary-four-titles-each-to-their-names",
+          "note": "Correct true key. Distinct from the earlier El Hadary and Hossam Hassan questions."
+        },
+        {
+          "number": 13,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Brentford scored four before half-time. Dasilva's shot escaped De Gea's grasp, Jensen scored second, Mee third and Mbeumo finished a counterattack for the fourth.",
+          "url": "https://www.premierleague.com/en/news/2739013",
+          "note": "The first two clues remain shared possibilities. Mbeumo and the 2022 fixture settle it."
+        },
+        {
+          "number": 14,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Brighton's first Old Trafford victory came on 7 August 2022, 2–1 in Ten Hag's opening match. Gross scored in minutes 30 and 39, with Welbeck supplying the first.",
+          "url": "https://www.premierleague.com/en/news/2713991",
+          "note": "Clear chronological progression. The Welbeck follow-up belongs after the explanation."
+        },
+        {
+          "number": 15,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Hannover won the 1991/92 German Cup as a second-tier club after eliminating five Bundesliga teams. They scored three own goals in their 5–3 loss to Gladbach in December 2009.",
+          "url": "https://www.bundesliga.com/en/bundesliga/news/hannover-club-by-club-historical-guide-cherundolo-zieler-24165",
+          "note": "Strong independent clues. The extraordinary final clue uniquely identifies Hannover and works for the selected Short."
+        },
+        {
+          "number": 16,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "Karlsruhe finished sixth three times under Schäfer, who promoted Kahn and Scholl. Austria Salzburg eliminated them on away goals in the 1993/94 UEFA Cup semi-final.",
+          "url": "https://www.bundesliga.com/en/bundesliga/news/karlsruhe-club-by-club-historical-guide-oliver-kahn-schafer-24171",
+          "note": "Demanding but defensible. The two academy players provide a decisive final clue."
+        },
+        {
+          "number": 17,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Concacaf's complete Gold Cup winners list through 2025 gives Mexico ten titles and Canada one, in 2000.",
+          "url": "https://www.concacaf.com/competitions/gold-cup/news/2027-concacaf-gold-cup-first-qualified-nations",
+          "note": "Valid easy comparison. The Canada comparison and 2025 cutoff distinguish it from 2026-12-21 Q17."
+        },
+        {
+          "number": 18,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA's U19 winners from 2002 through 2026 include Germany in 2002, 2006, 2007 and 2011, and Sweden in 2012 and 2015.",
+          "url": "https://www.uefa.com/news-media/news/0252-0cda36f166c4-31088e96121f-1000--wu19euro-facts-and-figures/",
+          "note": "Correct 4–2 comparison. Keep the 2002 starting point to exclude U18 editions."
+        },
+        {
+          "number": 19,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "AFC confirms Japan became the first two-time champion in 2024 after winning in 2016. [The 2018 final record](https://www.the-afc.com/en/national/afc_u23_asian_cup/news/khaydarov_targets_more_glory_for_uzbekistan.html) confirms Uzbekistan's victory over Vietnam. Kokubo saved the late penalty in 2024.",
+          "url": "https://www.the-afc.com/en/national/afc_u23_asian_cup/news/apan_edge_uzbekistan_to_lift_second_title.html",
+          "note": "Correct 2–1 comparison and accurate follow-up."
+        },
+        {
+          "number": 20,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "AFC's complete champions gallery lists Kuwait SC in 2009, 2012 and 2013, and Jordan's Al Faisaly in 2005 and 2006. Neither added another title through 2022.",
+          "url": "https://www.the-afc.com/en/club/afc_cup/photo/through_the_years_the_afc_cup_champions.html",
+          "note": "Verified 3–2 comparison. Use this complete winners gallery in SOURCES.md."
+        },
+        {
+          "number": 21,
+          "difficulty": "impossible",
+          "issue": "advice",
+          "evidence": "The Premier League report states that Onana tipped Harrison Reed's cross-shot over the bar. The resulting corner led to Bassey's 65th-minute opener, his first Fulham goal.",
+          "url": "https://www.premierleague.com/en/news/3908760",
+          "note": "Excellent rare bonus. Use «من الركنية دي باسي سجّل أول جول لفولهام» to clarify that it was his first for the club."
+        },
+        {
+          "number": 22,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "UEFA's 9 May 2021 table lists Bayern, Ajax and Dynamo Kyiv with 37 European Cup editions each and Benfica with 40.",
+          "url": "https://www.uefa.com/news/0253-0d822547c1d9-f5b77ad0a2e8-1000--who-tops-the-all-time-european-cup-rankings/",
+          "note": "Verified unused reserve. Sharing a source with Q3 and Q4 does not repeat their goals or wins facts."
+        }
+      ],
+      "reserve": "ok"
+    },
+    "corrected": []
+  },
+  "difficulty-inspector": {
+    "status": "pass",
+    "checked": {
+      "estimates": {
+        "medium": 8,
+        "easy": 5,
+        "very_hard": 2,
+        "hard": 5,
+        "impossible": 1
+      },
+      "target": {
+        "easy": 5,
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      }
+    },
+    "corrected": []
+  },
+  "creative-director": {
+    "status": "pass",
+    "checked": {
+      "lines": [
+        "الوقت خلص؟",
+        "لسه جولين!"
+      ],
+      "icon": 1,
+      "shorts": [
+        5,
+        2,
+        9,
+        15
+      ],
+      "template": "brass-cafe-v1"
+    },
+    "corrected": []
+  },
+  "rendering-engineer": {
+    "status": "pass",
+    "checked": {
+      "exports": [
+        "Full.mp4",
+        "Short-1.mp4",
+        "Short-2.mp4",
+        "Short-3.mp4",
+        "Short-4.mp4"
+      ]
+    },
+    "corrected": []
+  },
+  "visual-audio-inspector": {
+    "status": "pass",
+    "checked": "Cover sizes, centered social crops, first frame, progressive clues, reveal and café sound, 21 timer lengths",
+    "corrected": []
+  },
+  "playback-inspector": {
+    "status": "pass",
+    "checked": {
+      "full_decode": {
+        "Full.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-1.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-2.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-3.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-4.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        }
+      },
+      "timers": 21,
+      "checks": "Audio peak, black frames, orientation, duration, 4 sampled social frames. No full visual review."
+    },
+    "corrected": []
+  },
+  "22-publishing-manager": {
+    "status": "pass",
+    "checked": {
+      "scope": "Staging only. Live IDs tracked separately.",
+      "slots": {
+        "13:00": "Full",
+        "15:00": "Short-1",
+        "17:00": "Short-2",
+        "19:00": "Short-3",
+        "22:00": "Short-4"
+      },
+      "release": "c322d6037910676d5f2b59fe2e8a991ddab6f005b22a6a89b86b059cb6c59e9f"
+    },
+    "corrected": []
+  }
+}

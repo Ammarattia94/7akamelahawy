@@ -1,0 +1,55 @@
+{
+  "episode": "day-2027-01-25",
+  "slots": {
+    "13:00": "Full",
+    "15:00": "Short-1",
+    "17:00": "Short-2",
+    "19:00": "Short-3",
+    "22:00": "Short-4"
+  },
+  "items": {
+    "Full": {
+      "title": "نزل في الدقيقة ٨٧ وسجّل جولين بعد الـ٩٠! فاكر مين؟ ⚽ تحدي ٢١ سؤال مع حكم القهاوي",
+      "caption": "نزل في الدقيقة ٨٧ وسجّل جولين بعد الـ٩٠! فاكر مين؟ ⚽ تحدي ٢١ سؤال مع حكم القهاوي\nاكتب نتيجتك من ٢١ في التعليقات!\n\n00:00 دوري أبطال أوروبا | مين الغريب؟\n01:42 نجوم البريميرليج | خمّن اللاعب\n03:37 كورة عربية | صح ولا غلط؟\n05:17 أندية أوروبا | خمّن النادي\n07:12 صراع الألقاب | مين أكتر؟\n08:52 سؤال المستحيل | نقطة إضافية\n\n#حكم_القهاوي #كورة",
+      "mp4": "f78b82c8584d7205bcf37b9068e02d7851471e8ba8e332af8b7753faf3674bef",
+      "jpg": "5f7ccfb83f9c41edb7439505332e5e59998715b654313a2a2c541f54a18fa290",
+      "template_id": "5423d64557274bfbd740b889d93a2dce7b25e2e2569ab0eaee53da5378dba57b"
+    },
+    "Short-1": {
+      "title": "نجوم البريميرليج | نزلت في الدقيقة ٨٧ وفريقي خسران",
+      "caption": "خمّن اللاعب ⚽ نزلت في الدقيقة ٨٧ وفريقي خسران\nمعاك ٢٠ ثانية! اكتب إجابتك قبل الصفارة.\n#حكم_القهاوي #كورة",
+      "video_cover_timestamp_ms": 1600,
+      "format": "first-frame-v1",
+      "mp4": "b607641e92bb04ff1968952124938848395914857fd67167049e797c43530003",
+      "jpg": "92a4b9675e3a54484b27b96f1ffb5cf75627b207ea3399c987213c0c3ee6b668",
+      "template_id": "880fb82612f8c00afd4f02a483636b0948afca40ac5f391d62370a4362e94c2e"
+    },
+    "Short-2": {
+      "title": "دوري أبطال أوروبا | ٣ سجّلوا ٨ قبل سن الـ٢١، مين الغريب؟",
+      "caption": "مين الغريب؟ ⚽ ٣ سجّلوا ٨ قبل سن الـ٢١، مين الغريب؟\nمعاك ١٥ ثانية! اكتب إجابتك قبل الصفارة.\n#حكم_القهاوي #كورة",
+      "video_cover_timestamp_ms": 1600,
+      "format": "first-frame-v1",
+      "mp4": "73e42cc2b6febd76596a73f7d29314e7a2ee08b33d301ffb059503b7465e3173",
+      "jpg": "d4bc8cad6dc6aee900d34e96154cc444348560d0ff6ff2574462d973c11bc447",
+      "template_id": "880fb82612f8c00afd4f02a483636b0948afca40ac5f391d62370a4362e94c2e"
+    },
+    "Short-3": {
+      "title": "كورة عربية | صلاح سدّد الركلة الخامسة في أول لقب ليه",
+      "caption": "صح ولا غلط؟ ⚽ صلاح سدّد الركلة الخامسة في أول لقب ليه\nمعاك ١٥ ثانية! اكتب إجابتك قبل الصفارة.\n#حكم_القهاوي #كورة\n\nPhotos via Wikimedia Commons. Circular crops, original licenses retained.\nBryan Berlin / WikiPortraits · Mohamed Salah Argentina v Egypt 7 July 2026-163 (cropped).jpg · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:Mohamed_Salah_Argentina_v_Egypt_7_July_2026-163_(cropped).jpg",
+      "video_cover_timestamp_ms": 1600,
+      "format": "first-frame-v1",
+      "mp4": "a45dc8cb45c10b5e9fd0b91b3e4a39493ed134d2e87a8b7e4273b98eed87b131",
+      "jpg": "f827f6723153a0f841eb73da97b81a6dd241644ac9e5981a1c01ebb6570b438a",
+      "template_id": "880fb82612f8c00afd4f02a483636b0948afca40ac5f391d62370a4362e94c2e"
+    },
+    "Short-4": {
+      "title": "أندية أوروبا | كسبت الكأس وأنا في الدرجة التانية",
+      "caption": "خمّن النادي ⚽ كسبت الكأس وأنا في الدرجة التانية\nمعاك ٢٠ ثانية! اكتب إجابتك قبل الصفارة.\n#حكم_القهاوي #كورة",
+      "video_cover_timestamp_ms": 1600,
+      "format": "first-frame-v1",
+      "mp4": "286627781808c2cf0742c3725249f9924db72a75877229ea425ede5917b88ed0",
+      "jpg": "82df4be13842d0204d155f02d4c0e97b5cf36f4c0094754b0036b164ea8b7f77",
+      "template_id": "880fb82612f8c00afd4f02a483636b0948afca40ac5f391d62370a4362e94c2e"
+    }
+  }
+}
