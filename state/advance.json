@@ -1394,5 +1394,14 @@
     "sha256": "818797f20bf40d5a5909f1d438d2c4db365781cf147832a2c6f83697c69eb8ea",
     "verified": true,
     "cover": true
+  },
+  "tm4357": {
+    "video": "FKDMYXU9PWc",
+    "at": "2027-01-25T10:00:00+02:00",
+    "batch": "jan-2027",
+    "uploaded": "2027-01-01T10:20:12.242409+00:00",
+    "sha256": "892a13eb6a9aadf0eceab6fd9877c1017ea8cb7da88bf335d996ddb5cbfb211c",
+    "verified": true,
+    "cover": true
   }
 }
