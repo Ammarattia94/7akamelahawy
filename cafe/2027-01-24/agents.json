@@ -1,0 +1,345 @@
+{
+  "performance-analyst": {
+    "status": "warning",
+    "checked": {
+      "source": "Hakam café Shorts only",
+      "baselines": [],
+      "missing": [
+        "retention",
+        "CTR",
+        "shares",
+        "TikTok",
+        "duration-matched cohorts"
+      ],
+      "direction": "Insufficient comparable data. Keep a balanced mix."
+    },
+    "corrected": []
+  },
+  "researcher": {
+    "status": "pass",
+    "checked": {
+      "sources": "SOURCES.md",
+      "questions": 21,
+      "reserve_round": 3
+    },
+    "corrected": []
+  },
+  "question-writer": {
+    "status": "warning",
+    "checked": {
+      "advice": [
+        3,
+        6,
+        7,
+        13,
+        14,
+        15,
+        16
+      ],
+      "packaging": "PASS. No blocking slots or consumed reserve. The title, «٦ في شوط!» and «مين الغريب؟» accurately describe Q1 without revealing Rice. Optional shorter title: «أرسنال والريال.. فاكر مين سجّل؟ ⚽ تحدي ٢١ سؤال مع حكم القهاوي». Difficulty estimates match the target of 5 easy, 8 medium, 5 hard, 2 very hard and 1 impossible. Preserve Shorts 1, 5, 9 and 13. Duplicate clearance covers the supplied history through 2027-01-10. No archive refresh, file changes or publishing were performed. Visual crops and playback were outside this text review."
+    },
+    "corrected": [
+      17,
+      20
+    ]
+  },
+  "memory-manager": {
+    "status": "pass",
+    "checked": {
+      "history": "dated releases, revised Shorts, queued drafts and posted cooldown",
+      "shorts": [
+        1,
+        5,
+        9,
+        13
+      ]
+    },
+    "corrected": []
+  },
+  "fact-checker": {
+    "status": "pass",
+    "checked": {
+      "evidence": [
+        {
+          "number": 1,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Mbappé scored twice, Diomande and Ødegaard once each before half-time. Rice assisted Gyökeres. Bellingham completed Madrid’s 4–2 victory before the break.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/02ac-2244b9dcbe25-4147e55a5c4c-1000--champions-league-highlights-and-round-up-real-madrid-win/",
+          "note": "Rice is uniquely correct. The six-goal hook is accurate."
+        },
+        {
+          "number": 2,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "City lost 2–0 to Juventus, 4–1 to Sporting and 4–2 to Paris. Inter drew 0–0 in Manchester.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0290-1bbe6365b47a-0668db2bbcb1-1000--2024-25-champions-/",
+          "note": "The season and league-phase context exclude other meetings."
+        },
+        {
+          "number": 3,
+          "difficulty": "easy",
+          "issue": "advice",
+          "evidence": "Barcelona eliminated Newcastle 8–3, Madrid eliminated City 5–1 and Paris eliminated Chelsea 8–2. Bayern beat Atalanta 10–2 on aggregate.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/029c-1e9a2f63fe2d-ebf9ad643892-1000--202526-champions-league-all-the-fixtures-and-results/",
+          "note": "Correct. Write «٣ خرّجوا فرق إنجليزية» to make the verb immediately clear."
+        },
+        {
+          "number": 4,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Villa beat Young Boys, Dortmund beat Club Brugge and Sparta beat Salzburg 3–0. Leverkusen won 4–0 away to Feyenoord.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0290-1bbe6365b47a-0668db2bbcb1-1000--2024-25-champions-/",
+          "note": "All four opening results support the distinction."
+        },
+        {
+          "number": 5,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Guéhi flicked the ball on for Bellingham’s 90+5 overhead equaliser against Slovakia. Kane headed the extra-time winner.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/028e-1b41ff0c9b9e-382c1ab22a1d-1000--england-2-1-slovakia-after-extra-time-bellingham-and-kane-e/",
+          "note": "Good progression. The iconic finish belongs in the final clue."
+        },
+        {
+          "number": 6,
+          "difficulty": "easy",
+          "issue": "advice",
+          "evidence": "Watkins replaced Kane at 1–1. Fellow substitute Palmer supplied his 90+1 winner against the Netherlands in Dortmund.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/028f-1b564f65d2fa-ecbc29accb5e-1000--netherlands-1-2-england-watkins-added-time-winner-seals-/",
+          "note": "Use «وصّلت إنجلترا للنهائي بجول ضد هولندا» to distinguish opponent from location."
+        },
+        {
+          "number": 7,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "Demiral scored after 57 seconds following a corner and headed in Güler’s corner in the 59th minute against Austria.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/028f-1b46350c809b-ab598840e92e-1000--austria-1-2-turkiye-merih-demiral-double-sends-turkiye-into/",
+          "note": "The 57-second clue is already highly distinctive. Consider «جبت الأول قبل ما الدقيقة تخلص»."
+        },
+        {
+          "number": 8,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Mikautadze intercepted António Silva’s loose ball and assisted Kvaratskhelia inside two minutes. His 57th-minute penalty completed Georgia’s 2–0 win.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/028e-1b3a2429862b-5fc4ec941516-1000--georgia-2-0-portugal-euro-debutants-into-last-16-with-stunni/",
+          "note": "The three clues converge cleanly on one player."
+        },
+        {
+          "number": 9,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Stade d’Abidjan led after 26 minutes. Ashour equalised after half-time, headed his second in minute 73 and completed his hat-trick in stoppage time.",
+          "url": "https://www.cafonline.com/en/caf-champions-league/news/far-rabat-pyramids-clinch-historic-quarter-final-spots-ashour-hat-trick-powers-ahly/",
+          "note": "True. CAF also confirms the second goal answers the follow-up."
+        },
+        {
+          "number": 10,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "The April 2025 Confederation Cup quarter-final first leg finished 0–0 at DHL Cape Town Stadium. Mohamed Awad kept goal for Zamalek.",
+          "url": "https://www.cafonline.com/caf-confederation-cup/news/spoils-shared-as-stellenbosch-and-zamalek-draw-first-leg/",
+          "note": "False is correct. The location distinguishes the return leg."
+        },
+        {
+          "number": 11,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Espérance won 2–0 in Radès. Belaïli opened the scoring in minute 36 and Mokwana doubled the lead before half-time.",
+          "url": "https://www.cafonline.com/caf-champions-league/news/hilal-stun-mc-alger-in-algiers-esperance-dominate-pyramids/",
+          "note": "False is correct. Both goals came before the break."
+        },
+        {
+          "number": 12,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Substitute Marawan Hamdi scored the 94th-minute winner against Sagrada Esperança in Angola, securing Pyramids’ first Champions League quarter-final qualification.",
+          "url": "https://www.cafonline.com/en/caf-champions-league/news/far-rabat-pyramids-clinch-historic-quarter-final-spots-ashour-hat-trick-powers-ahly/",
+          "note": "True. This is a distinct event from Q9 despite sharing a source."
+        },
+        {
+          "number": 13,
+          "difficulty": "very_hard",
+          "issue": "advice",
+          "evidence": "Slovan led through Tolić, fell behind 2–1 after half-time and equalised through Tolić. Barseghyan scored four minutes from time for 3–2 and 4–3 aggregate.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0290-1bb6e6003247-014835f59061-1000--champions-league-play-off-second-legs-round-up-gnk-dinamo/",
+          "note": "Valid. Add «ملحق الأبطال ٢٠٢٤» as context to make the difficult Short more playable."
+        },
+        {
+          "number": 14,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "Crvena Zvezda overturned a 2–1 first-leg defeat with a 2–0 home win. Duarte converted a penalty and captain Spajić headed in a corner for 3–2 aggregate.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0290-1bb6e6003247-014835f59061-1000--champions-league-play-off-second-legs-round-up-gnk-dinamo/",
+          "note": "Avoid implying a two-goal first-leg defeat. Use «خسرت الذهاب وكسبت الإياب بهدفين نضاف»."
+        },
+        {
+          "number": 15,
+          "difficulty": "very_hard",
+          "issue": "advice",
+          "evidence": "Pjaca opened the scoring in both legs against Qarabağ. His return-leg shot went in off the post before Matheus Silva’s own goal completed 2–0 and 5–0 aggregate.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0290-1bb6e6003247-014835f59061-1000--champions-league-play-off-second-legs-round-up-gnk-dinamo/",
+          "note": "Simplify the second clue to «واحد من أجواني في الإياب كان عكسي»."
+        },
+        {
+          "number": 16,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "Sturm Graz beat Girona 1–0 at home on matchday five, lost 5–0 at Atalanta on matchday seven and beat Leipzig 1–0 at home on matchday eight.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0290-1bbe6365b47a-0668db2bbcb1-1000--2024-25-champions-/",
+          "note": "The sequence is correct. Add the 2024–25 competition context and use «كسبت جيرونا ولايبزيج ١–٠»."
+        },
+        {
+          "number": 17,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "CONMEBOL’s November 2026 champions table credits Brazil with 26 Libertadores titles and Argentina with 25 following Palmeiras’ victory.",
+          "url": "https://gol.conmebol.com/libertadores/es/noticias/asi-quedo-la-tabla-de-campeones-de-la-conmebol-libertadores-tras-la-consagracion-de-palmeiras",
+          "note": "Correct at the stated cutoff. Palmeiras answers the follow-up."
+        },
+        {
+          "number": 18,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "CAF lists Gambia as champions in 2005 and 2009 and Senegal as champions once in 2023. Gambia hosted its first victory.",
+          "url": "https://www.cafonline.com/caf-u-17-africa-cup-of-nations/news/history-of-the-totalenergies-caf-under-17-africa-cup-of-nations/",
+          "note": "The age group and cutoff are clear. The follow-up is supported."
+        },
+        {
+          "number": 19,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA credits Spain with four women’s titles through 2026, all won by Barcelona. Sweden has two, both won by Umeå in 2003 and 2004.",
+          "url": "https://www.uefa.com/womenschampionsleague/news/025b-0ef163bc672f-4f70d38ff3af-1000--uefa-women-s-champions-league-records/",
+          "note": "Keep the women’s competition context visible. The national comparison differs from 2026-12-24 Q20."
+        },
+        {
+          "number": 20,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "CONMEBOL’s post-2026-final table lists Lanús with two Sudamericana championships and Racing Club with one.",
+          "url": "https://gol.conmebol.com/sudamericana/es/noticias/boca-en-la-cima-asi-quedo-la-tabla-de-campeones-de-la-conmebol-sudamericana-tras-la",
+          "note": "The Argentine club identifier removes confusion with other Racing clubs."
+        },
+        {
+          "number": 21,
+          "difficulty": "impossible",
+          "issue": "ok",
+          "evidence": "UEFA identifies Phil Neville’s overhit cross as the ball Beckham retrieved before crossing for Scholes’ third-minute header against Portugal. Both Neville brothers started.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0253-0d7b302dbc26-b74bf2c5efda-1000--england-floored-by-thrilling-portugal-comeback-in-euro-2000-gro/",
+          "note": "Excellent rare bonus. Gary is plausible but explicitly excluded by the match report. Keep the brothers follow-up after the reveal."
+        },
+        {
+          "number": 22,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Mazembe and Al Ahly drew 0–0 in the 2024 semi-final first leg in Lubumbashi. Kinzumbi headed over in minute 88. Mostafa Shoubir was Ahly’s goalkeeper.",
+          "url": "https://www.cafonline.com/caf-champions-league/news/mazembe-frustrated-in-lubumbashi-as-ahly-take-goalless-stalemate-to-cairo/",
+          "note": "Verified unused reserve for round three. No matching fact in the supplied history or main batch."
+        }
+      ],
+      "reserve": "ok"
+    },
+    "corrected": []
+  },
+  "difficulty-inspector": {
+    "status": "pass",
+    "checked": {
+      "estimates": {
+        "easy": 5,
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      },
+      "target": {
+        "easy": 5,
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      }
+    },
+    "corrected": []
+  },
+  "creative-director": {
+    "status": "pass",
+    "checked": {
+      "lines": [
+        "٦ في شوط!",
+        "مين الغريب؟"
+      ],
+      "icon": 0,
+      "shorts": [
+        1,
+        5,
+        9,
+        13
+      ],
+      "template": "brass-cafe-v1"
+    },
+    "corrected": []
+  },
+  "rendering-engineer": {
+    "status": "pass",
+    "checked": {
+      "exports": [
+        "Full.mp4",
+        "Short-1.mp4",
+        "Short-2.mp4",
+        "Short-3.mp4",
+        "Short-4.mp4"
+      ]
+    },
+    "corrected": []
+  },
+  "visual-audio-inspector": {
+    "status": "pass",
+    "checked": "Cover sizes, centered social crops, first frame, progressive clues, reveal and café sound, 21 timer lengths",
+    "corrected": []
+  },
+  "playback-inspector": {
+    "status": "pass",
+    "checked": {
+      "full_decode": {
+        "Full.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-1.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-2.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-3.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-4.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        }
+      },
+      "timers": 21,
+      "checks": "Audio peak, black frames, orientation, duration, 4 sampled social frames. No full visual review."
+    },
+    "corrected": []
+  },
+  "22-publishing-manager": {
+    "status": "pass",
+    "checked": {
+      "scope": "Staging only. Live IDs tracked separately.",
+      "slots": {
+        "13:00": "Full",
+        "15:00": "Short-1",
+        "17:00": "Short-2",
+        "19:00": "Short-3",
+        "22:00": "Short-4"
+      },
+      "release": "c1bb04c53b737f26a207fc0e6320db87e4f23c8f88ca15f788fca1e84d888f85"
+    },
+    "corrected": []
+  }
+}
