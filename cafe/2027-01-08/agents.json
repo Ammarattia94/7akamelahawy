@@ -294,7 +294,7 @@
   "visual-audio-inspector": {
     "status": "pass",
     "checked": "Cover sizes, centered social crops, first frame, progressive clues, reveal and café sound, 21 timer lengths",
-    "corrected": []
+    "corrected": "Short-1 photo order, question, answer timing and centered cover inspected."
   },
   "playback-inspector": {
     "status": "pass",
@@ -337,7 +337,7 @@
         "19:00": "Short-3",
         "22:00": "Short-4"
       },
-      "release": "16c2a446cd1527e77d658f4c52b0d3b59581c0ab9c914055769530266ac2a4a4"
+      "release": "07f0983b21dcb1af19ddbd1f3ca36ef45c36078f76207513a2d9effbe8983eeb"
     },
     "corrected": []
   }
