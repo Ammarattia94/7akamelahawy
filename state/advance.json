@@ -1457,5 +1457,11 @@
     "sha256": "9ae7d484cfd003ad04490fbcb0ff50f8c312cb0618a2a0877a19c85062713193",
     "verified": true,
     "cover": true
+  },
+  "cafe-day-2027-01-09-Full": {
+    "at": "2027-01-09T13:00:00+02:00",
+    "batch": "jan-2027",
+    "uploaded": "2027-01-01T13:10:14.374059+00:00",
+    "sha256": "f0de26f698ac64c6a7acf1d72b904bdfc67c4d41c4be7303ae4c962b4a4b29a5"
   }
 }
