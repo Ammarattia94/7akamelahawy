@@ -1430,5 +1430,14 @@
     "sha256": "aa88ee651320434db095ca0ddab30e49b1e6a6c1a1f9a43e89f52723aaf9bba8",
     "verified": true,
     "cover": true
+  },
+  "tm50935": {
+    "video": "-ySLzFIcnUo",
+    "at": "2027-01-29T10:00:00+02:00",
+    "batch": "jan-2027",
+    "uploaded": "2027-01-01T10:21:14.173373+00:00",
+    "sha256": "e27df08c567aaa8e55f16803c857fa192cb36b495176d942bf457309d447bcf4",
+    "verified": true,
+    "cover": true
   }
 }
