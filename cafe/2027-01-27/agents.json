@@ -1,0 +1,344 @@
+{
+  "performance-analyst": {
+    "status": "warning",
+    "checked": {
+      "source": "Hakam café Shorts only",
+      "baselines": [],
+      "missing": [
+        "retention",
+        "CTR",
+        "shares",
+        "TikTok",
+        "duration-matched cohorts"
+      ],
+      "direction": "Insufficient comparable data. Keep a balanced mix."
+    },
+    "corrected": []
+  },
+  "researcher": {
+    "status": "pass",
+    "checked": {
+      "sources": "SOURCES.md",
+      "questions": 21,
+      "reserve_round": 5
+    },
+    "corrected": []
+  },
+  "question-writer": {
+    "status": "warning",
+    "checked": {
+      "advice": [
+        5,
+        13,
+        16
+      ],
+      "packaging": "PASS. No blocking slots or repeated underlying facts found in the supplied history. The title, «آخر جولة» and «بديل حسمها!» accurately describe Q5 without naming Musiala. Optional smoother opening: «فريقه كان متأخر بنقطتين وخطف الدوري في الدقيقة ٨٩! مين هو؟». Keep Shorts 5, 1, 9 and 13. Estimated main-batch mix is 5 easy, 8 medium, 5 hard, 2 very hard and 1 impossible. Reserve 22 remains available. History coverage is limited to the supplied records, which omit January 11–23. No files or bookings changed."
+    },
+    "corrected": [
+      6,
+      10,
+      18,
+      19,
+      20
+    ]
+  },
+  "memory-manager": {
+    "status": "pass",
+    "checked": {
+      "history": "dated releases, revised Shorts, queued drafts and posted cooldown",
+      "shorts": [
+        5,
+        1,
+        9,
+        13
+      ]
+    },
+    "corrected": []
+  },
+  "fact-checker": {
+    "status": "pass",
+    "checked": {
+      "evidence": [
+        {
+          "number": 1,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "On 28 January 2026, Arsenal beat Kairat 3–2, Sporting beat Athletic 3–2 and Chelsea beat Napoli 3–2. Barcelona beat Copenhagen 4–1.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/029c-1e9a2f63fe2d-ebf9ad643892-1000--champions-league-2025-26-all-the-results/",
+          "note": "Unique exception. Keep the league-phase context visible."
+        },
+        {
+          "number": 2,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Matchday seven recorded Bayern 2–0 Union Saint-Gilloise, Juventus 2–0 Benfica, Tottenham 2–0 Dortmund and Newcastle 3–0 PSV.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/029c-1e9a2f63fe2d-ebf9ad643892-1000--champions-league-2025-26-all-the-results/",
+          "note": "All four results support Newcastle as the exception."
+        },
+        {
+          "number": 3,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Arsenal drew 1–1 at PSV, Inter drew 0–0 with Real Sociedad and PSG drew 1–1 at Dortmund. Milan won 2–1 at Newcastle.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0285-18e1b226cae3-4bbfb31dc1f7-1000/",
+          "note": "Clear positive category and one valid answer."
+        },
+        {
+          "number": 4,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Liverpool won 2–0 at Salzburg, Atalanta 3–0 at Shakhtar and Juventus 2–0 at Leverkusen. Real Madrid won 3–1 at Club Brugge.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0257-0e99e420ecfb-e0d56f21f69f-1000--all-the-fixtures-and-results/",
+          "note": "All four won away. Only Madrid conceded."
+        },
+        {
+          "number": 5,
+          "difficulty": "easy",
+          "issue": "advice",
+          "evidence": "Bayern entered the final day two points behind Dortmund. Köln equalised at 81 minutes, Musiala entered at 85 and scored at 89. Dortmund drew with Mainz. [Bayern match report](https://fcbayern.com/en/news/matchreports/2023/05/match-report-bundesliga-md34-fc-koeln-v-fc-bayern-270523) confirms the sequence.",
+          "url": "https://www.bundesliga.com/en/bundesliga/news/games-goals-moments-that-won-the-title-history-bayern-dortmund-leverkusen-31876",
+          "note": "Key and packaging are correct. Improve chronological clarity with «خصمنا عادل في الدقيقة ٨١ ونزلت بديل»."
+        },
+        {
+          "number": 6,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Substitute Gabriel Jesus chipped Alex McCarthy from De Bruyne’s pass at 90+4. City beat Southampton 1–0, finishing with 100 points and 32 wins in 2017–18.",
+          "url": "https://www.premierleague.com/en/news/690534/man-city-hit-century-thanks-to-jesus-goal",
+          "note": "Good progression. The century milestone makes the final clue decisive."
+        },
+        {
+          "number": 7,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Leverkusen needed a draw at Unterhaching in 2000. Ballack’s own goal opened a 2–0 defeat. Bayern won on goal difference with both teams on 73 points.",
+          "url": "https://www.bundesliga.com/en/bundesliga/news/games-goals-moments-that-won-the-title-history-bayern-dortmund-leverkusen-31876",
+          "note": "The own goal uniquely identifies Ballack. Clear Egyptian wording."
+        },
+        {
+          "number": 8,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "Barbarez put Hamburg ahead in the 90th minute. Effenberg laid off an indirect free kick for Patrik Andersson to equalise in the 94th and secure Bayern’s 2001 title.",
+          "url": "https://www.bundesliga.com/en/bundesliga/news/games-goals-moments-that-won-the-title-history-bayern-dortmund-leverkusen-31876",
+          "note": "Strong progression to a demanding historical identification."
+        },
+        {
+          "number": 9,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "CAF identifies Mabululu as the 2022–23 Egyptian league leading scorer with 16 goals for Al Ittihad Alexandria.",
+          "url": "https://www.cafonline.com/caf-champions-league/news/mabululu-fires-wiliete-into-sundowns-showdown-in-totalenergies-caf-champions-league/",
+          "note": "True. Suitable Egyptian Short with the season displayed."
+        },
+        {
+          "number": 10,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "CAF’s 2024 interview lists Antwi’s Egyptian clubs as Al Ahly, Pyramids, Gaish, Ismaily and El Makasa. Al Ittihad Alexandria is absent.",
+          "url": "https://www.cafonline.com/caf-confederation-cup/news/qa-dreams-fc-ace-john-antwi-talks-their-progress-impending-zamalek-clash-and-career-in-egypt/",
+          "note": "False is correct. The five-club explanation is supported."
+        },
+        {
+          "number": 11,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "CAF records Shilongo joining Al Assiouty in January 2018, moving to Smouha six months later and joining Ismaily from Smouha the following January.",
+          "url": "https://www.cafonline.com/caf-champions-league/news/shilongo-ismaily-s-biggest-consolation/",
+          "note": "False is correct. «مباشرة» establishes the precise distinction."
+        },
+        {
+          "number": 12,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "CAF’s coaching profile explicitly lists Al-Masry, Alexandria’s Ittihad and Ismaily among Hossam Hassan’s managerial appointments.",
+          "url": "https://www.cafonline.com/caf-africa-cup-of-nations/news/totalenergies-africa-cup-of-nations-2025-meet-the-coach-hossam-hassan-egypt/",
+          "note": "True. Distinct from his playing-career questions in the archive."
+        },
+        {
+          "number": 13,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "Hertha were relegated for financial irregularities in 1965 despite finishing 14th. Their name came from a steamboat. Jérôme and Kevin-Prince Boateng both began professional football there.",
+          "url": "https://www.bundesliga.com/en/bundesliga/news/hertha-berlin-bundesliga-club-by-club-historical-guide-24161",
+          "note": "Valid and distinctive. The steamboat may identify Hertha early for Bundesliga specialists."
+        },
+        {
+          "number": 14,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Augsburg returned to professional football in 2006 after 23 years, finished fifth in 2014–15 and lost 1–0 on aggregate to Liverpool in the Europa League round of 32.",
+          "url": "https://www.bundesliga.com/en/bundesliga/news/augsburg-club-by-club-historical-guide-bavaria-24196",
+          "note": "The three clues converge correctly. The explanation distinguishes aggregate score."
+        },
+        {
+          "number": 15,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "Anderlecht beat Porto and Valencia before facing Benfica. Brylle scored the first-leg winner at 29 minutes. Lozano equalised at 38 in Lisbon for a 1–1 draw and 2–1 aggregate victory.",
+          "url": "https://www.uefa.com/uefaeuropaleague/news/00a2-0e6a0af8808d-17f7d09011d1-1000--1982-83-anderlecht-shine-in-stadium-of-light/",
+          "note": "Accurate two-legged final and suitably demanding decisive clue."
+        },
+        {
+          "number": 16,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "Auxerre beat Rangers 2–1 twice and won their group. Dortmund eliminated them from the 1992–93 UEFA Cup and 1996–97 Champions League. Guy Roux led their 1995–96 domestic double.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/025b-0ee59741090e-69260ab3fbca-1000--champions-league-debutant-quarter-finalists-atalanta-in-se/",
+          "note": "Valid. Use «فاكر أوكسير كسب مين في أمستردام؟» after the reveal to clarify the follow-up. Ajax lost there."
+        },
+        {
+          "number": 17,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "UEFA’s Champions League-era table through 2026 gives England seven titles and Italy five. Liverpool, Manchester United and Chelsea won two each, Manchester City one.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0275-1541637ad1db-88aeeefefefd-1000--all-time-honours-board-which-teams-have-won-the-european-cup/",
+          "note": "The 1993 cutoff correctly excludes earlier European Cup editions."
+        },
+        {
+          "number": 18,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "The Bundesliga honours list gives Bayern 2022 and 2025, Leipzig 2023 and Leverkusen 2024. The [2025 match report](https://www.bundesliga.com/en/bundesliga/news/stuttgart-bayern-munich-supercup-live-blog-luis-diaz-kane-33508/) confirms Bayern beat Stuttgart 2–1.",
+          "url": "https://www.bundesliga.com/en/bundesliga/news/history-of-supercup-records-goals-all-matches-bayern-dortmund-leipzig-20635",
+          "note": "Correct 2–1 title comparison. The separate match report resolves a reversed score in the historical page."
+        },
+        {
+          "number": 19,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "The AFC records Iraq’s fourth Gulf Cup title in 2023, Saudi Arabia seeking a fourth and Bahrain winning the 2024 edition. Iraq therefore led Saudi Arabia 4–3 through edition 26.",
+          "url": "https://www.the-afc.com/en/more/gulf_cup.html/news/preview-27th-gulf-cup",
+          "note": "Correct edition label despite the final being played in January 2025."
+        },
+        {
+          "number": 20,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "FIFA records Hungary’s three golds and confirms Brazil doubled its Rio 2016 total at [Tokyo 2020](https://inside.fifa.com/tournaments/mens/mensolympic/tokyo2020/news/brazil-conquer-challenges-to-double-up-on-gold). [Spain won Paris 2024](https://www.fcbarcelona.com/en/football/first-team/news/4079356/fermin-eric-and-cubarsi-win-gold), preserving the 3–2 comparison.",
+          "url": "https://inside.fifa.com/tournaments/mens/mensolympic/tokyo2020/news/one-year-to-go-men-s-olympic-football-tournament",
+          "note": "Verified through alternative official records because the supplied FIFA table returned no readable text. Keep the follow-up after the reveal."
+        },
+        {
+          "number": 21,
+          "difficulty": "impossible",
+          "issue": "ok",
+          "evidence": "The FA confirms Houchen began the move and finished Dave Bennett’s right-wing cross with a diving header to make it 2–2 for Coventry against Tottenham in the 1987 final.",
+          "url": "https://www.thefa.com/news/2014/may/16/keith-houchen-illustration-match-programme",
+          "note": "Excellent rare bonus. The clues identify the incident without disclosing the provider."
+        },
+        {
+          "number": 22,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA’s U19 honours list gives England the 2017 and 2022 titles and Serbia the 2013 title. England’s first U19 triumph was in Georgia.",
+          "url": "https://www.uefa.com/under19/news/029a-1e185961bed7-e60b1b679043-1000--netherlands-win-2025-under-19-euro-at-a-glance/",
+          "note": "Verified unused reserve for round five. Distinct from the previous Portugal–Italy comparison."
+        }
+      ],
+      "reserve": "ok"
+    },
+    "corrected": []
+  },
+  "difficulty-inspector": {
+    "status": "pass",
+    "checked": {
+      "estimates": {
+        "medium": 8,
+        "hard": 5,
+        "easy": 5,
+        "very_hard": 2,
+        "impossible": 1
+      },
+      "target": {
+        "easy": 5,
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      }
+    },
+    "corrected": []
+  },
+  "creative-director": {
+    "status": "pass",
+    "checked": {
+      "lines": [
+        "آخر جولة",
+        "بديل حسمها!"
+      ],
+      "icon": 0,
+      "shorts": [
+        5,
+        1,
+        9,
+        13
+      ],
+      "template": "brass-cafe-v1"
+    },
+    "corrected": []
+  },
+  "rendering-engineer": {
+    "status": "pass",
+    "checked": {
+      "exports": [
+        "Full.mp4",
+        "Short-1.mp4",
+        "Short-2.mp4",
+        "Short-3.mp4",
+        "Short-4.mp4"
+      ]
+    },
+    "corrected": []
+  },
+  "visual-audio-inspector": {
+    "status": "pass",
+    "checked": "Cover sizes, centered social crops, first frame, progressive clues, reveal and café sound, 21 timer lengths",
+    "corrected": []
+  },
+  "playback-inspector": {
+    "status": "pass",
+    "checked": {
+      "full_decode": {
+        "Full.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-1.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-2.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-3.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-4.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        }
+      },
+      "timers": 21,
+      "checks": "Audio peak, black frames, orientation, duration, 4 sampled social frames. No full visual review."
+    },
+    "corrected": []
+  },
+  "22-publishing-manager": {
+    "status": "pass",
+    "checked": {
+      "scope": "Staging only. Live IDs tracked separately.",
+      "slots": {
+        "13:00": "Full",
+        "15:00": "Short-1",
+        "17:00": "Short-2",
+        "19:00": "Short-3",
+        "22:00": "Short-4"
+      },
+      "release": "f881afc05da58cdc87e8b9a78e03f412df84e900c0d88cd3f3a7ac1457fd23ef"
+    },
+    "corrected": []
+  }
+}
