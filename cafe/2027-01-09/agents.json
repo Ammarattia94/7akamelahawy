@@ -1,0 +1,342 @@
+{
+  "performance-analyst": {
+    "status": "warning",
+    "checked": {
+      "source": "Hakam café Shorts only",
+      "baselines": [],
+      "missing": [
+        "retention",
+        "CTR",
+        "shares",
+        "TikTok",
+        "duration-matched cohorts"
+      ],
+      "direction": "Insufficient comparable data. Keep a balanced mix."
+    },
+    "corrected": []
+  },
+  "researcher": {
+    "status": "pass",
+    "checked": {
+      "sources": "SOURCES.md",
+      "questions": 21,
+      "reserve_round": 3
+    },
+    "corrected": []
+  },
+  "question-writer": {
+    "status": "warning",
+    "checked": {
+      "advice": [
+        4,
+        14,
+        16
+      ],
+      "packaging": "All 21 keys and the reserve are verified. No failing slots or repeated facts found in the supplied history. Keep Shorts 5, 1, 9 and 13. Estimated distribution is 5 easy, 8 medium, 5 hard, 2 very hard and 1 impossible. The headline and subhead are accurate and spoiler-free. Editorially, the title can sound as though the referee scored. Prefer «مين سجّل هدف الفوز بعد صفارة النهاية؟ ⚽ تحدي ٢١ سؤال مع حكم القهاوي». The existing archive snapshot was inspected without refreshing it, in accordance with the read-only request. No files or schedules changed."
+    },
+    "corrected": [
+      7,
+      11,
+      20
+    ]
+  },
+  "memory-manager": {
+    "status": "pass",
+    "checked": {
+      "history": "dated releases, revised Shorts, queued drafts and posted cooldown",
+      "shorts": [
+        5,
+        1,
+        9,
+        13
+      ]
+    },
+    "corrected": []
+  },
+  "fact-checker": {
+    "status": "pass",
+    "checked": {
+      "evidence": [
+        {
+          "number": 1,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA confirms Bellingham, Mbappé and Valverde scored in Madrid's 3–2 win at AEK. Cucurella supplied Bellingham's equaliser.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/02ab-21fe508a035b-5eed0199e0b2-1000--champions-league-highlights-and-round-up-como-equal-bigges/",
+          "note": "Unique answer. Keep the November 2026 fixture context visible in the Short."
+        },
+        {
+          "number": 2,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "UEFA's complete English finalists list records Chelsea three times, Arsenal twice and Tottenham once through 2026. West Ham is absent.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0252-0e98c715bb79-dea77f56e2bd-1000--champions-league-final-records-and-statistics/",
+          "note": "Clear London-club comparison. Keep unchanged."
+        },
+        {
+          "number": 3,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "UEFA's 5 November 2026 table lists Inzaghi, Gómez and Neymar with three each. Lewandowski has six across Dortmund, Bayern and Barcelona.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0257-0e99f0d0d91b-eb0f4ba7a8f7-1000--champions-league-hat-tricks-all-the-records-and-st/",
+          "note": "The exact-count wording makes the distinction clear."
+        },
+        {
+          "number": 4,
+          "difficulty": "very_hard",
+          "issue": "advice",
+          "evidence": "UEFA excludes second group stages and lists Casillas 95, Ramos 81, Xavi 80 and Kroos 78 appearances. Kroos alone falls below 80.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0257-0e994d4dc7ad-61a6d5d372dd-1000--champions-league-group-stage-records-and-statistics/",
+          "note": "Keep the scope visible. «المجموعات الأولى ومرحلة الدوري لحد ٢٠٢٤» reads more clearly."
+        },
+        {
+          "number": 5,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Brighton equalised through March in added time. After the whistle, VAR identified Maupay's handball and Fernandes converted United's winning penalty away, 3–2.",
+          "url": "https://www.premierleague.com/en/news/4586294/the-premier-leagues-most-chaotic-finishes-ever",
+          "note": "Good progression. The unusual final clue identifies Fernandes without naming him."
+        },
+        {
+          "number": 6,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Spurs trailed Leicester 2–1 entering the fifth added minute at King Power Stadium. Substitute Bergwijn scored twice in under three minutes for a 3–2 win.",
+          "url": "https://www.premierleague.com/en/news/2634302",
+          "note": "All three clues work independently and narrow naturally."
+        },
+        {
+          "number": 7,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Bassong made it 4–4 in the second added minute at Carrow Road. Lallana then secured Klopp's Liverpool a 5–4 victory in January 2016.",
+          "url": "https://www.premierleague.com/en/news/1242553",
+          "note": "Strong nine-goal opening and decisive Norwich clue."
+        },
+        {
+          "number": 8,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Arsenal and Liverpool drew 1–1 at the Emirates in 2010/11. Both penalties came in stoppage time, with Kuyt equalising after fellow Dutchman Van Persie.",
+          "url": "https://www.premierleague.com/en/news/4586294/the-premier-leagues-most-chaotic-finishes-ever",
+          "note": "The sequence and away-team perspective uniquely identify Kuyt."
+        },
+        {
+          "number": 9,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "CAF records Jaziri's third-minute opener for Zamalek and substitute Silva's 90+6 equaliser in Johannesburg on 29 November 2025.",
+          "url": "https://www.cafonline.com/caf-confederation-cup/news/otoho-hit-four-past-cr-belouizdad-late-silva-strike-rescues-kaizer-chiefs/",
+          "note": "True. The 95th-minute threshold is accurate and suitable for the Egyptian Short."
+        },
+        {
+          "number": 10,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Trézéguet headed Ben Romdhane's cross home in the 68th minute in Rabat. Mostafa Shobeir saved AS FAR's earlier penalty.",
+          "url": "https://www.cafonline.com/caf-champions-league/news/totalenergies-caf-champions-league-rs-berkane-edge-united-al-ahly-rescue-a-point-on-the-road/",
+          "note": "False statement with a precise correction and a valid follow-up."
+        },
+        {
+          "number": 11,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Hashem opened inside four minutes in Ndola. ZESCO equalised about a minute later, then Tenime restored Al Masry's lead in minute 24 for a 2–1 halftime score.",
+          "url": "https://www.cafonline.com/caf-confederation-cup/news/al-masry-edge-zesco-in-five-goal-thriller-to-seize-control-of-group-d/",
+          "note": "True. Naming Tenime in the reveal would add useful detail."
+        },
+        {
+          "number": 12,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "CAF's March 2026 quarter-final first-leg report records Hammoudan's opener and Zalaka's 52nd-minute equaliser following successive corners in Rabat.",
+          "url": "https://www.cafonline.com/caf-champions-league/news/pyramids-come-from-behind-to-draw-against-as-far-in-rabat/",
+          "note": "False. The second-half timing is decisive."
+        },
+        {
+          "number": 13,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Debutants Como won 9–1 at Lens. Douvikas scored twice before halftime alongside Nico Paz, completed his hat-trick after the break and Papaccioli scored the ninth.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/02ab-21fe508a035b-5eed0199e0b2-1000--champions-league-highlights-and-round-up-como-equal-bigges/",
+          "note": "The first two clues are shared. The final score and opponent settle it."
+        },
+        {
+          "number": 14,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "Fenerbahçe twice equalised at home through Greenwood's deflected free-kick and Brown. Muriqi headed the 79th-minute winner against Liverpool, 3–2.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/02ab-21fe508a035b-5eed0199e0b2-1000--champions-league-highlights-and-round-up-como-equal-bigges/",
+          "note": "UEFA specifies the competition proper. Use «أول فوز ليه في الدور الرئيسي من ٢٠٠٨» to exclude qualifying wins."
+        },
+        {
+          "number": 15,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Forest beat Midtjylland 3–0 on penalties after 2–2 aggregate, then Porto 2–1 aggregate. Their first European semi-final in 42 years began with Wood's winning penalty against Villa.",
+          "url": "https://www.uefa.com/uefaeuropaleague/news/02a5-20859a45a7f8-b3411b3d21b8-1000--europa-league-semi-final-second-leg-aston-villa-vs-nottingh/",
+          "note": "Accurate stage distinctions and a decisive final clue."
+        },
+        {
+          "number": 16,
+          "difficulty": "very_hard",
+          "issue": "advice",
+          "evidence": "Union SG finished 21st in the 2024/25 Europa League phase, won their first Belgian title since 1934/35 and opened their Champions League proper debut with a 3–1 win at PSV.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/029d-1eccdc3cbcdf-16955aaf56fa-1000--champions-league-matchday-2-union-saint-gilloise-vs-newca/",
+          "note": "Clarify the opening as «خلصت مرحلة الدوري بالمركز ٢١ في اليوروباليج». The 90-year gap is distinctive."
+        },
+        {
+          "number": 17,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "FIFA lists Brazil's four Confederations Cup titles in 1997, 2005, 2009 and 2013. France won in 2001 and 2003.",
+          "url": "https://inside.fifa.com/tournaments/mens/confederationscup/russia2017/news/the-fifa-confederations-cup-in-numbers-2895262",
+          "note": "Clear national-team comparison with a correct cutoff."
+        },
+        {
+          "number": 18,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "UEFA's domestic cup table dated 20 May 2016 lists Ajax with 18 main national cups and Bayern with 17, before that weekend's finals.",
+          "url": "https://www.uefa.com/news-media/news/022d-0e9469edcd69-193c8df559aa-1000--europe-s-top-domestic-cup-competitors/",
+          "note": "Retain the exact date because Bayern could subsequently draw level."
+        },
+        {
+          "number": 19,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA's 25 April 2016 league-title table records Rangers with 54 Scottish championships and Real Madrid with 32 Spanish championships, a difference of 22.",
+          "url": "https://www.uefa.com/news-media/news/022c-0f8e2a4b4370-898711b6d4ec-1000--europe-s-top-league-title-winners/",
+          "note": "Distinct comparison from the January 8 questions using the same source."
+        },
+        {
+          "number": 20,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "UEFA's December 2023 FIFA Club World Cup table lists Corinthians twice, in 2000 and 2012, and São Paulo once, in 2005.",
+          "url": "https://www.uefa.com/news/0271-143308c604e5-48d7851a3e61-1000--chelsea-set-for-club-world-cup/",
+          "note": "Keep the FIFA competition scope to exclude São Paulo's earlier Intercontinental Cups."
+        },
+        {
+          "number": 21,
+          "difficulty": "impossible",
+          "issue": "ok",
+          "evidence": "The FA's 2017 final report describes Welbeck heading Özil's corner against the post. The rebound struck Aaron Ramsey's chest and hit the same upright again.",
+          "url": "https://www.thefa.com/news/2017/may/27/arsenal-chelsea-emirates-fa-cup-final-report-270517",
+          "note": "Excellent rare bonus. The first-half context distinguishes this chance from Ramsey's winning goal. Keep the follow-up after the reveal."
+        },
+        {
+          "number": 22,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "CAF confirms Djoliba and Pyramids drew 0–0 at Stade du 26 Mars in Mali on 8 December 2024 in their second Group D match.",
+          "url": "https://www.cafonline.com/en/caf-champions-league/news/djoliba-and-pyramids-play-out-goalless-stalemate-in-group-d/",
+          "note": "True, unused and distinct from Q12. Retain as the verified Egyptian-round reserve."
+        }
+      ],
+      "reserve": "ok"
+    },
+    "corrected": []
+  },
+  "difficulty-inspector": {
+    "status": "pass",
+    "checked": {
+      "estimates": {
+        "medium": 8,
+        "easy": 5,
+        "very_hard": 2,
+        "hard": 5,
+        "impossible": 1
+      },
+      "target": {
+        "easy": 5,
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      }
+    },
+    "corrected": []
+  },
+  "creative-director": {
+    "status": "pass",
+    "checked": {
+      "lines": [
+        "الماتش خلص؟",
+        "لسه فيه جول!"
+      ],
+      "icon": 0,
+      "shorts": [
+        5,
+        1,
+        9,
+        13
+      ],
+      "template": "brass-cafe-v1"
+    },
+    "corrected": []
+  },
+  "rendering-engineer": {
+    "status": "pass",
+    "checked": {
+      "exports": [
+        "Full.mp4",
+        "Short-1.mp4",
+        "Short-2.mp4",
+        "Short-3.mp4",
+        "Short-4.mp4"
+      ]
+    },
+    "corrected": []
+  },
+  "visual-audio-inspector": {
+    "status": "pass",
+    "checked": "Cover sizes, centered social crops, first frame, progressive clues, reveal and café sound, 21 timer lengths",
+    "corrected": []
+  },
+  "playback-inspector": {
+    "status": "pass",
+    "checked": {
+      "full_decode": {
+        "Full.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-1.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-2.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-3.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-4.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        }
+      },
+      "timers": 21,
+      "checks": "Audio peak, black frames, orientation, duration, 4 sampled social frames. No full visual review."
+    },
+    "corrected": []
+  },
+  "22-publishing-manager": {
+    "status": "pass",
+    "checked": {
+      "scope": "Staging only. Live IDs tracked separately.",
+      "slots": {
+        "13:00": "Full",
+        "15:00": "Short-1",
+        "17:00": "Short-2",
+        "19:00": "Short-3",
+        "22:00": "Short-4"
+      },
+      "release": "a740ceb86e1a43183cc1849ae05ebc0fde2bd97537dc08507146806f5123deb2"
+    },
+    "corrected": []
+  }
+}
