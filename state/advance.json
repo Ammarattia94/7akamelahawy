@@ -1481,6 +1481,8 @@
     "batch": "jan-2027",
     "uploaded": "2027-01-01T13:11:53.649382+00:00",
     "sha256": "b23d4214c931eea45adc4c252ff6516e070de03c20ae9d543ce7f303bd5ef026",
-    "video": "gT4Pg9To37w"
+    "video": "gT4Pg9To37w",
+    "verified": true,
+    "cover": true
   }
 }
