@@ -1526,6 +1526,8 @@
     "batch": "jan-2027",
     "uploaded": "2027-01-01T15:30:47.180585+00:00",
     "sha256": "3c4e6c6af0e40ae0bcf285d3f1fe0851e052d4dd76ef7d8a224722db68b065b1",
-    "video": "Yrf5f_kNP-c"
+    "video": "Yrf5f_kNP-c",
+    "verified": true,
+    "cover": true
   }
 }
