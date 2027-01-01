@@ -353,6 +353,31 @@ def youtube_upload(m: dict, video: Path, level: str, state: dict, post: dict | N
     cfg = load_config()
     yc = cfg.get("youtube") or {}
     from .advance_gate import lookup, receipt, POSTPONED
+    # January 2027 has a separate three-Shorts YouTube calendar.
+    stamp = m.get("career_slot") or m.get("day") or ""
+    if str(stamp).startswith("2027-01-") and (m.get("career_slot") or str(m.get("part", "")).startswith("Short-")):
+        from .config import ROOT as project
+        import json as _json
+        entries = _json.loads((project / "state/advance.json").read_text(encoding="utf8"))
+        if m.get("career_slot"):
+            when = datetime.fromisoformat(stamp).astimezone(ZoneInfo("Africa/Cairo"))
+            if when.hour != 10 and when.date().isoformat() != "2027-01-01":
+                return "YouTube reserve for the three-Shorts schedule."
+            target = when.isoformat()
+        else:
+            if m["part"] not in ("Short-1", "Short-3"):
+                return "YouTube reserve for the three-Shorts schedule."
+            hour = 15 if m["part"] == "Short-1" else 19
+            target = f"{stamp}T{hour}:00:00+02:00"
+        for item in entries.values():
+            if item.get("batch") == "jan-2027" and item.get("at") == target:
+                if item.get("verified") and item.get("video") and not item.get("paused"):
+                    (post or state["posts"][-1]).update(receipt(item))
+                    st.save(state)
+                    return "YouTube booking: https://youtu.be/" + item["video"]
+                return "YouTube reservation is being checked."
+        if target.startswith("2027-01-01"):
+            return "YouTube Shorts already released today."
     scheduled = lookup(m)
     if scheduled:
         (post or state["posts"][-1]).update(receipt(scheduled))
