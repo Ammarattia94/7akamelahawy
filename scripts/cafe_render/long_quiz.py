@@ -27,6 +27,11 @@ def txt(im,x,y,s,n,c,limit=1100,font=None):
  safe_text(im,x,y,s,n,c,limit,font or AS/'fonts/Cairo.ttf')
 from quiz_history import checked
 data,choices=checked(WORK)
+batch_path=WORK/'batch.json'
+items=[]
+if batch_path.is_file():
+ items=[item for r in json.loads(batch_path.read_bytes())['rounds'] for item in r['items']]
+ if len(items)!=21:raise ValueError("Expected 21 context records")
 cats=tuple(b[0].split('|')[0] for b in data)
 modes=tuple(data[i][0].split('|')[1] for i in (1,4,0,3,2,5))
 def fx(s,vol=.44,delay=0):snd.put(s,F.frames/30+delay,vol)
@@ -91,8 +96,14 @@ for ri,block in enumerate(data):
   question,opts,ans,why=q.split('|');opts=opts.split('/')
   num=ri*4+j+1
   m=bg.copy();header(m,cat)
-  txt(m,640,206,mode+'   •   '+('سؤال '+ar(num) if num<=20 else 'التحدي الأخير'),36,mint)
   hints=tm.player_hints(mode)
+  label=mode+'   •   '+('سؤال '+ar(num) if num<=20 else 'التحدي الأخير')
+  if items and not hints and num<=20:
+   item=items[num-1]
+   if ''.join(item['line'].split())!=''.join(q.split()):raise ValueError('Mismatched context')
+   context=item.get('context','').strip()
+   if context:label+='   •   '+context
+  txt(m,640,206,label,36,mint)
   if hints:tm.player_hint_line(m,0,question,cream)
   else:txt(m,640,302,question,54,cream,1090)
   fx(snd.card_slap())

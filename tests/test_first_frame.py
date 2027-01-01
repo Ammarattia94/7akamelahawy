@@ -54,3 +54,21 @@ def test_cast_and_no_spoilers():
     assert art.cover(clue).tobytes() == art.cover(hidden).tobytes()
     assert art.frame(odd, 0).size == (1080, 1920)
     assert art.frame(odd, 0).tobytes() != art.frame(dict(odd, photos=[]), 0).tobytes()
+
+
+def test_prebooked_episode_scope(tmp_path, monkeypatch):
+    (tmp_path / "state").mkdir()
+    monkeypatch.setattr(manager, "ROOT", tmp_path)
+    for day in ["2027-01-08", "2027-01-09"]:
+        key = f"cafe-day-{day}-Full"
+        item = dict(template_id=manager.PREVIOUS_FULL, mp4="booked")
+        m = dict(id=key, day=day, part="Full", assets=item)
+        record = dict(video="id", sha256="booked", verified=True, batch="jan-2027",
+                      at=day + "T13:00:00+02:00")
+        (tmp_path / "state/advance.json").write_text(json.dumps({key: record}))
+        monkeypatch.setattr(manager, "template_id", lambda _: "current")
+        if day == "2027-01-08":
+            manager.verify_release(m)
+            item["mp4"] = "replacement"
+        with pytest.raises(ValueError, match="HOLD"):
+            manager.verify_release(m)
