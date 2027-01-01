@@ -871,11 +871,11 @@
   "cafe-day-2027-01-07-Short-1": {
     "at": "2027-01-07T15:00:00+02:00",
     "batch": "jan-2027",
-    "cover": true,
-    "sha256": "6f0ee8649a5e77cc849ee72b676c429d51588c78f0fc238a8f1b53fbeba12390",
-    "uploaded": "2026-12-31T08:34:41.098497+00:00",
+    "uploaded": "2027-01-01T10:09:52.660782+00:00",
+    "sha256": "496501b03ea520acececd4d6e2efe07022f653cdcdcae701801a5e92ee25cff8",
+    "video": "HP_UKUDu8Wg",
     "verified": true,
-    "video": "3RJgOrHHBO0"
+    "cover": true
   },
   "cafe-day-2027-01-07-Short-2": {
     "at": "2027-01-07T17:00:00+02:00",
