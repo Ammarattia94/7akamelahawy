@@ -1297,11 +1297,11 @@
   "tm59866": {
     "at": "2027-01-07T10:00:00+02:00",
     "batch": "jan-2027",
-    "cover": true,
-    "sha256": "c73bfef49511f24bb4bfad9206e52f79b3d72165dfe4e75e7a3b9e87078cfd46",
-    "uploaded": "2026-12-30T23:26:04.709731+00:00",
+    "uploaded": "2027-01-01T10:09:49.494145+00:00",
+    "sha256": "b811da0db88fd0cb925f602ce737cbbb3cd57cc14e2528e95767d14ae42a87fc",
+    "video": "FlfwRiPqu8E",
     "verified": true,
-    "video": "jgJOmyx15EI"
+    "cover": true
   },
   "tm60444": {
     "at": "2026-12-27T12:00:00+02:00",
