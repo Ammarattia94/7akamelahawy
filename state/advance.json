@@ -1358,5 +1358,14 @@
     "sha256": "74a7f459006d5fc97f24c21b8c6c9e8bdb6e5c54bfa4fb6e8fb44ca0c2d9c020",
     "verified": true,
     "cover": true
+  },
+  "tm69633": {
+    "video": "QxX7hpSTe-c",
+    "at": "2027-01-21T10:00:00+02:00",
+    "batch": "jan-2027",
+    "uploaded": "2027-01-01T10:19:08.347703+00:00",
+    "sha256": "ea32545d82eeadd8464b26b978a503c04f74140b242122e3faaee795f7ffa395",
+    "verified": true,
+    "cover": true
   }
 }
