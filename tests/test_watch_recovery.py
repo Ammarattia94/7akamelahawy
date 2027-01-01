@@ -120,17 +120,79 @@ def test_booking_requires_correct_owner_and_time():
 
 def test_receipt_check_never_uploads(monkeypatch):
     import check_receipts as verify
-    for name in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN", "IG_USER_ID", "IG_ACCESS_TOKEN"):
+    for name in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"):
         monkeypatch.setenv(name, "test")
-    yt, ig = Mock(), Mock()
+    yt = Mock()
     monkeypatch.setattr(verify, "YouTube", Mock(return_value=yt))
-    monkeypatch.setattr(verify, "Instagram", Mock(return_value=ig))
     yt.http.get.return_value.raise_for_status.return_value.json.return_value = {
         "items": [{"id": "video", "snippet": {"channelId": book.CHANNEL}, "status": {"privacyStatus": "public"}}]}
-    ig._call.return_value = {"id": "media", "username": "7akamelahawy", "permalink": "link"}
-    row = dict(youtube="video", media_id="media")
-    assert verify.confirm(row) == ["TikTok"]
-    row["tiktok"] = "https://www.tiktok.com/@toonammar/video/123"
+    row = dict(youtube="video", platform="youtube")
     assert verify.confirm(row) == []
+    assert verify.confirm(dict(row, youtube="wrong")) == ["YouTube"]
     yt.upload_short.assert_not_called()
-    ig.post_reel.assert_not_called()
+
+
+def test_hakam_only_youtube_no_replays(monkeypatch):
+    import buffer_tiktok
+    import buffer_reconcile
+    with pytest.raises(ValueError, match="YouTube only"):
+        buffer_tiktok.forward("hakam")
+    monkeypatch.setenv("SEND", "true")
+    with pytest.raises(SystemExit, match="YouTube only"):
+        buffer_reconcile.main()
+    for day, expected in ((1, [13]), (2, [13, 15, 19])):
+        # The January morning Short is served by the separate advance scheduler.
+        hours = (10, 12, 13, 15, 17, 19, 22)
+        assert [h for h in hours if is_due({"posts": []}, load_config(),
+                datetime(2027, 1, day, h, tzinfo=CAIRO))] == expected
+
+
+@pytest.mark.parametrize("lost_response", [False, True])
+def test_direct_short_reserves_before_upload(tmp_path, monkeypatch, lost_response):
+    from hakam import __main__ as bot
+    from types import SimpleNamespace
+    from copy import deepcopy
+    history = {"posts": []}
+    snapshots = []
+    m = dict(id="fresh", game="cafe", part="Short-1", video_hash="abc", video="short.mp4",
+             name_ar="Quiz", name_en="Quiz", caption="game", day="2027-02-01")
+    (tmp_path / m["video"]).write_bytes(b"mock")
+    path = tmp_path / "manifest.json"
+    path.write_text(json.dumps(m))
+    args = SimpleNamespace(manifest=path, site=tmp_path)
+    for key in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"):
+        monkeypatch.setenv(key, "test")
+    monkeypatch.delenv("IG_ACCESS_TOKEN", raising=False)
+    monkeypatch.setattr(bot.st, "load", lambda: history)
+    monkeypatch.setattr(bot.st, "save", lambda s: snapshots.append(deepcopy(s["posts"][-1])))
+    monkeypatch.setattr(bot, "open_slot", lambda *a: datetime(2027, 2, 1, 15, tzinfo=CAIRO))
+    monkeypatch.setattr(bot, "is_due", lambda *a: True)
+    monkeypatch.setattr(bot.recovery, "release", lambda *a: m)
+    monkeypatch.setattr("hakam.publishing_manager.verify_release", Mock())
+    yt = Mock()
+    monkeypatch.setattr("hakam.publish.youtube.YouTube", Mock(return_value=yt))
+    if lost_response:
+        yt.upload_short.side_effect = TimeoutError("lost response")
+        with pytest.raises(RuntimeError, match="lost response"):
+            bot.cmd_publish(args)
+        assert snapshots[-1]["unconfirmed"] and "youtube" not in snapshots[-1]
+    else:
+        yt.upload_short.return_value = "only-youtube"
+        assert bot.cmd_publish(args) == 0
+        assert snapshots[-1]["permalink"] == "https://youtube.com/shorts/only-youtube"
+        assert "unconfirmed" not in snapshots[-1]
+    assert snapshots[0]["unconfirmed"] and snapshots[0]["platform"] == "youtube"
+    assert not snapshots[-1]["media_id"]
+    bot.cmd_publish(args)
+    yt.upload_short.assert_called_once()
+
+
+def test_hakam_workflow_uses_only_youtube():
+    root = Path(__file__).resolve().parents[1]
+    workflow = (root / ".github/workflows/post.yml").read_text(encoding="utf8")
+    assert "python -m hakam publish" in workflow
+    for forbidden in ("secrets.IG_", "buffer_tiktok.py", "BUFFER_API_KEY", "deploy-pages@"):
+        assert forbidden not in workflow
+    assert "before-youtube.json" in workflow
+    for name in ("check_receipts.py", "save_receipt.py"):
+        assert "before-youtube.json" in (root / "scripts" / name).read_text(encoding="utf8")

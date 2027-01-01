@@ -36,10 +36,14 @@ def hakam(day):
     release = read(source) if source.exists() else {}
     posted = {p["id"]: p for p in read(ROOT / "state/posted.json")["posts"]}
     for slot in plan["slots"]:
+        if day.strftime("%Y-%m") == "2027-01":
+            active = ("10:00", "13:00", "15:00", "19:00")
+            if slot not in active and not (day.day == 1 and slot == "12:00"):
+                continue
         if plan["games"][slot] == "crests":
             key = day.isoformat() + "T" + slot
             p = next((r for r in posted.values() if r.get("career_slot", "").startswith(key)), {})
-            status = "On YouTube" if p.get("youtube") else "On Instagram" if p.get("media_id") else "Planned"
+            status = "On YouTube" if p.get("youtube") else "Planned"
             yield Row(slot, "Hakam", "Short", "خمّن اللاعب من الشعارات", status)
             continue
         part = release.get("slots", {}).get(slot)
@@ -49,8 +53,8 @@ def hakam(day):
         status = "Planned" if item.get("mp4") and item.get("jpg") else "Missing"
         if p.get("youtube"):
             status = "On YouTube"
-        elif p.get("media_id"):
-            status = "On Instagram"
+        elif p.get("unconfirmed"):
+            status = "Check YouTube"
         yield Row(slot, "Hakam", kind, item.get("title") or "No release prepared", status,
                   source.parent / f"{part}.jpg" if part else None)
 
@@ -150,8 +154,8 @@ def draw_plan(day, rows, path):
             label(center, y+pos, line, size, ink, True, "mm")
         tone = muted if r.status == "Planned" else green if r.status.startswith("On ") else gold
         label(center, y+521, r.status, 31, tone, True, "mm")
-    label(42, height-36, "Shorts   /   YouTube  •  Instagram  •  TikTok", 30, muted)
-    label(1396, height-36, "Videos   /   YouTube", 30, muted, anchor="rm")
+    label(42, height-36, "Hakam   /   YouTube only", 30, muted)
+    label(1396, height-36, "Toons Shorts   /   YouTube  •  Instagram  •  TikTok", 30, muted, anchor="rm")
     im.save(path)
 
 

@@ -2,10 +2,8 @@
 import json
 import os
 from pathlib import Path
-import re
 
 from hakam import state, notify
-from hakam.publish.instagram import Instagram
 from hakam.publish.youtube import YouTube
 
 
@@ -21,23 +19,11 @@ def confirm(row):
             missing.append("YouTube")
     except Exception:
         missing.append("YouTube")
-    if row.get("part") == "Full":
-        return missing
-    try:
-        ig = Instagram(os.environ["IG_USER_ID"], os.environ["IG_ACCESS_TOKEN"], os.getenv("IG_API_VERSION", ""))
-        live = ig._call("GET", row["media_id"], fields="id,username,permalink")
-        if (live["username"].lower() != "7akamelahawy" or live["id"] != row["media_id"]
-                or not live["permalink"]):
-            missing.append("Instagram")
-    except Exception:
-        missing.append("Instagram")
-    if not re.fullmatch(r"https://(?:www\.)?tiktok\.com/@toonammar/video/[0-9]+/?", row.get("tiktok") or ""):
-        missing.append("TikTok")
     return missing
 
 
 if __name__ == "__main__":
-    previous = json.loads((Path(os.environ["RUNNER_TEMP"]) / "before-tiktok.json").read_bytes())
+    previous = json.loads((Path(os.environ["RUNNER_TEMP"]) / "before-youtube.json").read_bytes())
     existing = {r["id"] for r in previous["posts"]}
     for row in state.load()["posts"]:
         if row["id"] in existing:

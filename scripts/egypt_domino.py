@@ -5,7 +5,6 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 import httpx
-from hakam.publish.instagram import Instagram
 from hakam.publish.youtube import YouTube, UPLOAD_URL
 
 env = os.environ
@@ -20,31 +19,13 @@ for path, digest in [(video,"6ae06eff5189fd284729b7e53dd97f585a5f2ce5bdc97e667d1
     if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
         raise RuntimeError("Unapproved race asset")
 
-ig = Instagram(env["IG_USER_ID"],env["IG_ACCESS_TOKEN"],env.get("IG_API_VERSION",""))
-if ig.check()["username"].lower() != "7akamelahawy":
-    raise RuntimeError("Wrong Instagram")
+if env["PLATFORM"] != "youtube":
+    raise SystemExit("Hakam is YouTube only")
 root = "https://raw.githubusercontent.com/" + env["GITHUB_REPOSITORY"] + "/" + env["GITHUB_SHA"] + "/"
 for path in (video, cover):
     if httpx.get(root+path.as_posix(),timeout=60).content != path.read_bytes():
         raise RuntimeError("Remote asset mismatch")
-print("Instagram verified @7akamelahawy",flush=True)
-if env["PLATFORM"] == "instagram":
-    remaining = due.timestamp()-time.time()
-    if not -1800 < remaining < 3600:
-        raise SystemExit()
-    time.sleep(max(0,remaining-150))
-    def duplicate():
-        items = ig._call("GET",ig.user+"/media",fields="caption",limit=50)["data"]
-        return any(title in item.get("caption","") for item in items)
-    if duplicate():
-        raise SystemExit()
-    cid = ig._call("POST",ig.user+"/media",media_type="REELS",video_url=root+video.as_posix(),
-                   caption=title+"\n"+caption,cover_url=root+cover.as_posix(),share_to_feed="true")["id"]
-    ig.wait_ready(cid)
-    time.sleep(max(0,due.timestamp()-time.time()))
-    if not duplicate() and time.time()<due.timestamp()+1800:
-        print("Instagram ID",ig._call("POST",ig.user+"/media_publish",creation_id=cid)["id"])
-elif env["GITHUB_EVENT_NAME"] == "workflow_dispatch":
+if env["GITHUB_EVENT_NAME"] == "workflow_dispatch":
     yt = YouTube(env["YT_CLIENT_ID"],env["YT_CLIENT_SECRET"],env["YT_REFRESH_TOKEN"])
     headers = yt._auth()
     def get(endpoint, **params):

@@ -1,6 +1,6 @@
 # حكم القهاوي • First-frame production guide
 
-The owner approved this treatment on 1 January 2027. Apply it to every new Hakam post, including manual edits, automated releases, Shorts, Reels, TikTok cuts, morning games and new series. Use the same editorial and visual principles for other formats. This is the default until the owner changes it. It supersedes older portrait bans and separate opening menus for vertical games.
+The owner approved this treatment on 1 January 2027. Apply it to every new Hakam post, including manual edits, automated releases, YouTube Shorts, morning games and new series. Hakam releases go to YouTube only. Never cross-post or backfill another platform. Use the same editorial and visual principles for other formats. This is the default until the owner changes it. It supersedes older portrait bans and separate opening menus for vertical games.
 
 Use [Salah](https://www.youtube.com/shorts/wMxneMx-1HI) and [Real Madrid](https://www.youtube.com/shorts/7Ilp5b86Wb8) as the published references. The local [six-game comparison](../Editorial/First%20Frame%20Preview/Watch.html) shows the crest and clue versions as well. Reuse the treatment. Never repost the example questions.
 

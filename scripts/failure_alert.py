@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Explains a failed "Post to Instagram" run on Telegram, starts it again, and holds off after repeated failures.
+"""Explains a failed Hakam YouTube run on Telegram, starts it again, and holds off after repeated failures.
 
 Used by .github/workflows/post.yml and watch.yml:
 
@@ -70,7 +70,7 @@ PAUSE = 180             # minutes the page is paused when a post may be out but 
 STALE_HOURS = 3         # failures older than this no longer count: the next failure is "attempt 1" again
 REMIND_EVERY = 6        # while on hold: one message per this many failed tries
 WORKFLOW = "post.yml"
-PUBLISH_STEP = "Publish to Instagram"
+PUBLISH_STEP = "Publish to YouTube"
 SAVE_STEP = "Save posted memory"
 ROOT = Path(__file__).resolve().parents[1]
 NOTE = ROOT / "state" / "retry.json"
@@ -191,19 +191,19 @@ def decide(*, policy: str, attempt: int, dry_run: bool = False, forced_run: bool
         return {**base, "head": "dry", "next": "This was a dry run (a test): nothing was posted and nothing is retried."}
     if job == "publish" and step == SAVE_STEP:
         return {**base, "action": "hold", "minutes": PAUSE, "head": "unsaved",
-                "next": f"The post IS on Instagram, but the bot could not record that on GitHub, so a later run could post it again. "
+                "next": f"The YouTube receipt could not be saved on GitHub. Check the channel before retrying. "
                         f"Posting is paused for {pause}: the post has to be added to state/posted.json before then."}
     if job == "publish" and step == PUBLISH_STEP and verdict != "safe":
         if verdict == "posted":
             return {**base, "head": "posted",
-                    "next": "The post IS on Instagram and is recorded as posted, so it will not go out again. Nothing to do."}
+                    "next": "The post is on YouTube and is recorded as posted, so it will not go out again. Nothing to do."}
         if verdict == "maybe":
             return {**base, "head": "maybe",
-                    "next": "Instagram was asked to publish it but did not confirm, so it may or may not be on the page. "
+                    "next": "YouTube was asked to publish it but did not confirm, so it may or may not be on the page. "
                             "So that it can never go out twice, it is recorded as posted and is NOT retried. "
                             f"Please look at the page. If the post is there, nothing to do. If it is missing: {IF_MISSING}"}
         return {**base, "action": "hold", "minutes": PAUSE, "head": "maybe",
-                "next": f"The bot could not tell whether Instagram received the post, so it did NOT retry it. Posting is paused for {pause}: "
+                "next": f"The bot could not tell whether YouTube received the post, so it did NOT retry it. Posting is paused for {pause}: "
                         "please look at the page. If the post is there, it must be added to state/posted.json before the pause ends."}
     if forced_run:
         return {**base, "next": "This run was started by hand for this one post. The bot never repeats such a run by itself "

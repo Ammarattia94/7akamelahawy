@@ -67,3 +67,11 @@ def test_media_grid_shows_both_covers_and_handles_missing_one(store):
     with Image.open(store / "grid.png") as grid:
         assert grid.getpixel((370,438))[2] > 240
         assert grid.getpixel((878,521))[0] > 240
+
+
+def test_hakam_january_private_reserves_are_omitted():
+    for day, active in [(1, ["10:00", "12:00", "13:00", "15:00", "19:00"]),
+                        (2, ["10:00", "13:00", "15:00", "19:00"])]:
+        rows = list(schedule.hakam(date(2027, 1, day)))
+        assert [r.time for r in rows] == active
+        assert all("Instagram" not in r.status for r in rows)

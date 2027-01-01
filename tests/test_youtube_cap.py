@@ -11,5 +11,5 @@ def test_fifth_reel_of_the_day_skips_youtube(tmp_path, monkeypatch):
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     state = {"posts": [{"at": now, "youtube": f"id{k}"} for k in range(4)] + [{"at": now}]}
     out = youtube_upload({"caption": "c"}, Path(video), "", state)
-    assert "Instagram only" in out
+    assert "Short held" in out and "Instagram" not in out
     assert "youtube" not in state["posts"][-1]

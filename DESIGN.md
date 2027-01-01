@@ -4,7 +4,7 @@ For full-length YouTube covers apply the mandatory Full cover rule in agents/cre
 
 ## Hakam’s standing format from 1 January 2027
 
-Every new Hakam post follows the first-frame format in [the production guide](FIRST-FRAME.md). It applies to manual work, automated batches, morning games, remakes, new series, covers and all destinations. Put the question or first clue on screen immediately. Show freely reusable, credited photos with named players and keep any hidden identity out of the opening. This takes precedence over older menu, cover-hold and no-photo directions for Shorts. Keep Hakam separate from Footy Guru, Toons and Football Edits.
+Every new Hakam post follows the first-frame format in [the production guide](FIRST-FRAME.md). It applies to manual work, automated batches, morning games, remakes, new series, covers and YouTube releases. Put the question or first clue on screen immediately. Show freely reusable, credited photos with named players and keep any hidden identity out of the opening. This takes precedence over older menu, cover-hold and no-photo directions for Shorts. Keep Hakam separate from Footy Guru, Toons and Football Edits.
 
 ## Daily café quiz and category Shorts
 

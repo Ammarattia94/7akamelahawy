@@ -50,8 +50,8 @@ pool:                            # auto-refill players.yaml from Transfermarkt s
     - {league: L1,   top_clubs: 8,  min_value_eur: 15000000}   # Bundesliga
     - {league: FR1,  top_clubs: 8,  min_value_eur: 15000000}   # Ligue 1
 
-instagram:
-  share_to_feed: true            # reel also shows in the profile grid
+# Hakam publishes only to YouTube. Keep the full production set for private reserves.
+# January 2027 morning releases use the independent advance booking service.
 
 youtube:
   # Hakam YouTube limits for the existing scheduled games.

@@ -105,14 +105,14 @@ def test_transfermarkt_refusal_is_explained():
 
 
 def test_expired_token_needs_a_fix_and_the_guard_line_is_not_the_error():
-    out = fa.explain(TOKEN, "Publish to Instagram")
+    out = fa.explain(TOKEN, "Publish to YouTube")
     assert out["why"].startswith("Instagram refused the token")
     assert out["policy"] == "fix"
     assert "publish-guard" not in out["raw"] and "Session has expired" in out["raw"]
 
 
 def test_media_not_ready_is_retried():
-    out = fa.explain(NOT_READY, "Publish to Instagram")
+    out = fa.explain(NOT_READY, "Publish to YouTube")
     assert out["why"] == "Instagram had not finished processing the media in time."
     assert out["policy"] == "retry"
 
@@ -172,14 +172,14 @@ def test_after_giving_up_the_hourly_tries_are_quiet():
 
 
 def test_a_failure_that_needs_a_fix_is_not_retried_at_once():
-    first = fa.decide(policy="fix", attempt=1, job="publish", step="Publish to Instagram", verdict="safe")
+    first = fa.decide(policy="fix", attempt=1, job="publish", step="Publish to YouTube", verdict="safe")
     assert first["action"] == "hold" and first["notify"] and "No quick retries" in first["next"]
-    assert not fa.decide(policy="fix", attempt=2, job="publish", step="Publish to Instagram", verdict="safe", reason_changed=False)["notify"]
+    assert not fa.decide(policy="fix", attempt=2, job="publish", step="Publish to YouTube", verdict="safe", reason_changed=False)["notify"]
     assert fa.decide(policy="wait", attempt=1, job="build")["action"] == "hold"
 
 
 def test_publish_is_only_retried_when_nothing_was_sent():
-    step = {"job": "publish", "step": "Publish to Instagram", "policy": "retry", "attempt": 1}
+    step = {"job": "publish", "step": "Publish to YouTube", "policy": "retry", "attempt": 1}
     assert fa.decide(**step, verdict="safe")["action"] == "retry"
     posted, maybe, unknown = (fa.decide(**step, verdict=v) for v in ("posted", "maybe", ""))
     assert posted["action"] == "none" and "will not go out again" in posted["next"]
@@ -192,7 +192,7 @@ def test_publish_is_only_retried_when_nothing_was_sent():
 
 def test_a_post_that_is_out_but_not_saved_is_never_retried():
     plan = fa.decide(policy="retry", attempt=1, job="publish", step="Save posted memory", verdict="ok")
-    assert plan["action"] == "hold" and plan["head"] == "unsaved" and "IS on Instagram" in plan["next"]
+    assert plan["action"] == "hold" and plan["head"] == "unsaved" and "YouTube receipt" in plan["next"]
     assert plan["minutes"] == 180 and "paused for 3 hours" in plan["next"]
 
 
@@ -348,34 +348,34 @@ def test_alert_stays_quiet_on_the_hourly_tries_after_giving_up(run, tmp_path):
 
 def test_alert_never_restarts_a_publish_that_may_have_gone_out(run):
     timeout = log("httpx.ReadTimeout: The read operation timed out", "##[error]Process completed with exit code 1.")
-    seen = run("publish", "Publish to Instagram", timeout, publish_failed("maybe"))
+    seen = run("publish", "Publish to YouTube", timeout, publish_failed("maybe"))
     assert seen["started"] == [] and seen["slept"] == []
     assert seen["sent"][0].startswith(f"⚠️ {fa.PAGE} · {LABEL}: not sure it was posted")
     assert seen["note"] == {}  # no hold either: the post is recorded as posted, so the schedule cannot repeat it
 
 
 def test_alert_never_restarts_a_publish_that_went_out(run):
-    seen = run("publish", "Publish to Instagram", UNKNOWN, publish_failed("posted"))
+    seen = run("publish", "Publish to YouTube", UNKNOWN, publish_failed("posted"))
     assert seen["started"] == [] and seen["sent"][0].startswith(f"⚠️ {fa.PAGE} · {LABEL} was posted, but the run ended with an error")
 
 
 def test_alert_pauses_when_the_guard_gave_no_verdict(run):
-    seen = run("publish", "Publish to Instagram", UNKNOWN, publish_failed(""))
+    seen = run("publish", "Publish to YouTube", UNKNOWN, publish_failed(""))
     assert seen["started"] == [] and fa.on_hold(seen["note"], fa.now_utc()) and "did NOT retry" in seen["sent"][0]
 
 
 def test_alert_reads_the_verdict_from_the_log_when_the_job_output_is_missing(run):
     text = log("httpx.ReadTimeout: The read operation timed out", "publish-guard: verdict=maybe (Instagram was asked to publish but did not confirm)",
                "##[error]Process completed with exit code 1.")
-    seen = run("publish", "Publish to Instagram", text, publish_failed(""))
+    seen = run("publish", "Publish to YouTube", text, publish_failed(""))
     assert seen["started"] == [] and seen["note"] == {} and "not sure it was posted" in seen["sent"][0]
 
 
 def test_alert_treats_an_unsaved_post_as_posted_even_when_publish_failed_first(run, monkeypatch):
-    seen = run("publish", "Publish to Instagram", UNKNOWN, publish_failed("posted"))
+    seen = run("publish", "Publish to YouTube", UNKNOWN, publish_failed("posted"))
     real = fa.api
     monkeypatch.setattr(fa, "api", lambda path, body=None, method="": {"jobs": [{"name": "publish", "id": 5, "conclusion": "failure", "steps": [
-        {"name": "Publish to Instagram", "conclusion": "failure"}, {"name": "Save posted memory", "conclusion": "failure"}]}]}
+        {"name": "Publish to YouTube", "conclusion": "failure"}, {"name": "Save posted memory", "conclusion": "failure"}]}]}
         if "/jobs" in path else real(path, body, method))
     seen["sent"].clear()
     fa.cmd_alert()
@@ -383,12 +383,12 @@ def test_alert_treats_an_unsaved_post_as_posted_even_when_publish_failed_first(r
 
 
 def test_alert_retries_a_publish_that_never_reached_instagram(run):
-    seen = run("publish", "Publish to Instagram", NOT_READY, publish_failed("safe"))
+    seen = run("publish", "Publish to YouTube", NOT_READY, publish_failed("safe"))
     assert len(seen["started"]) == 1 and "Retrying in 2 minutes." in seen["sent"][0]
 
 
 def test_alert_does_not_wait_for_a_new_token(run):
-    seen = run("publish", "Publish to Instagram", TOKEN, publish_failed("safe"))
+    seen = run("publish", "Publish to YouTube", TOKEN, publish_failed("safe"))
     assert seen["started"] == [] and fa.on_hold(seen["note"], fa.now_utc())
     assert seen["sent"][0].splitlines()[0] == f"❌ {fa.PAGE} · {LABEL} failed" and "No quick retries" in seen["sent"][0]
 

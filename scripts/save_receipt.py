@@ -7,7 +7,7 @@ from failure_alert import api
 
 
 def main():
-    before = json.loads((Path(os.environ["RUNNER_TEMP"]) / "before-tiktok.json").read_bytes())
+    before = json.loads((Path(os.environ["RUNNER_TEMP"]) / "before-youtube.json").read_bytes())
     after = Path("state/posted.json").read_bytes()
     if before == json.loads(after):
         return

@@ -1,7 +1,7 @@
 [project]
 name = "hakam"
 version = "0.1.0"
-description = "حكم القهاوي: automatic «من اللاعب؟» football quiz reels for Instagram"
+description = "حكم القهاوي: football quizzes and Shorts for YouTube"
 requires-python = ">=3.11"
 
 [tool.pytest.ini_options]

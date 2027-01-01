@@ -13,13 +13,13 @@ Hakam only. Do not apply this workflow to Toons. Difficulty suggestions never st
 
 Publish Hakam videos and Shorts directly without playlist additions. Do not alter existing playlists or Toons.
 
-## Required destinations for every Hakam release
-Include stats races, club-crest games and all future Short formats. For each Short record the Instagram ID, YouTube ID and TikTok public link separately. Keep incomplete destinations open. Use the same Buffer reconciliation workflow for a missing race with its release day and Race-<team> key.
+## YouTube only
+
+As of 1 January 2027, publish Hakam Ahawy exclusively on YouTube (UCXu26K2glngpy6YsAj8m18g). This covers all new and pending Shorts, episodes, races, morning games, manual releases and retries. Never send or schedule Hakam posts on Instagram, TikTok, Buffer or another platform. Keep previous posts intact. Do not backfill other platforms. Preserve YouTube bookings, private reserves and duplicate checks. Other channels keep their own rules.
 
 For each vertical quiz check the exact JPG and settled 1.6s gameplay frame in 9:16, 3:4, 4:5 and square. Check the centered question, labels and faces at phone size. Hold clipping and spoilers. Use race_cover for the separate race format. Check actual published thumbnails.
 
-Every Short must go to Instagram Reels, YouTube Shorts and TikTok @toonammar through Buffer. The daily long episode goes to YouTube. Check each platform independently. A draft, notification, accepted request or queue entry is not a public post. Confirm public links or report precisely which platform remains unconfirmed. A successful Instagram or YouTube upload never closes the TikTok task.
-For an incomplete delivery, check existing public posts and Buffer queue first. Recover only the missing destination. Never replay a whole release or skip TikTok because an inbox draft exists. Use the Buffer reconciliation workflow in read-only mode first, then send only if missing. Alert the owner for failed or ambiguous delivery. Preserve timing, covers and captions. No playlist additions.
+Verify the authenticated YouTube channel, existing video ID and publication time before any retry. Count a release as live only after YouTube confirms public visibility. Check the same video if processing is pending. Hold an ambiguous upload for reconciliation. Never replay the entire batch or change a private reserve to fill an empty slot.
 
 Require the 11 entries in agents.json for new automated batches. Validate the release digest and staged files before deployment. Warnings are advisory. Distinguish staging checks from public delivery.
 

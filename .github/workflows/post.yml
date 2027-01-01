@@ -37,8 +37,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 # Avoid intermittent HTTP/2 stream resets when fetching the media repository.
 env:
@@ -187,40 +185,11 @@ jobs:
             site/
           retention-days: 10   # the Friday weekly video collects the week's reels from here
 
-      - name: Prepare reel for GitHub Pages
-        if: steps.build.outputs.skip == 'false'
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: site/
-
-  deploy:
+  publish:
     needs: build
     if: needs.build.outputs.skip == 'false' && (github.event_name != 'workflow_dispatch' || !inputs.dry_run)
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment2.outputs.page_url || steps.deployment.outputs.page_url }}
-    outputs:
-      page_url: ${{ steps.deployment2.outputs.page_url || steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/configure-pages@v5
-      - id: deployment
-        continue-on-error: true
-        uses: actions/deploy-pages@v4
-      # Putting the same files online a second time changes nothing, so one more try is safe
-      - name: Wait before the second try
-        if: steps.deployment.outcome == 'failure'
-        run: sleep 45
-      - id: deployment2
-        if: steps.deployment.outcome == 'failure'
-        uses: actions/deploy-pages@v4
-
-  publish:
-    needs: [build, deploy]
-    runs-on: ubuntu-latest
     timeout-minutes: 30
-    outputs:
-      verdict: ${{ steps.publish.outputs.verdict }}
     steps:
       - uses: actions/checkout@v4
         id: checkout
@@ -245,9 +214,6 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: reel
-      # This step is never repeated inside a run. scripts/publish_guard.py runs the bot's publish command and
-      # watches its calls to Instagram: if the run fails after Instagram was asked to publish, the reel is written
-      # to state/posted.json at once, so no retry and no scheduled run can send it a second time.
       - name: Hold prepared recoveries until the approved Cairo release time
         run: |
           python - <<'PY'
@@ -263,33 +229,17 @@ jobs:
               if delay > 0:
                   time.sleep(delay + 0.25)
           PY
-      - name: Remember existing posts to prevent TikTok backfill
-        run: cp state/posted.json "$RUNNER_TEMP/before-tiktok.json"
-      - name: Publish to Instagram
+      - name: Snapshot YouTube receipt history
+        run: cp state/posted.json "$RUNNER_TEMP/before-youtube.json"
+      - name: Publish to YouTube
         id: publish
         env:
           PYTHONPATH: src
           PYTHONUNBUFFERED: "1"
-          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
-          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-          IG_API_VERSION: ${{ vars.IG_API_VERSION }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-        run: python scripts/publish_guard.py --manifest out/manifest.json --base-url "${{ needs.deploy.outputs.page_url }}" --site site
-      - name: Forward only the newly published video to 7akawy Ammar TikTok
-        if: success() && github.ref == 'refs/heads/main' && github.run_attempt == '1'
-        continue-on-error: true
-        env:
-          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
-        run: |
-          if ! python scripts/buffer_tiktok.py hakam; then
-            echo "::warning::TikTok delivery unconfirmed. Check Buffer before retrying."
-            exit 1
-          fi
+        run: python -m hakam publish --manifest out/manifest.json --site site
       - name: Check public receipts without repeating any upload
         if: always() && steps.publish.outcome == 'success'
         continue-on-error: true
@@ -298,9 +248,6 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
-          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-          IG_API_VERSION: ${{ vars.IG_API_VERSION }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python scripts/check_receipts.py
@@ -338,7 +285,7 @@ jobs:
     # happens next. Then scripts/failure_alert.py starts the workflow again (up to 4 attempts, waiting 2, 5 and
     # 10 minutes) or puts the page on hold for an hour. It waits inside this job on purpose: the concurrency
     # group above keeps every other run queued meanwhile, so a retry and the schedule never run side by side.
-    needs: [check, build, deploy, publish]
+    needs: [check, build, publish]
     if: failure()
     runs-on: ubuntu-latest
     timeout-minutes: 30

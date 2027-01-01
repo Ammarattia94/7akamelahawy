@@ -4,7 +4,7 @@
   python -m hakam build [--player ID] [--game G]
                                         make the slot's game (config.yaml -> schedule.games) + caption
                                         -> out/manifest.json, site/
-  python -m hakam publish --manifest out/manifest.json --base-url URL
+  python -m hakam publish --manifest out/manifest.json
   python -m hakam preview ID [ID ...]   render reels locally into out/preview/ (no state, no posting)
   python -m hakam prepare --count N     fetch episodes ahead into queue/ (if Transfermarkt blocks the cloud)
   python -m hakam pool-add "Name" ...   find players on Transfermarkt and add them to players.yaml
@@ -95,6 +95,11 @@ def is_due(state: dict, cfg: dict, now: datetime) -> bool:
         slot = open_slot(cfg, now)
         if slot is None:
             return False
+        # The independent January calendar handles the crest quizzes.
+        # Never substitute a different player or replay January 1's early Shorts.
+        if slot.strftime("%Y-%m") == "2027-01" and slot.hour != 13:
+            if slot.day == 1 or slot.hour not in (15, 19):
+                return False
         # Only the explicitly paired predecessor may use a dated spacing exception.
         # The exact release ID and video hash are still checked in all three stages.
         if last is not None and recovery.current(cfg, now) == slot:
@@ -272,8 +277,7 @@ def cmd_build(args) -> int:
 
 
 def cmd_publish(args) -> int:
-    from . import notify
-    from .publish.instagram import Instagram
+    """Only the Hakam YouTube channel receives new releases."""
     cfg, state = load_config(), st.load()
     m = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
     if cfg["schedule"].get("format") != "cafe":
@@ -301,29 +305,17 @@ def cmd_publish(args) -> int:
     if st.already_posted(state, m):
         log.warning("%s was already posted; not posting again", m["name_en"])
         return 0
-    base = args.base_url.rstrip("/")
-    ig = Instagram(os.environ["IG_USER_ID"], os.environ["IG_ACCESS_TOKEN"], os.environ.get("IG_API_VERSION", ""))
-    media_id = ig.post_reel(f"{base}/{m['video']}", m["caption"], cover_url=f"{base}/{m['cover']}",
-                            share_to_feed=cfg.get("instagram", {}).get("share_to_feed", True))
-    link = ig.permalink(media_id)
-    state["posts"].append({**st.post_entry(m), "media_id": media_id, "permalink": link,
-                           "at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+    # Use the advance ledger before attempting a new upload.
+    row = {**st.post_entry(m), "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+           "platform": "youtube", "media_id": "", "permalink": ""}
+    state["posts"].append(row)
+    result = youtube_upload(m, Path(args.site) / m["video"], "", state, row)
+    if not row.get("youtube"):
+        raise RuntimeError(result or "Hakam YouTube login unavailable")
+    row["permalink"] = "https://youtube.com/shorts/" + row["youtube"]
     st.save(state)
     to_library(m)
-    video = Path(args.site) / m["video"]
-    level = {"easy": "سهل", "medium": "متوسط", "hard": "صعب"}.get(m["difficulty"], "")
-    yt_line = youtube_upload(m, video, level, state)
-    if m.get("game") == "cafe":
-        head = f"✅ {m['name_ar']}"
-    elif m.get("game"):
-        from .games import GAMES
-        head = f"✅ {GAMES[m['game']]['title']} posted: {m['name_ar']}"
-    else:
-        head = f"✅ Reel posted: {m['name_en']} ({m['name_ar']}) · {level} · {m['clubs']} clubs"
-    if not m.get("photo_verified") and not m.get("career_slot"):
-        head += "\nℹ️ his photo is older than his current club (he may be in an old shirt)"
-    text = f"{head}\n{link}" + (f"\n{yt_line}" if yt_line else "")
-    notify.send_video(video, text) if video.exists() else notify.send_text(text)
+    print(result)
     return 0
 
 
@@ -344,8 +336,7 @@ def to_library(m: dict) -> None:
 
 
 def youtube_upload(m: dict, video: Path, level: str, state: dict, post: dict | None = None) -> str:
-    """The same reel as a YouTube Short, once Instagram has it. A YouTube problem never undoes or
-    repeats the Instagram post: it is only reported in the Telegram message."""
+    """Use a verified YouTube booking or upload the reviewed Short once."""
     if not os.environ.get("YT_REFRESH_TOKEN"):
         return ""
     if not video.exists():
@@ -401,7 +392,7 @@ def youtube_upload(m: dict, video: Path, level: str, state: dict, post: dict | N
     from .publish.priority import weekly_pending
     cafe = m.get("game") == "cafe"
     if not cafe and not m.get("career_slot") and weekly_pending():
-        return "YouTube reserved for both weekly videos. This reel is on Instagram only."
+        return "YouTube reserved for both weekly videos. Short held."
     cap = int(yc.get("max_per_day", 4))
     if cafe or m.get("career_slot"):
         cap += int(yc.get("career_extra_shorts", 0))
@@ -412,7 +403,7 @@ def youtube_upload(m: dict, video: Path, level: str, state: dict, post: dict | N
     on_yt = sum(1 for p in state.get("posts", []) if p.get("youtube") and p.get("at") and p.get("part") != "Full"
                 and datetime.fromisoformat(p.get("youtube_uploaded") or p["at"]).astimezone(tz).date() == today)
     if on_yt >= cap:                                 # the channel's daily upload limit (see config.yaml)
-        return f"ℹ️ YouTube: today's {cap} Shorts are up; this one is on Instagram only"
+        return f"ℹ️ YouTube: today's {cap} Shorts are up. Short held."
     if not m.get("id"):
         return "⚠️ Missing release ID. Skipped YouTube to prevent duplicate uploads."
     from .publish.youtube import YouTube
@@ -427,10 +418,16 @@ def youtube_upload(m: dict, video: Path, level: str, state: dict, post: dict | N
         title = m["name_ar"] + " #shorts"
         tags = tags[:4]
     yt = YouTube(os.environ["YT_CLIENT_ID"], os.environ["YT_CLIENT_SECRET"], os.environ["YT_REFRESH_TOKEN"])
+    target_row = post or state["posts"][-1]
+    if target_row.get("platform") == "youtube":
+        # Save the reservation before sending bytes in case the response is lost.
+        target_row["unconfirmed"] = True
+        st.save(state)
     for attempt in ((1,) if cafe or m.get("career_slot") else (1, 2)):
         try:
             vid = yt.upload_short(video, title, desc, tags)
-            (post or state["posts"][-1])["youtube"] = vid
+            target_row["youtube"] = vid
+            target_row.pop("unconfirmed", None)
             st.save(state)
             cover = video.parent / Path(m.get("cover") or "").name
             if m.get("cover") and cover.exists():          # the reel's own cover as the thumbnail; never fails the post
@@ -584,7 +581,7 @@ def main(argv: list[str] | None = None) -> int:
     c = sub.add_parser("check"); c.add_argument("--force", action="store_true"); c.set_defaults(f=cmd_check)
     b = sub.add_parser("build"); b.add_argument("--player", type=int)
     b.add_argument("--game", choices=["who", "duel", "odd", "club", "tf"]); b.set_defaults(f=cmd_build)
-    p = sub.add_parser("publish"); p.add_argument("--manifest", required=True); p.add_argument("--base-url", required=True)
+    p = sub.add_parser("publish"); p.add_argument("--manifest", required=True); p.add_argument("--base-url", help=argparse.SUPPRESS)
     p.add_argument("--site", default=str(SITE_DIR)); p.set_defaults(f=cmd_publish)
     q = sub.add_parser("prepare"); q.add_argument("--count", type=int, default=7); q.set_defaults(f=cmd_prepare)
     a = sub.add_parser("pool-add"); a.add_argument("names", nargs="+"); a.set_defaults(f=cmd_pool_add)

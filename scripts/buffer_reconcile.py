@@ -1,12 +1,14 @@
-"""Recover only a specific confirmed Instagram Short. Never retry ambiguous delivery."""
-from buffer_tiktok import connection, graphql, deliver, read
+"""Read-only lookup of historical Hakam TikTok receipts."""
+from buffer_tiktok import connection, graphql, read
 from pathlib import Path
 from hashlib import sha256
 from datetime import date
-import os,json,time
+import os,json
 
 
 def main():
+    if os.environ.get("SEND") == "true":
+        raise SystemExit("Hakam is YouTube only. TikTok recovery is disabled.")
     day=date.fromisoformat(os.environ["DAY"]).isoformat()
     part=os.environ["PART"]
     import re
@@ -45,20 +47,6 @@ def main():
         print("Existing delivery. No upload.",[(r["id"],r["status"],r.get("externalLink")) for r in found])
         return
     print("No matching TikTok post found")
-    if os.environ.get("SEND")!="true":
-        return
-    result=deliver(video,caption,item["video_cover_timestamp_ms"])
-    for delay in [8,15,30,45]:
-        time.sleep(delay)
-        for row in matches():
-            if row["id"]==result["id"]:
-                print("Buffer status",row["status"],flush=True)
-                if row["status"]=="sent" and row.get("externalLink"):
-                    print("Public link",row["externalLink"])
-                    return
-                if row["status"] in ("error","failed"):
-                    raise RuntimeError("Buffer reported a failed post")
-    raise RuntimeError("Delivery unconfirmed. Check before retrying.")
 
 
 if __name__=="__main__":
