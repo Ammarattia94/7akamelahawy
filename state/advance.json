@@ -1199,14 +1199,13 @@
     "cover": true
   },
   "tm4015": {
-    "at": "2027-01-07T12:00:00+02:00",
+    "video": "rw186Tqmpgc",
+    "at": "2027-01-16T10:00:00+02:00",
     "batch": "jan-2027",
-    "cover": true,
-    "paused": true,
-    "sha256": "077347377f5b6d6f4ab6b53c7ecc41cdd55dde0a716fe65924af1a06da776367",
-    "uploaded": "2026-12-30T23:26:17.855890+00:00",
-    "verified": false,
-    "video": "hvObHoen3eA"
+    "uploaded": "2027-01-01T10:15:48.977879+00:00",
+    "sha256": "0c0dcc059ec2ec02cc1b8858b3c65906121c221185f6d7115c15feb6a21c26be",
+    "verified": true,
+    "cover": true
   },
   "tm40423": {
     "at": "2026-12-30T10:00:00+02:00",
