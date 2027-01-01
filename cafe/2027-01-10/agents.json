@@ -1,0 +1,347 @@
+{
+  "performance-analyst": {
+    "status": "warning",
+    "checked": {
+      "source": "Hakam café Shorts only",
+      "baselines": [],
+      "missing": [
+        "retention",
+        "CTR",
+        "shares",
+        "TikTok",
+        "duration-matched cohorts"
+      ],
+      "direction": "Insufficient comparable data. Keep a balanced mix."
+    },
+    "corrected": []
+  },
+  "researcher": {
+    "status": "pass",
+    "checked": {
+      "sources": "SOURCES.md",
+      "questions": 21,
+      "reserve_round": 5
+    },
+    "corrected": []
+  },
+  "question-writer": {
+    "status": "warning",
+    "checked": {
+      "advice": [
+        4,
+        7,
+        8,
+        9,
+        12,
+        14,
+        17,
+        20
+      ],
+      "packaging": "PASS. UEFA confirms Raya saved Mendes’s penalty and Paris retained the trophy. Neither the title nor the two-line headline reveals Mendes. Optional mobile pairing: «باريس خد الكاس رغم تصدي رايا! ⚽ تحدي ٢١ سؤال» with «رايا صدها! | ركلة مين؟». Keep Shorts 1, 8, 9 and 13 and all existing slots. Main difficulty estimate is 5 easy, 8 medium, 5 hard, 2 very hard and 1 impossible. No blocking items or replacements. Reserve 22 remains available. Duplicate coverage is limited to the supplied history through 2027-01-09 and this batch. No archive refresh, file edits or publishing were performed."
+    },
+    "corrected": [
+      17,
+      18,
+      20
+    ]
+  },
+  "memory-manager": {
+    "status": "pass",
+    "checked": {
+      "history": "dated releases, revised Shorts, queued drafts and posted cooldown",
+      "shorts": [
+        1,
+        8,
+        9,
+        13
+      ]
+    },
+    "corrected": []
+  },
+  "fact-checker": {
+    "status": "pass",
+    "checked": {
+      "evidence": [
+        {
+          "number": 1,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "UEFA’s shootout sheet records successful kicks by Hakimi, Rice and Martinelli. Mendes missed, Raya saved his attempt and Paris won 4–3 in Budapest.",
+          "url": "https://www.uefa.com/newsfiles/UCL/2026/2047742_FR.pdf#page=2",
+          "note": "Unique answer. The opening question is clear and topical."
+        },
+        {
+          "number": 2,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA lists Celtic, Hamburg and Steaua with one victory from two finals each. Feyenoord won their only final.",
+          "url": "https://www.uefa.com/news/0275-1541637ad1db-88aeeefefefd-1000--all-time-european-cup-honours-board/",
+          "note": "The competition scope makes Feyenoord unique."
+        },
+        {
+          "number": 3,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Ferguson reached finals in 1999, 2008, 2009 and 2011. Ancelotti and Guardiola also span three decades. Lippi reached finals in 1996–98 and 2003 only.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0252-0e98c715bb79-dea77f56e2bd-1000/",
+          "note": "Correct under the ordinary calendar-decade interpretation."
+        },
+        {
+          "number": 4,
+          "difficulty": "easy",
+          "issue": "advice",
+          "evidence": "UEFA counts 31 Spanish, 30 Italian, 27 English and 19 German club appearances through the 2026 final.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0252-0e98c715bb79-dea77f56e2bd-1000/",
+          "note": "Germany is unique. Prefer «٣ دول أنديتها لعبت فوق ٢٥ نهائي، مين الغريب؟»."
+        },
+        {
+          "number": 5,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Dunk scored an own goal in Brighton’s 4–1 Swansea win, deflected Ashley Young’s shot at Old Trafford and equalled Skrtel’s four-own-goal season record in 2017/18.",
+          "url": "https://www.premierleague.com/en/news/628553",
+          "note": "Good progression from a shared match outcome to a distinctive season record."
+        },
+        {
+          "number": 6,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Barry debuted aged 17 years and 67 days, recorded 41 goals and 41 assists in 365 Villa appearances and surpassed Giggs’s 632 appearances in 2017.",
+          "url": "https://www.premierleague.com/en/news/482481/barrys-record-career-by-numbers",
+          "note": "Effective narrowing. The appearance record settles the identity."
+        },
+        {
+          "number": 7,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "James saved Ryan Taylor’s penalty with Portsmouth leading Wigan 1–0 in March 2008. Defoe scored in the 90th minute. James accumulated 13 Premier League penalty saves.",
+          "url": "https://www.premierleague.com/en/news/2288101",
+          "note": "Unique intersection. Clarify the reveal with «جيمس صد جزاء رايان تايلور ضد ويجان سنة ٢٠٠٨»."
+        },
+        {
+          "number": 8,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "King’s Tottenham goal at Bradford in December 2000 was initially timed at ten seconds. After 18 years, precise measurement established 9.82 seconds.",
+          "url": "https://www.premierleague.com/en/news/913611",
+          "note": "The opening already strongly suggests King to record enthusiasts. Prefer «في الأول حسبوا جولي بعد ١٠ ثواني»."
+        },
+        {
+          "number": 9,
+          "difficulty": "easy",
+          "issue": "advice",
+          "evidence": "Alaa converted the penalty that gave Zamalek a 1–0 second-leg victory over Berkane and scored again in the 5–3 shootout securing their maiden Confederation Cup.",
+          "url": "https://www.cafonline.com/caf-champions-league/news/alaa-zamalek-s-free-scoring-center-back/",
+          "note": "True. Keep the supplied 2019 context visible. «محمود علاء سجّل من جزاء وكمان في الترجيح» reads more naturally."
+        },
+        {
+          "number": 10,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Liverpool’s Salah honours chronology places the UEFA Super Cup before the FIFA Club World Cup. Liverpool won them in August and December 2019 respectively.",
+          "url": "https://www.liverpoolfc.com/news/numbers-mo-salahs-record-breaking-seven-years-lfc-so-far?amp=1",
+          "note": "False is correct. The trophy sequence is clear."
+        },
+        {
+          "number": 11,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "CAF credits Soliman with Al Ahly’s consecutive African Super Cup victories in 2013 and 2014. His first was therefore in 2013.",
+          "url": "https://www.cafonline.com/caf-champions-league/news/another-dream-waits-reality-for-ahly-s-superstar-soliman",
+          "note": "False is correct. The explanation resolves the one-year distinction."
+        },
+        {
+          "number": 12,
+          "difficulty": "easy",
+          "issue": "advice",
+          "evidence": "CAF identifies Ekramy’s Al Ahly Champions League titles in 2012 and 2013 and explicitly credits 2020 as his third despite limited playing time.",
+          "url": "https://www.cafonline.com/caf-champions-league/news/pyramids-golden-trio-aims-to-rewrite-history-in-caf-champions-league-final/",
+          "note": "True. Consider «شريف إكرامي كسب دوري أبطال أفريقيا لأول مرة سنة ٢٠١٢». The follow-up should specify which leg of the two-legged final."
+        },
+        {
+          "number": 13,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Antwerp secured their first Belgian championship since 1957 on the final day in 2023. Alderweireld’s stoppage-time strike from outside the area earned a 2–2 draw against Genk.",
+          "url": "https://www.uefa.com/news-media/news/0285-19025b1030f6-1a2649af0e30-1000--champions-league-debutants-set-for-biggest-stage/",
+          "note": "The 66-year interval and decisive opponent identify Antwerp. Good Short selection."
+        },
+        {
+          "number": 14,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "Palace finished tenth, eliminated Fiorentina 4–2 in the quarter-finals and Shakhtar 5–2 in the semi-finals. Mateta’s second-half goal beat Rayo 1–0 in Leipzig.",
+          "url": "https://www.uefa.com/uefaconferenceleague/news/02a0-1f78989de317-2b5f170e5cfb-1000--2025-26-uefa-conference-league-meet-the-winners/",
+          "note": "Use «عدّيت فيورنتينا وشاختار في الأدوار الإقصائية» to avoid confusion with the separate play-off round. The second clue is already highly distinctive."
+        },
+        {
+          "number": 15,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "AEK reached the Conference League quarter-finals and won their 14th Greek championship in Serbian coach Marko Nikolić’s debut season. Jović scored 17 goals in 29 league games.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/02a8-2171a88881a0-c70193b972c6-1000--meet-the-2026-27-uefa-champions-league-league-phase-teams-7/",
+          "note": "Accurate progression. The Greek league and Jović settle the club."
+        },
+        {
+          "number": 16,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "Founded in 2017, Sabah qualified for the Champions League in their ninth year. Dambrauskas led them to a first league title, nine points above Qarabağ, while retaining the Azerbaijani Cup.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/02a8-2171a88881a0-c70193b972c6-1000--meet-the-2026-27-uefa-champions-league-league-phase-teams-7/",
+          "note": "Rare but uniquely supported. The final clue provides a fair geographical anchor."
+        },
+        {
+          "number": 17,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "UEFA’s 25 April 2016 domestic championship table records Olympiacos with 43 titles and Juventus with 32.",
+          "url": "https://www.uefa.com/news-media/news/022c-0f8e2a4b4370-898711b6d4ec-1000--europe-s-top-league-title-winners/",
+          "note": "Correct historical cutoff. «مين كسب دوري بلده أكتر لحد ٢٥ أبريل ٢٠١٦؟» is more natural."
+        },
+        {
+          "number": 18,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Costa Rica has six titles through 2025 from Saprissa (3), Alajuelense (2) and Cartaginés (1). US clubs won in 1998, 2000 and 2022.",
+          "url": "https://www.concacaf.com/news/records-de-la-concacaf-copa-de-campeones-titulos-por-club-pais-y-entrenadores",
+          "note": "Correct country comparison. The earlier Saprissa–Olimpia quiz tested a different fact."
+        },
+        {
+          "number": 19,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "UEFA’s August 2026 records give English clubs ten Super Cups and Italian clubs nine. Liverpool contributed four and Milan five.",
+          "url": "https://www.uefa.com/uefasupercup/news/0250-0c5116ce3025-fa215963bb70-1000--uefa-super-cup-records/",
+          "note": "Unique answer with a close margin. The date is appropriate."
+        },
+        {
+          "number": 20,
+          "difficulty": "very_hard",
+          "issue": "advice",
+          "evidence": "UEFA’s pre-final table explicitly combines the women’s U17, U18 and U19 EUROs. It records Sweden with three titles and the Netherlands with two.",
+          "url": "https://www.uefa.com/womensunder19/news/02a7-210fd3838d9a-b75699c4aa9b-1000--2026-women-s-under-19-euro-final-preview-germany-vs-spain/",
+          "note": "Keep the combined age groups visible throughout. Specify «قبل نهائي تحت ١٩ سنة ٢٠٢٦» in the context."
+        },
+        {
+          "number": 21,
+          "difficulty": "impossible",
+          "issue": "ok",
+          "evidence": "UEFA’s Group 2 account describes Sansom sending Galvin’s cross upward, Aldridge heading it to Houghton and Houghton looping his header over Shilton after six minutes.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0253-0d7b302eecf0-6e5076d2800a-1000--early-houghton-strike-humbles-england-in-euro-1988-group-2/",
+          "note": "Excellent rare bonus. The wording distinguishes Aldridge’s immediate headed setup from Galvin’s earlier cross."
+        },
+        {
+          "number": 22,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "UEFA’s 25 April 2016 table credits Spartak Moscow with 21 domestic championships, comprising 12 Soviet and nine Russian titles, against Galatasaray’s 20.",
+          "url": "https://www.uefa.com/news-media/news/022c-0f8e2a4b4370-898711b6d4ec-1000--europe-s-top-league-title-winners/",
+          "note": "Verified, unused round-five reserve. Different clubs and underlying comparison from Q17 and the supplied history."
+        }
+      ],
+      "reserve": "ok"
+    },
+    "corrected": []
+  },
+  "difficulty-inspector": {
+    "status": "pass",
+    "checked": {
+      "estimates": {
+        "easy": 5,
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      },
+      "target": {
+        "easy": 5,
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      }
+    },
+    "corrected": []
+  },
+  "creative-director": {
+    "status": "pass",
+    "checked": {
+      "lines": [
+        "رايا صدها!",
+        "ركلة مين؟"
+      ],
+      "icon": 1,
+      "shorts": [
+        1,
+        8,
+        9,
+        13
+      ],
+      "template": "brass-cafe-v1"
+    },
+    "corrected": []
+  },
+  "rendering-engineer": {
+    "status": "pass",
+    "checked": {
+      "exports": [
+        "Full.mp4",
+        "Short-1.mp4",
+        "Short-2.mp4",
+        "Short-3.mp4",
+        "Short-4.mp4"
+      ]
+    },
+    "corrected": []
+  },
+  "visual-audio-inspector": {
+    "status": "pass",
+    "checked": "Cover sizes, centered social crops, first frame, progressive clues, reveal and café sound, 21 timer lengths",
+    "corrected": []
+  },
+  "playback-inspector": {
+    "status": "pass",
+    "checked": {
+      "full_decode": {
+        "Full.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-1.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-2.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-3.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-4.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        }
+      },
+      "timers": 21,
+      "checks": "Audio peak, black frames, orientation, duration, 4 sampled social frames. No full visual review."
+    },
+    "corrected": []
+  },
+  "22-publishing-manager": {
+    "status": "pass",
+    "checked": {
+      "scope": "Staging only. Live IDs tracked separately.",
+      "slots": {
+        "13:00": "Full",
+        "15:00": "Short-1",
+        "17:00": "Short-2",
+        "19:00": "Short-3",
+        "22:00": "Short-4"
+      },
+      "release": "26c6cd5323644bdae0f57f757d5dcb5deeca5af1b9a5ee49d9cf12f5e55c49b2"
+    },
+    "corrected": []
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "episode": "day-2027-01-10",
+  "slots": {
+    "13:00": "Full",
+    "15:00": "Short-1",
+    "17:00": "Short-2",
+    "19:00": "Short-3",
+    "22:00": "Short-4"
+  },
+  "items": {
+    "Full": {
+      "title": "رايا صد ركلة وباريس خد الكاس! فاكر مين ضيّع؟ ⚽ تحدي ٢١ سؤال مع حكم القهاوي",
+      "caption": "رايا صد ركلة وباريس خد الكاس! فاكر مين ضيّع؟ ⚽ تحدي ٢١ سؤال مع حكم القهاوي\nاكتب نتيجتك من ٢١ في التعليقات!\n\n00:00 نهائيات كأس أوروبا | مين الغريب؟\n01:42 نجوم البريميرليج | خمّن اللاعب\n03:37 كورة عربية | صح ولا غلط؟\n05:17 أندية أوروبا | خمّن النادي\n07:12 صراع الألقاب | مين أكتر؟\n08:52 سؤال المستحيل | نقطة إضافية\n\n#حكم_القهاوي #كورة",
+      "mp4": "a78485259830d907f52af5ccbf19d584181c48397efd2795e067156abaac7d1b",
+      "jpg": "a644d19cb9c3ff266acf11b64590532ef4fdf6416614a8c0fb8ccd99d7cc3571",
+      "template_id": "5423d64557274bfbd740b889d93a2dce7b25e2e2569ab0eaee53da5378dba57b"
+    },
+    "Short-1": {
+      "title": "نهائيات كأس أوروبا | ٣ سجّلوا في ترجيح نهائي ٢٠٢٦، مين الغريب؟",
+      "caption": "مين الغريب؟ ⚽ ٣ سجّلوا في ترجيح نهائي ٢٠٢٦، مين الغريب؟\nمعاك ١٥ ثانية! اكتب إجابتك قبل الصفارة.\n#حكم_القهاوي #كورة",
+      "video_cover_timestamp_ms": 1600,
+      "format": "first-frame-v1",
+      "mp4": "65eb05d6ae1131d56619b973fc2a062682d50300a647036af62097493053be87",
+      "jpg": "f0afa2a4d5ed1f7defea2c5cc89348139ae2f937d4f1dd9503adcd6eb8bfb39a",
+      "template_id": "880fb82612f8c00afd4f02a483636b0948afca40ac5f391d62370a4362e94c2e"
+    },
+    "Short-2": {
+      "title": "نجوم البريميرليج | جولي اتحسب ١٠ ثواني في الأول",
+      "caption": "خمّن اللاعب ⚽ جولي اتحسب ١٠ ثواني في الأول\nمعاك ٢٠ ثانية! اكتب إجابتك قبل الصفارة.\n#حكم_القهاوي #كورة\n\nPhotos via Wikimedia Commons. Circular crops, original licenses retained.\nJohn Dobson · Ledley King.jpg · CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0 · https://commons.wikimedia.org/wiki/File:Ledley_King.jpg",
+      "video_cover_timestamp_ms": 1600,
+      "format": "first-frame-v1",
+      "mp4": "56ec969fa956d00d9071869c7126df8ed318fa8fde53ed30f10ee8facfe5e66e",
+      "jpg": "20760ac6e5932bc80a4f56d5e175b6fe0f33e797ec8c96da36ae51f75719736f",
+      "template_id": "880fb82612f8c00afd4f02a483636b0948afca40ac5f391d62370a4362e94c2e"
+    },
+    "Short-3": {
+      "title": "كورة عربية | محمود علاء سجّل جزاء وترجيح في أول لقب",
+      "caption": "صح ولا غلط؟ ⚽ محمود علاء سجّل جزاء وترجيح في أول لقب\nمعاك ١٥ ثانية! اكتب إجابتك قبل الصفارة.\n#حكم_القهاوي #كورة",
+      "video_cover_timestamp_ms": 1600,
+      "format": "first-frame-v1",
+      "mp4": "4fe1a961e392e731307280a92dcac48a356fb410d4136946c66d6445faf3d369",
+      "jpg": "063b95ac1c4a6c7c2f75b932f588c4133111f40f3a988f69c7b74188a3f974d3",
+      "template_id": "880fb82612f8c00afd4f02a483636b0948afca40ac5f391d62370a4362e94c2e"
+    },
+    "Short-4": {
+      "title": "أندية أوروبا | خطفت الدوري في الوقت الضايع بآخر جولة",
+      "caption": "خمّن النادي ⚽ خطفت الدوري في الوقت الضايع بآخر جولة\nمعاك ٢٠ ثانية! اكتب إجابتك قبل الصفارة.\n#حكم_القهاوي #كورة",
+      "video_cover_timestamp_ms": 1600,
+      "format": "first-frame-v1",
+      "mp4": "0f0fd07a3ce839e40065beb7c9e073ed7e0f18d50192d72a5c1ac9f118e33985",
+      "jpg": "42f290beb4df9ac7b167fdd93d7a91473d73c30943481c87136bd15137a7ce86",
+      "template_id": "880fb82612f8c00afd4f02a483636b0948afca40ac5f391d62370a4362e94c2e"
+    }
+  }
+}
