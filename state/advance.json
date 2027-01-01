@@ -1376,5 +1376,14 @@
     "sha256": "256f0a45ace1abd0b5fb37d8944cb37881b027a41c81667ccdca10885c72998b",
     "verified": true,
     "cover": true
+  },
+  "tm65": {
+    "video": "k583-dkNnd0",
+    "at": "2027-01-23T10:00:00+02:00",
+    "batch": "jan-2027",
+    "uploaded": "2027-01-01T10:19:49.540836+00:00",
+    "sha256": "5af8b095a4ecbbd8d2630d416b7a3c1ca5579d2357bf22d4ccf1246c69cba42f",
+    "verified": true,
+    "cover": true
   }
 }
