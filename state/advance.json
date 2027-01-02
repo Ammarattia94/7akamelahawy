@@ -1598,6 +1598,8 @@
     "batch": "jan-2027",
     "uploaded": "2027-01-02T09:35:06.740636+00:00",
     "sha256": "6d22a09642e6d50c3375f8f6d3c598c273c3ee3cc4c6d27f58c0441e19ee29a5",
-    "video": "LtiSMwfKi_Y"
+    "video": "LtiSMwfKi_Y",
+    "verified": true,
+    "cover": true
   }
 }
