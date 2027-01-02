@@ -1,0 +1,348 @@
+{
+  "performance-analyst": {
+    "status": "warning",
+    "checked": {
+      "source": "Hakam café Shorts only",
+      "baselines": [],
+      "missing": [
+        "retention",
+        "CTR",
+        "shares",
+        "TikTok",
+        "duration-matched cohorts"
+      ],
+      "direction": "Insufficient comparable data. Keep a balanced mix."
+    },
+    "corrected": []
+  },
+  "researcher": {
+    "status": "pass",
+    "checked": {
+      "sources": "SOURCES.md",
+      "questions": 21,
+      "reserve_round": 1
+    },
+    "corrected": []
+  },
+  "question-writer": {
+    "status": "warning",
+    "checked": {
+      "advice": [
+        4,
+        8,
+        9,
+        11,
+        12,
+        16,
+        21
+      ],
+      "packaging": "Keep the episode. No blocking slots identified. Estimated main-batch difficulty is 5 easy, 8 medium, 5 hard, 2 very hard and 1 impossible. Preserve Shorts 5, 1, 9 and 13. The title accurately describes Newcastle's three deficits and 102nd-minute winner without naming Barnes. The headline «٣ مرات ورا» is less clear in Egyptian Arabic. Suggested complementary cover copy is «اتأخروا ٣ مرات» / «مين خطفها؟». The duplicate review used the supplied history and existing local archive snapshot. The read-only restriction precluded refreshing the index or writing reservations. No files were changed."
+    },
+    "corrected": [
+      2,
+      7,
+      9,
+      13,
+      19
+    ]
+  },
+  "memory-manager": {
+    "status": "pass",
+    "checked": {
+      "history": "dated releases, revised Shorts, queued drafts and posted cooldown",
+      "shorts": [
+        5,
+        1,
+        9,
+        13
+      ]
+    },
+    "corrected": []
+  },
+  "fact-checker": {
+    "status": "pass",
+    "checked": {
+      "evidence": [
+        {
+          "number": 1,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Lautaro, Acerbi and Frattesi scored. Dumfries supplied Lautaro's opener. Inter won 4–3 after extra time, 7–6 on aggregate.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0299-1db1e0d054c8-02dafe0b7237-1000--inter-4-3-barcelona-aet-agg-7-6-davide-frattesi-settles/",
+          "note": "Unique answer. The second-leg context is essential and present."
+        },
+        {
+          "number": 2,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA's Rome final lineup lists Anderson, Park and Carrick among United's starters. Scholes appears among the substitutes.",
+          "url": "https://www.uefa.com/newsfiles/UCL/2009/302813_LU.pdf",
+          "note": "Clear distinction between starting and appearing as a substitute."
+        },
+        {
+          "number": 3,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "UEFA's 9 May 2021 European Cup table records Benfica 86 defeats, Dynamo Kyiv 88, Porto 81 and Celtic 77.",
+          "url": "https://www.uefa.com/news/0253-0d822547c1d9-f5b77ad0a2e8-1000--all-time-european-cup-rankings/",
+          "note": "Celtic alone falls below the threshold. Preserve the historical cutoff."
+        },
+        {
+          "number": 4,
+          "difficulty": "very_hard",
+          "issue": "advice",
+          "evidence": "The same dated UEFA table records Lyon 178 goals conceded, Dortmund 196, Inter 186 and Arsenal 218.",
+          "url": "https://www.uefa.com/news/0253-0d822547c1d9-f5b77ad0a2e8-1000--all-time-european-cup-rankings/",
+          "note": "Unique answer. More natural wording is «٣ استقبلوا أقل من ٢٠٠ جول، مين الغريب؟»."
+        },
+        {
+          "number": 5,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Leeds led three times. Barnes scored Newcastle's first equaliser and the 4–3 winner. The [official timing record](https://www.premierleague.com/en/news/4534710/harvey-barnes-scores-latest-ever-winning-goal-in-premier-league-as-newcastle-united-beat-leeds-united-4-3) confirms 101:48.",
+          "url": "https://www.premierleague.com/en/news/4524008/newcastle-4-3-leeds-united-match-report-7-january-2026",
+          "note": "Strong progression. The 102nd minute is accurate and supports the title."
+        },
+        {
+          "number": 6,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Liverpool surrendered a 2–0 lead. Szoboszlai's dummy allowed 16-year-old Ngumoha to score the 3–2 winner in the tenth minute of added time.",
+          "url": "https://www.premierleague.com/en/news/4406657/five-of-the-best-matches-in-2526-so-far",
+          "note": "The age and fixture make the last clue decisive. Keep the easy payoff."
+        },
+        {
+          "number": 7,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Havertz equalised at 3–3 after half-time. Rice headed Ødegaard's cross into the net in the seventh minute of added time at Luton.",
+          "url": "https://www.premierleague.com/en/news/3808753",
+          "note": "Fair progression from a shared action to a specific winner."
+        },
+        {
+          "number": 8,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "Bellegarde equalised in the 89th minute. Fábio Silva fouled Baldock and Norwood converted the stoppage-time penalty for Sheffield United's first league win, 2–1.",
+          "url": "https://www.premierleague.com/en/news/3767051",
+          "note": "Use «شيفيلد يونايتد» in the final clue for precise club identification."
+        },
+        {
+          "number": 9,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "Salah scored in minute six and supplied Henderson in minute eight during Liverpool's 3–1 win at Brighton in the 2019/20 title season.",
+          "url": "https://www.premierleague.com/en/news/1712686",
+          "note": "The key is correct. «موسم لقب ليفربول ٢٠١٩–٢٠» is more precise context."
+        },
+        {
+          "number": 10,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "The [FA's 2022 preview](https://www.thefa.com/news/2022/jul/29/mo-salah-community-shield-preview-20220729) confirms Salah had yet to win the Shield. Arsenal beat Liverpool on penalties in 2020. Liverpool beat City 3–1 in 2022.",
+          "url": "https://www.liverpoolfc.com/news/nunez-and-salah-strike-late-reds-claim-community-shield?amp=1",
+          "note": "False is correct. The explanation distinguishes the two editions."
+        },
+        {
+          "number": 11,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "CAF records a 1–1 first leg, with Said Abdelhafiz equalising, followed by a 3–0 Al Ahly victory in Cairo through Khaled Bebo's hat-trick.",
+          "url": "https://www.cafonline.com/caf-champions-league/news/mamelodi-sundowns-history-in-totalenergies-caf-champions-league-finals/",
+          "note": "False is correct. «خالد بيبو جاب هاتريك في ذهاب نهائي ٢٠٠١» avoids unnecessary personal-title wording."
+        },
+        {
+          "number": 12,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "CAF confirms Hamdy headed the second goal against Auckland in minute 74. Its [subsequent report](https://www.cafonline.com/news/mayele-hat-trick-fires-pyramids-to-first-fifa-title-and-a-place-in-december-s-challenger-cup/) identifies the African-Asian-Pacific Cup as Pyramids' first FIFA trophy.",
+          "url": "https://www.cafonline.com/caf-champions-league/news/african-champions-pyramids-brush-aside-auckland-to-set-up-al-ahli-showdown/",
+          "note": "True. Use «كأس إنتركونتيننتال ٢٠٢٥» for the pathway and name the subsidiary trophy in the reveal."
+        },
+        {
+          "number": 13,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Ivanović came on at 24 minutes and Robinson replaced him at 36. Pereira scored at 45+2 and 45+4. Robinson added two in West Brom's 5–2 win.",
+          "url": "https://www.chelseafc.com/en/news/article/match-report--chelsea-vs-west-brom",
+          "note": "Excellent progression. The unusual substitution is a fair opening clue."
+        },
+        {
+          "number": 14,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Deulofeu was injured during Watford's early pressure. Sarr scored twice, Deeney assisted his second and Sarr supplied Deeney's third. The 3–0 ended Liverpool's 44-match unbeaten league run.",
+          "url": "https://www.premierleague.com/en/news/1623062",
+          "note": "Keep this original. The archive identifies 2027-01-16 Q13 as the later held repetition of 2027-01-15 Q14."
+        },
+        {
+          "number": 15,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Brooks assisted King's opener after half-time. King supplied Brooks and scored again. Substitute Daniels headed the fourth in stoppage time against Chelsea.",
+          "url": "https://www.premierleague.com/en/news/999288",
+          "note": "Three distinct clues converge on Bournemouth. The explanation is accurate."
+        },
+        {
+          "number": 16,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "Burnley led defending champions Chelsea 3–0 at Stamford Bridge by half-time. Sam Vokes scored twice. Cahill and Fàbregas were dismissed in the 3–2 opening-day defeat.",
+          "url": "https://www.premierleague.com/en/news/450588/vokes-double-stuns-nine-man-chelsea",
+          "note": "Use «سام فوكس» to make the scorer's Arabic name clearer. The second clue already narrows the field considerably."
+        },
+        {
+          "number": 17,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "The League Cup winners list shows Manchester City winning the 2014 and 2016 finals and Swansea winning in 2013 against Bradford. No other wins for either side fall within 2008–2017.",
+          "url": "https://www.premierleague.com/en/news/58907",
+          "note": "Clear two-to-one comparison. Retain the easy question."
+        },
+        {
+          "number": 18,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "CAF's winners list identifies Raja Casablanca in 2000 and 2019 and Wydad Casablanca in 2018 through the 2023 edition.",
+          "url": "https://www.cafonline.com/caf-super-cup/news/all-you-need-to-know-about-the-totalenergies-caf-super-cup-2024/",
+          "note": "Raja wins two to one. The competition and cutoff are explicit."
+        },
+        {
+          "number": 19,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "CONMEBOL lists Boca's six victories in 1977, 1978, 2000, 2001, 2003 and 2007. Its [Peñarol profile](https://gol.conmebol.com/libertadores/pt-br/news/grupo-e-de-la-conmebol-libertadores-2026-equipos-calendario-y-posiciones) confirms five titles, most recently in 1987.",
+          "url": "https://gol.conmebol.com/libertadores/pt-br/news/boca-cruzeiro-um-reencontro-entre-defesa-de-gatti-e-o-gol-de-ronaldo",
+          "note": "Correct. Use these two readable records because the supplied English article redirected."
+        },
+        {
+          "number": 20,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "CAF's final-by-final table gives Étoile du Sahel victories in 2006 and 2015. Berkane secured its third title against Simba in 2025 after victories in 2020 and 2022.",
+          "url": "https://www.cafonline.com/caf-confederation-cup/news/all-you-need-to-know-about-the-totalenergies-caf-confederation-cup-final/",
+          "note": "The 2025 final resolves the comparison three to two."
+        },
+        {
+          "number": 21,
+          "difficulty": "impossible",
+          "issue": "advice",
+          "evidence": "UEFA identifies Konoplyanka's left-side corner and Shevchenko's near-post header in minute 62 for Ukraine's 2–1 win over Sweden.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0254-0d7e0044873a-95eb12a9e73b-1000--shevchenko-gives-ukraine-victory-against-sweden-in-euro-20/",
+          "note": "Suitable rare bonus. The first timed hint repeats the context. Use «السويد اتقدمت بهدف لإبراهيموفيتش» to add information."
+        },
+        {
+          "number": 22,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "UEFA's 9 December 2026 group-stage and league-phase ranking lists Mbappé 51, Haaland 44, Kane 41 and Van Nistelrooy 39.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0257-0e9a02ecaf1e-a1d96d1587ba-1000--who-are-the-all-time-champions-league-group-stage-league/",
+          "note": "Verified unused round-one reserve. Van Nistelrooy alone falls below 40. Earlier overall scoring questions use different competition scopes."
+        }
+      ],
+      "reserve": "ok"
+    },
+    "corrected": []
+  },
+  "difficulty-inspector": {
+    "status": "pass",
+    "checked": {
+      "estimates": {
+        "easy": 5,
+        "medium": 8,
+        "very_hard": 2,
+        "hard": 5,
+        "impossible": 1
+      },
+      "target": {
+        "easy": 5,
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      }
+    },
+    "corrected": []
+  },
+  "creative-director": {
+    "status": "pass",
+    "checked": {
+      "lines": [
+        "٣ مرات ورا",
+        "والفوز لمين؟"
+      ],
+      "icon": 1,
+      "shorts": [
+        5,
+        1,
+        9,
+        13
+      ],
+      "template": "brass-cafe-v1"
+    },
+    "corrected": []
+  },
+  "rendering-engineer": {
+    "status": "pass",
+    "checked": {
+      "exports": [
+        "Full.mp4",
+        "Short-1.mp4",
+        "Short-2.mp4",
+        "Short-3.mp4",
+        "Short-4.mp4"
+      ]
+    },
+    "corrected": []
+  },
+  "visual-audio-inspector": {
+    "status": "pass",
+    "checked": "Cover sizes, centered social crops, first frame, progressive clues, reveal and café sound, 21 timer lengths",
+    "corrected": []
+  },
+  "playback-inspector": {
+    "status": "pass",
+    "checked": {
+      "full_decode": {
+        "Full.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-1.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-2.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-3.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-4.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        }
+      },
+      "timers": 21,
+      "checks": "Audio peak, black frames, orientation, duration, 4 sampled social frames. No full visual review."
+    },
+    "corrected": []
+  },
+  "22-publishing-manager": {
+    "status": "pass",
+    "checked": {
+      "scope": "Staging only. Live IDs tracked separately.",
+      "slots": {
+        "13:00": "Full",
+        "15:00": "Short-1",
+        "17:00": "Short-2",
+        "19:00": "Short-3",
+        "22:00": "Short-4"
+      },
+      "release": "7e96f42176eb6233bc10ab88307b1d1222accda837f29e4fade203612be466c1"
+    },
+    "corrected": []
+  }
+}

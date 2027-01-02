@@ -1,0 +1,55 @@
+{
+  "episode": "day-2027-01-15",
+  "slots": {
+    "13:00": "Full",
+    "15:00": "Short-1",
+    "17:00": "Short-2",
+    "19:00": "Short-3",
+    "22:00": "Short-4"
+  },
+  "items": {
+    "Full": {
+      "title": "اتأخروا ٣ مرات وكسبوا في الدقيقة ١٠٢! مين خطف الفوز؟ ⚽ تحدي ٢١ سؤال مع حكم القهاوي",
+      "caption": "اتأخروا ٣ مرات وكسبوا في الدقيقة ١٠٢! مين خطف الفوز؟ ⚽ تحدي ٢١ سؤال مع حكم القهاوي\nاكتب نتيجتك من ٢١ في التعليقات!\n\n00:00 دوري أبطال أوروبا | مين الغريب؟\n01:42 نجوم الوقت الضايع | خمّن اللاعب\n03:37 كورة عربية | صح ولا غلط؟\n05:17 مفاجآت البريميرليج | خمّن النادي\n07:12 صراع الألقاب | مين أكتر؟\n08:52 سؤال المستحيل | نقطة إضافية\n\n#حكم_القهاوي #كورة",
+      "mp4": "dba2332845661005008d4ff430337ae845cc1452f455f48528a3dec0de2ef34f",
+      "jpg": "fdc72e2e18acac6327dfd16a6fa6d7d8001a116e8faf4b1c9e29733a13801b44",
+      "template_id": "5423d64557274bfbd740b889d93a2dce7b25e2e2569ab0eaee53da5378dba57b"
+    },
+    "Short-1": {
+      "title": "نجوم الوقت الضايع | خصمنا اتقدم علينا ٣ مرات",
+      "caption": "خمّن اللاعب ⚽ خصمنا اتقدم علينا ٣ مرات\nمعاك ٢٠ ثانية! اكتب إجابتك قبل الصفارة.\n#حكم_القهاوي #كورة",
+      "video_cover_timestamp_ms": 1600,
+      "format": "first-frame-v1",
+      "mp4": "29d8ad077d436c0a8a0e75f3dd2645827e8f503b000cd095ada21ba956c410e5",
+      "jpg": "e4a4534285ad0a25dcfd06e35d4f4500771c0f18fa779ee49f4be55fcaa0d770",
+      "template_id": "880fb82612f8c00afd4f02a483636b0948afca40ac5f391d62370a4362e94c2e"
+    },
+    "Short-2": {
+      "title": "دوري أبطال أوروبا | ٣ سجّلوا لإنتر في الإياب، مين الغريب؟",
+      "caption": "مين الغريب؟ ⚽ ٣ سجّلوا لإنتر في الإياب، مين الغريب؟\nمعاك ١٥ ثانية! اكتب إجابتك قبل الصفارة.\n#حكم_القهاوي #كورة",
+      "video_cover_timestamp_ms": 1600,
+      "format": "first-frame-v1",
+      "mp4": "052d6ca2bf7d0884bdbb87d5bd5719c4ceff4f3a7055ed78543280e9e4c09402",
+      "jpg": "f7f7071ef233117dd56740366ab1c696bd252e1b1ac642ef90feae2cdc28dcff",
+      "template_id": "880fb82612f8c00afd4f02a483636b0948afca40ac5f391d62370a4362e94c2e"
+    },
+    "Short-3": {
+      "title": "كورة عربية | صلاح سجّل وصنع في أول ٨ دقايق ضد برايتون",
+      "caption": "صح ولا غلط؟ ⚽ صلاح سجّل وصنع في أول ٨ دقايق ضد برايتون\nمعاك ١٥ ثانية! اكتب إجابتك قبل الصفارة.\n#حكم_القهاوي #كورة\n\nPhotos via Wikimedia Commons. Circular crops, original licenses retained.\nBryan Berlin / WikiPortraits · Mohamed Salah Argentina v Egypt 7 July 2026-163 (cropped).jpg · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:Mohamed_Salah_Argentina_v_Egypt_7_July_2026-163_(cropped).jpg",
+      "video_cover_timestamp_ms": 1600,
+      "format": "first-frame-v1",
+      "mp4": "f2effead1d7b559f025839a9d89db3110494c0ba9753754fa9eebd83202bd33f",
+      "jpg": "30dc1257d6801e444cc66c0fb81e612a8ce7e7984a10466973c863d76765c957",
+      "template_id": "880fb82612f8c00afd4f02a483636b0948afca40ac5f391d62370a4362e94c2e"
+    },
+    "Short-4": {
+      "title": "مفاجآت البريميرليج | بدّلت لاعب بديل بعد ١٢ دقيقة",
+      "caption": "خمّن النادي ⚽ بدّلت لاعب بديل بعد ١٢ دقيقة\nمعاك ٢٠ ثانية! اكتب إجابتك قبل الصفارة.\n#حكم_القهاوي #كورة",
+      "video_cover_timestamp_ms": 1600,
+      "format": "first-frame-v1",
+      "mp4": "dd6e7b1e5b2bd85f884f32abd186e7e635c9a2b361ebed7bfa76e5bb4d9db0e4",
+      "jpg": "48c62fe3acf4e4a084445175d3ac59b795b1169055c78934ea2cf4e0c4d16875",
+      "template_id": "880fb82612f8c00afd4f02a483636b0948afca40ac5f391d62370a4362e94c2e"
+    }
+  }
+}
