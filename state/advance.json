@@ -1601,5 +1601,11 @@
     "video": "LtiSMwfKi_Y",
     "verified": true,
     "cover": true
+  },
+  "cafe-day-2027-01-14-Short-1": {
+    "at": "2027-01-14T15:00:00+02:00",
+    "batch": "jan-2027",
+    "uploaded": "2027-01-02T09:35:26.395443+00:00",
+    "sha256": "61170cad2f53d3359f6ee93d06aab9ffe1aca40f3cb0fdb685dc3027811f89c5"
   }
 }
