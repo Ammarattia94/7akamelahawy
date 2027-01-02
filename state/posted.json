@@ -2255,6 +2255,24 @@
    "platform": "youtube",
    "permalink": "https://www.youtube.com/watch?v=bXjpN4DlanU",
    "media_id": ""
+  },
+  {
+   "tm_id": null,
+   "id": "cafe-day-2027-01-02-Full",
+   "name": "كان متأخر بـ١٧ نقطة وخد الدوري! عرفت النادي؟ ⚽ تحدي ٢١ سؤال مع حكم القهاوي",
+   "difficulty": "",
+   "game": "cafe",
+   "keys": [],
+   "players": [],
+   "part": "Full",
+   "video_hash": "5ff67fa089bd67f5e2e4a90e57e0bd16ca8e8872e53d2efab81d53e2ba4bae19",
+   "youtube": "NPDz1KiNeYM",
+   "youtube_uploaded": "2026-12-30T23:05:38.708901+00:00",
+   "yt_cover": true,
+   "at": "2027-01-02T11:03:18.622668+00:00",
+   "platform": "youtube",
+   "permalink": "https://www.youtube.com/watch?v=NPDz1KiNeYM",
+   "media_id": ""
   }
  ],
  "failed": [
