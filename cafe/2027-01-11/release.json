@@ -1,0 +1,55 @@
+{
+  "episode": "day-2027-01-11",
+  "slots": {
+    "13:00": "Full",
+    "15:00": "Short-1",
+    "17:00": "Short-2",
+    "19:00": "Short-3",
+    "22:00": "Short-4"
+  },
+  "items": {
+    "Full": {
+      "title": "ضيّع جزاء وزميله ضيّع كمان.. مين رجع سجّل هاتريك؟ ⚽ تحدي ٢١ سؤال مع حكم القهاوي",
+      "caption": "ضيّع جزاء وزميله ضيّع كمان.. مين رجع سجّل هاتريك؟ ⚽ تحدي ٢١ سؤال مع حكم القهاوي\nاكتب نتيجتك من ٢١ في التعليقات!\n\n00:00 دوري أبطال أوروبا | مين الغريب؟\n01:42 نجوم الكورة | خمّن اللاعب\n03:37 كورة عربية | صح ولا غلط؟\n05:17 أندية أوروبا | خمّن النادي\n07:12 صراع الألقاب | مين أكتر؟\n08:52 سؤال المستحيل | نقطة إضافية\n\n#حكم_القهاوي #كورة",
+      "mp4": "a330c1aacda53b00fdc2231f497b47efeaad6be257638454c2e031f44ee283a2",
+      "jpg": "56369605152baccab708a92646440a44600afc4eec0730f75f836bf76a846894",
+      "template_id": "5423d64557274bfbd740b889d93a2dce7b25e2e2569ab0eaee53da5378dba57b"
+    },
+    "Short-1": {
+      "title": "نجوم الكورة | ضيّعت جزاء وزميلي ضيّع واحدة كمان",
+      "caption": "خمّن اللاعب ⚽ ضيّعت جزاء وزميلي ضيّع واحدة كمان\nمعاك ٢٠ ثانية! اكتب إجابتك قبل الصفارة.\n#حكم_القهاوي #كورة",
+      "video_cover_timestamp_ms": 1600,
+      "format": "first-frame-v1",
+      "mp4": "4c069db76621e0977e75ded9dd37087ddca63cb703991db6c9194be65b50ebde",
+      "jpg": "5be1b2cb54e8115a82c11d83618cb9ae95cae355b1f966fae9b674dfc372f662",
+      "template_id": "880fb82612f8c00afd4f02a483636b0948afca40ac5f391d62370a4362e94c2e"
+    },
+    "Short-2": {
+      "title": "دوري أبطال أوروبا | ٣ سجّلوا قبل الراحة في الـ٥–٤، مين الغريب؟",
+      "caption": "مين الغريب؟ ⚽ ٣ سجّلوا قبل الراحة في الـ٥–٤، مين الغريب؟\nمعاك ١٥ ثانية! اكتب إجابتك قبل الصفارة.\n#حكم_القهاوي #كورة",
+      "video_cover_timestamp_ms": 1600,
+      "format": "first-frame-v1",
+      "mp4": "b069de4c19e97ba74571064bb986a0ae9de75bf9f4e05998ed5e4ba5d457af9b",
+      "jpg": "31895eb86f7f1be2ecff22e8cba9dfa7afc7178617e32555bbb70c0af52ea43b",
+      "template_id": "880fb82612f8c00afd4f02a483636b0948afca40ac5f391d62370a4362e94c2e"
+    },
+    "Short-3": {
+      "title": "كورة عربية | مرموش راح فرانكفورت من وادي دجلة على طول",
+      "caption": "صح ولا غلط؟ ⚽ مرموش راح فرانكفورت من وادي دجلة على طول\nمعاك ١٥ ثانية! اكتب إجابتك قبل الصفارة.\n#حكم_القهاوي #كورة\n\nPhotos via Wikimedia Commons. Circular crops, original licenses retained.\nBryan Berlin / WikiPortraits · Omar Marmoush Argentina v Egypt 7 July 2026-018.jpg · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:Omar_Marmoush_Argentina_v_Egypt_7_July_2026-018.jpg",
+      "video_cover_timestamp_ms": 1600,
+      "format": "first-frame-v1",
+      "mp4": "13070f95a853d3afa77f5d43c1aceae01678dd4db58a48876f6361d30e1fbcfd",
+      "jpg": "259b24190846edcc8cfcf8df3de8bc2b3acec0d6d07ba4e81ae7b23b30a52038",
+      "template_id": "880fb82612f8c00afd4f02a483636b0948afca40ac5f391d62370a4362e94c2e"
+    },
+    "Short-4": {
+      "title": "أندية أوروبا | كنت متقدم بجولين قبل نص ساعة",
+      "caption": "خمّن النادي ⚽ كنت متقدم بجولين قبل نص ساعة\nمعاك ٢٠ ثانية! اكتب إجابتك قبل الصفارة.\n#حكم_القهاوي #كورة",
+      "video_cover_timestamp_ms": 1600,
+      "format": "first-frame-v1",
+      "mp4": "089a1b25b159a773ff20e0bcd57b31f8e0676d0940a65ed658bc1a8c3ec4c23f",
+      "jpg": "4a3518552e7a44076079cc3d4cdfbfb2f0087000011669ea7d68319fbfdc83fd",
+      "template_id": "880fb82612f8c00afd4f02a483636b0948afca40ac5f391d62370a4362e94c2e"
+    }
+  }
+}
