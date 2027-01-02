@@ -1634,6 +1634,8 @@
     "batch": "jan-2027",
     "uploaded": "2027-01-02T09:37:41.806952+00:00",
     "sha256": "29d8ad077d436c0a8a0e75f3dd2645827e8f503b000cd095ada21ba956c410e5",
-    "video": "VbgKMg5ESo8"
+    "video": "VbgKMg5ESo8",
+    "verified": true,
+    "cover": true
   }
 }
