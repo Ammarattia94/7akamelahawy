@@ -1583,5 +1583,11 @@
     "video": "Kd4-yiRsowo",
     "verified": true,
     "cover": true
+  },
+  "cafe-day-2027-01-12-Short-3": {
+    "at": "2027-01-12T19:00:00+02:00",
+    "batch": "jan-2027",
+    "uploaded": "2027-01-02T09:33:58.848504+00:00",
+    "sha256": "8aed5a23ac7fcb65d7c142820bf2f785b4e0c242d56213ce0c28b6e7e01dc6da"
   }
 }
