@@ -1,0 +1,343 @@
+{
+  "performance-analyst": {
+    "status": "warning",
+    "checked": {
+      "source": "Hakam café Shorts only",
+      "baselines": [],
+      "missing": [
+        "retention",
+        "CTR",
+        "shares",
+        "TikTok",
+        "duration-matched cohorts"
+      ],
+      "direction": "Insufficient comparable data. Keep a balanced mix."
+    },
+    "corrected": []
+  },
+  "researcher": {
+    "status": "pass",
+    "checked": {
+      "sources": "SOURCES.md",
+      "questions": 21,
+      "reserve_round": 1
+    },
+    "corrected": []
+  },
+  "question-writer": {
+    "status": "warning",
+    "checked": {
+      "advice": [
+        5,
+        13,
+        16
+      ],
+      "packaging": "Keep all 21 main questions and Shorts 13, 5, 9, 1. Only reserve 22 needs correction. The FA verifies the 117-place gap and elimination of the defending holders. The title and headline reveal no answer. Optional smoother subhead «مين خرّجه؟». Estimated main difficulty is 5 easy, 8 medium, 5 hard, 2 very hard and 1 impossible. No repeated underlying question found in the supplied history. Archive coverage was limited to the supplied records because the review was read-only. No files changed."
+    },
+    "corrected": [
+      5,
+      6,
+      11,
+      20
+    ]
+  },
+  "memory-manager": {
+    "status": "pass",
+    "checked": {
+      "history": "dated releases, revised Shorts, queued drafts and posted cooldown",
+      "shorts": [
+        13,
+        5,
+        9,
+        1
+      ]
+    },
+    "corrected": []
+  },
+  "fact-checker": {
+    "status": "warning",
+    "checked": {
+      "evidence": [
+        {
+          "number": 1,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Feyenoord eliminated Milan 2–1, Club Brugge eliminated Atalanta 5–2 and PSV eliminated Juventus 4–3 after extra time. Bayern beat Celtic 3–2 on aggregate.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0290-1bbe6365b47a-0668db2bbcb1-1000/",
+          "note": "Unique answer. Keep the 2025 knockout play-off context visible."
+        },
+        {
+          "number": 2,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Matchday five saw Arsenal score five against Sporting, Atalanta six against Young Boys and Atlético six against Sparta. Barcelona beat Brest 3–0.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0290-1bbe6365b47a-0668db2bbcb1-1000/",
+          "note": "The threshold is accurate and excludes only Barcelona."
+        },
+        {
+          "number": 3,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Milan won 3–1 at Real Madrid, Salzburg 3–1 at Feyenoord and Atlético 2–1 at Paris. Inter beat Arsenal 1–0 at home.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0290-1bbe6365b47a-0668db2bbcb1-1000/",
+          "note": "All four venues support the distinction."
+        },
+        {
+          "number": 4,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Bologna beat Dortmund, Liverpool beat Lille and Leipzig beat Sporting 2–1. Milan beat Girona 1–0 on matchday seven.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0290-1bbe6365b47a-0668db2bbcb1-1000/",
+          "note": "Clear category and unique exception."
+        },
+        {
+          "number": 5,
+          "difficulty": "easy",
+          "issue": "advice",
+          "evidence": "Rodrygo scored twice within seven minutes from Marcelo crosses, then combined with Benzema in added time to complete the 6–0 win over Galatasaray in 2019.",
+          "url": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/cronicas/6-0-hat-trick-de-rodrygo-y-mas-cerca-de-los-octavos",
+          "note": "The early double is distinctive and Marcelo almost settles it. Valid for the selected Short."
+        },
+        {
+          "number": 6,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "UEFA's match sheet records Verratti 30’, Neymar 45+4’ and Kurzawa 52’, 72’, 78’ in PSG's 5–0 win over Anderlecht on 31 October 2017.",
+          "url": "https://www.uefa.com/newsfiles/UCL/2018/2021637_TS.pdf",
+          "note": "Good progression. The final opponent and year identify the unusual scorer."
+        },
+        {
+          "number": 7,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Vinícius equalised in the 62nd minute, scored twice more after the interval and completed Madrid's 5–2 Dortmund comeback with a left-footed stoppage-time finish.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0292-1c2c641c204c-1d2834bb8039-1000--priceless-moments-of-the-week-vinicius-junior-singo-and-rap/",
+          "note": "Recognisable final clue without disclosing the name."
+        },
+        {
+          "number": 8,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Iličić converted penalties in the third minute and a minute before half-time, then scored twice more as Atalanta won 4–3 at Valencia in March 2020.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/025b-0ee5f6da1b58-262cdc0406c2-1000--ilicic-stars-as-atalanta-advance/",
+          "note": "All four goals are verified. The final clue makes the answer decisive."
+        },
+        {
+          "number": 9,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "CAF confirms Senegalese striker Pape Badji scored a hat-trick in Al Masry's 4–0 league victory over Petrojet in Suez in April 2025.",
+          "url": "https://www.cafonline.com/news/african-club-round-up-al-ahly-draw-with-pyramids/",
+          "note": "True. Strong Egyptian league selection beyond the Cairo derby."
+        },
+        {
+          "number": 10,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Zamalek beat Haras El Hodoud 2–0 in Alexandria. Abdallah El Said converted a penalty on the stroke of half-time and Nasser Mansi scored late.",
+          "url": "https://www.cafonline.com/news/african-club-round-up-al-ahly-draw-with-pyramids/",
+          "note": "False is correct. Only the second goal came after the interval."
+        },
+        {
+          "number": 11,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "CAF identifies Nader El Sayed as Egypt's first-choice goalkeeper at AFCON 1998 and lists Zamalek, Club Brugge, Al Masry and Al Ahly among his clubs.",
+          "url": "https://www.cafonline.com/caf-u-23-africa-cup-of-nations/news/nader-el-sayed-and-abdoulaye-meite-confirmed-as-totalenergies-caf-under-23-afcon-egypt-2027-qualifiers-draw-assistants/",
+          "note": "True. The earlier El Hadary question addressed a different fact. Keep Nader's name until the reveal."
+        },
+        {
+          "number": 12,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "CAF's 22 May 2019 provisional squad lists Mohamed Abu Gabal as a Smouha goalkeeper and Ahmed Aboul Fetouh as another Smouha selection.",
+          "url": "https://www.cafonline.com/afcon2025/news/afcon-egypt-names-provisional-25-man-squad/",
+          "note": "True. The follow-up also has a verified answer."
+        },
+        {
+          "number": 13,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "The FA confirms a 117-place gap, sixth-tier Macclesfield scoring from their first opportunity two minutes before half-time, beating holders Crystal Palace 2–1 and surviving six added minutes.",
+          "url": "https://www.thefa.com/news/2026/jan/10/emirates-fa-cup-third-round-wrap-saturday-20261001",
+          "note": "The exact gap is an unusually distinctive opening clue, reinforced by the title. Accurate and playable. Prefer «خرجت» with a shadda on the ر for elimination."
+        },
+        {
+          "number": 14,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "League One Bradford recovered from 2–0 down at Stamford Bridge. Morais equalised in the 75th minute before Halliday and Yeates completed the 4–2 win over Mourinho's Chelsea.",
+          "url": "https://www.thefa.com/news/2015/jan/24/chelsea-v-bradford-city-fa-cup-fourth-round",
+          "note": "Good escalation from a shared comeback to a specific upset."
+        },
+        {
+          "number": 15,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Third-tier Saarbrücken equalised in first-half added time against Tuchel's Bayern. Left-back Marcel Gaus scored six minutes into second-half added time for a 2–1 victory.",
+          "url": "https://www.bundesliga.com/en/bundesliga/news/5-big-dfb-german-cup-upsets-bielefeld-leverkusen-bayern-31563",
+          "note": "The timing, position and competition distinguish the club."
+        },
+        {
+          "number": 16,
+          "difficulty": "very_hard",
+          "issue": "advice",
+          "evidence": "Malatini's own goal helped Bielefeld beat Bremen in the quarter-final. They first trailed against holders Leverkusen, then Wörl equalised at 20’ and Großer scored at 45+3’.",
+          "url": "https://www.bundesliga.com/en/bundesliga/news/arminia-bielefeld-journey-to-dfb-cup-final-vfb-stuttgart-32233",
+          "note": "Verified progression. «فيرل» is a clearer approximation of Wörl than «فورل»."
+        },
+        {
+          "number": 17,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "UEFA lists Madrid's FIFA Club World Cup victories in 2014, 2016, 2017 and 2018, and Liverpool's first in 2019.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0266-1180dfd231bc-ab9ecee4541b-1000--pavard-wins-club-world-cup-for-bayern/",
+          "note": "Correct 4–1 comparison within the stated FIFA competition."
+        },
+        {
+          "number": 18,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Boca's Intercontinental titles were 1977, 2000 and 2003. Inter won in 1964 and 1965. Inter's additional 2010 world title belongs to the FIFA tournament.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0266-1180dfd231bc-ab9ecee4541b-1000--pavard-wins-club-world-cup-for-bayern/",
+          "note": "Correct 3–2 comparison. The 2004 cutoff prevents confusion between competitions."
+        },
+        {
+          "number": 19,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "UEFA's U19 roll of honour confirms Spain's tenth championship in 2026 and Ukraine's sole championship in 2009, counting from 2002.",
+          "url": "https://www.uefa.com/under19/news/0253-0d82a1f34e4c-ff8e28c38120-1000--u19-euro-facts-and-figures/",
+          "note": "Correct, including the nine-title difference in the follow-up."
+        },
+        {
+          "number": 20,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "FIFA confirms Korea DPR's third U20 women's title in 2024. Japan won its [first title in 2018](https://inside.fifa.com/tournaments/womens/u20womensworldcup/france2018/news/japan-cruise-to-maiden-world-title), the [2020 edition was cancelled](https://inside.fifa.com/organisation/fifa-council/media-releases/update-on-fifa-club-world-cup-2020-and-women-s-youth-tournaments) and [Spain beat Japan in 2022](https://inside.fifa.com/tournaments/womens/u20womensworldcup/costarica2022/news/paralluelo-propels-spain-to-revenge-and-glory).",
+          "url": "https://inside.fifa.com/en/official-documents/annual-report/2024/2024-at-a-glance/fifa-u20-womens-world-cup-colombia-2024",
+          "note": "Correct 3–1 title count. Keep the U20 context visible."
+        },
+        {
+          "number": 21,
+          "difficulty": "impossible",
+          "issue": "ok",
+          "evidence": "UEFA explicitly identifies Abelardo going down in a crowded penalty area with Spain trailing 3–2 in added time. Mendieta converted the penalty and Alfonso scored the 4–3 winner.",
+          "url": "https://www.uefa.com/news/0253-0d7b3073ee49-a329af4db17f-1000--spain-pull-off-a-miracle-in-seven-goal-classic-against-yugoslav/",
+          "note": "Excellent rare bonus. The hints identify the exact incident without naming the player. Hide his portrait until the reveal."
+        },
+        {
+          "number": 22,
+          "difficulty": "hard",
+          "issue": "ambiguous",
+          "evidence": "Inter beat Monaco 3–0 and Leverkusen beat Sparta 2–0. Villa beat Celtic 4–2 and Lille beat Feyenoord 6–1. Both Villa and Lille conceded. Sturm Graz beat Leipzig 1–0 at home.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0290-1bbe6365b47a-0668db2bbcb1-1000/",
+          "note": "Unconsumed reserve with two valid exceptions. Replace ليل with شتورم جراتس and use «أستون فيلا كسب سيلتيك ٤–٢ وشتورم كسب لايبزيج ١–٠». Rechecked against the same record and supplied history. Villa becomes the sole exception."
+        }
+      ],
+      "reserve": "ambiguous"
+    },
+    "corrected": []
+  },
+  "difficulty-inspector": {
+    "status": "pass",
+    "checked": {
+      "estimates": {
+        "medium": 8,
+        "hard": 5,
+        "easy": 5,
+        "very_hard": 2,
+        "impossible": 1
+      },
+      "target": {
+        "easy": 5,
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      }
+    },
+    "corrected": []
+  },
+  "creative-director": {
+    "status": "pass",
+    "checked": {
+      "lines": [
+        "حامل الكاس",
+        "خرج من مين؟"
+      ],
+      "icon": 1,
+      "shorts": [
+        13,
+        5,
+        9,
+        1
+      ],
+      "template": "brass-cafe-v1"
+    },
+    "corrected": []
+  },
+  "rendering-engineer": {
+    "status": "pass",
+    "checked": {
+      "exports": [
+        "Full.mp4",
+        "Short-1.mp4",
+        "Short-2.mp4",
+        "Short-3.mp4",
+        "Short-4.mp4"
+      ]
+    },
+    "corrected": []
+  },
+  "visual-audio-inspector": {
+    "status": "pass",
+    "checked": "Cover sizes, centered social crops, first frame, progressive clues, reveal and café sound, 21 timer lengths",
+    "corrected": []
+  },
+  "playback-inspector": {
+    "status": "pass",
+    "checked": {
+      "full_decode": {
+        "Full.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-1.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-2.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-3.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-4.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        }
+      },
+      "timers": 21,
+      "checks": "Audio peak, black frames, orientation, duration, 4 sampled social frames. No full visual review."
+    },
+    "corrected": []
+  },
+  "22-publishing-manager": {
+    "status": "pass",
+    "checked": {
+      "scope": "Staging only. Live IDs tracked separately.",
+      "slots": {
+        "13:00": "Full",
+        "15:00": "Short-1",
+        "17:00": "Short-2",
+        "19:00": "Short-3",
+        "22:00": "Short-4"
+      },
+      "release": "cd3f6cbe3136beca3c07d80fe120e4b63ab5a6fe718b18e028326f5bc1914404"
+    },
+    "corrected": []
+  }
+}
