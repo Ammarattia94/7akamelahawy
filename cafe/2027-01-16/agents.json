@@ -1,0 +1,345 @@
+{
+  "performance-analyst": {
+    "status": "warning",
+    "checked": {
+      "source": "Hakam café Shorts only",
+      "baselines": [],
+      "missing": [
+        "retention",
+        "CTR",
+        "shares",
+        "TikTok",
+        "duration-matched cohorts"
+      ],
+      "direction": "Insufficient comparable data. Keep a balanced mix."
+    },
+    "corrected": []
+  },
+  "researcher": {
+    "status": "pass",
+    "checked": {
+      "sources": "SOURCES.md",
+      "questions": 21,
+      "reserve_round": 3
+    },
+    "corrected": []
+  },
+  "question-writer": {
+    "status": "warning",
+    "checked": {
+      "advice": [
+        2,
+        3,
+        6,
+        11,
+        13,
+        16
+      ],
+      "packaging": "PASS. No blocking items or replacements. The title accurately describes Elliott replacing Salah and scoring with his first touch. «٤٢ ثانية بس» and «مين خطفها؟» complement it without revealing his identity. Keep Shorts 5, 1, 9 and 16. Estimated main-batch difficulty is 5 easy, 8 medium, 5 hard, 2 very hard and 1 impossible. Optional editorial improvements concern Q2, Q3, Q6, Q11, Q13 and Q16. Duplicate review used the supplied history and existing archive snapshot. The index refresh and reservation writes were skipped to preserve read-only operation. No files, bookings or publishing settings changed."
+    },
+    "corrected": [
+      7,
+      14,
+      21
+    ]
+  },
+  "memory-manager": {
+    "status": "pass",
+    "checked": {
+      "history": "dated releases, revised Shorts, queued drafts and posted cooldown",
+      "shorts": [
+        5,
+        1,
+        9,
+        16
+      ]
+    },
+    "corrected": []
+  },
+  "fact-checker": {
+    "status": "pass",
+    "checked": {
+      "evidence": [
+        {
+          "number": 1,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "UEFA lists Haaland with 12 goals in his first ten appearances, versus nine each for Kane, Mané and Simone Inzaghi.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/02a1-1fa9bccb78e0-1fb14d5cb64f-1000--who-has-scored-the-most-champions-league-goals-in-their-fi/",
+          "note": "Clear and accessible opening question. Keep."
+        },
+        {
+          "number": 2,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "UEFA records Iniesta at 7 minutes, Agüero at 9, Isco at 3 and Messi at 32 in 2018/19.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0219-0e8c384ee79a-e94c0f9968ee-1000--champions-league-group-stage-first-scorers-mohamed-simak/",
+          "note": "Prefer «٣ سجّلوا أول جول في البطولة قبل الدقيقة ١٠، مين الغريب؟» for clearer meaning."
+        },
+        {
+          "number": 3,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "UEFA's 2022/23 table on page 20 gives Barcelona 13 unbeaten group campaigns, Real Madrid and Bayern eight each, Juventus seven.",
+          "url": "https://editorial.uefa.com/resources/0282-184079e97393-127f15886394-1000/ucl_202223_facts_md13.pdf#page=20",
+          "note": "The supplied context makes the key unique. Put «٨ مرات أو أكتر» directly in the question to prevent an exact-eight reading."
+        },
+        {
+          "number": 4,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "UEFA page 30 records four away-goals eliminations for Inter and three each for Arsenal, Manchester United and Paris Saint-Germain.",
+          "url": "https://editorial.uefa.com/resources/0282-184079e97393-127f15886394-1000/ucl_202223_facts_md13.pdf#page=30",
+          "note": "Unique answer. Corrected the source page from 28 to 30."
+        },
+        {
+          "number": 5,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "The Premier League confirms Elliott replaced Salah in Paris, scored with his first touch after 42 seconds and secured Liverpool's 1–0 win despite PSG leading shots 27–2.",
+          "url": "https://www.premierleague.com/en/news/4261702",
+          "note": "Strong progression and suitable opening Short. The final clue identifies Elliott cleanly."
+        },
+        {
+          "number": 6,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "UEFA confirms Vlahović controlled a long pass and finished into the far corner after 33 seconds on his Champions League debut against Villarreal. Parejo equalised in the 66th minute.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0272-148249607a12-57c200e9ebb8-1000--villarreal-1-1-juventus-parejo-hits-back-after-vlahovic-s-rapid/",
+          "note": "Swap the first two clues. The long pass is a better shared opening than the exceptionally fast debut."
+        },
+        {
+          "number": 7,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Barcelona confirms 17-year-old Guiu scored the winner on his official debut, 23 seconds after entering. João Félix supplied the pass and Unai Simón touched the shot.",
+          "url": "https://www.fcbarcelona.com/en/news/3748627/fc-barcelona-1-0-athletic-club-dream-debut-seals-three-points/amp",
+          "note": "The final clue distinguishes Guiu from other debut scorers."
+        },
+        {
+          "number": 8,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "The Premier League's February 2023 record identifies Newcastle winger Sammy Ameobi as a half-time substitute at Tottenham in 2014 who scored at 45:08, then the fastest substitute goal.",
+          "url": "https://www.premierleague.com/en/news/3085473/fastest-second-half-goals-where-does-skipp-strike-rank",
+          "note": "A fair specialist question. The date appropriately limits the record claim."
+        },
+        {
+          "number": 9,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Liverpool confirms Salah opened the 2018 quarter-final first leg against Manchester City after 12 minutes and crossed for Mané to head in the third.",
+          "url": "https://www.liverpoolfc.com/news/first-team/296473-match-report-liverpool-fc-manchester-city-champions-league",
+          "note": "Clear Egyptian-round Short with a familiar match and distinct follow-up."
+        },
+        {
+          "number": 10,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Bundesliga confirms Marmoush delivered the corner for Ekitiké's opener and scored Frankfurt's third from a direct free kick against Stuttgart in November 2024.",
+          "url": "https://www.bundesliga.com/en/bundesliga/news/vfb-stuttgart-eintracht-frankfurt-match-report-highlights-matchday-10-29692",
+          "note": "The scoring versus assisting distinction is accurate and fair."
+        },
+        {
+          "number": 11,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "The Premier League credits Trezeguet with finishing McGinn's free kick after 21 minutes against Liverpool, becoming Villa's first Egyptian Premier League scorer.",
+          "url": "https://www.premierleague.com/en/news/1479228",
+          "note": "More natural Egyptian wording would be «تريزيجيه سجّل لفيلا من فاول مرفوع؟»."
+        },
+        {
+          "number": 12,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "UEFA confirms Mario Gomez opened the scoring and Salah doubled Fiorentina's advantage after pressuring Vertonghen in the 2015 round-of-32 second leg.",
+          "url": "https://www.uefa.com/uefaeuropaleague/news/021e-0e8f80b0b919-aa6bf1ed3c94-1000/",
+          "note": "Correct false statement. Preserve the second-leg context."
+        },
+        {
+          "number": 13,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "The Premier League confirms Mooy scored after 28 minutes and Depoitre five minutes later following substitute Lindelöf's misjudgment. Huddersfield inflicted United's first league defeat of 2017/18.",
+          "url": "https://www.premierleague.com/en/news/494524",
+          "note": "Good clue progression. Replace «كبّد يونايتد» with «خلّى يونايتد يخسر لأول مرة» for a more conversational reveal."
+        },
+        {
+          "number": 14,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "The Premier League records Derby's 6–0 defeat at Anfield followed by debutant Kenny Miller's long-range 38th-minute winner against Newcastle. Their first win lifted them to 19th.",
+          "url": "https://www.premierleague.com/en/news/786289",
+          "note": "The three clues narrow naturally to Derby County."
+        },
+        {
+          "number": 15,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "The Premier League confirms Luton led Brighton 2–0 after 2 minutes 17 seconds, Clark had a second-half goal disallowed for offside and Adebayo completed his hat-trick by heading in a corner for 4–0.",
+          "url": "https://www.premierleague.com/en/news/3871579",
+          "note": "Accurate and distinctive. The final clue makes the club identifiable."
+        },
+        {
+          "number": 16,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "The Premier League confirms Diomande struck fractionally after Hernández during their simultaneous overhead attempts. Mahrez equalised from the spot before Snodgrass secured Hull's 2–1 opening win.",
+          "url": "https://www.premierleague.com/en/news/69629",
+          "note": "The unusual double bicycle kick may identify Hull immediately. Consider opening with the Mahrez penalty instead."
+        },
+        {
+          "number": 17,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "CAF's 15 November 2026 report confirms both clubs entered the final with two titles. AS FAR beat Sundowns 3–1 in Ismailia to claim their third.",
+          "url": "https://www.cafonline.com/caf-womens-champions-league/news/as-far-make-history-with-third-african-womens-title-after-beating-sundowns-in-final/",
+          "note": "The cutoff, venue and comparative totals are correct."
+        },
+        {
+          "number": 18,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "AFC confirms Iran defeated Thailand 4–1 in the 2024 final to secure a thirteenth title and deny Thailand its first.",
+          "url": "https://www.the-afc.com/en/national/afc_futsal_asian_cup/news/ir_iran_power_to_13th_title.html",
+          "note": "Valid accessible comparison. Keep unchanged."
+        },
+        {
+          "number": 19,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Concacaf's official U17 history lists Mexico with nine championships through 2023 and Costa Rica with one in 1994. Mexico beat the USA 3–1 in the 2023 final.",
+          "url": "https://www.concacaf.com/media/0f5jpohh/esp-historia-cmu17.pdf#page=3",
+          "note": "The age category and historical cutoff are clear."
+        },
+        {
+          "number": 20,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "CONMEBOL's 2019 manual, section 2.5 on page 19, lists Boca Juniors with four Recopa victories and São Paulo with two through 2018.",
+          "url": "https://www.conmebol.com/wp-content/uploads/documents/manual-de-broadcasting-2019-esp_1.pdf#page=19",
+          "note": "Correct comparison with useful competition context."
+        },
+        {
+          "number": 21,
+          "difficulty": "impossible",
+          "issue": "ok",
+          "evidence": "UEFA's 2015/16 technical report describes Milner taking the injury-time free kick to Sturridge, receiving his return pass and crossing for Lovren's headed winner in Liverpool's 4–3 victory over Dortmund.",
+          "url": "https://www.uefa.com/MultimediaFiles/Download/uefaorg/General/02/40/05/26/2400526_DOWNLOAD.pdf#page=18",
+          "note": "Excellent bonus. The question uniquely targets the return pass before the assist."
+        },
+        {
+          "number": 22,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "UEFA confirms Egyptian Ahmed Hassan scored his first Braga goal against Groningen in October 2015. The 1–0 victory ended Braga's four-year wait for a European home win.",
+          "url": "https://www.uefa.com/uefaeuropaleague/news/0226-0e91feeda33b-970cae919b4c-1000--hassan-goal-sees-braga-past-groningen/",
+          "note": "Verified unused Egyptian-round reserve. No matching underlying fact found in the supplied history or main batch."
+        }
+      ],
+      "reserve": "ok"
+    },
+    "corrected": []
+  },
+  "difficulty-inspector": {
+    "status": "pass",
+    "checked": {
+      "estimates": {
+        "easy": 5,
+        "hard": 5,
+        "medium": 8,
+        "very_hard": 2,
+        "impossible": 1
+      },
+      "target": {
+        "easy": 5,
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      }
+    },
+    "corrected": []
+  },
+  "creative-director": {
+    "status": "pass",
+    "checked": {
+      "lines": [
+        "٤٢ ثانية بس",
+        "مين خطفها؟"
+      ],
+      "icon": 1,
+      "shorts": [
+        5,
+        1,
+        9,
+        16
+      ],
+      "template": "brass-cafe-v1"
+    },
+    "corrected": []
+  },
+  "rendering-engineer": {
+    "status": "pass",
+    "checked": {
+      "exports": [
+        "Full.mp4",
+        "Short-1.mp4",
+        "Short-2.mp4",
+        "Short-3.mp4",
+        "Short-4.mp4"
+      ]
+    },
+    "corrected": []
+  },
+  "visual-audio-inspector": {
+    "status": "pass",
+    "checked": "Cover sizes, centered social crops, first frame, progressive clues, reveal and café sound, 21 timer lengths",
+    "corrected": []
+  },
+  "playback-inspector": {
+    "status": "pass",
+    "checked": {
+      "full_decode": {
+        "Full.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-1.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-2.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-3.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-4.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        }
+      },
+      "timers": 21,
+      "checks": "Audio peak, black frames, orientation, duration, 4 sampled social frames. No full visual review."
+    },
+    "corrected": []
+  },
+  "22-publishing-manager": {
+    "status": "pass",
+    "checked": {
+      "scope": "Staging only. Live IDs tracked separately.",
+      "slots": {
+        "13:00": "Full",
+        "15:00": "Short-1",
+        "17:00": "Short-2",
+        "19:00": "Short-3",
+        "22:00": "Short-4"
+      },
+      "release": "0d60a69a7999cd536ea5a28c8420210097c7278ded3b079910a17ff8ab63f645"
+    },
+    "corrected": []
+  }
+}

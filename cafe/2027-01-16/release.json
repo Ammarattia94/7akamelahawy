@@ -1,0 +1,55 @@
+{
+  "episode": "day-2027-01-16",
+  "slots": {
+    "13:00": "Full",
+    "15:00": "Short-1",
+    "17:00": "Short-2",
+    "19:00": "Short-3",
+    "22:00": "Short-4"
+  },
+  "items": {
+    "Full": {
+      "title": "نزل مكان صلاح وحسم الماتش من أول لمسة! فاكر مين؟ ⚽ تحدي ٢١ سؤال مع حكم القهاوي",
+      "caption": "نزل مكان صلاح وحسم الماتش من أول لمسة! فاكر مين؟ ⚽ تحدي ٢١ سؤال مع حكم القهاوي\nاكتب نتيجتك من ٢١ في التعليقات!\n\n00:00 دوري أبطال أوروبا | مين الغريب؟\n01:42 نجوم الكورة | خمّن اللاعب\n03:37 كورة عربية | صح ولا غلط؟\n05:17 مفاجآت البريميرليج | خمّن النادي\n07:12 صراع الألقاب | مين أكتر؟\n08:52 سؤال المستحيل | نقطة إضافية\n\n#حكم_القهاوي #كورة",
+      "mp4": "f7e4e74ca4a6c6f89f1d35a257d9b6be27382daa5f33755c2de15ce08f0d2816",
+      "jpg": "4a65a2130c474559ae8ab68775b86ee07925f15d2d8071e2513228eaa0d8a020",
+      "template_id": "5423d64557274bfbd740b889d93a2dce7b25e2e2569ab0eaee53da5378dba57b"
+    },
+    "Short-1": {
+      "title": "نجوم الكورة | سجّلت هدف الفوز من أول لمسة",
+      "caption": "خمّن اللاعب ⚽ سجّلت هدف الفوز من أول لمسة\nمعاك ٢٠ ثانية! اكتب إجابتك قبل الصفارة.\n#حكم_القهاوي #كورة",
+      "video_cover_timestamp_ms": 1600,
+      "format": "first-frame-v1",
+      "mp4": "7692edb39ec613e298b23be81d87d3b0f59263daffe70a8863f3c9168a2fbf83",
+      "jpg": "8e4d9d4c0753010fbaa01280b57a92ceaa7c93e97508699a025a3d7b9996714d",
+      "template_id": "880fb82612f8c00afd4f02a483636b0948afca40ac5f391d62370a4362e94c2e"
+    },
+    "Short-2": {
+      "title": "دوري أبطال أوروبا | ٣ سجّلوا ٩ في أول ١٠ ماتشات، مين الغريب؟",
+      "caption": "مين الغريب؟ ⚽ ٣ سجّلوا ٩ في أول ١٠ ماتشات، مين الغريب؟\nمعاك ١٥ ثانية! اكتب إجابتك قبل الصفارة.\n#حكم_القهاوي #كورة",
+      "video_cover_timestamp_ms": 1600,
+      "format": "first-frame-v1",
+      "mp4": "ac4b8e521ad77fb4322370fd62cac686199b1ed5a71290efa391e2886ec13860",
+      "jpg": "9775cb09e6525aa19bf11f3b91658f1db6543a0a861a0d6e08327c29a9c398f0",
+      "template_id": "880fb82612f8c00afd4f02a483636b0948afca40ac5f391d62370a4362e94c2e"
+    },
+    "Short-3": {
+      "title": "كورة عربية | صلاح سجّل ضد سيتي في أول ربع ساعة",
+      "caption": "صح ولا غلط؟ ⚽ صلاح سجّل ضد سيتي في أول ربع ساعة\nمعاك ١٥ ثانية! اكتب إجابتك قبل الصفارة.\n#حكم_القهاوي #كورة\n\nPhotos via Wikimedia Commons. Circular crops, original licenses retained.\nBryan Berlin / WikiPortraits · Mohamed Salah Argentina v Egypt 7 July 2026-163 (cropped).jpg · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:Mohamed_Salah_Argentina_v_Egypt_7_July_2026-163_(cropped).jpg",
+      "video_cover_timestamp_ms": 1600,
+      "format": "first-frame-v1",
+      "mp4": "4942a28f9b9f372f2a47362e9b5ef4b5eaaf0973c417e6ac4ec8d1b51284a7e2",
+      "jpg": "064fda09229e2482f90a1ae551c5396eaba8ca3f6885148597a0d1a0adff607c",
+      "template_id": "880fb82612f8c00afd4f02a483636b0948afca40ac5f391d62370a4362e94c2e"
+    },
+    "Short-4": {
+      "title": "مفاجآت البريميرليج | اتنين من لعيبتي حاولوا مقصية سوا",
+      "caption": "خمّن النادي ⚽ اتنين من لعيبتي حاولوا مقصية سوا\nمعاك ٢٠ ثانية! اكتب إجابتك قبل الصفارة.\n#حكم_القهاوي #كورة",
+      "video_cover_timestamp_ms": 1600,
+      "format": "first-frame-v1",
+      "mp4": "d0679861ae3060b0ca25c6a759ad33d08bd7fe717ab26900db31d17c6e8e7d02",
+      "jpg": "de38485aeef24fdac6d11007e17f08e2cbf709ab5f3a166e5aaf3befe971d427",
+      "template_id": "880fb82612f8c00afd4f02a483636b0948afca40ac5f391d62370a4362e94c2e"
+    }
+  }
+}
