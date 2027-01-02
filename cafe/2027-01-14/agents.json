@@ -1,0 +1,347 @@
+{
+  "performance-analyst": {
+    "status": "warning",
+    "checked": {
+      "source": "Hakam café Shorts only",
+      "baselines": [],
+      "missing": [
+        "retention",
+        "CTR",
+        "shares",
+        "TikTok",
+        "duration-matched cohorts"
+      ],
+      "direction": "Insufficient comparable data. Keep a balanced mix."
+    },
+    "corrected": []
+  },
+  "researcher": {
+    "status": "pass",
+    "checked": {
+      "sources": "SOURCES.md",
+      "questions": 21,
+      "reserve_round": 3
+    },
+    "corrected": []
+  },
+  "question-writer": {
+    "status": "warning",
+    "checked": {
+      "advice": [
+        3,
+        5,
+        8,
+        13,
+        16,
+        19
+      ],
+      "packaging": "Keep the episode. No blocking slots or duplicates identified against the supplied history. The title accurately describes all four Q1 recoveries and conceals Barcelona. The headline and subhead are accurate and spoiler-free. Optional round-one heading improvement: مواجهات الأبطال, since Q2–Q4 concern results beyond comebacks. Estimated main distribution is 6 easy, 7 medium, 4 hard, 3 very hard and 1 impossible. Preserve Shorts 1, 5, 9 and 16. Reserve 22 remains available. Review was read-only, so the archive refresh and SQLite reservation were not executed. No rendered artwork or playback was supplied for inspection."
+    },
+    "corrected": [
+      3,
+      4,
+      8,
+      19,
+      20
+    ]
+  },
+  "memory-manager": {
+    "status": "pass",
+    "checked": {
+      "history": "dated releases, revised Shorts, queued drafts and posted cooldown",
+      "shorts": [
+        1,
+        5,
+        9,
+        16
+      ]
+    },
+    "corrected": []
+  },
+  "fact-checker": {
+    "status": "pass",
+    "checked": {
+      "evidence": [
+        {
+          "number": 1,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "UEFA lists Madrid against Wolfsburg, Juventus against Atlético and United against Olympiacos recovering from 2–0 defeats with 3–0 wins. Barcelona beat Milan 4–0 in 2013.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0253-0d81208b1748-92fe774865cf-1000--greatest-champions-league-comebacks-la-remontada-sportin/",
+          "note": "Unique exception. Strong, accessible opening."
+        },
+        {
+          "number": 2,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Newcastle won 6–1 and 3–2, Bodø/Glimt 3–1 and 2–1, Madrid 1–0 and 2–1. PSG beat Monaco 3–2 then drew 2–2.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/029c-1e9a2f63fe2d-ebf9ad643892-1000--champions-league-2025-26-all-the-results/",
+          "note": "Correct knockout play-off scope and unique answer."
+        },
+        {
+          "number": 3,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "Dortmund won 4–2, Bayern 1–0 and PSG 4–1. Madrid drew 1–1 after extra time and won the shootout 4–3.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0285-18e1b226cae3-4bbfb31dc1f7-1000--champions-league-all-the-results/",
+          "note": "Correct under official match-result conventions. Adding قبل الترجيح would prevent casual disagreement."
+        },
+        {
+          "number": 4,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Chelsea, Manchester City and Liverpool each won their return leg 2–0. Juventus won 3–2 after extra time but Porto advanced on away goals at 4–4 aggregate.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0262-10842df9b0ba-783a15c1aa93-1000--2020-21-champions-league-results/",
+          "note": "All four alternatives checked. Explanation correctly distinguishes winning the leg from qualifying."
+        },
+        {
+          "number": 5,
+          "difficulty": "easy",
+          "issue": "advice",
+          "evidence": "Lamela replaced injured Son, opened the north London derby with a rabona in minute 33 and received his second yellow in minute 76.",
+          "url": "https://www.premierleague.com/en/news/2060448",
+          "note": "The second clue may identify Lamela early. The final clue remains an excellent confirmation."
+        },
+        {
+          "number": 6,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Garnacho ran away from goal to meet Dalot’s cross with a third-minute overhead kick opening United’s 3–0 win at Everton in November 2023.",
+          "url": "https://www.premierleague.com/en/news/3808623",
+          "note": "Natural progression from movement to timing to the iconic finish."
+        },
+        {
+          "number": 7,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Giroud helped launch the counterattack, then backheeled Sánchez’s cross from behind him against the underside of the bar in Arsenal’s 2–0 New Year’s Day win over Palace.",
+          "url": "https://www.premierleague.com/en/news/261756/wenger-nobody-will-forget-giroud-goal",
+          "note": "The scorpion kick is recognizable without a literal giveaway."
+        },
+        {
+          "number": 8,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "The Premier League historical list credits Wilshere against Norwich at home in 2013/14 and West Brom at home in 2014/15. Its own branded award began in 2016/17.",
+          "url": "https://www.premierleague.com/en/news/3529385",
+          "note": "Keep Wilshere. Prefer جولي اتختار أحسن جول موسمين ورا بعض to avoid implying the later official award."
+        },
+        {
+          "number": 9,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Rivers United led in Uyo through Stephen Manu in minute 33. Mostafa Fathi equalised in minute 53 and Pyramids scored three more after half-time to win 4–1.",
+          "url": "https://www.cafonline.com/caf-champions-league/news/pyramids-stade-malien-win-to-seal-quarter-final-places-lupopo-dent-sundowns-hopes/",
+          "note": "True. Clear Egyptian club question and suitable Short."
+        },
+        {
+          "number": 10,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Zamalek won the semifinal first leg 1–0 away to Belouizdad. The return leg in Cairo ended goalless.",
+          "url": "https://www.cafonline.com/caf-confederation-cup/news/zamalek-s-road-to-the-totalenergies-caf-confederation-cup-202526-final/",
+          "note": "False. The wording specifically tests whether a second-leg goal decided qualification."
+        },
+        {
+          "number": 11,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Al Ahly beat Medeama 1–0 in Kumasi. El Shahat scored in minute 48 from Anthony Modeste’s through ball after a goalless first half.",
+          "url": "https://www.cafonline.com/caf-champions-league/news/al-ahly-make-giant-step-towards-quarter-finals-after-win-over-medeama/",
+          "note": "False. The explanation and follow-up are both supported."
+        },
+        {
+          "number": 12,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "CAF records Al Masry drawing 0–0 away to Al Ittihad Tripoli in the second preliminary round and winning 2–1 in Egypt to reach the groups.",
+          "url": "https://www.cafonline.com/caf-confederation-cup/news/totalenergies-caf-confederation-cup-how-they-reached-the-quarter-finals/",
+          "note": "True. Precise opponent and competition context."
+        },
+        {
+          "number": 13,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "Başakşehir beat United 2–1 in 2020 through Ba and Višća before Martial replied, all before half-time. UEFA identifies their first group-stage victory and separately records an earlier qualifying win.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0263-10ddf1687f00-5665a96cc0bf-1000--man-united-vs-basaksehir-uefa-champions-league-backgroun/",
+          "note": "Make the standard competition scope explicit with ديمبا با وفيشكا جابولي أول فوز بالمجموعات."
+        },
+        {
+          "number": 14,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Legia lost 3–0 at home to Chelsea and won 2–1 in London. Chelsea advanced 4–2 on aggregate in the 2025 Conference League quarterfinals.",
+          "url": "https://www.uefa.com/uefaconferenceleague/news/0290-1bbee2bdd4c2-dac8802cf83b-1000--2024-25-conference-league-all-the-results/",
+          "note": "Good shared opening clues and decisive opponent, score and year."
+        },
+        {
+          "number": 15,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "Djurgården reversed a 1–0 loss to Pafos with a 3–0 home win, then overturned another 1–0 defeat by winning 4–1 after extra time at Rapid in Vienna to reach the semifinals.",
+          "url": "https://www.uefa.com/uefaconferenceleague/news/0290-1bbee2bdd4c2-dac8802cf83b-1000--2024-25-conference-league-all-the-results/",
+          "note": "Rare but uniquely solvable. The consecutive recoveries are correctly described."
+        },
+        {
+          "number": 16,
+          "difficulty": "very_hard",
+          "issue": "advice",
+          "evidence": "Celje beat Lugano 1–0, lost the return 5–4 after extra time and advanced 3–1 on penalties following a 5–5 aggregate draw.",
+          "url": "https://www.uefa.com/uefaconferenceleague/news/0290-1bbee2bdd4c2-dac8802cf83b-1000--2024-25-conference-league-all-the-results/",
+          "note": "Valid reserve Short. الإياب راح للترجيح sounds more natural than العودة راحت للترجيح."
+        },
+        {
+          "number": 17,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "UEFA’s European Cup totals through 2026 give Spain 20 titles from Madrid and Barcelona, compared with England’s 15 across six clubs.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0275-1541637ad1db-88aeeefefefd-1000--champions-league-winners-list-which-teams-have-won-the-eu/",
+          "note": "Correct all-era scope. Distinct from the historical England–Italy comparison."
+        },
+        {
+          "number": 18,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "The AFC Asian Super Cup roll lists Al Hilal as winners in 1997 and 2000, and Saudi Al Nasr in 1998 against Pohang Steelers.",
+          "url": "https://www.the-afc.com/en/more/news/roll_of_honour.html",
+          "note": "Correct two-to-one comparison and supported follow-up."
+        },
+        {
+          "number": 19,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "The Asian Cup Winners’ Cup roll credits Al Hilal in 1996 and 2001/02 and Al Ittihad in 1998/99. Chonbuk were the final edition’s runners-up.",
+          "url": "https://www.the-afc.com/en/more/news/roll_of_honour.html",
+          "note": "Valid and distinct from Q18. Consecutive Al Hilal answers slightly reduce surprise."
+        },
+        {
+          "number": 20,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "Concacaf lists W Connection as champions in 2002, 2006 and 2009, and Jamaican Harbour View in 2004 and 2007.",
+          "url": "https://www.concacaf.com/champions-cup/news/caribbean-club-championship-list-of-champions/",
+          "note": "Correct three-to-two comparison. Particularly obscure for this audience."
+        },
+        {
+          "number": 21,
+          "difficulty": "impossible",
+          "issue": "ok",
+          "evidence": "UEFA’s 2011 semifinal first-leg report describes Rooney curling a third-minute shot from the left corner of the area, slightly deflected by Atsuto Uchida before Neuer’s fingertip save.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/01f0-0ea24e5cbdd0-cc4aa7b8c322-1000/",
+          "note": "Excellent rare bonus. Both timed hints and the precise deflection are documented."
+        },
+        {
+          "number": 22,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "CAF lists ZESCO United 1–0 Zamalek on group matchday five and Zamalek 1–0 ZESCO on matchday one.",
+          "url": "https://www.cafonline.com/caf-confederation-cup/news/zamalek-s-road-to-the-totalenergies-caf-confederation-cup-202526-final/",
+          "note": "False. Verified unused Egyptian-round reserve. Q10 concerns a different opponent and stage."
+        }
+      ],
+      "reserve": "ok"
+    },
+    "corrected": []
+  },
+  "difficulty-inspector": {
+    "status": "warning",
+    "checked": {
+      "estimates": {
+        "easy": 6,
+        "medium": 7,
+        "hard": 4,
+        "very_hard": 3,
+        "impossible": 1
+      },
+      "target": {
+        "easy": 5,
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      }
+    },
+    "corrected": []
+  },
+  "creative-director": {
+    "status": "pass",
+    "checked": {
+      "lines": [
+        "خسروا باتنين",
+        "رجعوا بكام؟"
+      ],
+      "icon": 1,
+      "shorts": [
+        1,
+        5,
+        9,
+        16
+      ],
+      "template": "brass-cafe-v1"
+    },
+    "corrected": []
+  },
+  "rendering-engineer": {
+    "status": "pass",
+    "checked": {
+      "exports": [
+        "Full.mp4",
+        "Short-1.mp4",
+        "Short-2.mp4",
+        "Short-3.mp4",
+        "Short-4.mp4"
+      ]
+    },
+    "corrected": []
+  },
+  "visual-audio-inspector": {
+    "status": "pass",
+    "checked": "Cover sizes, centered social crops, first frame, progressive clues, reveal and café sound, 21 timer lengths",
+    "corrected": []
+  },
+  "playback-inspector": {
+    "status": "pass",
+    "checked": {
+      "full_decode": {
+        "Full.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-1.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-2.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-3.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-4.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        }
+      },
+      "timers": 21,
+      "checks": "Audio peak, black frames, orientation, duration, 4 sampled social frames. No full visual review."
+    },
+    "corrected": []
+  },
+  "22-publishing-manager": {
+    "status": "pass",
+    "checked": {
+      "scope": "Staging only. Live IDs tracked separately.",
+      "slots": {
+        "13:00": "Full",
+        "15:00": "Short-1",
+        "17:00": "Short-2",
+        "19:00": "Short-3",
+        "22:00": "Short-4"
+      },
+      "release": "890609a72165e5c114ea414a50e9a2c2c269d1d488e3a69f401f13e1aed7ba62"
+    },
+    "corrected": []
+  }
+}
