@@ -1,0 +1,344 @@
+{
+  "performance-analyst": {
+    "status": "warning",
+    "checked": {
+      "source": "Hakam café Shorts only",
+      "baselines": [],
+      "missing": [
+        "retention",
+        "CTR",
+        "shares",
+        "TikTok",
+        "duration-matched cohorts"
+      ],
+      "direction": "Insufficient comparable data. Keep a balanced mix."
+    },
+    "corrected": []
+  },
+  "researcher": {
+    "status": "pass",
+    "checked": {
+      "sources": "SOURCES.md",
+      "questions": 21,
+      "reserve_round": 5
+    },
+    "corrected": []
+  },
+  "question-writer": {
+    "status": "warning",
+    "checked": {
+      "advice": [
+        4,
+        6,
+        9,
+        15,
+        17
+      ],
+      "packaging": "PASS. No blocking items or repeated facts identified against the supplied history. Reserve 22 remains available. Difficulty estimates for Q1–21 are 5 easy, 8 medium, 5 hard, 2 very hard and 1 impossible. Preserve Shorts 5, 1, 9 and 13. The title accurately references Eze’s derby hat-trick without naming him. The cover’s والتاني دخل refers to his personal second goal, Arsenal’s third. Prefer لسه راجعين! / وجاب التاني to make that distinction clearer. Editorial suggestions only for Q4, Q6, Q9, Q15 and Q17. Archive refresh and ledger writes were omitted to respect the read-only instruction. No visual exports or audience retention data were assessed."
+    },
+    "corrected": [
+      2,
+      4,
+      12
+    ]
+  },
+  "memory-manager": {
+    "status": "pass",
+    "checked": {
+      "history": "dated releases, revised Shorts, queued drafts and posted cooldown",
+      "shorts": [
+        5,
+        1,
+        9,
+        13
+      ]
+    },
+    "corrected": []
+  },
+  "fact-checker": {
+    "status": "pass",
+    "checked": {
+      "evidence": [
+        {
+          "number": 1,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "UEFA lists exactly three goals for Benzema against Chelsea, Guirassy against Barcelona and Cristiano Ronaldo against Wolfsburg and Bayern. Messi scored four against Arsenal in 2010.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0250-0e989a96f9ba-0609a81a9e5c-1000--champions-league-quarter-final-records-and-statistics/",
+          "note": "Unique answer. Keep بالظبط and the quarter-final context. Bendtner opened for Arsenal."
+        },
+        {
+          "number": 2,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Matchday three in 2021/22 saw Ajax beat Dortmund 4–0, Chelsea beat Malmö 4–0 and Bayern beat Benfica 4–0. Real Madrid beat Shakhtar 5–0.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/026c-131a0f45d056-813415b1929d-1000--all-the-202122-champions-league-fixtures/",
+          "note": "All four results match the specified round and season."
+        },
+        {
+          "number": 3,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Munich hosted in 1993, 1997 and 2012. Rome hosted in 1996 and 2009, Athens in 1994 and 2007, Milan in 2001 and 2016.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/025a-0ea4b8fec98a-b6eb8a2ae892-1000--2020-champions-league-final/",
+          "note": "The 1993–2019 window correctly excludes later Munich finals."
+        },
+        {
+          "number": 4,
+          "difficulty": "very_hard",
+          "issue": "advice",
+          "evidence": "UEFA records seven consecutive quarter-finals for City in 2018–24, United in 1997–2003 and Madrid in 1998–2004. Barcelona reached 13 consecutively in 2008–20. Madrid also had an eight-season run.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0250-0e989a96f9ba-0609a81a9e5c-1000--champions-league-quarter-final-records-and-statistics/",
+          "note": "Valid because ليهم سلسلة allows any qualifying streak. Avoid implying each club’s longest run. Prefer ٣ وصلوا ٧ مرات ورا بعض، مين الغريب؟ with بالظبط retained if space permits."
+        },
+        {
+          "number": 5,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "The Premier League confirms Eze’s first league hat-trick in Arsenal’s 4–1 derby win on 23 November 2025. His second came 35 seconds after half-time and Trossard supplied his third.",
+          "url": "https://www.premierleague.com/en/news/4461646/enstot-report",
+          "note": "Strong progression and a valid opening Short. The decisive clue identifies Eze uniquely."
+        },
+        {
+          "number": 6,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "On 16 December 2026 the Premier League confirmed Jackson won 35% of the Matchweek 15 vote after his away hat-trick in Villa’s 6–0 win at Coventry, reaching nine league goals.",
+          "url": "https://www.premierleague.com/en/news/4796837/aston-villas-jackson-voted-player-of-the-matchweek",
+          "note": "The final clue is awkward. Prefer سجّلت تلاتة من سداسية فيلا في كوفنتري. The key is verified."
+        },
+        {
+          "number": 7,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Thiago converted Brentford’s first chance in minute 11 from Janelt’s cross. Collins headed the second before Thiago scored again and completed his hat-trick in minute 88 of the 4–2 win on 4 January 2026.",
+          "url": "https://www.premierleague.com/ar/news/4516580/everton-2-brentford-4-match-report-4-january-2026",
+          "note": "The sequence narrows correctly. Janelt is the verified follow-up answer."
+        },
+        {
+          "number": 8,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Iheanacho scored five league goals in March 2021, including a Burnley volley, the Brighton equaliser and a Sheffield United hat-trick. He became the fourth Nigerian monthly winner.",
+          "url": "https://www.premierleague.com/en/news/2080124",
+          "note": "The three clues progress naturally. Okocha, Odemwingie and Ighalo are valid follow-up answers."
+        },
+        {
+          "number": 9,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "CAF identifies Shahenda Elmaghrabi as the first female referee to officiate in Egypt’s Premier League, in Smouha versus Pharco in 2022.",
+          "url": "https://www.cafonline.com/caf-womens-africa-cup-of-nations/news/egyptian-elmaghrabi-selected-to-officiate-the-final-of-the-totalenergies-caf-wafcon-morocco-2026/",
+          "note": "True. Write حَكَمة to clarify pronunciation. The follow-up repeats the fixture already displayed. Prefer فاكر اسم الحَكَمة؟ after the reveal."
+        },
+        {
+          "number": 10,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "CAF confirms Pyramids beat Smouha 2–1 on the final day of 2025/26 and finished second, two points behind Zamalek.",
+          "url": "https://www.cafonline.com/ar/أخبار/نادي-الزمالك-ي-توج-بالدوري-المصري-للمرة-15-في-تاريخه/",
+          "note": "False is correct. The separate 2025 Smouha–Pyramids question concerns another fixture."
+        },
+        {
+          "number": 11,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "CAF records Al Ahly’s final-day 2–0 win over Al Masry at Borg El Arab and third-place finish with 53 points.",
+          "url": "https://www.cafonline.com/ar/أخبار/نادي-الزمالك-ي-توج-بالدوري-المصري-للمرة-15-في-تاريخه/",
+          "note": "False is correct. Different match and underlying fact from Q10."
+        },
+        {
+          "number": 12,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "CAF’s goalkeeper profile explicitly records El Shenawy’s spells at Haras El Hodood and Petrojet before returning to Al Ahly in 2016.",
+          "url": "https://www.cafonline.com/caf-champions-league/news/el-shennawy-ahly-s-guarding-angel",
+          "note": "True. Both clubs are verified. Familiar and suitable for the easier slot."
+        },
+        {
+          "number": 13,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Sunderland signed 15 players following promotion, completed the league double over Newcastle and secured European qualification by beating Chelsea on the final day. Le Bris finished seventh with 54 points in 2025/26.",
+          "url": "https://www.premierleague.com/en/news/4670840/how-sunderland-had-one-of-the-best-promoted-campaigns-ever",
+          "note": "The Newcastle clue makes this approachable. The final clue confirms the identity without naming it."
+        },
+        {
+          "number": 14,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Promoted Wolves finished seventh with 57 points in 2018/19, qualified for Europe and reached their first FA Cup semi-final in 21 years. UEFA qualification came under Nuno with Jiménez and Jota prominent.",
+          "url": "https://www.premierleague.com/en/news/4670840/how-sunderland-had-one-of-the-best-promoted-campaigns-ever",
+          "note": "Shared opening and strong final identification. Keep the iconic attacking pair in clue three."
+        },
+        {
+          "number": 15,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "Reading won the 2006 Championship with a record 106 points, entered the top flight for the first time, finished eighth in 2006/07 and missed European football by one point.",
+          "url": "https://www.premierleague.com/en/news/4220354",
+          "note": "Correct the grammatical slip in طلعت ببطل التشامبيونشيب. Use طلعت بطل التشامبيونشيب بـ١٠٦ نقط."
+        },
+        {
+          "number": 16,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "George Burley’s Ipswich spent much of 2000/01 in third, qualified for Europe after nearly two decades and finished fifth with 66 points, the promoted-team record in a 38-game Premier League season.",
+          "url": "https://www.premierleague.com/en/news/4670840/how-sunderland-had-one-of-the-best-promoted-campaigns-ever",
+          "note": "The final manager and points combination is decisive. The explanation correctly limits the record to 38-game seasons."
+        },
+        {
+          "number": 17,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "UEFA’s May 2025 men's club competition ranking places AC Milan on 17 trophies and Barcelona on 14.",
+          "url": "https://www.uefa.com/uefaconferenceleague/news/0299-1dde1c08e79d-c3b67b51e270-1000--chelsea-complete-set-of-uefa-/",
+          "note": "Keep UEFA’s counting convention explicit in the explanation with حسب تصنيف يويفا، ميلان ١٧ وبرشلونة ١٤. The supplied totals are correct."
+        },
+        {
+          "number": 18,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "The AFC’s subsequent U20 competition preview identifies Iraq as five-time champions and Iran as four-time champions, confirming the totals through 2025.",
+          "url": "https://www.the-afc.com/en/national/afc_u20_asian_cup.html/news/china-2027-hopefuls-discover-challengers",
+          "note": "Iraq is uniquely correct. The visible age-group context is important."
+        },
+        {
+          "number": 19,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "UEFA’s domestic cup table dated 20 May 2016 lists Dynamo Kyiv with 11 Ukrainian Cups and CSKA Moskva with seven Russian Cups.",
+          "url": "https://www.uefa.com/news-media/news/022d-0e9469edcd69-193c8df559aa-1000--europe-s-top-domestic-cup-competitors/",
+          "note": "Correct independent national-cup totals. The explanation identifies both competitions clearly."
+        },
+        {
+          "number": 20,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Concacaf lists USA titles in 2017, 2018 and 2022, Honduras titles in 1982 and 1994, and Mexico as the 2024 winner.",
+          "url": "https://www.concacaf.com/competitions/under-20-championship/news/concacaf-u-20-championship-kicks-off-on-friday",
+          "note": "Three consecutive editions is accurate. Honduras last won in 1994."
+        },
+        {
+          "number": 21,
+          "difficulty": "impossible",
+          "issue": "ok",
+          "evidence": "UEFA’s Sweden 2–0 France report records Holmén replacing Svensson in minute 79, striking the crossbar and Larsson converting the rebound for Sweden’s second goal.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0253-0d7e1e7e3f83-458ab980bdc7-1000--sweden-end-group-d-on-a-high-france-progress-to-euro-2012-/",
+          "note": "Excellent rare bonus. The substitution supplies a unique route to the answer without exposing the name."
+        },
+        {
+          "number": 22,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "UEFA’s 25 April 2016 table records Linfield with 51 league titles and Dynamo Kyiv with 28, comprising 13 Soviet and 15 Ukrainian championships.",
+          "url": "https://www.uefa.com/news-media/news/022c-0f8e2a4b4370-898711b6d4ec-1000--europe-s-top-league-title-winners/",
+          "note": "Verified unused reserve for round five. Q19 asks about domestic cups, so the underlying fact differs."
+        }
+      ],
+      "reserve": "ok"
+    },
+    "corrected": []
+  },
+  "difficulty-inspector": {
+    "status": "pass",
+    "checked": {
+      "estimates": {
+        "easy": 5,
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      },
+      "target": {
+        "easy": 5,
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      }
+    },
+    "corrected": []
+  },
+  "creative-director": {
+    "status": "pass",
+    "checked": {
+      "lines": [
+        "لسه راجعين!",
+        "والتاني دخل"
+      ],
+      "icon": 1,
+      "shorts": [
+        5,
+        1,
+        9,
+        13
+      ],
+      "template": "brass-cafe-v1"
+    },
+    "corrected": []
+  },
+  "rendering-engineer": {
+    "status": "pass",
+    "checked": {
+      "exports": [
+        "Full.mp4",
+        "Short-1.mp4",
+        "Short-2.mp4",
+        "Short-3.mp4",
+        "Short-4.mp4"
+      ]
+    },
+    "corrected": []
+  },
+  "visual-audio-inspector": {
+    "status": "pass",
+    "checked": "Cover sizes, centered social crops, first frame, progressive clues, reveal and café sound, 21 timer lengths",
+    "corrected": []
+  },
+  "playback-inspector": {
+    "status": "pass",
+    "checked": {
+      "full_decode": {
+        "Full.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-1.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-2.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-3.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-4.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        }
+      },
+      "timers": 21,
+      "checks": "Audio peak, black frames, orientation, duration, 4 sampled social frames. No full visual review."
+    },
+    "corrected": []
+  },
+  "22-publishing-manager": {
+    "status": "pass",
+    "checked": {
+      "scope": "Staging only. Live IDs tracked separately.",
+      "slots": {
+        "13:00": "Full",
+        "15:00": "Short-1",
+        "17:00": "Short-2",
+        "19:00": "Short-3",
+        "22:00": "Short-4"
+      },
+      "release": "ad4d9b85681a463987f1b60b4b99904d6eaefccc5bf17618b152b0387bfc8657"
+    },
+    "corrected": []
+  }
+}
