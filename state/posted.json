@@ -2273,6 +2273,24 @@
    "platform": "youtube",
    "permalink": "https://www.youtube.com/watch?v=NPDz1KiNeYM",
    "media_id": ""
+  },
+  {
+   "tm_id": null,
+   "id": "cafe-day-2027-01-02-Short-1",
+   "name": "دوري أبطال أوروبا | ٣ سجّلوا قبل الراحة في الـ٨–٢، مين الغريب؟",
+   "difficulty": "",
+   "game": "cafe",
+   "keys": [],
+   "players": [],
+   "part": "Short-1",
+   "video_hash": "f30d19c5c2dca7014ba55e32d940cbfcaed939bc824c369ab25cf2cda2185dbf",
+   "at": "2027-01-02T13:03:52+00:00",
+   "platform": "youtube",
+   "media_id": "",
+   "permalink": "https://youtube.com/shorts/-gOIFDwUY8o",
+   "youtube": "-gOIFDwUY8o",
+   "youtube_uploaded": "2027-01-01T10:05:52.850014+00:00",
+   "yt_cover": true
   }
  ],
  "failed": [
