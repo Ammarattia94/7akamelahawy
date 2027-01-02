@@ -1,0 +1,352 @@
+{
+  "performance-analyst": {
+    "status": "warning",
+    "checked": {
+      "source": "Hakam café Shorts only",
+      "baselines": [],
+      "missing": [
+        "retention",
+        "CTR",
+        "shares",
+        "TikTok",
+        "duration-matched cohorts"
+      ],
+      "direction": "Insufficient comparable data. Keep a balanced mix."
+    },
+    "corrected": []
+  },
+  "researcher": {
+    "status": "pass",
+    "checked": {
+      "sources": "SOURCES.md",
+      "questions": 21,
+      "reserve_round": 3
+    },
+    "corrected": []
+  },
+  "question-writer": {
+    "status": "warning",
+    "checked": {
+      "advice": [
+        5,
+        9,
+        13,
+        14,
+        15,
+        22
+      ],
+      "packaging": "PASS. UEFA confirms Varela entered at 84 minutes, six regulation minutes remaining, and scored at 87 after Denmark equalised. The title and cover complement each other without naming him. Keep Shorts 5, 1, 9 and 13. No blocking slots or repeated underlying questions found against the supplied history. Estimated main-batch difficulty is 5 easy, 7 medium, 6 hard, 2 very hard and 1 impossible. Keep the existing questions and apply the optional wording improvements. The supplied insight mentions opening with a hat-trick, which does not match this batch. Archive coverage was limited to the supplied history under the read-only instruction. No files or bookings changed."
+    },
+    "corrected": [
+      1,
+      4,
+      5,
+      9,
+      13,
+      15,
+      16,
+      17,
+      19,
+      20
+    ]
+  },
+  "memory-manager": {
+    "status": "pass",
+    "checked": {
+      "history": "dated releases, revised Shorts, queued drafts and posted cooldown",
+      "shorts": [
+        5,
+        1,
+        9,
+        13
+      ]
+    },
+    "corrected": []
+  },
+  "fact-checker": {
+    "status": "warning",
+    "checked": {
+      "evidence": [
+        {
+          "number": 1,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Liverpool confirm Salah scored twice and assisted twice, Mané scored the third and Firmino added two in the 5–2 first leg. Milner scored none.",
+          "url": "https://www.liverpoolfc.com/news/first-team/299340-liverpool-fc-as-roma-champions-league-jurgen-klopp-reaction",
+          "note": "Unique answer. Clear opening question and strong Egyptian audience hook."
+        },
+        {
+          "number": 2,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "UEFA's May 2026 semifinal appearance table lists Alonso, Müller and Neuer with 17 each. Modrić played 18, all for Real Madrid.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0251-0e98b6087305-3465998b7606-1000--champions-league-semi-final-records-and-statistics/",
+          "note": "All four counts checked. The competition and cutoff resolve the scope."
+        },
+        {
+          "number": 3,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "UEFA's all-time European Cup semifinal table records Milan 13, Juventus 12, Liverpool 12 and Manchester United 12.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0251-0e98b6087305-3465998b7606-1000--champions-league-semi-final-records-and-statistics/",
+          "note": "Correct distinction between semifinal appearances and progression."
+        },
+        {
+          "number": 4,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "UEFA records nine successful European Cup semifinal ties for Juventus and seven apiece for Benfica, Inter and Barcelona.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0251-0e98b6087305-3465998b7606-1000--champions-league-semi-final-records-and-statistics/",
+          "note": "Unique answer. The historical European Cup context is essential."
+        },
+        {
+          "number": 5,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "Varela replaced Raul Meireles in the 84th minute after Bendtner's second goal made it 2–2. He recovered from initially missing Coentrão's cross to score Portugal's 87th-minute winner.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0254-0d7dfb35befc-e83da22227ed-1000--varela-revives-portugal-s-as-denmark-come-unstuck-in-euro-20/",
+          "note": "Correct key and timing. Bendtner's brace nearly identifies the match immediately. A clearer follow-up is فاكر فاريلا نزل مكان مين؟"
+        },
+        {
+          "number": 6,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA confirms Weghorst entered at 81 minutes with the opening group match level and converted Aké's delivery at 83 minutes, exactly 2 minutes 18 seconds after entering.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/028e-1b258ee1aafb-6e23d8c07bf7-1000--poland-1-2-netherlands-super-sub-weghorst-secures-oranje-win/",
+          "note": "Good progression from a shared situation to a precise finish."
+        },
+        {
+          "number": 7,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Chiesa replaced Berardi at 84 minutes, opened the scoring against Austria in extra time from Spinazzola's cross and followed his father Enrico, a EURO 1996 scorer.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/026a-129d6ebbc382-ab10c85bbe3c-1000--italy-2-1-austria-mancini-s-subs-squeeze-azzurri-through/",
+          "note": "The father-son clue is decisive and memorable. Keep the accessible question."
+        },
+        {
+          "number": 8,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Füllkrug entered in the 77th minute with Germany trailing Switzerland. Fellow substitute Raum crossed for his 90+2 headed equaliser, securing first place.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/028e-1b34205bde35-8291c34da4db-1000--switzerland-1-1-germany-fullkrug-cancels-out-ndoye-goal-to/",
+          "note": "All three hints work independently and converge on one player."
+        },
+        {
+          "number": 9,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "CAF records three Ahmed Hassan goals at AFCON 2010, one against Nigeria followed by two against Cameroon in the quarterfinal.",
+          "url": "https://www.cafonline.com/caf-africa-cup-of-nations/news/ahmed-hassan-and-el-hadary-four-titles-each-to-their-names/",
+          "note": "The true key is correct. Change the follow-up to فاكر جوله التاني بعيد عن الكاميرون؟ or preferably فاكر سجّل ضد مين كمان؟ His chronological third goal was against Cameroon."
+        },
+        {
+          "number": 10,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "FIFA confirms El Hadary saved one penalty before Salman Alfaraj converted the next shortly before half-time. Saudi Arabia scored its second goal at the end of the match.",
+          "url": "https://inside.fifa.com/tournaments/mens/worldcup/2018russia/news/ksa--egy-review-396-words-2968419",
+          "note": "False is correct. The wording distinguishes the two penalties clearly."
+        },
+        {
+          "number": 11,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "CAF confirms Ibrahim Adel scored the sole goal in the dying minutes of Mauritania 0–1 Egypt, clinching qualification for AFCON 2025.",
+          "url": "https://www.cafonline.com/afcon2025/news/angola-dr-congo-egypt-qualify-south-africa-denied-by-congo-1/",
+          "note": "False is correct. The question tests the goal's timing within the match."
+        },
+        {
+          "number": 12,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "CAF's qualification report explicitly records 19 Egyptian goals in nine matches, including nine scored by Salah.",
+          "url": "https://www.cafonline.com/fifa-world-cup/news/salah-inspired-egypt-seal-2026-world-cup-qualification-after-dominant-campaign/",
+          "note": "True is correct. The qualification-day explanation fixes the statistical cutoff."
+        },
+        {
+          "number": 13,
+          "difficulty": "hard",
+          "issue": "advice",
+          "evidence": "UEFA confirms Mura had lost six consecutive European matches and earned their first group points against Tottenham. Sessegnon was dismissed, Kane equalised and Maroša scored the last-kick winner for 2–1.",
+          "url": "https://www.uefa.com/uefaconferenceleague/news/026f-13cf3d99e9ee-0451d6ae4132-1000--europa-conference-league-round-up-roma-progress-spurs-on/",
+          "note": "Use خطفت أول ٣ نقط ليا بآخر تسديدة for greater precision. The equaliser had already put Mura on course for one point."
+        },
+        {
+          "number": 14,
+          "difficulty": "very_hard",
+          "issue": "advice",
+          "evidence": "Frank Schmidt's Heidenheim won the first leg 2–1. Scienza scored at 74 minutes to level the aggregate at 3–3. Copenhagen won the return 3–1 after extra time, progressing 4–3.",
+          "url": "https://www.bundesliga.com/de/bundesliga/news/conference-league-1-fc-heidenheim-fc-kopenhagen-playoffs-ruckspiel-liveticker-spielbericht-30926",
+          "note": "Replace the vague second hint with سجّلت في الدقيقة ٧٤ وودّيت الماتش لإضافي. The goal levelled the aggregate."
+        },
+        {
+          "number": 15,
+          "difficulty": "very_hard",
+          "issue": "advice",
+          "evidence": "UEFA confirms Plzeň had seven consecutive Conference League clean sheets. Cadu was dismissed at 66 minutes. González and Biraghi scored in extra time for a 2–0 aggregate victory following a goalless first leg.",
+          "url": "https://www.uefa.com/uefaconferenceleague/news/028c-1aaf6c1e5d36-2df31e1fc208-1000--europa-conference-league-quarter-final-second-legs-villa-fio/",
+          "note": "Specify the competition in the first hint with حافظت على شباكي ٧ ماتشات ورا بعض في المؤتمر. The round header already supplies this scope."
+        },
+        {
+          "number": 16,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "PAOK beat Midtjylland 5–3 on penalties following a 2–2 aggregate draw after extra time, beat Gent 1–0 and 2–1, then lost 2–1 and 1–0 to Marseille.",
+          "url": "https://www.uefa.com/uefaconferenceleague/news/026c-131b2b24e6bd-68b0c5aba0dc-1000/",
+          "note": "All stages and both legs verified. Strong narrowing sequence."
+        },
+        {
+          "number": 17,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Spain won the first three Women's Futsal EURO editions in 2019, 2022 and 2023. Hungary finished fourth in 2023 after losing the bronze match 12–0 to Portugal.",
+          "url": "https://www.uefa.com/womensfutsaleuro/history/2023/",
+          "note": "Spain is the clear answer. Appropriate easy comparison despite the specialist competition."
+        },
+        {
+          "number": 18,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Bundesliga lists Bayern as champions in 1985/86, 1986/87, 1988/89 and 1989/90. Werder Bremen won 1987/88.",
+          "url": "https://www.bundesliga.com/de/bundesliga/news/liste-deutscher-meister-bundesliga-koln-bayern-nurnberg-dortmund-bremen-kaiserslautern-23908",
+          "note": "The five season-ending years give Bayern a 4–1 advantage. Distinct from the earlier comparisons."
+        },
+        {
+          "number": 19,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Concacaf's historical championship table gives El Salvador two titles in 2009 and 2021 and Panama one in 2017.",
+          "url": "https://www.concacaf.com/news/2025-concacaf-beach-soccer-championship-all-you-need-to-know",
+          "note": "Correct through 2023. The two options provide a fair specialist comparison."
+        },
+        {
+          "number": 20,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "Concacaf records Alajuelense winning all three editions through 2025. Real Estelí lost the 2023 and 2024 finals. Alajuelense beat Xelajú on penalties in 2025.",
+          "url": "https://www.concacaf.com/news/the-concacaf-central-american-cup-by-the-record-books",
+          "note": "The 2023 starting date correctly isolates the current competition."
+        },
+        {
+          "number": 21,
+          "difficulty": "impossible",
+          "issue": "ok",
+          "evidence": "UEFA identifies John Robertson as the supplier of Trevor Francis's far-post header in Nottingham Forest's 1–0 victory over Malmö in Munich in the 1979 European Cup final.",
+          "url": "https://www.uefa.com/news-media/news/0283-1891d3c58ceb-24a5ff59ff69-1000--forest-s-1979-goal-hero-francis-passes-away/",
+          "note": "Excellent rare bonus. The match and finish identify the incident without revealing the provider."
+        },
+        {
+          "number": 22,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "CAF confirms Egypt qualified by beating Mauritania 1–0 and had won all four qualifying fixtures at that point. Qualification therefore came after four rounds.",
+          "url": "https://www.cafonline.com/afcon2025/news/angola-dr-congo-egypt-qualify-south-africa-denied-by-congo-1/",
+          "note": "Valid unused reserve. Q11 tests the minute of Adel's winner, while Q22 tests the qualifying round. Avoid running both together because they share the same clinching match."
+        }
+      ],
+      "reserve": "advice"
+    },
+    "corrected": []
+  },
+  "difficulty-inspector": {
+    "status": "warning",
+    "checked": {
+      "estimates": {
+        "easy": 5,
+        "hard": 6,
+        "medium": 7,
+        "very_hard": 2,
+        "impossible": 1
+      },
+      "target": {
+        "easy": 5,
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      }
+    },
+    "corrected": []
+  },
+  "creative-director": {
+    "status": "pass",
+    "checked": {
+      "lines": [
+        "الدنمارك عادلت",
+        "مين حسمها؟"
+      ],
+      "icon": 1,
+      "shorts": [
+        5,
+        1,
+        9,
+        13
+      ],
+      "template": "brass-cafe-v1"
+    },
+    "corrected": []
+  },
+  "rendering-engineer": {
+    "status": "pass",
+    "checked": {
+      "exports": [
+        "Full.mp4",
+        "Short-1.mp4",
+        "Short-2.mp4",
+        "Short-3.mp4",
+        "Short-4.mp4"
+      ]
+    },
+    "corrected": []
+  },
+  "visual-audio-inspector": {
+    "status": "pass",
+    "checked": "Cover sizes, centered social crops, first frame, progressive clues, reveal and café sound, 21 timer lengths",
+    "corrected": []
+  },
+  "playback-inspector": {
+    "status": "pass",
+    "checked": {
+      "full_decode": {
+        "Full.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-1.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-2.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-3.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-4.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        }
+      },
+      "timers": 21,
+      "checks": "Audio peak, black frames, orientation, duration, 4 sampled social frames. No full visual review."
+    },
+    "corrected": []
+  },
+  "22-publishing-manager": {
+    "status": "pass",
+    "checked": {
+      "scope": "Staging only. Live IDs tracked separately.",
+      "slots": {
+        "13:00": "Full",
+        "15:00": "Short-1",
+        "17:00": "Short-2",
+        "19:00": "Short-3",
+        "22:00": "Short-4"
+      },
+      "release": "7beec273dbbca076f4f1889ab2aca231fe50fad7b131660069af515df961b08e"
+    },
+    "corrected": []
+  }
+}

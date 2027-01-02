@@ -1,0 +1,55 @@
+{
+  "episode": "day-2027-01-18",
+  "slots": {
+    "13:00": "Full",
+    "15:00": "Short-1",
+    "17:00": "Short-2",
+    "19:00": "Short-3",
+    "22:00": "Short-4"
+  },
+  "items": {
+    "Full": {
+      "title": "نزل قبل النهاية بـ٦ دقايق وخطف الفوز للبرتغال! مين هو؟ ⚽ تحدي ٢١ سؤال مع حكم القهاوي",
+      "caption": "نزل قبل النهاية بـ٦ دقايق وخطف الفوز للبرتغال! مين هو؟ ⚽ تحدي ٢١ سؤال مع حكم القهاوي\nاكتب نتيجتك من ٢١ في التعليقات!\n\n00:00 دوري أبطال أوروبا | مين الغريب؟\n01:42 بدلاء اليورو | خمّن اللاعب\n03:37 كورة عربية | صح ولا غلط؟\n05:17 مفاجآت دوري المؤتمر | خمّن النادي\n07:12 صراع الألقاب | مين أكتر؟\n08:52 سؤال المستحيل | نقطة إضافية\n\n#حكم_القهاوي #كورة",
+      "mp4": "b11bcb5dc19bc4517d4c838dc9c6b8af7ab84a012e72a7612e179b63b72839c4",
+      "jpg": "75e5813b83e47ac0785b35e83655284b557337985d3757959ae8960a75518fcc",
+      "template_id": "5423d64557274bfbd740b889d93a2dce7b25e2e2569ab0eaee53da5378dba57b"
+    },
+    "Short-1": {
+      "title": "بدلاء اليورو | نزلت في الدقيقة ٨٤ وحسمتها، مين أنا؟",
+      "caption": "خمّن اللاعب ⚽ نزلت في الدقيقة ٨٤ وحسمتها، مين أنا؟\nمعاك ٢٠ ثانية! اكتب إجابتك قبل الصفارة.\n#حكم_القهاوي #كورة\n\nPhotos via Wikimedia Commons. Circular crops, original licenses retained.\nRoger Gor · Silvestre Varela.jpg · CC BY 3.0 https://creativecommons.org/licenses/by/3.0 · https://commons.wikimedia.org/wiki/File:Silvestre_Varela.jpg",
+      "video_cover_timestamp_ms": 1600,
+      "format": "first-frame-v1",
+      "mp4": "16d36c13763a7bba57cac45b557da29e5c418571b8262f4cd6ebdb828a5e388c",
+      "jpg": "b176deb41239604e6d2457cb3735bf7c898e979ef9827810970032c864223c0e",
+      "template_id": "880fb82612f8c00afd4f02a483636b0948afca40ac5f391d62370a4362e94c2e"
+    },
+    "Short-2": {
+      "title": "دوري أبطال أوروبا | ٣ سجّلوا في خماسية ليفربول، مين الغريب؟",
+      "caption": "مين الغريب؟ ⚽ ٣ سجّلوا في خماسية ليفربول، مين الغريب؟\nمعاك ١٥ ثانية! اكتب إجابتك قبل الصفارة.\n#حكم_القهاوي #كورة",
+      "video_cover_timestamp_ms": 1600,
+      "format": "first-frame-v1",
+      "mp4": "b5e3dea5d8738bdb7bf927ac51d263c94006edac85de89c33b37fc2c6c58458a",
+      "jpg": "0293f49360878d83f9ac7f7f65bbb38dfbbfd5a9e90e1e113c5cb4445fdd1073",
+      "template_id": "880fb82612f8c00afd4f02a483636b0948afca40ac5f391d62370a4362e94c2e"
+    },
+    "Short-3": {
+      "title": "كورة عربية | أحمد حسن جاب جولين في الكاميرون",
+      "caption": "صح ولا غلط؟ ⚽ أحمد حسن جاب جولين في الكاميرون\nمعاك ١٥ ثانية! اكتب إجابتك قبل الصفارة.\n#حكم_القهاوي #كورة",
+      "video_cover_timestamp_ms": 1600,
+      "format": "first-frame-v1",
+      "mp4": "a7aa4e2647847897fdef79069063c14da077d3bb9faf3506d08c3785db40b11b",
+      "jpg": "9af0c9b812e4dc6f5380b23ab9c34dcb403db5333647696255ca774b8c518b27",
+      "template_id": "880fb82612f8c00afd4f02a483636b0948afca40ac5f391d62370a4362e94c2e"
+    },
+    "Short-4": {
+      "title": "مفاجآت دوري المؤتمر | خسرت آخر ٦ ماتشات أوروبية قبل فوزي",
+      "caption": "خمّن النادي ⚽ خسرت آخر ٦ ماتشات أوروبية قبل فوزي\nمعاك ٢٠ ثانية! اكتب إجابتك قبل الصفارة.\n#حكم_القهاوي #كورة",
+      "video_cover_timestamp_ms": 1600,
+      "format": "first-frame-v1",
+      "mp4": "dcf7dada0244e6ce597aaa7235f28908d47a5d13250fdecb6405b0d20001e47c",
+      "jpg": "2a6378a6bd33b2efe874d86ba4fd3287415825d62afa20b6695cd25ed851c400",
+      "template_id": "880fb82612f8c00afd4f02a483636b0948afca40ac5f391d62370a4362e94c2e"
+    }
+  }
+}
