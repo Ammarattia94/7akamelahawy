@@ -2291,6 +2291,24 @@
    "youtube": "-gOIFDwUY8o",
    "youtube_uploaded": "2027-01-01T10:05:52.850014+00:00",
    "yt_cover": true
+  },
+  {
+   "tm_id": null,
+   "id": "cafe-day-2027-01-02-Short-3",
+   "name": "كورة عربية | الإسماعيلي كسب الدوري المصري ٣ مرات لحد ٢٠٢٤",
+   "difficulty": "",
+   "game": "cafe",
+   "keys": [],
+   "players": [],
+   "part": "Short-3",
+   "video_hash": "1434bef1c0a3307027b709d46ef8c16cc230e1bd8783c5a7ed55502efdf65021",
+   "at": "2027-01-02T17:04:00+00:00",
+   "platform": "youtube",
+   "media_id": "",
+   "permalink": "https://youtube.com/shorts/Ezkc0BJdRV8",
+   "youtube": "Ezkc0BJdRV8",
+   "youtube_uploaded": "2027-01-01T10:05:52.997748+00:00",
+   "yt_cover": true
   }
  ],
  "failed": [
