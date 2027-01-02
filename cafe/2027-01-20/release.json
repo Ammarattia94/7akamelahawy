@@ -1,0 +1,55 @@
+{
+  "episode": "day-2027-01-20",
+  "slots": {
+    "13:00": "Full",
+    "15:00": "Short-1",
+    "17:00": "Short-2",
+    "19:00": "Short-3",
+    "22:00": "Short-4"
+  },
+  "items": {
+    "Full": {
+      "title": "ضرب العارضة ورجع خطف الديربي في الدقيقة ٩٦! عرفت مين؟ ⚽ تحدي ٢١ سؤال مع حكم القهاوي",
+      "caption": "ضرب العارضة ورجع خطف الديربي في الدقيقة ٩٦! عرفت مين؟ ⚽ تحدي ٢١ سؤال مع حكم القهاوي\nاكتب نتيجتك من ٢١ في التعليقات!\n\n00:00 دوري أبطال أوروبا | مين الغريب؟\n01:42 نجوم الكورة | خمّن اللاعب\n03:37 كورة عربية | صح ولا غلط؟\n05:17 أندية أوروبا | خمّن النادي\n07:12 صراع الألقاب | مين أكتر؟\n08:52 سؤال المستحيل | نقطة إضافية\n\n#حكم_القهاوي #كورة",
+      "mp4": "5f1c19ccba3ec0173c0b473ab7007844dfbed50b9c917759d71ead07e4eadca3",
+      "jpg": "779e4623d1e2e66392ca01a67b5e5c1fd56833fe606621ac0ed1c3aee5a6e042",
+      "template_id": "5423d64557274bfbd740b889d93a2dce7b25e2e2569ab0eaee53da5378dba57b"
+    },
+    "Short-1": {
+      "title": "نجوم الكورة | نزلت بديل والماتش لسه صفر صفر",
+      "caption": "خمّن اللاعب ⚽ نزلت بديل والماتش لسه صفر صفر\nمعاك ٢٠ ثانية! اكتب إجابتك قبل الصفارة.\n#حكم_القهاوي #كورة\n\nPhotos via Wikimedia Commons. Circular crops, original licenses retained.\nEric The Fish from UK · LFC Parade 2019 01 Divock Origi.jpg · CC BY 2.0 https://creativecommons.org/licenses/by/2.0 · https://commons.wikimedia.org/wiki/File:LFC_Parade_2019_01_Divock_Origi.jpg",
+      "video_cover_timestamp_ms": 1600,
+      "format": "first-frame-v1",
+      "mp4": "3e6e3c358544d49d6db7f70159c298b2db85113448eb733aa038c8347a2d0bc1",
+      "jpg": "9aa3ff931ad6402a535b2fa900b6d89c9ab8c83c0fa431bc79c4ef2ada5e915a",
+      "template_id": "880fb82612f8c00afd4f02a483636b0948afca40ac5f391d62370a4362e94c2e"
+    },
+    "Short-2": {
+      "title": "دوري أبطال أوروبا | ٣ جابوا الأربعة في فوز ٤–١، مين الغريب؟",
+      "caption": "مين الغريب؟ ⚽ ٣ جابوا الأربعة في فوز ٤–١، مين الغريب؟\nمعاك ١٥ ثانية! اكتب إجابتك قبل الصفارة.\n#حكم_القهاوي #كورة",
+      "video_cover_timestamp_ms": 1600,
+      "format": "first-frame-v1",
+      "mp4": "f785d244fefe9ab5491d0ed85953b678b2df20d5013204589e5304838151cd91",
+      "jpg": "b2537b1982962d83a68ff56bd80c7b830342e77f43f664534902708c06f84413",
+      "template_id": "880fb82612f8c00afd4f02a483636b0948afca40ac5f391d62370a4362e94c2e"
+    },
+    "Short-3": {
+      "title": "كورة عربية | مرموش نزل بديل في أول نهائي رابطة كسبه",
+      "caption": "صح ولا غلط؟ ⚽ مرموش نزل بديل في أول نهائي رابطة كسبه\nمعاك ١٥ ثانية! اكتب إجابتك قبل الصفارة.\n#حكم_القهاوي #كورة\n\nPhotos via Wikimedia Commons. Circular crops, original licenses retained.\nBryan Berlin / WikiPortraits · Omar Marmoush Argentina v Egypt 7 July 2026-018.jpg · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:Omar_Marmoush_Argentina_v_Egypt_7_July_2026-018.jpg",
+      "video_cover_timestamp_ms": 1600,
+      "format": "first-frame-v1",
+      "mp4": "620cfe82f762f4c237339983538fee44980a01ba5ed0944b08dbdb099d56d242",
+      "jpg": "178710edc9138c1376209741ce2dcfae7ee8049743adb567e771c453c0f74181",
+      "template_id": "880fb82612f8c00afd4f02a483636b0948afca40ac5f391d62370a4362e94c2e"
+    },
+    "Short-4": {
+      "title": "أندية أوروبا | خسرت ذهاب الملحق بتلاتة من غير رد",
+      "caption": "خمّن النادي ⚽ خسرت ذهاب الملحق بتلاتة من غير رد\nمعاك ٢٠ ثانية! اكتب إجابتك قبل الصفارة.\n#حكم_القهاوي #كورة",
+      "video_cover_timestamp_ms": 1600,
+      "format": "first-frame-v1",
+      "mp4": "6ecce372fbe1390edc945af43a744a57dada19ea9f00776a94a0d13b7f0301d9",
+      "jpg": "6f7192ad7ca0c6fa4509fc390cf6fc655bb970038c28dcfa92744e033aab7c68",
+      "template_id": "880fb82612f8c00afd4f02a483636b0948afca40ac5f391d62370a4362e94c2e"
+    }
+  }
+}

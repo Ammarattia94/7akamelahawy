@@ -1,0 +1,344 @@
+{
+  "performance-analyst": {
+    "status": "warning",
+    "checked": {
+      "source": "Hakam café Shorts only",
+      "baselines": [],
+      "missing": [
+        "retention",
+        "CTR",
+        "shares",
+        "TikTok",
+        "duration-matched cohorts"
+      ],
+      "direction": "Insufficient comparable data. Keep a balanced mix."
+    },
+    "corrected": []
+  },
+  "researcher": {
+    "status": "pass",
+    "checked": {
+      "sources": "SOURCES.md",
+      "questions": 21,
+      "reserve_round": 5
+    },
+    "corrected": []
+  },
+  "question-writer": {
+    "status": "warning",
+    "checked": {
+      "advice": [
+        7,
+        16
+      ],
+      "packaging": "The title and two-line headline are accurate, complementary and spoiler-free. The derby hook pays off in Q5. Keep Shorts 5, 1, 9 and 13. Estimated difficulty is 6 easy, 7 medium, 5 hard, 2 very hard and 1 impossible. All 21 main questions pass against the supplied history. Replace reserve 22. The existing local ledger also shows later overlaps for Q10 and Q12 on January 30. The ledger was read without refreshing it under the read-only restriction. No files or bookings changed."
+    },
+    "corrected": [
+      2,
+      3,
+      11,
+      16,
+      18,
+      20
+    ]
+  },
+  "memory-manager": {
+    "status": "pass",
+    "checked": {
+      "history": "dated releases, revised Shorts, queued drafts and posted cooldown",
+      "shorts": [
+        5,
+        1,
+        9,
+        13
+      ]
+    },
+    "corrected": []
+  },
+  "fact-checker": {
+    "status": "warning",
+    "checked": {
+      "evidence": [
+        {
+          "number": 1,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA lists Messi against Arsenal, Lewandowski against Madrid and Van Nistelrooy against Sparta in 4–1 wins. Simone Inzaghi scored four in Lazio’s 5–1 win against Marseille.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0257-0e99f0d0d91b-eb0f4ba7a8f7-1000--champions-league-hat-tricks-who-has-the-most-when-was-the-fa/",
+          "note": "Unique exception. Clear Egyptian wording."
+        },
+        {
+          "number": 2,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Liverpool won 3–1. McDermott scored in the 28th minute, Smith in the 65th and Neal from a penalty in the 83rd. Keegan made his farewell appearance without scoring.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0059-0e6a07f41619-32cb61e67250-1000/",
+          "note": "All four options checked. The follow-up also works."
+        },
+        {
+          "number": 3,
+          "difficulty": "very_hard",
+          "issue": "ok",
+          "evidence": "UEFA’s 1973 final lineup lists Capello, Bettega and Causio as starters. Haller replaced Bettega at 49 minutes and Cuccureddu replaced Causio at 57.",
+          "url": "https://www.uefa.com/MultimediaFiles/Download/competitions/Statistics/01/85/99/80/1859980_DOWNLOAD.pdf#page=66",
+          "note": "Excellent obscure lineup question. Keep the 1973 context visible."
+        },
+        {
+          "number": 4,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "UEFA records four European Cup final defeats each for Milan, Inter and Liverpool. Barcelona lost three of eight finals.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0252-0e98c715bb79-dea77f56e2bd-1000--champions-league-final-records-and-statistics/",
+          "note": "The all-era context and exact count make the exception unique."
+        },
+        {
+          "number": 5,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Origi came on during a goalless derby, hit the bar from close range and scored in the sixth minute of added time after Pickford diverted Van Dijk’s effort onto the bar.",
+          "url": "https://www.premierleague.com/en/news/922950",
+          "note": "Strong progression and accurate title payoff. Keep this Short."
+        },
+        {
+          "number": 6,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Liverpool led 3–0 after 15 minutes. Richarlison equalised in the second minute of stoppage time and Jota scored a minute later for a 4–3 win in 2022/23.",
+          "url": "https://www.premierleague.com/en/news/4586294/the-premier-leagues-most-chaotic-finishes-ever",
+          "note": "The final clue identifies Jota cleanly."
+        },
+        {
+          "number": 7,
+          "difficulty": "medium",
+          "issue": "advice",
+          "evidence": "Arsenal led 4–0 after 26 minutes and retained that advantage until the 68th minute. Tioté’s long-range volley made it 4–4 in the 87th.",
+          "url": "https://www.premierleague.com/en/news/4586294/the-premier-leagues-most-chaotic-finishes-ever",
+          "note": "Valid key. Replace قفلت الرجوع with كمّلت الرجوع for more natural Egyptian phrasing."
+        },
+        {
+          "number": 8,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Bournemouth trailed 2–0 until the 87th minute. Sinisterra crossed for Cook’s 92nd-minute equaliser and headed in Kluivert’s cross in the 96th for 3–2.",
+          "url": "https://www.premierleague.com/en/news/4099747",
+          "note": "The assist and winning header establish a unique answer."
+        },
+        {
+          "number": 9,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "City’s 2026 League Cup final team sheet lists Marmoush among the unused substitutes. Foden replaced Cherki in the 90th minute, City’s only change.",
+          "url": "https://www.mancity.com/news/mens/arsenal-carabao-cup-final-match-report-63909785?height=640&mode=crop&width=1136",
+          "note": "False is correct. Distinct from the earlier semifinal brace question."
+        },
+        {
+          "number": 10,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Chelsea’s FA Cup final report records Jota replacing Salah after 33 minutes. Liverpool won the 2022 final 6–5 on penalties after a goalless draw.",
+          "url": "https://www.chelseafc.com/en/news/article/match-report--chelsea-liverpool",
+          "note": "True. The later local draft dated 2027-01-30 Q09 repeats this substitution and should be reviewed there."
+        },
+        {
+          "number": 11,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "CAF explicitly records Mansy equalising in the 77th minute, one minute after coming on, from Omar Gaber’s cross.",
+          "url": "https://www.cafonline.com/caf-super-cup/news/zamalek-triumph-over-ahly-in-dramatic-super-cup-penalty-shootout-1/",
+          "note": "True. Familiar incident with a precise, playable timing detail."
+        },
+        {
+          "number": 12,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "CAF credits El-Gohary with a hat-trick in Egypt’s 4–0 opening win over Ethiopia in 1959. Egypt subsequently defeated Sudan 2–1.",
+          "url": "https://www.cafonline.com/afcon2025/news/el-gohary-and-keshi-a-feat-for-two/",
+          "note": "False is correct. The later local draft dated 2027-01-30 Q12 repeats the Ethiopia hat-trick and should be reviewed there."
+        },
+        {
+          "number": 13,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "UEFA confirms Austrian champions LASK lost the first leg 3–0, won the return 5–1 against Celtic and advanced 5–4 overall. Samuel Adeniran scored twice from outside the box.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/02a9-2182ea0b2967-71f1f3de557b-1000--lask-in-the-2026-27-champions-league-what-are-their-fixtu/",
+          "note": "Good escalating clues. The exact second-leg score resolves the identity."
+        },
+        {
+          "number": 14,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA records Ajax 2–2 Nice in Amsterdam and a 3–3 aggregate score, establishing a 1–1 first leg. Nice advanced on away goals in 2017 qualifying.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/023c-0e976131db0a-a2475ae57d60-1000--nice-eliminate-ajax-young-boys-upset-dynamo-kyiv/",
+          "note": "The rule and competition stage are correctly distinguished."
+        },
+        {
+          "number": 15,
+          "difficulty": "hard",
+          "issue": "ok",
+          "evidence": "Genk lost 5–0 at Stamford Bridge. In the return match, Köteles saved David Luiz’s penalty with Chelsea leading through Ramires, before Vossen equalised for 1–1.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/01f7-0e7ab9ed4bc4-29cdbc3f7b2a-1000--genk-fight-back-to-hold-chelsea/",
+          "note": "Good progression from a shared result pattern to a decisive scorer."
+        },
+        {
+          "number": 16,
+          "difficulty": "very_hard",
+          "issue": "advice",
+          "evidence": "Debrecen opened the scoring at home. Fiorentina scored four before halftime, including two from Mutu. Coulibaly headed in with two minutes remaining to make it 4–3.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/01de-0e731645e83e-edf890a1197a-1000--mutu-shines-as-viola-edge-thriller/",
+          "note": "Valid. Smooth the last clue to كنت بطل المجر وخسرت من فيورنتينا ٤–٣ سنة ٢٠٠٩."
+        },
+        {
+          "number": 17,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "The Premier League winners list gives Chelsea five titles in 2005, 2006, 2010, 2015 and 2017. Arsenal won in 1998, 2002, 2004 and 2026.",
+          "url": "https://www.premierleague.com/en/news/58905",
+          "note": "Correct through 2025/26. The Premier League era is explicit."
+        },
+        {
+          "number": 18,
+          "difficulty": "easy",
+          "issue": "ok",
+          "evidence": "Concacaf records US Olympic gold in 1996, 2004, 2008 and 2012. FIFA confirms Norway beat the USA for Sydney 2000 gold in [its final retrospective](https://inside.fifa.com/tournaments/womens/womensolympic/sydney2000/news/a-golden-gold-for-the-norwegian-underdogs).",
+          "url": "https://www.concacaf.com/concacafw/about-concacafw",
+          "note": "Correct comparison. Alternative official records confirm the supplied FIFA page’s unreadable medal table."
+        },
+        {
+          "number": 19,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "The AFC’s historical winners list records Al Sadd in 1988/89 and 2011, with Urawa Red Diamonds winning in 2007 only through 2014.",
+          "url": "https://www.the-afc.com/en/club/afc_champions_league/news/afc_champions_league_the_drama_the_glory.html",
+          "note": "Keep the historical competition context visible because it includes the predecessor tournament."
+        },
+        {
+          "number": 20,
+          "difficulty": "medium",
+          "issue": "ok",
+          "evidence": "UEFA records Celtic’s 54th league title in 2023/24. Its [Rangers club record](https://www.uefa.com/uefaeuropaleague/news/0254-0d7cf9257877-0e4da11a0c48-1000--club-facts-rangers/) confirms 55 titles, the latest in 2021.",
+          "url": "https://www.uefa.com/uefachampionsleague/news/0295-1cd4ca3c0fb3-199bb26a0bd1-1000--aston-villa-vs-celtic-facts/",
+          "note": "The season cutoff makes Rangers the unique answer by one title."
+        },
+        {
+          "number": 21,
+          "difficulty": "impossible",
+          "issue": "ok",
+          "evidence": "UEFA identifies Beckham as conceding the right-sided free kick and Milan Rapaić as delivering it. James parried Ashley Cole’s attempted clearance and Niko Kovač scored the fifth-minute opener.",
+          "url": "https://www.uefa.com/uefaeuro/history/news/0253-0d7b43fe0786-fc9bd5e40b2a-1000--england-challenge-ignited-by-rooney-in-euro-2004-group-b/",
+          "note": "Excellent rare bonus. Both hints reconstruct the incident without revealing the taker."
+        },
+        {
+          "number": 22,
+          "difficulty": "hard",
+          "issue": "duplicate",
+          "evidence": "UEFA’s May 2016 domestic cup table confirms Dynamo Kyiv had 11 Ukrainian Cups and CSKA Moscow had seven Russian Cups.",
+          "url": "https://www.uefa.com/news/022d-0e9469edcd69-193c8df559aa-1000--europe-s-top-domestic-cup-competitors/",
+          "note": "Duplicate of 2027-01-12 Q19. Same clubs, cutoff, competition comparison and answer. Replace this reserve only."
+        }
+      ],
+      "reserve": "duplicate"
+    },
+    "corrected": []
+  },
+  "difficulty-inspector": {
+    "status": "warning",
+    "checked": {
+      "estimates": {
+        "medium": 7,
+        "hard": 5,
+        "very_hard": 2,
+        "easy": 6,
+        "impossible": 1
+      },
+      "target": {
+        "easy": 5,
+        "medium": 8,
+        "hard": 5,
+        "very_hard": 2,
+        "impossible": 1
+      }
+    },
+    "corrected": []
+  },
+  "creative-director": {
+    "status": "pass",
+    "checked": {
+      "lines": [
+        "فرصة ضاعت",
+        "والتانية؟"
+      ],
+      "icon": 1,
+      "shorts": [
+        5,
+        1,
+        9,
+        13
+      ],
+      "template": "brass-cafe-v1"
+    },
+    "corrected": []
+  },
+  "rendering-engineer": {
+    "status": "pass",
+    "checked": {
+      "exports": [
+        "Full.mp4",
+        "Short-1.mp4",
+        "Short-2.mp4",
+        "Short-3.mp4",
+        "Short-4.mp4"
+      ]
+    },
+    "corrected": []
+  },
+  "visual-audio-inspector": {
+    "status": "pass",
+    "checked": "Cover sizes, centered social crops, first frame, progressive clues, reveal and café sound, 21 timer lengths",
+    "corrected": []
+  },
+  "playback-inspector": {
+    "status": "pass",
+    "checked": {
+      "full_decode": {
+        "Full.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-1.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-2.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-3.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        },
+        "Short-4.mp4": {
+          "peak_db": -0.9,
+          "decode": "pass"
+        }
+      },
+      "timers": 21,
+      "checks": "Audio peak, black frames, orientation, duration, 4 sampled social frames. No full visual review."
+    },
+    "corrected": []
+  },
+  "22-publishing-manager": {
+    "status": "pass",
+    "checked": {
+      "scope": "Staging only. Live IDs tracked separately.",
+      "slots": {
+        "13:00": "Full",
+        "15:00": "Short-1",
+        "17:00": "Short-2",
+        "19:00": "Short-3",
+        "22:00": "Short-4"
+      },
+      "release": "a55b8abf663351a5bd3854ced484def2ce636944a39bf851beecb417ee4340a7"
+    },
+    "corrected": []
+  }
+}
