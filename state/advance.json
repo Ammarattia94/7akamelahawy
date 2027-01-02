@@ -1661,6 +1661,8 @@
     "batch": "jan-2027",
     "uploaded": "2027-01-02T09:40:03.276377+00:00",
     "sha256": "6fc31c8186e46ec21b47585e02e4ab8c85b748d8ff4dd151612a8794484e756a",
-    "video": "kb2DbtEon4U"
+    "video": "kb2DbtEon4U",
+    "verified": true,
+    "cover": true
   }
 }
